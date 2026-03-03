@@ -51,7 +51,7 @@ htsmsg_binary_des0(htsmsg_t *msg, const uint8_t *buf, size_t len)
     buf += 6;
     len -= 6;
     
-    if(len < namelen + datalen)
+    if (namelen > len || datalen > len - namelen)
       return -1;
 
     nlen = namelen ? htsmsg_malloc_align(type, namelen + 1) : 0;
