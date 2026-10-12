@@ -6,11 +6,10 @@
 /*
  * DvrEntryDrawer — read-only details of one recording.
  *
- * The Vue counterpart of Classic's "Recording details" window
- * (`static/app/dvr.js`, `tvheadend.dvrDetails`), opened from the
- * info icon of the four entry grids. It shows what the grids have
- * no column for: the description, the image, the credits, the
- * classification and the autorec or timer that made the entry.
+ * Opened from the info icon of the four entry grids. It shows what
+ * the grids have no column for: the description, the image, the
+ * credits, the classification and the autorec or timer that made the
+ * entry.
  *
  * It looks like EpgEventDrawer on purpose: the same non-modal side
  * drawer, the same collapsible group cards and label/value rows.
@@ -57,7 +56,7 @@ const props = withDefaults(
     /* The entry to show. Null closes the drawer. */
     uuid: string | null
     /* View level of the grid the drawer belongs to. The file name
-     * shows from Advanced up, as in Classic. */
+     * shows from Advanced up. */
     level?: UiLevel
     /* Whether the grid has a row before and after this entry. */
     canPrevious?: boolean
@@ -279,8 +278,8 @@ const actions = computed<ActionDef[]>(() => {
 
 /* ---- Values ---- */
 
-/* Classic's rule: a subtitle equal to the description is the same
- * text twice, and so is a summary equal to the subtitle. */
+/* A subtitle equal to the description is the same text twice, and
+ * so is a summary equal to the subtitle. */
 const subtitle = computed(() => {
   const d = detail.value
   if (!d?.subtitle || d.subtitle === d.description) return ''
@@ -413,7 +412,6 @@ const image = computed(() => {
       <template v-if="detail">
         <ActionMenu :actions="actions" class="dvr-entry-drawer__actions" />
 
-        <!-- Classic's red note. Same msgids, so the translations apply. -->
         <p v-if="detail.duplicateOf > 0" class="dvr-entry-drawer__skip-note">
           {{ t('Will be skipped') }}
           {{ t('because it is a rerun of:') }}

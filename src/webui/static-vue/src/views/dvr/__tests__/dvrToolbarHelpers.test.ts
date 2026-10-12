@@ -344,7 +344,7 @@ describe('buildEditDeleteRerecordActions', () => {
 /* ---------------------------------------------------------------- */
 
 describe('dvrDetailsAction', () => {
-  it('is the Details action with the Classic tooltip', () => {
+  it('is the Details action with its tooltip', () => {
     const action = dvrDetailsAction([], () => {})
     expect(action.id).toBe('details')
     expect(action.label).toBe('Details')

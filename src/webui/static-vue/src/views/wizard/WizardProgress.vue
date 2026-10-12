@@ -57,9 +57,8 @@ const activeStep = computed<string>(() => routeNameToStep(route.name))
 
 /*
  * Step labels mirror the C-side `ic_caption` strings declared in
- * `src/wizard.c`. The Classic UI catalog never had them, so
- * seeding `intl/vue` brought no translations. They reach `t()`
- * through `STEP_LABELS`, so `N_()` marks them for `make intl`. */
+ * `src/wizard.c`. They reach `t()` through `STEP_LABELS`, so
+ * `N_()` marks them for `make intl`. */
 const STEP_LABELS: Record<WizardStepName, string> = {
   hello: N_('Welcome'),
   login: N_('Access Control'),

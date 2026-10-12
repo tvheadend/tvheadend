@@ -391,7 +391,7 @@ function resetToDefaults() {
           {{ entry.label }}
         </label>
         <!-- Sort key sits inside the merged Channel section. Default
-             unchecked = sort by number (matches legacy UI); the user
+             unchecked = sort by number; the user
              can hide the LCN while still sorting by it (or vice
              versa) by leaving this independent of the display flags. -->
         <label class="settings-popover__option">
