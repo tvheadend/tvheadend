@@ -40,8 +40,7 @@ export default defineConfig(({ command }) => ({
     /*
      * Bumped from Vite's default `modules` (chrome87/edge88/es2020/
      * firefox78/safari14, all 2020/early-2021) to allow top-level
-     * await in main.ts. Drops support for those very old browsers;
-     * users still on them can fall back to the ExtJS UI at /extjs/.
+     * await in main.ts. Drops support for those very old browsers.
      */
     target: 'es2022',
   },
