@@ -17,11 +17,9 @@ import { N_ } from '@/composables/useI18n'
 import { readLastSubview, writeLastSubview } from './lastSubview'
 
 /*
- * Routes use ExtJS-identical English labels in `meta.title`, so the
- * Vue catalog (seeded from intl/js/*.po) already translates most of
- * them. This module loads before the catalog, so the titles are only
- * marked with `N_()` for `make intl` and translated where they are
- * shown (the command palette). See brief §9.1.
+ * Route titles in `meta.title` are marked with `N_()` for `make intl`.
+ * This module loads before the catalog, so the titles are translated
+ * where they are shown (the command palette). See brief §9.1.
  *
  * meta.permission is the single source of truth for "who can see this
  * route". Both the router beforeEach guard (defense-in-depth UX redirect)
