@@ -9,7 +9,7 @@
  * then "Reconnected" for a few seconds. The timing lives in the
  * comet store. The live region stays in the DOM (empty when all is
  * well) so screen readers announce the text as it appears. The texts
- * are the Classic msgids the store also writes to the Log.
+ * are the ones the store also writes to the Log.
  */
 import { useCometStore } from '@/stores/comet'
 import { useI18n } from '@/composables/useI18n'
