@@ -75,9 +75,9 @@ const modeButtons: Array<{ value: Mode; label: string }> = [
   { value: 'aggregate', label: t('Aggregate') },
 ]
 
-/* Classic builds durations as value + ' ' + _('min'), so reuse its
- * msgid. There is no Classic msgid for seconds, the seconds share
- * the x axis label of BandwidthChart. */
+/* Minute durations are built as value + ' ' + t('min') to reuse
+ * the plain 'min' msgid. Seconds share the x axis label of
+ * BandwidthChart. */
 const windowButtons: Array<{ value: WindowSec; label: string }> = [
   { value: 30, label: t('{0}s', 30) },
   { value: 60, label: `1 ${t('min')}` },
