@@ -10,7 +10,7 @@ describe('regexEscape', () => {
     expect(regexEscape('')).toBe('')
   })
 
-  it('escapes every metacharacter Classic escapes', () => {
+  it('escapes every regex metacharacter', () => {
     expect(regexEscape('-/\\^$*+?.()|[]{}')).toBe(
       String.raw`\-\/\\\^\$\*\+\?\.\(\)\|\[\]\{\}`,
     )
@@ -40,7 +40,7 @@ describe('regexEscape', () => {
 describe('regexEscape for the server regex engines', () => {
   /* The POSIX ERE special characters outside a bracket expression. */
   const SPECIALS = '.[\\()*+?{|^$'
-  /* Ordinary characters there, which Classic escapes as well. PCRE,
+  /* Ordinary characters there, which are escaped as well. PCRE,
    * glibc and musl read a backslash before them as the character
    * itself, so either form is fine. */
   const OPTIONAL = ']}-/'

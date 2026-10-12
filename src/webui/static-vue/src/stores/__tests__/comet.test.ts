@@ -37,8 +37,8 @@ import { CONNECTION_LOST_GRACE_MS, RECONNECTED_NOTICE_MS, useCometStore } from '
 import { useLogStore } from '../log'
 import ConnectionStatusStrip from '@/components/ConnectionStatusStrip.vue'
 
-/* Classic's msgids (static/app/comet.js). The sources spell them out
- * at every call, so the translation template can extract them. */
+/* The sources spell these msgids out at every call, so the
+ * translation template can extract them. */
 const CONNECTION_LOST_MSG =
   'There seems to be a problem with the live update feed from Tvheadend. Trying to reconnect...'
 const RECONNECTED_MSG = 'Reconnected to Tvheadend'

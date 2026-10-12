@@ -16,11 +16,10 @@
  * successful poll. It shows once that failure is CONNECTION_LOST_GRACE_MS
  * old without a successful poll in between, then turns into
  * "Reconnected" for RECONNECTED_NOTICE_MS once a poll succeeds. Both
- * transitions also go to the Log, as Classic writes them to its log
- * panel (static/app/comet.js).
+ * transitions also go to the Log.
  *
- * Both texts are Classic msgids. They are written out as literals at
- * every t() call, here and in ConnectionStatusStrip, because the
+ * Both texts are written out as literals at every t() call, here
+ * and in ConnectionStatusStrip, because the
  * translation template only picks up literal arguments.
  */
 
