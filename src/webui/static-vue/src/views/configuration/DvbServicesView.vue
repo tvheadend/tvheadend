@@ -28,7 +28,7 @@
  * Per-row Play + Info icons are wired via PlayCell + InfoCell at
  * column position 0 / 1 (synthetic `_play` + `_info` columns).
  */
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import IdnodeGrid from '@/components/IdnodeGrid.vue'
 import ServiceMapperDialog from '@/components/ServiceMapperDialog.vue'
 import IdnodeEditor from '@/components/IdnodeEditor.vue'
@@ -85,6 +85,12 @@ function openInfoDialog(row: BaseRow): void {
  * Filters summary say so instead of "None". */
 const hideMode = ref<'default' | 'all' | 'none'>('default')
 
+/* "Mapping" filter — only the services without a channel, or only
+ * those with one. Feeds the server's `mapping` param
+ * (`api/api_mpegts.c`, which looks at the service's channel
+ * links), so the count line says how many services are unmapped. */
+const mappingMode = ref<'all' | 'unmapped' | 'mapped'>('all')
+
 const filters = computed<GlobalFilterSpec[]>(() => [
   {
     kind: 'select',
@@ -98,11 +104,25 @@ const filters = computed<GlobalFilterSpec[]>(() => [
     current: hideMode.value,
     inactiveValue: 'none',
   },
+  {
+    kind: 'select',
+    key: 'mapping',
+    label: t('Mapping'),
+    options: [
+      { value: 'all', label: t('All') },
+      { value: 'unmapped', label: t('Unmapped') },
+      { value: 'mapped', label: t('Mapped') },
+    ],
+    current: mappingMode.value,
+  },
 ])
 
 function onFilterChange(key: string, value: string) {
   if (key === 'hidemode' && (value === 'default' || value === 'all' || value === 'none')) {
     hideMode.value = value
+  }
+  if (key === 'mapping' && (value === 'all' || value === 'unmapped' || value === 'mapped')) {
+    mappingMode.value = value
   }
 }
 
@@ -392,6 +412,20 @@ const { editingUuid, editingUuids, gridRef, editorLevel, editorList, openEditor,
   editList,
   urlSync: true,
 })
+
+/* The grid updates a changed row in place and keeps it even when it
+ * no longer fits the server's filter. With Mapping set, a service that
+ * was just mapped or unmapped has to leave the list, so fetch again. */
+watch(
+  () => (gridRef.value as { store?: { entries: BaseRow[] } } | null)?.store?.entries,
+  (rows) => {
+    if (mappingMode.value === 'all') return
+    const mapped = mappingMode.value === 'mapped'
+    if (!rows?.some((r) => Array.isArray(r.channel) && r.channel.length > 0 !== mapped)) return
+    const grid = gridRef.value as { store?: { fetch: () => void } } | null
+    grid?.store?.fetch()
+  },
+)
 
 const remove = useBulkAction({
   endpoint: 'idnode/delete',
