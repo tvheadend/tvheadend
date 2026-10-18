@@ -47,11 +47,13 @@ import { useEditorMode } from '@/composables/useEditorMode'
 import { useBulkAction } from '@/composables/useBulkAction'
 import { useBulkSave } from '@/composables/useBulkSave'
 import { useToastNotify } from '@/composables/useToastNotify'
+import { useConfirmDialog } from '@/composables/useConfirmDialog'
 import { apiCall } from '@/api/client'
 import { GRID_LIMIT_ALL } from '@/api/gridConstants'
 import { useI18n } from '@/composables/useI18n'
 import PlayCell from '@/components/PlayCell.vue'
 import { buildAddEditDeleteActions } from '../dvr/dvrToolbarHelpers'
+import { enableDisableItems } from './enableDisableItems'
 import { formatMuxFrequency } from './muxFrequency'
 
 const { t, tn } = useI18n()
@@ -368,6 +370,57 @@ async function onRescan(selection: BaseRow[], clearSelection: () => void) {
   )
 }
 
+/* Enable / Disable / Ignore — set the tri-state `enabled` (see the
+ * column above) on every selected mux with one request. Enable and
+ * Disable are undone with each other, so they do not ask first.
+ * Ignore removes the services of the mux, and with them their
+ * channel mappings (`mpegts_mux_class_enabled_notify`), so it asks. */
+const enable = useBulkSave({
+  fields: { enabled: 1 },
+  failPrefix: t('Failed to enable'),
+  successText: (n) => tn('Enabled {0} mux.', 'Enabled {0} muxes.', n),
+})
+const disable = useBulkSave({
+  fields: { enabled: 0 },
+  failPrefix: t('Failed to disable'),
+  successText: (n) => tn('Disabled {0} mux.', 'Disabled {0} muxes.', n),
+})
+const ignore = useBulkSave({
+  fields: { enabled: -1 },
+  failPrefix: t('Failed to ignore'),
+  successText: (n) => tn('Ignored {0} mux.', 'Ignored {0} muxes.', n),
+})
+/* One of the three at a time. Two saves of the same muxes can finish
+ * in either order, so the last click would not always win. Ignore
+ * holds it from its question on. Rescan counts too, because it goes
+ * by the `enabled` that they set. */
+const ignoreAsking = ref(false)
+const stateBusy = computed(
+  () =>
+    askingNetworks.value ||
+    rescan.inflight.value ||
+    enable.inflight.value ||
+    disable.inflight.value ||
+    ignore.inflight.value ||
+    ignoreAsking.value,
+)
+const confirm = useConfirmDialog()
+
+async function onIgnore(selection: BaseRow[], clearSelection: () => void) {
+  ignoreAsking.value = true
+  try {
+    const ok = await confirm.ask(
+      t(
+        'Ignore the selected muxes? This removes their services and the channel mappings of those services.',
+      ),
+      { severity: 'danger' },
+    )
+    if (ok) await ignore.run(selection, clearSelection)
+  } finally {
+    ignoreAsking.value = false
+  }
+}
+
 /* Network-picker dialog state. Open when the user clicks Add.
  * Pick → openCreateForParent with the per-network mux endpoints
  * + the chosen network UUID. */
@@ -395,18 +448,44 @@ function buildActions(selection: BaseRow[], clearSelection: () => void): ActionD
     onEdit: openEditor,
     addTooltip: t('Add a new mux'),
   })
-  /* Before Delete, as Force Scan on Bouquets, so the destructive
-   * action stays at the end of the toolbar. */
+  /* Rescan before Delete, as Force Scan on Bouquets. */
   const deleteIdx = base.findIndex((a) => a.id === 'delete')
   const insertAt = deleteIdx === -1 ? base.length : deleteIdx
   const rescanAction: ActionDef = {
     id: 'rescan',
     label: t('Rescan'),
     tooltip: t('Scan the selected muxes again'),
-    disabled: selection.length === 0 || askingNetworks.value || rescan.inflight.value,
+    disabled: selection.length === 0 || stateBusy.value,
     onClick: () => onRescan(selection, clearSelection),
   }
-  return [...base.slice(0, insertAt), rescanAction, ...base.slice(insertAt)]
+  /* One submenu for the three states. Last, so that on a narrow
+   * toolbar it goes into the … menu before Delete does. */
+  const enabledAction: ActionDef = {
+    id: 'enabled',
+    label: t('Enable/Disable'),
+    tooltip: t('Enable, disable or ignore the selected muxes'),
+    children: [
+      ...enableDisableItems({
+        selection,
+        clearSelection,
+        enable,
+        disable,
+        busy: stateBusy.value,
+        tooltips: {
+          enable: t('Enable the selected muxes'),
+          disable: t('Disable the selected muxes, keeping their services'),
+        },
+      }),
+      {
+        id: 'ignore',
+        label: t('Ignore…'),
+        tooltip: t('Ignore the selected muxes and remove their services'),
+        disabled: selection.length === 0 || stateBusy.value,
+        onClick: () => onIgnore(selection, clearSelection),
+      },
+    ],
+  }
+  return [...base.slice(0, insertAt), rescanAction, ...base.slice(insertAt), enabledAction]
 }
 </script>
 

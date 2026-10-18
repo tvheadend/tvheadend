@@ -44,6 +44,11 @@ function saveCalls() {
   return apiMock.mock.calls.filter(([endpoint]) => endpoint === 'idnode/save')
 }
 
+/* Rescan and the Enable/Disable items, which wait for it. */
+function rescanAndStates() {
+  return [stubs.toolbarAction('rescan'), ...(stubs.toolbarAction('enabled').children ?? [])]
+}
+
 const FAILED_A = { uuid: 'a', name: '658MHz', enabled: 1, network_uuid: 'n1' }
 const FAILED_B = { uuid: 'b', name: '666MHz', enabled: 1, network_uuid: 'n1' }
 
@@ -129,24 +134,24 @@ describe('DvbMuxesView Rescan', () => {
     expect(toast.warn.mock.calls[0][0]).toContain('Not scanned: 690MHz.')
   })
 
-  it('stays disabled from the network lookup to the end of the save', async () => {
+  it('blocks itself and Enable/Disable from the network lookup to the end of the save', async () => {
     mountWith([FAILED_A])
     let finish: (v: unknown) => void = () => {}
     apiMock.mockImplementation(() => new Promise((resolve) => (finish = resolve)))
     const pending = stubs.toolbarAction('rescan').onClick?.()
     await nextTick()
     expect(saveCalls()).toHaveLength(0)
-    expect(stubs.toolbarAction('rescan').disabled).toBe(true)
+    expect(rescanAndStates().every((a) => a.disabled)).toBe(true)
 
     finish({})
     await flushPromises()
     expect(saveCalls()).toHaveLength(1)
-    expect(stubs.toolbarAction('rescan').disabled).toBe(true)
+    expect(rescanAndStates().every((a) => a.disabled)).toBe(true)
 
     finish({})
     await pending
     await nextTick()
-    expect(stubs.toolbarAction('rescan').disabled).toBe(false)
+    expect(rescanAndStates().some((a) => a.disabled)).toBe(false)
   })
 
   it('can be clicked again after a failed network lookup', async () => {

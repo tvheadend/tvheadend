@@ -43,12 +43,14 @@ import type { BaseRow, GlobalFilterSpec } from '@/types/grid'
 import type { ActionDef } from '@/types/action'
 import { useEditorMode } from '@/composables/useEditorMode'
 import { useBulkAction } from '@/composables/useBulkAction'
+import { useBulkSave } from '@/composables/useBulkSave'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
 import { useToastNotify } from '@/composables/useToastNotify'
 import { apiCall } from '@/api/client'
 import { useI18n } from '@/composables/useI18n'
 import { DATE_COLUMN_WIDTH } from '@/utils/formatTime'
 import PlayCell from '@/components/PlayCell.vue'
+import { enableDisableItems } from './enableDisableItems'
 
 const { t, tn } = useI18n()
 
@@ -398,6 +400,23 @@ const remove = useBulkAction({
   failPrefix: t('Failed to delete'),
 })
 
+/* Enable / Disable — set `enabled` on every selected service with
+ * one request. Both are undone with the other one, so neither asks
+ * first. */
+const enable = useBulkSave({
+  fields: { enabled: true },
+  failPrefix: t('Failed to enable'),
+  successText: (n) => tn('Enabled {0} service.', 'Enabled {0} services.', n),
+})
+const disable = useBulkSave({
+  fields: { enabled: false },
+  failPrefix: t('Failed to disable'),
+  successText: (n) => tn('Disabled {0} service.', 'Disabled {0} services.', n),
+})
+/* One of the two at a time. Two saves of the same services can
+ * finish in either order, so the last click would not always win. */
+const stateBusy = computed(() => enable.inflight.value || disable.inflight.value)
+
 /* Maintenance actions — bulk server-side prune of services
  * whose `last_seen` timestamp is more than seven days old.
  * Server endpoint accepts a `type` query param; `'pat'` limits
@@ -540,6 +559,25 @@ function buildActions(selection: BaseRow[], clearSelection: () => void): ActionD
           onClick: () => runRemoveUnseen('all'),
         },
       ],
+    },
+    /* Enable / Disable — one submenu, as on Muxes. Last, so that
+     * on a narrow toolbar it goes into the … menu before any of
+     * the actions above. */
+    {
+      id: 'enabled',
+      label: t('Enable/Disable'),
+      tooltip: t('Enable or disable the selected services'),
+      children: enableDisableItems({
+        selection,
+        clearSelection,
+        enable,
+        disable,
+        busy: stateBusy.value,
+        tooltips: {
+          enable: t('Enable the selected services'),
+          disable: t('Disable the selected services'),
+        },
+      }),
     },
   ]
 }
