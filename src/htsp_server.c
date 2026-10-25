@@ -57,7 +57,7 @@
 
 static void *htsp_server, *htsp_server_2;
 
-#define HTSP_PROTO_VERSION 46
+#define HTSP_PROTO_VERSION 47
 
 #define HTSP_FILE_READ_MAX (128 * 1024 * 1024)
 
