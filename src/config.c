@@ -29,6 +29,7 @@
 #include "uuid.h"
 #include "access.h"
 #include "htsbuf.h"
+#include "htsmsg_xml.h"
 #include "spawn.h"
 #include "lock.h"
 #include "profile.h"
@@ -1544,6 +1545,137 @@ config_migrate_v26 ( void )
 }
 
 /*
+ * v26 -> v27 : XMLTV attribute values are now entity decoded (#2316), so
+ *              decode the stored XMLTV channel ids the same way, otherwise
+ *              ids like "Fix&amp;Foxi.at" lose their channel mapping
+ */
+static const char *
+config_migrate_v27_id ( htsmsg_field_t *f )
+{
+  htsmsg_t *e = htsmsg_field_get_map(f);
+
+  return e ? htsmsg_get_str(e, "id") : NULL;
+}
+
+static const char *
+config_migrate_v27_modid ( htsmsg_field_t *f )
+{
+  htsmsg_t *e = htsmsg_field_get_map(f);
+  const char *modid = e ? htsmsg_get_str(e, "modid") : NULL;
+
+  return modid ? modid : "xmltv";
+}
+
+/* The new id of a record is kept in the record itself until it is saved,
+ * so finding it doesn't need a search through all records */
+#define V27_NEWID "newid"
+
+static const char *
+config_migrate_v27_newid ( htsmsg_field_t *f )
+{
+  htsmsg_t *e = htsmsg_field_get_map(f);
+
+  return e ? htsmsg_get_str(e, V27_NEWID) : NULL;
+}
+
+static void
+config_migrate_v27_decode ( char *id )
+{
+  char *s;
+
+  if (strchr(id, '&') == NULL)
+    return;
+  htsmsg_xml_decode_attr(id);
+  for (s = id; *s; s++) /* same normalisation as epggrab_channel_find() */
+    if (*s == '/')
+      *s = '#';
+}
+
+/* Does another record of the same module have or get the id n? Renaming
+ * only into ids that are free on disk keeps the ids unique at every step,
+ * even when the migration is interrupted between two saves */
+static int
+config_migrate_v27_taken ( const htsmsg_t *c, htsmsg_field_t *f, const char *n )
+{
+  const char *s;
+  htsmsg_field_t *f2;
+
+  HTSMSG_FOREACH(f2, c) {
+    if (f2 == f)
+      continue;
+    s = config_migrate_v27_id(f2);
+    if (s == NULL || strcmp(s, n)) {
+      s = config_migrate_v27_newid(f2);
+      if (s == NULL || strcmp(s, n))
+        continue;
+    }
+    if (!strcmp(config_migrate_v27_modid(f2), config_migrate_v27_modid(f)))
+      return 1;
+  }
+  return 0;
+}
+
+/* Keep the old id of each record whose new id would not be unique */
+static void
+config_migrate_v27_block ( htsmsg_t *c )
+{
+  htsmsg_t *b = htsmsg_create_list();
+  htsmsg_field_t *f;
+  const char *n;
+
+  HTSMSG_FOREACH(f, c) {
+    n = config_migrate_v27_newid(f);
+    if (n == NULL || !config_migrate_v27_taken(c, f, n))
+      continue;
+    tvhwarn(LS_CONFIG, "xmltv: channel id '%s' not renamed to '%s', the id would not be unique",
+            config_migrate_v27_id(f), n);
+    htsmsg_add_str(b, NULL, htsmsg_field_name(f));
+  }
+  HTSMSG_FOREACH(f, b)
+    htsmsg_delete_field(htsmsg_get_map(c, htsmsg_field_get_str(f)), V27_NEWID);
+  htsmsg_destroy(b);
+}
+
+static void
+config_migrate_v27 ( void )
+{
+  htsmsg_t *c;
+  htsmsg_t *e;
+  htsmsg_field_t *f;
+  const char *id;
+  char *d;
+
+  c = hts_settings_load_r(1, "epggrab/xmltv/channels");
+  if (c == NULL)
+    return;
+  /* Decode all ids first, so the result doesn't depend on the order */
+  HTSMSG_FOREACH(f, c) {
+    id = config_migrate_v27_id(f);
+    d = id ? strdup(id) : NULL;
+    if (d == NULL)
+      continue;
+    config_migrate_v27_decode(d);
+    if (strcmp(d, id))
+      htsmsg_add_str(htsmsg_field_get_map(f), V27_NEWID, d);
+    free(d);
+  }
+  /* A record that keeps its old id can't block more renames, because
+   * the old ids already count as taken */
+  config_migrate_v27_block(c);
+  HTSMSG_FOREACH(f, c) {
+    if (config_migrate_v27_newid(f) == NULL)
+      continue;
+    e = htsmsg_field_get_map(f);
+    tvhinfo(LS_CONFIG, "xmltv: renaming channel id '%s' to '%s'",
+            config_migrate_v27_id(f), config_migrate_v27_newid(f));
+    htsmsg_set_str(e, "id", config_migrate_v27_newid(f));
+    htsmsg_delete_field(e, V27_NEWID);
+    hts_settings_save(e, "epggrab/xmltv/channels/%s", htsmsg_field_name(f));
+  }
+  htsmsg_destroy(c);
+}
+
+/*
  * Perform backup
  */
 static void
@@ -1670,7 +1802,8 @@ static const config_migrate_t config_migrate_table[] = {
   config_migrate_v23,
   config_migrate_v24,
   config_migrate_v25,
-  config_migrate_v26
+  config_migrate_v26,
+  config_migrate_v27
 };
 
 /*
