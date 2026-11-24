@@ -70,7 +70,7 @@ Commits are attributed to their human creator, who is responsible for the whole 
 
 ## Building and testing
 
-On Debian or Ubuntu, for example, install the build dependencies with `sudo apt install gettext pkg-config build-essential cmake git wget bzip2 ca-certificates python3 python3-requests libavahi-client-dev libssl-dev zlib1g-dev liburiparser-dev libpcre2-dev libdvbcsa-dev`.
+On Debian or Ubuntu, for example, install the build dependencies with `sudo apt install gettext pkg-config build-essential cmake git wget bzip2 ca-certificates python3 python3-requests libavahi-client-dev libssl-dev zlib1g-dev liburiparser-dev libpcre2-dev libdvbcsa-dev libxml2-dev`.
 
 ```bash
 ./configure
