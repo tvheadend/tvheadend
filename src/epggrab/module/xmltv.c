@@ -1348,6 +1348,33 @@ static int _xmltv_parse_channel
   return save;
 }
 
+typedef struct xmltv_stream {
+  epggrab_module_t     *mod;
+  epggrab_stats_t      *stats;
+  const xmltv_xpaths_t *xp;
+  int                   save;
+} xmltv_stream_t;
+
+static void _xmltv_parse_item
+  ( void *opaque, const char *name, htsmsg_t *m )
+{
+  xmltv_stream_t *xs = opaque;
+  int save = 0;
+
+  if(!strcmp(name, "channel")) {
+    tvh_mutex_lock(&global_lock);
+    save = _xmltv_parse_channel(xs->mod, m, xs->stats);
+    tvh_mutex_unlock(&global_lock);
+  } else if(!strcmp(name, "programme")) {
+    tvh_mutex_lock(&global_lock);
+    save = _xmltv_parse_programme(xs->mod, m, xs->stats, xs->xp);
+    if (save) epg_updated();
+    tvh_mutex_unlock(&global_lock);
+  }
+  xs->save |= save;
+  htsmsg_destroy(m);
+}
+
 /**
  *<tv>
  *  <channel>
@@ -1361,15 +1388,11 @@ static int _xmltv_parse_channel
  *</tv>
  */
 static int _xmltv_parse_tv
-  (epggrab_module_t *mod, htsmsg_t *body, epggrab_stats_t *stats)
+  (epggrab_module_t *mod, const char *src, epggrab_stats_t *stats)
 {
-  int gsave = 0, save;
-  htsmsg_t *tags;
-  htsmsg_field_t *f;
   xmltv_xpaths_t xp = { 0 };
-
-  if((tags = htsmsg_get_map(body, "tags")) == NULL)
-    return 0;
+  xmltv_stream_t xs = { .mod = mod, .stats = stats, .xp = &xp };
+  char errbuf[100];
 
   //Pre-process the XPaths
   //Only done once per XMLTV session.
@@ -1451,20 +1474,10 @@ static int _xmltv_parse_tv
   epggrab_channel_begin_scan(mod);
   tvh_mutex_unlock(&global_lock);
 
-  HTSMSG_FOREACH(f, tags) {
-    save = 0;
-    if(!strcmp(htsmsg_field_name(f), "channel")) {
-      tvh_mutex_lock(&global_lock);
-      save = _xmltv_parse_channel(mod, htsmsg_get_map_by_field(f), stats);
-      tvh_mutex_unlock(&global_lock);
-    } else if(!strcmp(htsmsg_field_name(f), "programme")) {
-      tvh_mutex_lock(&global_lock);
-      save = _xmltv_parse_programme(mod, htsmsg_get_map_by_field(f), stats, &xp);
-      if (save) epg_updated();
-      tvh_mutex_unlock(&global_lock);
-    }
-    gsave |= save;
-  }
+  if (htsmsg_xml_deserialize_cb(src, "tv", _xmltv_parse_item, &xs,
+                                errbuf, sizeof(errbuf)))
+    tvherror(mod->subsys, "%s: htsmsg_xml_deserialize error %s",
+             mod->id, errbuf);
 
   tvh_mutex_lock(&global_lock);
   epggrab_channel_end_scan(mod);
@@ -1487,21 +1500,58 @@ static int _xmltv_parse_tv
   {
     htsmsg_destroy(xp.category_code);
   }
-  return gsave;
+  return xs.save;
+}
+
+static void _xmltv_trans_count
+  ( void *opaque, const char *name, htsmsg_t *m )
+{
+  (void)name;
+  (*(int *)opaque)++;
+  htsmsg_destroy(m);
+}
+
+/*
+ * Only check the document here, so that a broken one imports nothing.
+ * _xmltv_parse_tv() then imports it one <channel>/<programme> at a time.
+ */
+static htsmsg_t *_xmltv_trans ( void *m, char *data )
+{
+  epggrab_module_t *mod = m;
+  htsmsg_t *ret;
+  char errbuf[100];
+  int items = 0;
+
+  if (!data)
+    return NULL;
+  if (htsmsg_xml_deserialize_cb(data, "tv", _xmltv_trans_count, &items,
+                                errbuf, sizeof(errbuf))) {
+    tvherror(mod->subsys, "%s: htsmsg_xml_deserialize error %s",
+             mod->id, errbuf);
+    free(data);
+    return NULL;
+  }
+  ret = htsmsg_create_map();
+  if (ret == NULL) {
+    free(data);
+    return NULL;
+  }
+  if (items)
+    htsmsg_add_str_alloc(ret, "xmltv", data);
+  else
+    free(data);
+  return ret;
 }
 
 static int _xmltv_parse
   ( void *mod, htsmsg_t *data, epggrab_stats_t *stats )
 {
-  htsmsg_t *tags, *tv;
+  const char *src;
 
-  if((tags = htsmsg_get_map(data, "tags")) == NULL)
+  if((src = htsmsg_get_str(data, "xmltv")) == NULL)
     return 0;
 
-  if((tv = htsmsg_get_map(tags, "tv")) == NULL)
-    return 0;
-
-  return _xmltv_parse_tv(mod, tv, stats);
+  return _xmltv_parse_tv(mod, src, stats);
 }
 
 /* ************************************************************************
@@ -1886,7 +1936,7 @@ static void _xmltv_load_grabbers ( void )
         epggrab_module_int_create(NULL, &epggrab_mod_int_xmltv_class,
                                   &outbuf[p], LS_XMLTV, "xmltv",
                                   name, 3, &outbuf[p],
-                                  NULL, _xmltv_parse, NULL);
+                                  NULL, _xmltv_parse, _xmltv_trans);
         p = n = i + 1;
       } else if ( outbuf[i] == '\\') {
         memmove(outbuf, outbuf + 1, strlen(outbuf));
@@ -1937,7 +1987,7 @@ static void _xmltv_load_grabbers ( void )
             } else {
               epggrab_module_int_create(NULL, &epggrab_mod_int_xmltv_class,
                                         bin, LS_XMLTV, "xmltv", name, 3, bin,
-                                        NULL, _xmltv_parse, NULL);
+                                        NULL, _xmltv_parse, _xmltv_trans);
             }
             free(outbuf);
           } else {
@@ -1958,7 +2008,7 @@ void xmltv_init ( void )
   /* External module */
   epggrab_module_ext_create(NULL, &epggrab_mod_ext_xmltv_class,
                             "xmltv", LS_XMLTV, "xmltv", "XMLTV", 3, "xmltv",
-                            _xmltv_parse, NULL);
+                            _xmltv_parse, _xmltv_trans);
 
   /* Standard modules */
   _xmltv_load_grabbers();
