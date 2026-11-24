@@ -44,6 +44,8 @@
 #define COMPAT_IPTOS
 #include "compat.h"
 
+#include <libxml/xmlstring.h>
+
 static void config_muxconfpath_notify ( void *o, const char *lang );
 
 void tvh_str_set(char **strp, const char *src);
@@ -1591,6 +1593,16 @@ config_migrate_v27_decode ( char *id )
       *s = '#';
 }
 
+static char *
+config_migrate_v27_dup ( const char *id )
+{
+  char *d = strdup(id);
+
+  if (d != NULL)
+    config_migrate_v27_decode(d);
+  return d;
+}
+
 /* Does another record of the same module have or get the id n? Renaming
  * only into ids that are free on disk keeps the ids unique at every step,
  * even when the migration is interrupted between two saves */
@@ -1638,8 +1650,10 @@ config_migrate_v27_block ( htsmsg_t *c, htsmsg_t *t )
   htsmsg_destroy(b);
 }
 
+/* Rename each record whose id convert changes, unless the new id would
+ * not be unique */
 static void
-config_migrate_v27 ( void )
+config_migrate_v27_ids ( char *(*convert)(const char *id) )
 {
   htsmsg_t *c;
   htsmsg_t *t;
@@ -1655,10 +1669,9 @@ config_migrate_v27 ( void )
   t = htsmsg_create_map();
   HTSMSG_FOREACH(f, c) {
     id = config_migrate_v27_id(f);
-    d = id ? strdup(id) : NULL;
+    d = id ? convert(id) : NULL;
     if (d == NULL)
       continue;
-    config_migrate_v27_decode(d);
     htsmsg_add_str(t, htsmsg_field_name(f), d);
     free(d);
   }
@@ -1677,6 +1690,53 @@ config_migrate_v27 ( void )
   }
   htsmsg_destroy(t);
   htsmsg_destroy(c);
+}
+
+static void
+config_migrate_v27 ( void )
+{
+  config_migrate_v27_ids(config_migrate_v27_dup);
+}
+
+/* libxml2 converts the attribute values of a Latin-1 document to UTF-8,
+ * so stored ids from such a document get converted too. They hold
+ * Latin-1 bytes, and UTF-8 where v27 decoded a reference: keep valid
+ * UTF-8 sequences and convert the other bytes */
+static char *
+config_migrate_v28_convert ( const char *id )
+{
+  const unsigned char *s = (const unsigned char *)id;
+  size_t l = strlen(id);
+  const unsigned char *e = s + l;
+  char *d;
+  char *w;
+  int n;
+
+  if (xmlCheckUTF8(s))
+    return NULL;
+  d = malloc(2 * l + 1);
+  if (d == NULL)
+    return NULL;
+  w = d;
+  while (s < e) {
+    n = (int)(e - s);
+    if (*s < 0x80 || xmlGetUTF8Char(s, &n) < 0) {
+      w += put_utf8(w, *s);
+      s++;
+    } else {
+      memcpy(w, s, n);
+      w += n;
+      s += n;
+    }
+  }
+  *w = '\0';
+  return d;
+}
+
+static void
+config_migrate_v28 ( void )
+{
+  config_migrate_v27_ids(config_migrate_v28_convert);
 }
 
 /*
@@ -1807,7 +1867,8 @@ static const config_migrate_t config_migrate_table[] = {
   config_migrate_v24,
   config_migrate_v25,
   config_migrate_v26,
-  config_migrate_v27
+  config_migrate_v27,
+  config_migrate_v28
 };
 
 /*
