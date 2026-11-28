@@ -1337,6 +1337,9 @@ udp_stream_service(http_connection_t *hc, service_t *service, int weight)
   char *stop_url;  
   int pos;
 
+  if(http_access_verify(hc, ACCESS_ADVANCED_STREAMING))
+    return http_noaccess_code(hc);
+
   if ((str = http_arg_get(&hc->hc_req_args, "port"))) {
     port = atol(str);
   } else {
@@ -1593,6 +1596,9 @@ udp_stream_channel(http_connection_t *hc, channel_t *ch, int weight)
   size_t unlen;
   char *stop_url; 
   int pos;
+
+  if (http_access_verify_channel(hc, ACCESS_STREAMING, ch))
+    return http_noaccess_code(hc);
 
   if ((str = http_arg_get(&hc->hc_req_args, "port"))) {
     port = atol(str);
