@@ -1582,6 +1582,7 @@ htsp_method_api(htsp_connection_t *htsp, htsmsg_t *in)
 
   /* Convert error */
   if (r) {
+    htsmsg_destroy(resp);
     switch (r) {
       case EPERM:
       case EACCES:
