@@ -17,6 +17,7 @@
  */
 
 #include "tvheadend.h"
+#include "access.h"
 #include "settings.h"
 #include "caclient.h"
 #include "dvbcam.h"
@@ -262,6 +263,7 @@ CLASS_DOC(caclient)
 const idclass_t caclient_class =
 {
   .ic_class      = "caclient",
+  .ic_perm_def   = ACCESS_ADMIN,
   .ic_caption    = N_("Conditional Access Client"),
   .ic_changed    = caclient_class_changed,
   .ic_save       = caclient_class_save,

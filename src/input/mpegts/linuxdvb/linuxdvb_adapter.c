@@ -18,6 +18,7 @@
  */
 
 #include "tvheadend.h"
+#include "access.h"
 #include "input.h"
 #include "linuxdvb_private.h"
 #include "queue.h"
@@ -140,6 +141,7 @@ caok:
 const idclass_t linuxdvb_adapter_class =
 {
   .ic_class      = "linuxdvb_adapter",
+  .ic_perm_def   = ACCESS_ADMIN,
   .ic_caption    = N_("LinuxDVB adapter"),
   .ic_event      = "linuxdvb_adapter",
   .ic_save       = linuxdvb_adapter_class_save,

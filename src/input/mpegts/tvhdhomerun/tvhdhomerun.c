@@ -20,6 +20,7 @@
 #include "libhdhomerun/hdhomerun.h"
 
 #include "tvheadend.h"
+#include "access.h"
 #include "input.h"
 #include "htsbuf.h"
 #include "settings.h"
@@ -188,6 +189,7 @@ tvhdhomerun_device_class_get_ip_address ( void *obj )
 const idclass_t tvhdhomerun_device_class =
 {
   .ic_class      = "tvhdhomerun_client",
+  .ic_perm_def   = ACCESS_ADMIN,
   .ic_caption    = N_("tvhdhomerun client"),
   .ic_save       = tvhdhomerun_device_class_save,
   .ic_get_childs = tvhdhomerun_device_class_get_childs,

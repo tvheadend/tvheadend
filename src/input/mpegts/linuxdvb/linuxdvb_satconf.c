@@ -18,6 +18,7 @@
  */
 
 #include "tvheadend.h"
+#include "access.h"
 #include "linuxdvb_private.h"
 #include "settings.h"
 
@@ -245,6 +246,7 @@ CLASS_DOC(linuxdvb_satconf) /* Referenced by multiple classes. */
 const idclass_t linuxdvb_satconf_class =
 {
   .ic_class      = "linuxdvb_satconf",
+  .ic_perm_def   = ACCESS_ADMIN,
   .ic_caption    = N_("DVB-S Satellite Configuration"),
   .ic_event      = "linuxdvb_satconf",
   .ic_get_title  = linuxdvb_satconf_class_get_title,
@@ -1527,6 +1529,7 @@ linuxdvb_satconf_ele_class_active_get ( void *obj )
 const idclass_t linuxdvb_satconf_ele_class =
 {
   .ic_class      = "linuxdvb_satconf_ele",
+  .ic_perm_def   = ACCESS_ADMIN,
   .ic_caption    = N_("Satconf"),
   .ic_doc        = tvh_doc_linuxdvb_satconf_class,
   .ic_event      = "linuxdvb_satconf_ele",
@@ -1726,6 +1729,7 @@ linuxdvb_diseqc_class_active_get ( void *obj )
 const idclass_t linuxdvb_diseqc_class =
 {
   .ic_class       = "linuxdvb_diseqc",
+  .ic_perm_def    = ACCESS_ADMIN,
   .ic_caption     = N_("DiseqC"),
   .ic_event       = "linuxdvb_diseqc",
   .ic_get_title   = linuxdvb_diseqc_class_get_title,

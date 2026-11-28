@@ -20,6 +20,7 @@
  */
 
 #include "tvheadend.h"
+#include "access.h"
 #include "linuxdvb_private.h"
 #include "notify.h"
 #include "tvhpoll.h"
@@ -614,6 +615,7 @@ linuxdvb_ca_class_state_get ( void *obj )
 const idclass_t linuxdvb_ca_class =
 {
   .ic_class      = "linuxdvb_ca",
+  .ic_perm_def   = ACCESS_ADMIN,
   .ic_caption    = N_("Linux DVB CA"),
   .ic_changed    = linuxdvb_ca_class_changed,
   .ic_get_title  = linuxdvb_ca_class_get_title,

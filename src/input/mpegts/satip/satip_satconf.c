@@ -18,6 +18,7 @@
  */
 
 #include "tvheadend.h"
+#include "access.h"
 #include "satip_private.h"
 #include "settings.h"
 
@@ -335,6 +336,7 @@ CLASS_DOC(satip_satconf)
 const idclass_t satip_satconf_class =
 {
   .ic_class      = "satip_satconf",
+  .ic_perm_def   = ACCESS_ADMIN,
   .ic_caption    = N_("SAT>IP Satellite Configuration"),
   .ic_event      = "satip_satconf",
   .ic_doc        = tvh_doc_satip_satconf_class,

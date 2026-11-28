@@ -18,6 +18,7 @@
  */
 
 #include "tvheadend.h"
+#include "access.h"
 #include "input.h"
 #include "htsbuf.h"
 #include "htsmsg_xml.h"
@@ -247,6 +248,7 @@ CLASS_DOC(satip_client)
 const idclass_t satip_device_class =
 {
   .ic_class      = "satip_client",
+  .ic_perm_def   = ACCESS_ADMIN,
   .ic_event      = "satip_client",
   .ic_caption    = N_("SAT>IP Client"),
   .ic_doc        = tvh_doc_satip_client_class,
