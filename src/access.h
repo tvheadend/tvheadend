@@ -307,6 +307,12 @@ access_t *access_get(struct sockaddr_storage *src, const char *username,
                      verify_callback_t verify, void *aux);
 
 /**
+ * What the access entries give a login with this username from this
+ * address, as if the password was right
+ */
+htsmsg_t *access_check(struct sockaddr_storage *src, const char *username);
+
+/**
  *
  */
 access_t *

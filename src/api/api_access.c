@@ -21,6 +21,7 @@
 #include "access.h"
 #include "api.h"
 #include "webui/webui.h"
+#include "tcp.h"
 
 /*
  *
@@ -158,6 +159,29 @@ api_access_entry_create
   return 0;
 }
 
+/* What the access entries give a login with this username from this
+ * address, as if the password was right. Without a username it is an
+ * anonymous client. It takes no password and returns none.
+ * API version 20. */
+static int
+api_access_entry_check
+  ( access_t *perm, void *opaque, const char *op, htsmsg_t *args, htsmsg_t **resp )
+{
+  struct sockaddr_storage addr;
+  const char *username = htsmsg_get_str(args, "username");
+  const char *address = htsmsg_get_str(args, "address");
+
+  memset(&addr, 0, sizeof(addr));
+  if (address == NULL || tcp_get_ip_from_str(address, &addr) == NULL)
+    return EINVAL;
+
+  tvh_mutex_lock(&global_lock);
+  *resp = access_check(&addr, username);
+  tvh_mutex_unlock(&global_lock);
+
+  return 0;
+}
+
 /* The session's resolved access rights and UI preferences — the same
  * shape the comet "accessUpdate" notification carries, available as a
  * plain synchronous request so clients don't have to wait for the
@@ -186,6 +210,7 @@ void api_access_init ( void )
     { "access/entry/userlist", ACCESS_ANONYMOUS, api_access_entry_userlist, NULL },
     { "access/entry/grid",   ACCESS_ADMIN, api_idnode_grid,  api_access_entry_grid },
     { "access/entry/create", ACCESS_ADMIN, api_access_entry_create, NULL },
+    { "access/entry/check",  ACCESS_ADMIN, api_access_entry_check, NULL },
 
     { "access/whoami",       ACCESS_WEB_INTERFACE, api_access_whoami, NULL },
 

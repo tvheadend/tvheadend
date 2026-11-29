@@ -42,6 +42,7 @@ static int passwd_verify2(const char *username, verify_callback_t verify, void *
                           const char *username2, const char *passwd2);
 static void access_ticket_destroy(access_ticket_t *at);
 static void access_ticket_timeout(void *aux);
+static const char *access_get_prefix(struct access_ipmask_queue *ais);
 
 /**
  *
@@ -722,13 +723,68 @@ access_set_lang_ui(access_t *a)
 }
 
 /**
+ * Apply the enabled entries that match the username and the address,
+ * in their order. With no username only the "*" entries match. When
+ * matched is given, a short description of each applied entry is
+ * added to it.
+ */
+static void
+access_apply_entries(access_t *a, struct sockaddr_storage *src,
+                     const char *username, int nouser, htsmsg_t *matched)
+{
+  access_entry_t *ae;
+  htsmsg_t *e;
+  char ubuf[UUID_HEX_SIZE];
+
+  TAILQ_FOREACH(ae, &access_entries, ae_link) {
+
+    if(!ae->ae_enabled)
+      continue;
+
+    if(ae->ae_username[0] != '*') {
+      /* acl entry requires username to match */
+      if(username == NULL || strcmp(username, ae->ae_username))
+        continue; /* Didn't get one */
+    }
+
+    if(!netmask_verify(&ae->ae_ipmasks, src))
+      continue; /* IP based access mismatches */
+
+    if(ae->ae_username[0] != '*')
+      a->aa_match = 1;
+
+    access_update(a, ae);
+
+    if (matched) {
+      e = htsmsg_create_map();
+      htsmsg_add_str(e, "uuid", idnode_uuid_as_str(&ae->ae_id, ubuf));
+      htsmsg_add_str(e, "username", ae->ae_username ?: "");
+      htsmsg_add_str(e, "prefix", access_get_prefix(&ae->ae_ipmasks));
+      htsmsg_add_str(e, "comment", ae->ae_comment ?: "");
+      /* An entry that changes the rights but gives none clears them */
+      htsmsg_add_bool(e, "reset", ae->ae_change_rights && !ae->ae_rights);
+      htsmsg_add_msg(matched, NULL, e);
+    }
+  }
+
+  /* Username was not matched - no access */
+  if (!a->aa_match) {
+    free(a->aa_username);
+    a->aa_username = NULL;
+    if (!nouser)
+      a->aa_rights = 0;
+  }
+
+  access_set_lang_ui(a);
+}
+
+/**
  *
  */
 access_t *
 access_get(struct sockaddr_storage *src, const char *username, verify_callback_t verify, void *aux)
 {
   access_t *a = access_alloc();
-  access_entry_t *ae;
   int nouser = tvh_str_default(username, NULL) == NULL;
   char *s;
 
@@ -754,39 +810,211 @@ access_get(struct sockaddr_storage *src, const char *username, verify_callback_t
   if (access_noacl)
     return access_full(a);
 
-  TAILQ_FOREACH(ae, &access_entries, ae_link) {
-
-    if(!ae->ae_enabled)
-      continue;
-
-    if(ae->ae_username[0] != '*') {
-      /* acl entry requires username to match */
-      if(username == NULL || strcmp(username, ae->ae_username))
-        continue; /* Didn't get one */
-    }
-
-    if(!netmask_verify(&ae->ae_ipmasks, src))
-      continue; /* IP based access mismatches */
-
-    if(ae->ae_username[0] != '*')
-      a->aa_match = 1;
-
-    access_update(a, ae);
-  }
-
-  /* Username was not matched - no access */
-  if (!a->aa_match) {
-    free(a->aa_username);
-    a->aa_username = NULL;
-    if (!nouser)
-      a->aa_rights = 0;
-  }
-
-  access_set_lang_ui(a);
+  access_apply_entries(a, src, username, nouser, NULL);
 
   if (tvhtrace_enabled())
     access_dump_a(a);
   return a;
+}
+
+/*
+ * Channel number as the user sees it, 3 or 3.2
+ */
+static void
+access_check_chnum(htsmsg_t *m, const char *key, int64_t chnum)
+{
+  char buf[32];
+  uint32_t minor = channel_get_minor(chnum);
+
+  if (minor)
+    snprintf(buf, sizeof(buf), "%u.%u", channel_get_major(chnum), minor);
+  else
+    snprintf(buf, sizeof(buf), "%u", channel_get_major(chnum));
+  htsmsg_add_str(m, key, buf);
+}
+
+/*
+ * Names of the channel tags in a list of uuids
+ */
+static void
+access_check_tags(htsmsg_t *m, const char *key, htsmsg_t *uuids)
+{
+  htsmsg_t *l;
+  htsmsg_field_t *f;
+  const channel_tag_t *ct;
+
+  if (!uuids)
+    return;
+  l = htsmsg_create_list();
+  HTSMSG_FOREACH(f, uuids) {
+    ct = channel_tag_find_by_uuid(htsmsg_field_get_str(f) ?: "");
+    if (ct)
+      htsmsg_add_str(l, NULL, ct->ct_name ?: "");
+  }
+  htsmsg_add_msg(m, key, l);
+}
+
+/*
+ * Names of the streaming profiles in a list of uuids
+ */
+static void
+access_check_profiles(htsmsg_t *m, htsmsg_t *uuids)
+{
+  htsmsg_t *l;
+  htsmsg_field_t *f;
+  profile_t *pro;
+
+  if (!uuids)
+    return;
+  l = htsmsg_create_list();
+  HTSMSG_FOREACH(f, uuids) {
+    pro = profile_find_by_uuid(htsmsg_field_get_str(f) ?: "");
+    if (pro)
+      htsmsg_add_str(l, NULL, profile_get_name(pro));
+  }
+  htsmsg_add_msg(m, "profile", l);
+}
+
+/*
+ * Names of the DVR profiles in a list of uuids
+ */
+static void
+access_check_dvr_configs(htsmsg_t *m, htsmsg_t *uuids)
+{
+  htsmsg_t *l;
+  htsmsg_field_t *f;
+  const dvr_config_t *cfg;
+
+  if (!uuids)
+    return;
+  l = htsmsg_create_list();
+  HTSMSG_FOREACH(f, uuids) {
+    cfg = dvr_config_find_by_uuid(htsmsg_field_get_str(f) ?: "");
+    if (cfg)
+      htsmsg_add_str(l, NULL, cfg->dvr_config_name ?: "");
+  }
+  htsmsg_add_msg(m, "dvr_config", l);
+}
+
+/*
+ * A channel has to be inside every range, so they narrow down to one
+ */
+static void
+access_check_chrange(htsmsg_t *m, const access_t *a)
+{
+  int64_t chmin = 0;
+  int64_t chmax = INT64_MAX;
+  int i;
+
+  if (!a->aa_chrange)
+    return;
+  for (i = 0; i < a->aa_chrange_count; i += 2) {
+    chmin = MAX(chmin, a->aa_chrange[i]);
+    chmax = MIN(chmax, a->aa_chrange[i+1]);
+  }
+  access_check_chnum(m, "channel_min", chmin);
+  access_check_chnum(m, "channel_max", chmax);
+}
+
+/*
+ * The rights with the ids that the access entry class uses
+ */
+static void
+access_check_rights(htsmsg_t *m, uint32_t r)
+{
+  htsmsg_t *l;
+
+  htsmsg_add_bool(m, "webui", (r & ACCESS_WEB_INTERFACE) != 0);
+  htsmsg_add_bool(m, "admin", (r & ACCESS_ADMIN) != 0);
+  l = htsmsg_create_list();
+  if (r & ACCESS_STREAMING)
+    htsmsg_add_str(l, NULL, "basic");
+  if (r & ACCESS_ADVANCED_STREAMING)
+    htsmsg_add_str(l, NULL, "advanced");
+  if (r & ACCESS_HTSP_STREAMING)
+    htsmsg_add_str(l, NULL, "htsp");
+  htsmsg_add_msg(m, "streaming", l);
+  l = htsmsg_create_list();
+  if (r & ACCESS_RECORDER)
+    htsmsg_add_str(l, NULL, "basic");
+  if (r & ACCESS_HTSP_RECORDER)
+    htsmsg_add_str(l, NULL, "htsp");
+  if (r & ACCESS_ALL_RECORDER)
+    htsmsg_add_str(l, NULL, "all");
+  if (r & ACCESS_ALL_RW_RECORDER)
+    htsmsg_add_str(l, NULL, "all_rw");
+  if (r & ACCESS_FAILED_RECORDER)
+    htsmsg_add_str(l, NULL, "failed");
+  htsmsg_add_msg(m, "dvr", l);
+  htsmsg_add_bool(m, "htsp_anonymize", (r & ACCESS_HTSP_ANONYMIZE) != 0);
+}
+
+/*
+ * Does the username have an enabled password entry with a password?
+ * Without one the login itself fails, as passwd_verify2() refuses an
+ * entry that has no password set.
+ */
+static int
+access_check_password(const char *username)
+{
+  const passwd_entry_t *pw;
+
+  TAILQ_FOREACH(pw, &passwd_entries, pw_link)
+    if (pw->pw_enabled && pw->pw_password &&
+        !strcmp(pw->pw_username ?: "", username))
+      return 1;
+  return 0;
+}
+
+/**
+ * What a login with this username from this address gets, as if the
+ * password was right. Admins use it to see the combined result of the
+ * access entries. It needs no password and returns none.
+ * Call with global_lock held.
+ */
+htsmsg_t *
+access_check(struct sockaddr_storage *src, const char *username)
+{
+  htsmsg_t *m = htsmsg_create_map();
+  htsmsg_t *matched = htsmsg_create_list();
+  access_t *a = access_alloc();
+  const char *result = "entries";
+  int nouser = tvh_str_default(username, NULL) == NULL;
+
+  if (!access_noacl && access_ip_blocked(src)) {
+    result = "blocked";
+  } else if (!nouser && !strempty(superuser_username) && superuser_password &&
+             !strcmp(username, superuser_username)) {
+    result = "superuser";
+    access_full(a);
+  } else if (access_noacl) {
+    result = "noacl";
+    access_full(a);
+  } else {
+    if (!nouser) {
+      htsmsg_add_bool(m, "password", access_check_password(username));
+      a->aa_username = strdup(username);
+    }
+    access_apply_entries(a, src, nouser ? NULL : username, nouser, matched);
+    htsmsg_add_bool(m, "match", a->aa_match);
+  }
+  htsmsg_add_str(m, "result", result);
+  htsmsg_add_msg(m, "entries", matched);
+
+  access_check_rights(m, a->aa_rights);
+  if (a->aa_uilevel >= 0)
+    htsmsg_add_s32(m, "uilevel", a->aa_uilevel);
+  access_check_profiles(m, a->aa_profiles);
+  access_check_dvr_configs(m, a->aa_dvrcfgs);
+  access_check_chrange(m, a);
+  access_check_tags(m, "channel_tag", a->aa_chtags);
+  access_check_tags(m, "channel_tag_exclude", a->aa_chtags_exclude);
+  htsmsg_add_u32(m, "conn_limit", a->aa_conn_limit);
+  htsmsg_add_u32(m, "conn_limit_streaming", a->aa_conn_limit_streaming);
+  htsmsg_add_u32(m, "conn_limit_dvr", a->aa_conn_limit_dvr);
+
+  access_destroy(a);
+  return m;
 }
 
 /**
