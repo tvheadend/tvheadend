@@ -286,6 +286,50 @@ typedef struct wizard_login {
 } wizard_login_t;
 
 
+/*
+ * Does the username have an enabled password entry with a password
+ * that the wizard does not replace?
+ */
+static int login_has_other_password(const char *username)
+{
+  const passwd_entry_t *pw;
+
+  TAILQ_FOREACH(pw, &passwd_entries, pw_link)
+    if (pw->pw_enabled && !pw->pw_wizard && pw->pw_username &&
+        !strempty(pw->pw_password) && strcmp(pw->pw_username, username) == 0)
+      return 1;
+  return 0;
+}
+
+/*
+ * Can an admin still log in once the wizard entries are replaced by
+ * the ones on the page? A configured superuser always can. A "*" admin
+ * needs no password. A named admin needs one, from the page or from a
+ * password entry that stays. The default access entry is a "*" admin,
+ * so a first run with it passes. Like wizard_admin_has_credentials(),
+ * this ignores the allowed networks.
+ */
+static int login_keeps_admin(const wizard_login_t *w)
+{
+  extern const char *superuser_username;
+  extern const char *superuser_password;
+  const access_entry_t *ae;
+  const char *s = w->admin_username[0] ? w->admin_username : "*";
+
+  if (!strempty(superuser_username) && superuser_password)
+    return 1;
+  if (s[0] == '*' || w->admin_password[0] || login_has_other_password(s))
+    return 1;
+
+  TAILQ_FOREACH(ae, &access_entries, ae_link) {
+    if (!ae->ae_enabled || !ae->ae_admin || ae->ae_wizard)
+      continue;
+    if (ae->ae_username[0] == '*' || login_has_other_password(ae->ae_username))
+      return 1;
+  }
+  return 0;
+}
+
 static void login_changed(idnode_t *in)
 {
   wizard_page_t *p = (wizard_page_t *)in;
@@ -294,6 +338,14 @@ static void login_changed(idnode_t *in)
   passwd_entry_t *pw, *pw_next;
   htsmsg_t *conf, *list;
   const char *s;
+
+  /* replacing the entries would lock every admin out */
+  if (!login_keeps_admin(w)) {
+    tvhwarn(LS_ACCESS, "no admin could log in with the wizard login settings, "
+                       "keeping the current access entries");
+    p->refused = 1;
+    return;
+  }
 
   for (ae = TAILQ_FIRST(&access_entries); ae; ae = ae_next) {
     ae_next = TAILQ_NEXT(ae, ae_link);
