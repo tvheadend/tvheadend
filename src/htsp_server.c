@@ -54,6 +54,8 @@ static void *htsp_server, *htsp_server_2;
 
 #define HTSP_PROTO_VERSION 46
 
+#define HTSP_FILE_READ_MAX (128 * 1024 * 1024)
+
 #define HTSP_ASYNC_OFF  0x00
 #define HTSP_ASYNC_ON   0x01
 #define HTSP_ASYNC_EPG  0x02
@@ -3031,8 +3033,14 @@ htsp_method_file_read(htsp_connection_t *htsp, htsmsg_t *in)
   if(hf == NULL)
     return htsp_error(htsp, N_("Invalid file"));
 
-  if(htsmsg_get_s64(in, "size", &size))
+  if(htsmsg_get_s64(in, "size", &size) || size < 0)
     return htsp_error(htsp, N_("Invalid parameters"));
+
+  if (size > HTSP_FILE_READ_MAX) {
+    tvhwarn(LS_HTSP, "%s: fileRead size %"PRId64" exceeds the limit, reading %d bytes",
+            htsp->htsp_logname, size, HTSP_FILE_READ_MAX);
+    size = HTSP_FILE_READ_MAX;
+  }
 
   fd = hf->hf_fd;
 
