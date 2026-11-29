@@ -46,7 +46,6 @@ import type { ActionDef } from '@/types/action'
 import { useEditorMode } from '@/composables/useEditorMode'
 import { useBulkAction } from '@/composables/useBulkAction'
 import { useI18n } from '@/composables/useI18n'
-import { fmtPassword } from '@/utils/formatPassword'
 import { useIdnodeMove } from '@/composables/useIdnodeMove'
 import { buildAddEditDeleteActions } from '../dvr/dvrToolbarHelpers'
 
@@ -138,11 +137,6 @@ const cols: ColumnDef[] = [
     phoneRole: 'primary',
     editable: true,
   },
-  /* `access_entry_class` has no `password` prop (the grid response
-   * carries no such key), so this column is blank today. It keeps
-   * the ExtJS column set, masked like the Passwords grid in case
-   * the server ever returns a value here. */
-  { field: 'password', sortable: false, width: 250, format: fmtPassword },
   {
     field: 'prefix',
     sortable: true,
@@ -261,11 +255,13 @@ const cols: ColumnDef[] = [
   { field: 'comment', sortable: true, filterType: 'string', width: 250, editable: true },
 ]
 
-/* Edit + create field list — `acleditor.js:13-18` `list2`. ExtJS
- * uses the SAME list for both edit and create (no narrowing), so
- * useEditorMode's createList equals editList. */
+/* Edit + create field list — `acleditor.js:13-18` `list2`, without
+ * its `password`: access entries have none, passwords are entries
+ * of their own (Users → Passwords). ExtJS uses the SAME list for
+ * both edit and create (no narrowing), so useEditorMode's
+ * createList equals editList. */
 const ACCESS_LIST =
-  'enabled,username,password,prefix,change,' +
+  'enabled,username,prefix,change,' +
   'lang,webui,themeui,langui,default_tab,uilevel,uilevel_nochange,admin,' +
   'streaming,profile,conn_limit_type,conn_limit,' +
   'dvr,htsp_anonymize,dvr_config,' +

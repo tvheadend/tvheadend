@@ -2,10 +2,11 @@
 // Copyright (C) 2026 Tvheadend contributors
 
 /*
- * The Users views declare their `password` column masked
+ * The Passwords view declares its `password` column masked
  * (`format: fmtPassword`), so the grid never shows the stored value,
- * whether or not the class metadata that flags it has loaded. The
- * grid is stubbed and only the columns it receives are checked;
+ * whether or not the class metadata that flags it has loaded. Access
+ * entries have no password, so Access Entries has no such column.
+ * The grid is stubbed and only the columns it receives are checked.
  * IdnodeGrid's own tests cover how it renders a masked column.
  */
 
@@ -51,26 +52,27 @@ vi.mock('@/composables/useIdnodeMove', async () => {
   }
 })
 
-function passwordColumn(view: Component): ColumnDef {
+function gridColumns(view: Component): ColumnDef[] {
   const wrapper = mount(view, {
     global: { stubs: { IdnodeGrid: true, IdnodeEditor: true, ActionMenu: true } },
   })
-  const columns = wrapper.findComponent({ name: 'IdnodeGrid' }).props('columns') as ColumnDef[]
-  const col = columns.find((c) => c.field === 'password')
-  expect(col).toBeDefined()
-  return col as ColumnDef
+  return wrapper.findComponent({ name: 'IdnodeGrid' }).props('columns') as ColumnDef[]
 }
 
-describe('Users views mask the password column statically', () => {
-  it.each([
-    ['Passwords', ConfigUsersPasswordsView],
-    ['Access Entries', ConfigUsersAccessEntriesView],
-  ])('%s: password column is masked and not inline-editable', (_name, view) => {
-    const col = passwordColumn(view)
-    expect(col.format).toBe(fmtPassword)
-    expect(col.cellComponent).toBeUndefined()
-    expect(col.editable).toBeFalsy()
-    expect(col.format?.('hunter2', { uuid: 'a' })).toBe('********')
-    expect(col.format?.('', { uuid: 'a' })).toBe('')
+describe('Users views and the password column', () => {
+  it('Passwords: password column is masked and not inline-editable', () => {
+    const col = gridColumns(ConfigUsersPasswordsView).find((c) => c.field === 'password')
+    expect(col).toBeDefined()
+    expect(col?.format).toBe(fmtPassword)
+    expect(col?.cellComponent).toBeUndefined()
+    expect(col?.editable).toBeFalsy()
+    expect(col?.format?.('hunter2', { uuid: 'a' })).toBe('********')
+    expect(col?.format?.('', { uuid: 'a' })).toBe('')
+  })
+
+  it('Access Entries: no password column', () => {
+    const fields = gridColumns(ConfigUsersAccessEntriesView).map((c) => c.field)
+    expect(fields).toContain('username')
+    expect(fields).not.toContain('password')
   })
 })
