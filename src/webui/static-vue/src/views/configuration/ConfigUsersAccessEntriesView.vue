@@ -37,9 +37,10 @@ import { ref } from 'vue'
 import IdnodeGrid from '@/components/IdnodeGrid.vue'
 import IdnodeEditor from '@/components/IdnodeEditor.vue'
 import ActionMenu from '@/components/ActionMenu.vue'
+import AccessCheckDialog from './AccessCheckDialog.vue'
 import BooleanCell from '@/components/BooleanCell.vue'
 import EnumNameCell from '@/components/EnumNameCell.vue'
-import { ChevronUp, ChevronDown } from 'lucide-vue-next'
+import { ChevronUp, ChevronDown, ShieldCheck } from 'lucide-vue-next'
 import type { ColumnDef } from '@/types/column'
 import type { BaseRow } from '@/types/grid'
 import type { ActionDef } from '@/types/action'
@@ -322,6 +323,22 @@ const remove = useBulkAction({
  * incorrect "enabled" state is harmless server-side. */
 const { moveInflight, moveSelected, canMove } = useIdnodeMove(gridRef)
 
+/* Check access: the result of all entries for one user and address.
+ * One selected entry with a username prefills it. */
+const checkVisible = ref(false)
+const checkUsername = ref('')
+
+function openCheck(selection: BaseRow[]) {
+  const name = selection.length === 1 ? selection[0].username : ''
+  checkUsername.value = typeof name === 'string' && name !== '*' ? name : ''
+  checkVisible.value = true
+}
+
+function openCheckedEntry(uuid: string) {
+  checkVisible.value = false
+  openEditor([{ uuid }])
+}
+
 function buildActions(selection: BaseRow[], clearSelection: () => void): ActionDef[] {
   return [
     ...buildAddEditDeleteActions({
@@ -332,6 +349,13 @@ function buildActions(selection: BaseRow[], clearSelection: () => void): ActionD
       onEdit: openEditor,
       addTooltip: t('Add a new access entry'),
     }),
+    {
+      id: 'check',
+      label: t('Check access'),
+      tooltip: t('See what a user gets from all the entries together'),
+      icon: ShieldCheck,
+      onClick: () => openCheck(selection),
+    },
     {
       id: 'moveup',
       label: t('Move up'),
@@ -385,6 +409,12 @@ function buildActions(selection: BaseRow[], clearSelection: () => void): ActionD
     :title="creatingBase ? t('Add Access Entry') : t('Edit Access Entry')"
     @close="closeEditor"
     @created="flipToEdit"
+  />
+  <AccessCheckDialog
+    :visible="checkVisible"
+    :username="checkUsername"
+    @close="checkVisible = false"
+    @open-entry="openCheckedEntry"
   />
 </template>
 

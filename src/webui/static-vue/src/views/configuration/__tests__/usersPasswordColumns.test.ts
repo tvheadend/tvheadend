@@ -54,7 +54,7 @@ vi.mock('@/composables/useIdnodeMove', async () => {
 
 function gridColumns(view: Component): ColumnDef[] {
   const wrapper = mount(view, {
-    global: { stubs: { IdnodeGrid: true, IdnodeEditor: true, ActionMenu: true } },
+    global: { stubs: { IdnodeGrid: true, IdnodeEditor: true, ActionMenu: true, AccessCheckDialog: true } },
   })
   return wrapper.findComponent({ name: 'IdnodeGrid' }).props('columns') as ColumnDef[]
 }
