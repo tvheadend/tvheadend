@@ -217,7 +217,7 @@ tvheadend.epgDetails = function(grid, index) {
           duration = (event.stop - event.start) / 1000;
 
       if (event.channelIcon != null && event.channelIcon.length > 0) {
-          content += '<img class="x-epg-chicon" src="' + event.channelIcon + '">';
+          content += '<img class="x-epg-chicon" src="' + tvheadend.htmlEncode(event.channelIcon) + '">';
           chicon = 1;
       }
 
@@ -226,16 +226,16 @@ tvheadend.epgDetails = function(grid, index) {
       var icons = tvheadend.getContentTypeIcons(event, "x-dialog-category-large-icon");
       if (icons)
           content += '<div class="x-epg-icons">' + icons + '</div>';
-      content += '<div class="x-epg-title">' + event.title;
+      content += '<div class="x-epg-title">' + tvheadend.htmlEncode(event.title);
       // Some OTA have the same subtitle and summary so don't display subtitle
       // since summary can be long.
       if (event.subtitle && (!event.summary || (event.summary && event.subtitle != event.summary)))
-          content += "&nbsp;:&nbsp;" + event.subtitle;
+          content += "&nbsp;:&nbsp;" + tvheadend.htmlEncode(event.subtitle);
       if (event.copyright_year)
-          content += "&nbsp;(" + event.copyright_year + ")";
+          content += "&nbsp;(" + tvheadend.htmlEncode(event.copyright_year) + ")";
       content += '</div>';
       if (event.episodeOnscreen)
-          content += '<div class="x-epg-title">' + event.episodeOnscreen + '</div>';
+          content += '<div class="x-epg-title">' + tvheadend.htmlEncode(event.episodeOnscreen) + '</div>';
       if (event.start)
         content += '<div class="x-epg-time"><span class="x-epg-prefix">' + _('Start Time') + ':</span><span class="x-epg-body">' + tvheadend.niceDate(event.start) + '</span></div>';
       if (event.stop)
@@ -250,14 +250,14 @@ tvheadend.epgDetails = function(grid, index) {
       }
       if (event.image != null && event.image.length > 0) {
         content += '<div class="x-epg-image-container">';
-        content += '<img class="x-epg-image" src="' + event.image + '">';
+        content += '<img class="x-epg-image" src="' + tvheadend.htmlEncode(event.image) + '">';
         content += '</div>';
       }
       content += '<hr class="x-epg-hr"/>';
       if (event.summary)
-        content += '<div class="x-epg-summary">' + event.summary + '</div>';
+        content += '<div class="x-epg-summary">' + tvheadend.htmlEncode(event.summary) + '</div>';
       if (event.description)
-        content += '<div class="x-epg-desc">' + tvheadend.labelFormattingParser(event.description) + '</div>';
+        content += '<div class="x-epg-desc">' + tvheadend.labelFormattingParser(tvheadend.htmlEncode(event.description)) + '</div>';
       if (event.summary || event.description)
         content += '<hr class="x-epg-hr"/>';
       content += tvheadend.getDisplayCredits(event.credits);
@@ -266,15 +266,15 @@ tvheadend.epgDetails = function(grid, index) {
       if (event.category)
         content += tvheadend.sortAndAddArray(event.category, _('Categories'));
       if (event.starRating)
-        content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Star Rating') + ':</span><span class="x-epg-desc">' + event.starRating + '</span></div>';
+        content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Star Rating') + ':</span><span class="x-epg-desc">' + tvheadend.htmlEncode(event.starRating) + '</span></div>';
 
       if (event.ratingLabelIcon)
-        content += '<img class="x-epg-rlicon" src="' + event.ratingLabelIcon + '">';
+        content += '<img class="x-epg-rlicon" src="' + tvheadend.htmlEncode(event.ratingLabelIcon) + '">';
 
       if (event.ageRating)
-        content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Age Rating') + ':</span><span class="x-epg-desc">' + event.ageRating + '</span></div>';
+        content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Age Rating') + ':</span><span class="x-epg-desc">' + tvheadend.htmlEncode(event.ageRating) + '</span></div>';
       if (event.ratingLabel)
-        content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Parental Rating') + ':</span><span class="x-epg-desc">' + event.ratingLabel + '</span></div>';
+        content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Parental Rating') + ':</span><span class="x-epg-desc">' + tvheadend.htmlEncode(event.ratingLabel) + '</span></div>';
 
       if (event.genre) {
         var genre = [];
@@ -724,7 +724,7 @@ tvheadend.epg = function() {
     function renderText(value, meta, record) {
         setMetaAttr(meta, record);
 
-        return value;
+        return tvheadend.htmlEncode(value);
     }
 
     function renderExtraText(value, meta, record) {
@@ -736,13 +736,13 @@ tvheadend.epg = function() {
           if (!value)
             value = record.data.description;
         }
-        return value;
+        return tvheadend.htmlEncode(value);
     }
 
     function renderTextLookup(value, meta, record) {
         setMetaAttr(meta, record, value);
         if (!value) return "";
-        return lookup + value;
+        return lookup + tvheadend.htmlEncode(value);
     }
 
     function renderInt(value, meta, record) {

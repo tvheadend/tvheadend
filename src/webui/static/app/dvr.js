@@ -8,7 +8,7 @@
 
 tvheadend.labelFormattingParser = function(description) {
     if (tvheadend.label_formatting){
-        return description.replace(/\[COLOR\s(.*?)\]/g, '<font style="color:$1">')
+        return description.replace(/\[COLOR\s([#\w]+)\]/g, '<font style="color:$1">')
 	                   .replace(/\[\/COLOR\]/g, '<\/font>')
 	                   .replace(/\[B\]/g, '<b>')
 	                   .replace(/\[\/B\]/g, '<\/b>')
@@ -60,7 +60,7 @@ tvheadend.dvrDetails = function(grid, index) {
         '<div class="dvr-details-dialog-content">';
 
         if (event.channel_icon != null && event.channel_icon.length > 0) {
-            content += '<img class="x-epg-chicon" src="' + event.channel_icon + '">';
+            content += '<img class="x-epg-chicon" src="' + tvheadend.htmlEncode(event.channel_icon) + '">';
         } else {
             event.channel_icon = null;
         }
@@ -74,15 +74,15 @@ tvheadend.dvrDetails = function(grid, index) {
         var icons = tvheadend.getContentTypeIcons({"category" : event.category, "genre" : event.genre}, "x-dialog-category-large-icon");
         if (icons)
             content += '<div class="x-epg-icons">' + icons + '</div>';
-        var displayTitle = event.disp_title;
+        var displayTitle = tvheadend.htmlEncode(event.disp_title);
         if (event.copyright_year)
-            displayTitle += "&nbsp;(" + event.copyright_year + ")";
+            displayTitle += "&nbsp;(" + tvheadend.htmlEncode(event.copyright_year) + ")";
         if (event.disp_title)
             content += '<div class="x-epg-title">' + displayTitle + '</div>';
         if (event.disp_subtitle && (!event.disp_description || (event.disp_description && event.disp_subtitle != event.disp_description)))
-            content += '<div class="x-epg-title">' + event.disp_subtitle + '</div>';
+            content += '<div class="x-epg-title">' + tvheadend.htmlEncode(event.disp_subtitle) + '</div>';
         if (event.episode_disp)
-            content += '<div class="x-epg-title">' + event.episode_disp + '</div>';
+            content += '<div class="x-epg-title">' + tvheadend.htmlEncode(event.episode_disp) + '</div>';
         if (event.start_real)
             content += '<div class="x-epg-time"><span class="x-epg-prefix">' + _('Scheduled Start Time') + ':</span><span class="x-epg-body">' + tvheadend.niceDate(event.start_real * 1000) + '</span></div>';
         if (event.stop_real)
@@ -103,13 +103,13 @@ tvheadend.dvrDetails = function(grid, index) {
         else if (event.fanart_image != null && event.fanart_image.length > 0)
           eventimg = event.fanart_image;
         if (eventimg)
-          content += '<div class="x-epg-image-container"><img class="x-epg-image" src="' + eventimg + '"></div>';
+          content += '<div class="x-epg-image-container"><img class="x-epg-image" src="' + tvheadend.htmlEncode(eventimg) + '"></div>';
 
         content += '<hr class="x-epg-hr"/>';
         if (event.disp_summary && (!event.disp_subtitle || event.disp_subtitle != event.disp_summary))
-            content += '<div class="x-epg-summary">' + event.disp_summary + '</div>';
+            content += '<div class="x-epg-summary">' + tvheadend.htmlEncode(event.disp_summary) + '</div>';
         if (event.disp_description) {
-            content += '<div class="x-epg-desc">' + tvheadend.labelFormattingParser(event.disp_description) + '</div>';
+            content += '<div class="x-epg-desc">' + tvheadend.labelFormattingParser(tvheadend.htmlEncode(event.disp_description)) + '</div>';
             content += '<hr class="x-epg-hr"/>';
         }
 
@@ -119,23 +119,23 @@ tvheadend.dvrDetails = function(grid, index) {
         if (event.category)
           content += tvheadend.sortAndAddArray(event.category, _('Categories'));
         if (event.rating_icon)
-            content += '<img class="x-epg-rlicon" src="' + event.rating_icon + '">';
+            content += '<img class="x-epg-rlicon" src="' + tvheadend.htmlEncode(event.rating_icon) + '">';
         if (event.age_rating)
-            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Age Rating') + ':</span><span class="x-epg-desc">' + event.age_rating + '</span></div>';
+            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Age Rating') + ':</span><span class="x-epg-desc">' + tvheadend.htmlEncode(event.age_rating) + '</span></div>';
         if (event.rating_label)
-            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Parental Rating') + ':</span><span class="x-epg-desc">' + event.rating_label + '</span></div>';
+            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Parental Rating') + ':</span><span class="x-epg-desc">' + tvheadend.htmlEncode(event.rating_label) + '</span></div>';
         if (event.status)
-            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Status') + ':</span><span class="x-epg-desc">' + event.status + '</span></div>';
+            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Status') + ':</span><span class="x-epg-desc">' + tvheadend.htmlEncode(event.status) + '</span></div>';
         if (event.filesize)
             content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('File size') + ':</span><span class="x-epg-desc">' + parseInt(event.filesize / 1000000) + ' MB</span></div>';
         if (event.filename && (tvheadend.uiviewlevel ? tvheadend.uiviewlevel : tvheadend.uilevel) !== 'basic')  // Only show for 'advanced' and 'expert' levels.
-            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('File name') + ':</span><span class="x-epg-desc">' + event.filename + '</span></div>';
+            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('File name') + ':</span><span class="x-epg-desc">' + tvheadend.htmlEncode(event.filename) + '</span></div>';
         if (event.comment)
-            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Comment') + ':</span><span class="x-epg-desc">' + event.comment + '</span></div>';
+            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Comment') + ':</span><span class="x-epg-desc">' + tvheadend.htmlEncode(event.comment) + '</span></div>';
         if (event.autorec_caption)
-            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Autorec') + ':</span><span class="x-epg-desc">' + event.autorec_caption + '</span></div>';
+            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Autorec') + ':</span><span class="x-epg-desc">' + tvheadend.htmlEncode(event.autorec_caption) + '</span></div>';
         if (event.timerec_caption)
-            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Time Scheduler') + ':</span><span class="x-epg-desc">' + event.timerec_caption + '</span></div>';
+            content += '<div class="x-epg-meta"><span class="x-epg-prefix">' + _('Time Scheduler') + ':</span><span class="x-epg-desc">' + tvheadend.htmlEncode(event.timerec_caption) + '</span></div>';
         if (event.channel_icon)
             content += '</div>'; /* x-epg-bottom */
       content += '</div>';        //dialog content

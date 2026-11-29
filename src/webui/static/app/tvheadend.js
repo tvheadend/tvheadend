@@ -347,11 +347,18 @@ tvheadend.contentTypeAction = {
   renderer: tvheadend.displayCategoryIcon,
 };
 
+/* a text of the server - names and EPG texts of the broadcast among them - as
+ * text in HTML, never as markup */
+tvheadend.htmlEncode = function(v) {
+  return v == null ? '' : Ext.util.Format.htmlEncode(String(v));
+};
+
 tvheadend.getDisplayTitle = function(title, record) {
   if (!title) return title;
+  title = tvheadend.htmlEncode(title);
   var year = record.data['copyright_year'];
   if (year)
-    title += " (" + year + ")";
+    title += " (" + tvheadend.htmlEncode(year) + ")";
   return title;
 }
 
@@ -359,7 +366,7 @@ tvheadend.getDisplayTitle = function(title, record) {
 // return the string to add to the content.
 tvheadend.sortAndAddArray = function (arr, title) {
   arr.sort();
-  var csv = arr.join(", ");
+  var csv = arr.map(tvheadend.htmlEncode).join(", ");
   if (csv)
     return '<div class="x-epg-meta"><span class="x-epg-prefix">' + title + ':</span><span class="x-epg-desc">' + csv + '</span></div>';
   else
@@ -1302,7 +1309,7 @@ tvheadend.log = function(msg, style) {
     s = style ? '<div style="' + style + '">' : '<div>';
 
     sl = Ext.get('systemlog');
-    e = Ext.DomHelper.append(sl, s + '<pre>' + msg + '</pre></div>');
+    e = Ext.DomHelper.append(sl, s + '<pre>' + tvheadend.htmlEncode(msg) + '</pre></div>');
     e.scrollIntoView('systemlog');
 };
 
