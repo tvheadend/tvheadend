@@ -59,7 +59,7 @@ vi.mock('@/composables/useIdnodeMove', async () => {
 describe('Access Entries editor field list', () => {
   it('includes default_tab after langui, in Classic order, for edit and create', () => {
     mount(ConfigUsersAccessEntriesView, {
-      global: { stubs: { IdnodeGrid: true, IdnodeEditor: true, ActionMenu: true } },
+      global: { stubs: { IdnodeGrid: true, IdnodeEditor: true, ActionMenu: true, AccessCheckDialog: true } },
     })
     const opts = editorModeOpts[editorModeOpts.length - 1]!
     for (const list of [opts.editList.value, opts.createList]) {
