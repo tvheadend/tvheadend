@@ -405,11 +405,22 @@ channel_class_epg_running_list ( void *o, const char *lang )
 CLASS_DOC(channel)
 PROP_DOC(runningstate)
 
+/* reading a channel or a tag stays open (the channel list and the EPG need
+ * it); changing or deleting one needs admin */
+static int
+channel_write_perm(idnode_t *self, access_t *a, htsmsg_t *msg_to_write)
+{
+  if (!msg_to_write)
+    return 0;
+  return access_verify2(a, ACCESS_ADMIN);
+}
+
 const idclass_t channel_class = {
   .ic_class      = "channel",
   .ic_caption    = N_("Channels / EPG - Channels"),
   .ic_doc        = tvh_doc_channel_class,
   .ic_event      = "channel",
+  .ic_perm       = channel_write_perm,
   .ic_changed    = channel_class_changed,
   .ic_save       = channel_class_save,
   .ic_get_title  = channel_class_get_title,
@@ -1764,6 +1775,7 @@ const idclass_t channel_tag_class = {
   .ic_caption    = N_("Channels / EPG - Channel Tags"),
   .ic_doc        = tvh_doc_channeltag_class,
   .ic_event      = "channeltag",
+  .ic_perm       = channel_write_perm,
   .ic_changed    = channel_tag_class_changed,
   .ic_save       = channel_tag_class_save,
   .ic_get_title  = channel_tag_class_get_title,
