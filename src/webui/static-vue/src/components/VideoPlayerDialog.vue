@@ -37,6 +37,7 @@ import { useVideoPlayer } from '@/composables/useVideoPlayer'
 import { useStreamProfilesStore } from '@/stores/streamProfiles'
 import { useAccessStore } from '@/stores/access'
 import { channelStreamUrl } from '@/utils/playUrl'
+import { channelNumberCompare, formatChannelNumber } from '@/utils/channelNumberSort'
 import { apiCall } from '@/api/client'
 import { GRID_LIMIT_ALL } from '@/api/gridConstants'
 import PlayerRecordButton from '@/components/PlayerRecordButton.vue'
@@ -76,10 +77,17 @@ async function loadChannels(): Promise<void> {
       sort: 'number',
       dir: 'ASC',
     })
-    channels.value = (resp.entries ?? []).map((c) => {
-      /* number is an int, or an ATSC fractional string ("10.1"); ?? ''
-       * guards absent/empty so the label never shows "undefined". */
-      const numStr = String(c.number ?? '')
+    /* The server sorts by the raw number, which puts unnumbered
+     * channels (number 0) first; re-sort so they go last. */
+    const entries = [...(resp.entries ?? [])].sort(
+      (a, b) =>
+        channelNumberCompare(a.number, b.number) ||
+        (a.name ?? '').localeCompare(b.name ?? ''),
+    )
+    channels.value = entries.map((c) => {
+      /* number is an int, or an ATSC fractional string ("10.1");
+       * blank for unnumbered channels (missing or 0). */
+      const numStr = formatChannelNumber(c.number)
       return {
         ...c,
         label: numStr ? `${numStr} · ${c.name ?? c.uuid}` : (c.name ?? c.uuid),

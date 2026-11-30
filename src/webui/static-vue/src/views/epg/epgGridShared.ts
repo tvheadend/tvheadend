@@ -18,6 +18,7 @@
 import type { TooltipMode } from './epgViewOptions'
 import { flattenKodiText } from './kodiText'
 import { serverUrl } from '@/utils/base'
+import { formatChannelNumber } from '@/utils/channelNumberSort'
 
 const ONE_HOUR = 3600
 
@@ -125,9 +126,10 @@ export function iconUrl(icon: string | undefined): string | null {
 }
 
 export function channelNumber(ch: GridChannel): string {
-  /* Integer LCN, or an ATSC fractional string ("10.1"); ?? '' guards
-   * absent/empty so we never render "undefined". */
-  return String(ch.number ?? '')
+  /* Integer LCN, or an ATSC fractional string ("10.1"); blank for
+   * unnumbered channels (missing or 0) so we never render "undefined"
+   * or a literal "0". */
+  return formatChannelNumber(ch.number)
 }
 
 export function channelName(ch: GridChannel): string {

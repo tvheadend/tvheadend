@@ -110,7 +110,7 @@ import {
 } from './epgTableFilters'
 import { regexEscape } from '@/utils/regexEscape'
 import { applyInMemorySort } from './epgTableSort'
-import { channelNumberCompare } from '@/utils/channelNumberSort'
+import { channelNumberCompare, formatChannelNumber } from '@/utils/channelNumberSort'
 import {
   applyError,
   applyResponse,
@@ -292,8 +292,10 @@ const baseCols: ColumnDef[] = [
     field: 'channelNumber',
     label: '#',
     sortable: true,
-    /* "major.minor" string wire shape — sort numerically. */
+    /* "major.minor" string wire shape — sort numerically; unnumbered
+     * channels (0) sort last and render blank. */
     sortComparator: channelNumberCompare,
+    format: (v) => formatChannelNumber(v),
     minVisible: 'desktop',
     width: 60,
   },

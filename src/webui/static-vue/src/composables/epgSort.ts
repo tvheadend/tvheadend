@@ -12,6 +12,7 @@
  * starting array order).
  */
 import type { ChannelRow, EpgRow } from './useEpgViewState'
+import { channelNumberCompare } from '@/utils/channelNumberSort'
 
 /* Event comparator used everywhere `events` is sorted (initial
  * day fetch, table-mode all-events fetch, and the post-merge
@@ -26,14 +27,13 @@ import type { ChannelRow, EpgRow } from './useEpgViewState'
  *                      same input always lands in the same order
  *                      across re-sorts and re-merges
  *
- * Missing channelNumber sinks to the bottom of its start group;
+ * Unnumbered channels (missing or 0, tvheadend's "no number") sink
+ * to the bottom of their start group;
  * missing channelName sorts as the empty string. */
 export function compareEvents(a: EpgRow, b: EpgRow): number {
   const startCmp = (a.start ?? 0) - (b.start ?? 0)
   if (startCmp !== 0) return startCmp
-  const numCmp =
-    (a.channelNumber ?? Number.MAX_SAFE_INTEGER) -
-    (b.channelNumber ?? Number.MAX_SAFE_INTEGER)
+  const numCmp = channelNumberCompare(a.channelNumber, b.channelNumber)
   if (numCmp !== 0) return numCmp
   const nameCmp = (a.channelName ?? '').localeCompare(b.channelName ?? '')
   if (nameCmp !== 0) return nameCmp
@@ -43,6 +43,7 @@ export function compareEvents(a: EpgRow, b: EpgRow): number {
 /* Channel comparator driven by the user's `channelDisplay.number`
  * preference: when LCN is part of the visible channel column the
  * order keys off LCN; when LCN is hidden the order keys off name.
+ * Unnumbered channels (no number or 0) go after the numbered ones.
  * Each branch ends in `uuid` so unnumbered same-named channels
  * keep a stable relative position across re-renders.
  *
@@ -59,8 +60,7 @@ export function sortChannels(a: ChannelRow, b: ChannelRow, sortByName: boolean):
     if (cmp !== 0) return cmp
     return a.uuid.localeCompare(b.uuid)
   }
-  const numCmp =
-    (a.number ?? Number.MAX_SAFE_INTEGER) - (b.number ?? Number.MAX_SAFE_INTEGER)
+  const numCmp = channelNumberCompare(a.number, b.number)
   if (numCmp !== 0) return numCmp
   const nameCmp = (a.name ?? '').localeCompare(b.name ?? '')
   if (nameCmp !== 0) return nameCmp

@@ -8,7 +8,7 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { channelNumberCompare } from '../channelNumberSort'
+import { channelNumberCompare, formatChannelNumber } from '../channelNumberSort'
 
 const sorted = (list: readonly (string | null)[]) => [...list].sort(channelNumberCompare)
 
@@ -40,15 +40,36 @@ describe('channelNumberCompare', () => {
     expect(channelNumberCompare('10', '10')).toBe(0)
   })
 
-  it('sorts null/undefined first', () => {
-    expect(channelNumberCompare(null, '5')).toBeLessThan(0)
-    expect(channelNumberCompare('5', null)).toBeGreaterThan(0)
+  it('sorts unnumbered channels (null/undefined/empty/0) last', () => {
+    expect(channelNumberCompare(null, '5')).toBeGreaterThan(0)
+    expect(channelNumberCompare('5', null)).toBeLessThan(0)
     expect(channelNumberCompare(null, null)).toBe(0)
-    expect(channelNumberCompare(undefined, '5')).toBeLessThan(0)
+    expect(channelNumberCompare(undefined, '5')).toBeGreaterThan(0)
+    expect(channelNumberCompare('', '5')).toBeGreaterThan(0)
+    expect(channelNumberCompare(0, 1)).toBeGreaterThan(0)
+    expect(channelNumberCompare('0', '999')).toBeGreaterThan(0)
+    expect(channelNumberCompare(0, null)).toBe(0)
+    expect(sorted(['0', '3', null, '1', '0', '2'])).toEqual(['1', '2', '3', '0', null, '0'])
   })
 
   it('accepts numbers as well as strings', () => {
     expect(channelNumberCompare(2, 10)).toBeLessThan(0)
     expect(channelNumberCompare(10, 2)).toBeGreaterThan(0)
+  })
+})
+
+describe('formatChannelNumber', () => {
+  it('renders numbered channels as-is', () => {
+    expect(formatChannelNumber(12)).toBe('12')
+    expect(formatChannelNumber('10.1')).toBe('10.1')
+    expect(formatChannelNumber('0.1')).toBe('0.1')
+  })
+
+  it('renders unnumbered channels blank', () => {
+    expect(formatChannelNumber(0)).toBe('')
+    expect(formatChannelNumber('0')).toBe('')
+    expect(formatChannelNumber('')).toBe('')
+    expect(formatChannelNumber(null)).toBe('')
+    expect(formatChannelNumber(undefined)).toBe('')
   })
 })
