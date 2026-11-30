@@ -125,7 +125,7 @@ comet_flush(void)
 static comet_mailbox_t *
 comet_mailbox_create(const char *lang)
 {
-  comet_mailbox_t *cmb = calloc(1, sizeof(comet_mailbox_t));
+  comet_mailbox_t *cmb = tvh_calloc(1, sizeof(comet_mailbox_t));
 
   struct timeval tv;
   uint8_t sum[20];
@@ -146,8 +146,8 @@ comet_mailbox_create(const char *lang)
   }
   id[40] = 0;
 
-  cmb->cmb_boxid = strdup(id);
-  cmb->cmb_lang = lang ? strdup(lang) : NULL;
+  cmb->cmb_boxid = tvh_strdup(id);
+  cmb->cmb_lang = lang ? tvh_strdup(lang) : NULL;
   cmb->cmb_refcount = 1;
   cmb->cmb_last_used = mclk();
   cmb->cmb_last_taken = mclk();

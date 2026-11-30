@@ -173,7 +173,7 @@ dvr_timerec_create(const char *uuid, htsmsg_t *conf)
 {
   dvr_timerec_entry_t *dte;
 
-  dte = calloc(1, sizeof(*dte));
+  dte = tvh_calloc(1, sizeof(*dte));
 
   if (idnode_insert(&dte->dte_id, uuid, &dvr_timerec_entry_class, 0)) {
     if (uuid)
@@ -182,7 +182,7 @@ dvr_timerec_create(const char *uuid, htsmsg_t *conf)
     return NULL;
   }
 
-  dte->dte_title = strdup("Time-%F_%R");
+  dte->dte_title = tvh_strdup("Time-%F_%R");
   dte->dte_weekdays = 0x7f;
   dte->dte_pri = DVR_PRIO_DEFAULT;
   dte->dte_start = -1;
@@ -357,7 +357,7 @@ dvr_timerec_entry_class_channel_rend(void *o, const char *lang)
 {
   dvr_timerec_entry_t *dte = (dvr_timerec_entry_t *)o;
   if (dte->dte_channel)
-    return strdup(channel_get_name(dte->dte_channel, tvh_gettext_lang(lang, channel_blank_name)));
+    return tvh_strdup(channel_get_name(dte->dte_channel, tvh_gettext_lang(lang, channel_blank_name)));
   return NULL;
 }
 
@@ -464,7 +464,7 @@ dvr_timerec_entry_class_config_name_rend(void *o, const char *lang)
 {
   dvr_timerec_entry_t *dte = (dvr_timerec_entry_t *)o;
   if (dte->dte_config)
-    return strdup(dte->dte_config->dvr_config_name);
+    return tvh_strdup(dte->dte_config->dvr_config_name);
   return NULL;
 }
 

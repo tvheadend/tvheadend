@@ -807,7 +807,7 @@ int main(int argc, char *argv[])
   emm_reass_init(&ra, CAID);
   decode_hexa(ra.ua, sizeof(ra.ua), UA);
   ra.providers_count = 1;
-  ra.providers = calloc(ra.providers_count, sizeof(emm_provider_t));
+  ra.providers = tvh_calloc(ra.providers_count, sizeof(emm_provider_t));
   ra.providers->id = PROVID;
   decode_hexa(ra.providers->sa, sizeof(ra.providers->sa), SA);
 

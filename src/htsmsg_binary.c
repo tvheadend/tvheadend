@@ -366,7 +366,7 @@ htsmsg_binary_serialize0(htsmsg_t *msg, void **datap, size_t *lenp, int maxlen)
   if(len > maxlen)
     return -1;
 
-  data = malloc(len);
+  data = tvh_malloc(len);
 
   htsmsg_binary_write(msg, data);
   *datap = data;
@@ -387,7 +387,7 @@ htsmsg_binary_serialize(htsmsg_t *msg, void **datap, size_t *lenp, int maxlen)
   if(len + 4 > maxlen)
     return -1;
 
-  data = malloc(len + 4);
+  data = tvh_malloc(len + 4);
 
   data[0] = len >> 24;
   data[1] = len >> 16;

@@ -79,7 +79,7 @@ uint8_t *tvh_gzip_deflate ( const uint8_t *data, size_t orig, size_t *size )
 
     /* Need more space */
     if (err == Z_OK && zstr.avail_out == 0) {
-      bufout         = realloc(bufout, zstr.total_out * 2);
+      bufout         = tvh_realloc(bufout, zstr.total_out * 2);
       zstr.avail_out = zstr.total_out;
       zstr.next_out  = bufout + zstr.total_out;
       continue;
@@ -111,7 +111,7 @@ int tvh_gzip_deflate_fd ( int fd, const uint8_t *data, size_t orig, size_t *size
   /* Setup buffers */
   *size  = 0;
   alloc  = MIN(orig, 256*1024);
-  bufout = malloc(alloc);
+  bufout = tvh_malloc(alloc);
 
   /* Setup zlib */
   memset(&zstr, 0, sizeof(zstr));

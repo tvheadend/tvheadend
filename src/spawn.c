@@ -77,7 +77,7 @@ spawn_pipe_read( th_pipe_t *p, char **_buf, int level )
   int r;
 
   if (buf == NULL) {
-    buf = malloc(SPAWN_PIPE_READ_SIZE);
+    buf = tvh_malloc(SPAWN_PIPE_READ_SIZE);
     buf[0] = '\0';
     buf[SPAWN_PIPE_READ_SIZE - 1] = 0;
     *_buf = buf;
@@ -200,7 +200,7 @@ find_exec ( const char *name, char *out, size_t len )
     return 1;
   }
   if (!(path = getenv("PATH"))) return 0;
-  path = strdup(path);
+  path = tvh_strdup(path);
   tmp  = strtok_r(path, ":", &tmp2);
   while (tmp && !ret) {
     if ((dir = opendir(tmp))) {
@@ -342,8 +342,8 @@ spawn_kill(pid_t pid, int sig, int timeout)
 static spawn_t *
 spawn_enq(const char *name, int pid)
 {
-  spawn_t *s = calloc(1, sizeof(spawn_t));
-  s->name = strdup(name);
+  spawn_t *s = tvh_calloc(1, sizeof(spawn_t));
+  s->name = tvh_strdup(name);
   s->pid = pid;
   tvh_mutex_lock(&spawn_mutex);
   LIST_INSERT_HEAD(&spawns, s, link);
@@ -366,7 +366,7 @@ spawn_parse_args(char ***argv, int argc, const char *cmd, const char **replace)
     return -1;
 
   s = tvh_strdupa(cmd);
-  *argv = calloc(argc, sizeof(char *));
+  *argv = tvh_calloc(argc, sizeof(char *));
 
   while (*s && i < argc - 1) {
     while (*s == ' ')
@@ -421,7 +421,7 @@ spawn_parse_args(char ***argv, int argc, const char *cmd, const char **replace)
         p = strstr(f, *r);
         if (p) {
           l = strlen(*r);
-          a = malloc(strlen(f) + strlen(r[1]) + 1);
+          a = tvh_malloc(strlen(f) + strlen(r[1]) + 1);
           *p = '\0';
           strcpy(a, f);
           strcat(a, r[1]);
@@ -432,7 +432,7 @@ spawn_parse_args(char ***argv, int argc, const char *cmd, const char **replace)
       }
       if (r && *r)
         continue;
-      (*argv)[i++] = strdup(f);
+      (*argv)[i++] = tvh_strdup(f);
     }
   }
   (*argv)[i] = NULL;

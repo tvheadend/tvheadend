@@ -205,7 +205,7 @@ tfs_find(tsfix_t *tf, th_pkt_t *pkt)
 static tfstream_t *
 tsfix_add_stream(tsfix_t *tf, int index, streaming_component_type_t type)
 {
-  tfstream_t *tfs = calloc(1, sizeof(tfstream_t));
+  tfstream_t *tfs = tvh_calloc(1, sizeof(tfstream_t));
 
   tfs->tfs_type = type;
   if (SCT_ISVIDEO(type))
@@ -786,7 +786,7 @@ static streaming_ops_t tsfix_input_ops = {
 streaming_target_t *
 tsfix_create(streaming_target_t *output)
 {
-  tsfix_t *tf = calloc(1, sizeof(tsfix_t));
+  tsfix_t *tf = tvh_calloc(1, sizeof(tsfix_t));
 
   TAILQ_INIT(&tf->tf_ptsq);
 

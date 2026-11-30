@@ -805,7 +805,7 @@ lav_muxer_create(const muxer_config_t *m_cfg,
     return NULL;
   }
 
-  lm = calloc(1, sizeof(lav_muxer_t));
+  lm = tvh_calloc(1, sizeof(lav_muxer_t));
   lm->m_open_stream  = lav_muxer_open_stream;
   lm->m_open_file    = lav_muxer_open_file;
   lm->m_init         = lav_muxer_init;

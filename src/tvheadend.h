@@ -313,7 +313,7 @@ static inline int32_t deltaI32(int32_t a, int32_t b) { return (a > b) ? (a - b) 
 static inline uint32_t deltaU32(uint32_t a, uint32_t b) { return (a > b) ? (a - b) : (b - a); }
 
 #define SKEL_DECLARE(name, type) type *name;
-#define SKEL_ALLOC(name) do { if (!name) name = calloc(1, sizeof(*name)); } while (0)
+#define SKEL_ALLOC(name) do { if (!name) name = tvh_calloc(1, sizeof(*name)); } while (0)
 #define SKEL_USED(name) do { name = NULL; } while (0)
 #define SKEL_FREE(name) do { free(name); name = NULL; } while (0)
 

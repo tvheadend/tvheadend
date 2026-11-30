@@ -868,7 +868,7 @@ tt_decode_line(parser_t *t, parser_es_t *st, uint8_t *buf)
 
   if(st->es_priv == NULL) {
     /* Allocate privdata for reassembly */
-    ttp = st->es_priv = calloc(1, sizeof(tt_private_t));
+    ttp = st->es_priv = tvh_calloc(1, sizeof(tt_private_t));
   } else {
     ttp = st->es_priv;
   }

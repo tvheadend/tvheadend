@@ -409,11 +409,11 @@ dvr_entry_get_retention_string ( dvr_entry_t *de )
   if (retention < DVR_RET_ONREMOVE)
     snprintf(buf, sizeof(buf), "%i days", retention);
   else if (retention == DVR_RET_ONREMOVE)
-    return strdup("On file removal");
+    return tvh_strdup("On file removal");
   else
-    return strdup("Forever");
+    return tvh_strdup("Forever");
 
-  return strdup(buf);
+  return tvh_strdup(buf);
 }
 
 char *
@@ -425,11 +425,11 @@ dvr_entry_get_removal_string ( dvr_entry_t *de )
   if (removal < DVR_REM_SPACE)
     snprintf(buf, sizeof(buf), "%i days", removal);
   else if (removal == DVR_REM_SPACE)
-    return strdup("Until space needed");
+    return tvh_strdup("Until space needed");
   else
-    return strdup("Forever");
+    return tvh_strdup("Forever");
 
-  return strdup(buf);
+  return tvh_strdup(buf);
 }
 
 uint32_t
@@ -1052,7 +1052,7 @@ dvr_entry_create(const char *uuid, htsmsg_t *conf, int clone)
       return NULL;
   }
 
-  de = calloc(1, sizeof(*de));
+  de = tvh_calloc(1, sizeof(*de));
 
   if (idnode_insert(&de->de_id, uuid, &dvr_entry_class, IDNODE_SHORT_UUID)) {
     if (uuid)
@@ -1097,7 +1097,7 @@ dvr_entry_create(const char *uuid, htsmsg_t *conf, int clone)
   s = htsmsg_get_str(conf, "episode");
   if (s) {
     if (!extract_season_episode(&de->de_epnum, s))
-      de->de_epnum.text = strdup(s);
+      de->de_epnum.text = tvh_strdup(s);
   } else {
     m = htsmsg_get_map(conf, "episode");
     if (m)
@@ -1536,7 +1536,7 @@ static int _dvr_duplicate_per_month(dvr_entry_t *de, dvr_entry_t *de2, void **au
 {
   struct tm *de1_start = *aux, de2_start;
   if (de1_start == NULL) {
-    de1_start = calloc(1, sizeof(*de1_start));
+    de1_start = tvh_calloc(1, sizeof(*de1_start));
     localtime_r(&de->de_start, de1_start);
     *aux = de1_start;
   }
@@ -1549,7 +1549,7 @@ static int _dvr_duplicate_per_week(dvr_entry_t *de, dvr_entry_t *de2, void **aux
 {
   struct tm *de1_start = *aux, de2_start;
   if (de1_start == NULL) {
-    de1_start = calloc(1, sizeof(*de1_start));
+    de1_start = tvh_calloc(1, sizeof(*de1_start));
     localtime_r(&de->de_start, de1_start);
     de1_start->tm_mday -= (de1_start->tm_wday + 6) % 7; // week = mon-sun
     mktime(de1_start); // adjusts de_start
@@ -1566,7 +1566,7 @@ static int _dvr_duplicate_per_day(dvr_entry_t *de, dvr_entry_t *de2, void **aux)
 {
   struct tm *de1_start = *aux, de2_start;
   if (de1_start == NULL) {
-    de1_start = calloc(1, sizeof(*de1_start));
+    de1_start = tvh_calloc(1, sizeof(*de1_start));
     localtime_r(&de->de_start, de1_start);
     *aux = de1_start;
   }
@@ -2578,7 +2578,7 @@ static dvr_entry_t *_dvr_entry_update
   /* Comment */
   if (comment && strcmp(de->de_comment ?: "", comment)) {
     free(de->de_comment);
-    de->de_comment = strdup(comment);
+    de->de_comment = tvh_strdup(comment);
     save |= DVR_UPDATED_COMMENT;
   }
 
@@ -2648,7 +2648,7 @@ static dvr_entry_t *_dvr_entry_update
   if (epg_episode_number_cmpfull(&de->de_epnum, &epnum)) {
     de->de_epnum = epnum;
     if (epnum.text)
-      de->de_epnum.text = strdup(epnum.text);
+      de->de_epnum.text = tvh_strdup(epnum.text);
     save |= DVR_UPDATED_EPISODE;
   }
 
@@ -3594,7 +3594,7 @@ dvr_entry_class_config_name_rend(void *o, const char *lang)
 {
   dvr_entry_t *de = (dvr_entry_t *)o;
   if (de->de_config)
-    return strdup(de->de_config->dvr_config_name);
+    return tvh_strdup(de->de_config->dvr_config_name);
   return NULL;
 }
 
@@ -3630,7 +3630,7 @@ dvr_entry_class_channel_set(void *o, const void *v)
     if (de->de_channel)
       LIST_REMOVE(de, de_channel_link);
     free(de->de_channel_name);
-    de->de_channel_name = strdup(channel_get_name(ch, ""));
+    de->de_channel_name = tvh_strdup(channel_get_name(ch, ""));
     de->de_channel = ch;
     LIST_INSERT_HEAD(&ch->ch_dvrs, de, de_channel_link);
     return 1;
@@ -3654,7 +3654,7 @@ dvr_entry_class_channel_rend(void *o, const char *lang)
 {
   dvr_entry_t *de = (dvr_entry_t *)o;
   if (de->de_channel)
-    return strdup(channel_get_name(de->de_channel, tvh_gettext_lang(lang, channel_blank_name)));
+    return tvh_strdup(channel_get_name(de->de_channel, tvh_gettext_lang(lang, channel_blank_name)));
   return NULL;
 }
 
@@ -3673,7 +3673,7 @@ dvr_entry_class_channel_name_set(void *o, const void *v)
     return dvr_entry_class_channel_set(o, idnode_uuid_as_str(&ch->ch_id, ubuf));
   } else {
     free(de->de_channel_name);
-    de->de_channel_name = v ? strdup(v) : NULL;
+    de->de_channel_name = v ? tvh_strdup(v) : NULL;
     return 1;
   }
 }
@@ -3723,7 +3723,7 @@ dvr_entry_class_rating_set(void *o, const void *v)
     }
 
     if(rl->rl_display_label){
-        de->de_rating_label_saved = strdup(rl->rl_display_label);
+        de->de_rating_label_saved = tvh_strdup(rl->rl_display_label);
     }
 
     if(de->de_rating_icon_saved){
@@ -3731,7 +3731,7 @@ dvr_entry_class_rating_set(void *o, const void *v)
     }
 
     if(rl->rl_icon){
-        de->de_rating_icon_saved = strdup(rl->rl_icon);
+        de->de_rating_icon_saved = tvh_strdup(rl->rl_icon);
     }
 
     if(de->de_rating_authority_saved){
@@ -3739,7 +3739,7 @@ dvr_entry_class_rating_set(void *o, const void *v)
     }
 
     if(rl->rl_authority){
-        de->de_rating_authority_saved = strdup(rl->rl_authority);
+        de->de_rating_authority_saved = tvh_strdup(rl->rl_authority);
     }
 
     if(de->de_rating_country_saved){
@@ -3747,7 +3747,7 @@ dvr_entry_class_rating_set(void *o, const void *v)
     }
 
     if(rl->rl_country){
-        de->de_rating_country_saved = strdup(rl->rl_country);
+        de->de_rating_country_saved = tvh_strdup(rl->rl_country);
     }
 
     return 1;
@@ -4152,7 +4152,7 @@ dvr_entry_class_disp_episode_set(void *o, const void *v)
     free(de->de_epnum.text);
     de->de_epnum = epnum;
     if (epnum.text)
-      de->de_epnum.text = strdup(epnum.text);
+      de->de_epnum.text = tvh_strdup(epnum.text);
     return 1;
   }
   return 0;
@@ -5242,7 +5242,7 @@ dvr_destroy_by_channel(channel_t *ch, int delconf)
     LIST_REMOVE(de, de_channel_link);
     de->de_channel = NULL;
     free(de->de_channel_name);
-    de->de_channel_name = strdup(channel_get_name(ch, ""));
+    de->de_channel_name = tvh_strdup(channel_get_name(ch, ""));
     dvr_entry_purge(de, delconf);
   }
 }

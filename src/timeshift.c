@@ -520,7 +520,7 @@ timeshift_destroy(streaming_target_t *pad)
 streaming_target_t *timeshift_create
   (streaming_target_t *out, time_t max_time)
 {
-  timeshift_t *ts = calloc(1, sizeof(timeshift_t));
+  timeshift_t *ts = tvh_calloc(1, sizeof(timeshift_t));
 
   memoryinfo_alloc(&timeshift_memoryinfo, sizeof(timeshift_t));
 

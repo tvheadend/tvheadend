@@ -765,10 +765,10 @@ imagecache_init ( void )
       if (!(e   = htsmsg_get_map_by_field(f))) continue;
       if (!(id  = atoi(htsmsg_field_name(f)))) continue;
       if (!(url = htsmsg_get_str(e, "url"))) continue;
-      img           = calloc(1, sizeof(imagecache_image_t));
+      img           = tvh_calloc(1, sizeof(imagecache_image_t));
       img->id       = id;
       img->ref      = 1;
-      img->url      = strdup(url);
+      img->url      = tvh_strdup(url);
       img->accessed = htsmsg_get_s64_or_default(e, "accessed", 0);
       img->updated  = htsmsg_get_s64_or_default(e, "updated", 0);
       /* the worker starts before the EPG is loaded: until something
@@ -979,7 +979,7 @@ imagecache_get_id_prio ( const char *url, int64_t airtime )
   if (!i) {
     i = imagecache_skel;
     i->ref = 1;
-    i->url = strdup(url);
+    i->url = tvh_strdup(url);
     i->airtime = airtime;
     SKEL_USED(imagecache_skel);
     save = 1;

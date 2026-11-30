@@ -111,7 +111,7 @@ psip_update_table(psip_status_t *ps, uint16_t pid, int type)
     }
     return pt;
   }
-  pt = calloc(1, sizeof(*pt));
+  pt = tvh_calloc(1, sizeof(*pt));
   TAILQ_INSERT_TAIL(&ps->ps_tables, pt, pt_link);
   pt->pt_pid = pid;
 assign:
@@ -161,7 +161,7 @@ psip_reschedule_tables(psip_status_t *ps)
       pt->pt_table = NULL;
     }
   }
-  tables = malloc(total * sizeof(psip_table_t *));
+  tables = tvh_malloc(total * sizeof(psip_table_t *));
 
   tvhtrace(LS_PSIP, "reschedule tables, total %d", total);
 
@@ -507,7 +507,7 @@ static int _psip_start
   mpegts_table_t *mt;
   psip_status_t *ps;
 
-  ps = calloc(1, sizeof(*ps));
+  ps = tvh_calloc(1, sizeof(*ps));
   TAILQ_INIT(&ps->ps_tables);
   ps->ps_mod      = map->om_module;
   ps->ps_map      = map;

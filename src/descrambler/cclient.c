@@ -165,7 +165,7 @@ cc_new_card(cclient_t *cc, uint16_t caid, uint32_t cardid, uint8_t *ua,
       break;
 
   if (pcard == NULL) {
-    pcard = calloc(1, sizeof(cc_card_data_t));
+    pcard = tvh_calloc(1, sizeof(cc_card_data_t));
     emm_reass_init(&pcard->cs_ra, cc->cc_subsys, caid);
     pcard->cs_id = cardid;
     allocated = 1;
@@ -209,12 +209,12 @@ cc_new_card(cclient_t *cc, uint16_t caid, uint32_t cardid, uint8_t *ua,
       goto skip_providers;
     }
 
-    providers = calloc(start_index + add_pcount, sizeof(pcard->cs_ra.providers[0]));
+    providers = tvh_calloc(start_index + add_pcount, sizeof(pcard->cs_ra.providers[0]));
     memcpy(providers, pcard->cs_ra.providers, start_index * sizeof(pcard->cs_ra.providers[0]));
     pid = add_pid;
     psa = add_psa;
   } else {
-    providers = calloc(pcount, sizeof(pcard->cs_ra.providers[0]));
+    providers = tvh_calloc(pcount, sizeof(pcard->cs_ra.providers[0]));
     add_pcount = pcount;
   }
 
@@ -962,7 +962,7 @@ cc_table_input(void *opaque, int pid, const uint8_t *data, int len, int emm)
 prefcapid_ok:
       if(t->s_dvb_prefcapid == pid || t->s_dvb_prefcapid == 0 ||
          t->s_dvb_prefcapid_lock == PREFCAPID_OFF) {
-        ep = calloc(1, sizeof(cc_ecm_pid_t));
+        ep = tvh_calloc(1, sizeof(cc_ecm_pid_t));
         ep->ep_capid = pid;
         LIST_INSERT_HEAD(&ct->cs_ecm_pids, ep, ep_link);
         tvhdebug(cc->cc_subsys, "%s: Insert %s ECM (PID %d) for service \"%s\"",
@@ -1010,7 +1010,7 @@ found:
       if (es->es_section == section)
         break;
     if (es == NULL) {
-      es = calloc(1, sizeof(cc_ecm_section_t));
+      es = tvh_calloc(1, sizeof(cc_ecm_section_t));
       es->es_section = section;
       LIST_INSERT_HEAD(&ep->ep_sections, es, es_link);
     }
@@ -1018,7 +1018,7 @@ found:
       goto end;
     if (es->es_data_len < len) {
       free(es->es_data);
-      es->es_data = malloc(len);
+      es->es_data = tvh_malloc(len);
     }
     memcpy(es->es_data, data, len);
     es->es_data_len = len;
@@ -1183,7 +1183,7 @@ cc_service_start(caclient_t *cac, service_t *t)
   if (cc->cc_alloc_service) {
     ct = cc->cc_alloc_service(cc);
   } else {
-    ct = calloc(1, sizeof(*ct));
+    ct = tvh_calloc(1, sizeof(*ct));
   }
   ct->cs_client        = cc;
   ct->cs_capid         = 0xffff;
@@ -1193,7 +1193,7 @@ cc_service_start(caclient_t *cac, service_t *t)
   td                   = (th_descrambler_t *)ct;
   snprintf(buf, sizeof(buf), "%s-%s-%04X",
            cc->cc_id, cc->cc_name, pcard->cs_ra.caid);
-  td->td_nicename      = strdup(buf);
+  td->td_nicename      = tvh_strdup(buf);
   td->td_service       = t;
   td->td_stop          = cc_service_destroy;
   td->td_ecm_reset     = cc_ecm_reset;

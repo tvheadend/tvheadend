@@ -43,15 +43,15 @@ urlreset ( url_t *url )
 void
 urlcopy ( url_t *dst, const url_t *src )
 {
-  dst->scheme = src->scheme ? strdup(src->scheme) : NULL;
-  dst->user   = src->user ? strdup(src->user) : NULL;
-  dst->pass   = src->pass ? strdup(src->pass) : NULL;
-  dst->host   = src->host ? strdup(src->host) : NULL;
+  dst->scheme = src->scheme ? tvh_strdup(src->scheme) : NULL;
+  dst->user   = src->user ? tvh_strdup(src->user) : NULL;
+  dst->pass   = src->pass ? tvh_strdup(src->pass) : NULL;
+  dst->host   = src->host ? tvh_strdup(src->host) : NULL;
   dst->port   = src->port;
-  dst->path   = src->path ? strdup(src->path) : NULL;
-  dst->query  = src->query ? strdup(src->query) : NULL;
-  dst->frag   = src->frag ? strdup(src->frag) : NULL;
-  dst->raw    = src->raw ? strdup(src->raw) : NULL;
+  dst->path   = src->path ? tvh_strdup(src->path) : NULL;
+  dst->query  = src->query ? tvh_strdup(src->query) : NULL;
+  dst->frag   = src->frag ? tvh_strdup(src->frag) : NULL;
+  dst->raw    = src->raw ? tvh_strdup(src->raw) : NULL;
 }
 
 int
@@ -116,19 +116,19 @@ urlparse ( const char *str, url_t *url )
   }
   
   /* Store raw */
-  url->raw = strdup(str);
+  url->raw = tvh_strdup(str);
 
   /* Copy */
 #define uri_copy(y, x)\
   if (x.first) {\
     size_t len = x.afterLast - x.first;\
-    y = strndup(x.first, len);\
+    y = tvh_strndup(x.first, len);\
   }
 #define uri_copy_static(y, s, x)\
   if (x.first) {\
     size_t len = x.afterLast - x.first;\
     if (len > sizeof(y) - 1) \
-    { y[0] = '\0'; s = strndup(x.first, len); } else \
+    { y[0] = '\0'; s = tvh_strndup(x.first, len); } else \
     { s = NULL; strlcpy(y, x.first, len + 1); }\
   } else {\
     s = NULL;\
@@ -151,9 +151,9 @@ urlparse ( const char *str, url_t *url )
   while (path) {
     uri_copy_static(buf, s, path->text);
     if (url->path)
-      url->path = realloc(url->path, strlen(url->path) + strlen(s ?: buf) + 2);
+      url->path = tvh_realloc(url->path, strlen(url->path) + strlen(s ?: buf) + 2);
     else
-      url->path = calloc(1, strlen(s ?: buf) + 2);
+      url->path = tvh_calloc(1, strlen(s ?: buf) + 2);
     strcat(url->path, "/");
     strcat(url->path, s ?: buf);
     path = path->next;
@@ -165,7 +165,7 @@ urlparse ( const char *str, url_t *url )
   if (url->user) {
     s = strstr(url->user, ":");
     if (s) {
-      url->pass = strdup(s + 1);
+      url->pass = tvh_strdup(s + 1);
       *s = 0;
     }
   }
@@ -205,7 +205,7 @@ urlparse ( const char *str, url_t *url )
 
   /* Create regexp */
   if (!urlparse_exp) {
-    urlparse_exp = calloc(1, sizeof(regex_t));
+    urlparse_exp = tvh_calloc(1, sizeof(regex_t));
     if (regcomp(urlparse_exp, URL_RE, REG_ICASE | REG_EXTENDED)) {
       tvherror(LS_URL, "failed to compile regexp");
       exit(1);
@@ -219,7 +219,7 @@ urlparse ( const char *str, url_t *url )
   /* Extract data */
 #define copy(x, i)\
   {\
-    x = strndup(str+m[i].rm_so, m[i].rm_eo - m[i].rm_so);\
+    x = tvh_strndup(str+m[i].rm_so, m[i].rm_eo - m[i].rm_so);\
   }(void)0
 #define copy_static(x, i)\
   {\
@@ -239,7 +239,7 @@ urlparse ( const char *str, url_t *url )
   copy(url->query, 11);
   copy(url->frag,  13);
 
-  url->raw = strdup(str);
+  url->raw = tvh_strdup(str);
 
   return 0;
 }

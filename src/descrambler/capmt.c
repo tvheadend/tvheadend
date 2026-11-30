@@ -764,7 +764,7 @@ capmt_queue_msg
           memcmp(msg->cm_sb.sb_data, buf, len) == 0)
         return;
   }
-  msg = malloc(sizeof(*msg));
+  msg = tvh_malloc(sizeof(*msg));
   sbuf_init_fixed(&msg->cm_sb, len);
   sbuf_append(&msg->cm_sb, buf, len);
   msg->cm_adapter = adapter;
@@ -1400,7 +1400,7 @@ static char *
 capmt_peek_str(sbuf_t *sb, int *offset)
 {
   uint8_t len = sbuf_peek_u8(sb, *offset);
-  char *str = malloc(len + 1), *p;
+  char *str = tvh_malloc(len + 1), *p;
   memcpy(str, sbuf_peek(sb, *offset + 1), len);
   str[len] = '\0';
   for (p = str; *p; p++)
@@ -2196,7 +2196,7 @@ capmt_caid_add(capmt_service_t *ct, mpegts_service_t *t, int pid, caid_t *c)
           "%s: New caid 0x%04X:0x%06X (pid 0x%04X) for service \"%s\"",
            capmt_name(ct->ct_capmt), c->caid, c->providerid, pid, t->s_dvb_svcname);
 
-  cce = calloc(1, sizeof(capmt_caid_ecm_t));
+  cce = tvh_calloc(1, sizeof(capmt_caid_ecm_t));
   cce->cce_caid = c->caid;
   cce->cce_ecmpid = pid;
   cce->cce_providerid = c->providerid;
@@ -2643,7 +2643,7 @@ capmt_service_start(caclient_t *cac, service_t *s)
   capmt->capmt_adapters[tuner].ca_tuner = t->s_dvb_active_input;
 
   /* create new capmt service */
-  ct              = calloc(1, sizeof(capmt_service_t));
+  ct              = tvh_calloc(1, sizeof(capmt_service_t));
   ct->ct_capmt    = capmt;
   ct->ct_adapter  = tuner;
 
@@ -2679,7 +2679,7 @@ capmt_service_start(caclient_t *cac, service_t *s)
   } else {
     snprintf(buf, sizeof(buf), "capmt-%s", capmt->capmt_sockfile);
   }
-  td->td_nicename    = strdup(buf);
+  td->td_nicename    = tvh_strdup(buf);
   td->td_service     = s;
   td->td_stop        = capmt_service_destroy;
   td->td_caid_change = capmt_caid_change;
@@ -2888,7 +2888,7 @@ const idclass_t caclient_capmt_class =
  */
 caclient_t *capmt_create(void)
 {
-  capmt_t *capmt = calloc(1, sizeof(*capmt));
+  capmt_t *capmt = tvh_calloc(1, sizeof(*capmt));
 
   capmt->capmt_pmtversion = 1;
 

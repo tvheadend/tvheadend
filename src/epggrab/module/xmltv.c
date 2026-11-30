@@ -222,22 +222,22 @@ static void parse_xmltv_dd_progid
   if (s_len < 2) return;
 
   const int buf_size = s_len + strlen(mod->id) + 13;
-  char * buf = (char *) malloc( buf_size);
+  char * buf = (char *) tvh_malloc( buf_size);
   /* Raw URI */
   int e = snprintf( buf, buf_size, "ddprogid://%s/%s", mod->id, s);
 
   /* SH - series without episode id so ignore */
   if (strncmp("SH", s, 2))
-    *uri  = strdup(buf);
+    *uri  = tvh_strdup(buf);
   else
-    *suri = strdup(buf);
+    *suri = tvh_strdup(buf);
 
   /* Episode */
   if (!strncmp("EP", s, 2)) {
     while (--e && buf[e] != '.') {}
     if (e) {
       buf[e] = '\0';
-      *suri = strdup(buf);
+      *suri = tvh_strdup(buf);
       if (buf[e+1]) sscanf(&buf[e+1], "%hu", &(epnum->e_num));
     }
   }
@@ -719,7 +719,7 @@ _xmltv_parse_credits(htsmsg_t **out_credits, htsmsg_t *tags)
       if (strstr(str, "|") == 0) {
 
         if (strlen(str) > 255) {
-          str2 = strdup(str);
+          str2 = tvh_strdup(str);
           str2[255] = '\0';
           str = str2;
         }
@@ -730,7 +730,7 @@ _xmltv_parse_credits(htsmsg_t **out_credits, htsmsg_t *tags)
         if (!*out_credits) *out_credits = htsmsg_create_map();
         htsmsg_add_str(*out_credits, str, fname);
       } else {
-        for (s = str2 = strdup(str); ; s = NULL) {
+        for (s = str2 = tvh_strdup(str); ; s = NULL) {
           s = strtok_r(s, "|", &saveptr);
           if (s == NULL) break;
 
@@ -1910,7 +1910,7 @@ static void _xmltv_load_grabbers ( void )
       (char *)"--description",
       NULL
     };
-    path = strdup(tmp);
+    path = tvh_strdup(tmp);
     tmp  = strtok_r(path, ":", &tmp2);
     while (tmp) {
       DIR *dir;
@@ -1933,7 +1933,7 @@ static void _xmltv_load_grabbers ( void )
             mod = epggrab_module_find_by_id(bin);
             if (mod) {
               free((void *)mod->name);
-              mod->name = strdup(outbuf);
+              mod->name = tvh_strdup(outbuf);
             } else {
               epggrab_module_int_create(NULL, &epggrab_mod_int_xmltv_class,
                                         bin, LS_XMLTV, "xmltv", name, 3, bin,

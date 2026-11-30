@@ -193,7 +193,7 @@ static int
 iptv_libav_start
   ( iptv_input_t *mi, iptv_mux_t *im, const char *raw, const url_t *url )
 {
-  iptv_libav_priv_t *la = calloc(1, sizeof(*la));
+  iptv_libav_priv_t *la = tvh_calloc(1, sizeof(*la));
 
   assert(raw);
   tvh_mutex_init(&la->lock, NULL);

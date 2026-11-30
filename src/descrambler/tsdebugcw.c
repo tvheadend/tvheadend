@@ -96,10 +96,10 @@ tsdebugcw_service_start(service_t *t)
   if (td)
     return;
 
-  ct                   = calloc(1, sizeof(tsdebugcw_service_t));
+  ct                   = tvh_calloc(1, sizeof(tsdebugcw_service_t));
   td                   = (th_descrambler_t *)ct;
   snprintf(buf, sizeof(buf), "tsdebugcw");
-  td->td_nicename      = strdup(buf);
+  td->td_nicename      = tvh_strdup(buf);
   td->td_service       = t;
   td->td_stop          = tsdebugcw_service_destroy;
   td->td_ecm_reset     = tsdebugcw_ecm_reset;
@@ -133,7 +133,7 @@ tsdebugcw_new_keys(service_t *t, int type, uint16_t pid, uint8_t *odd, uint8_t *
     memcpy(ct->tdcw_key_odd, odd, keylen);
   if (even && memcmp(empty, even, keylen))
     memcpy(ct->tdcw_key_even, even, keylen);
-  ctr = malloc(sizeof(*ctr));
+  ctr = tvh_malloc(sizeof(*ctr));
   ctr->ct = ct;
   tvh_mutex_lock(&tsdebugcw_mutex);
   TAILQ_INSERT_TAIL(&tsdebugcw_requests, ctr, link);

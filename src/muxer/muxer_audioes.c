@@ -155,7 +155,7 @@ audioes_muxer_open_stream(muxer_t *m, int fd)
   am->am_fd       = fd;
   am->am_seekable = 0;
   am->am_off      = 0;
-  am->am_filename = strdup("Live stream");
+  am->am_filename = tvh_strdup("Live stream");
 
   return 0;
 }
@@ -190,7 +190,7 @@ audioes_muxer_open_file(muxer_t *m, const char *filename)
   am->am_seekable = 1;
   am->am_off      = 0;
   am->am_fd       = fd;
-  am->am_filename = strdup(filename);
+  am->am_filename = tvh_strdup(filename);
   return 0;
 }
 
@@ -307,7 +307,7 @@ audioes_muxer_create(const muxer_config_t *m_cfg,
      m_cfg->m_type != MC_AC4)
     return NULL;
 
-  am = calloc(1, sizeof(audioes_muxer_t));
+  am = tvh_calloc(1, sizeof(audioes_muxer_t));
   am->m_open_stream  = audioes_muxer_open_stream;
   am->m_open_file    = audioes_muxer_open_file;
   am->m_mime         = audioes_muxer_mime;

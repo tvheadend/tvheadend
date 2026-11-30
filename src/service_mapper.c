@@ -110,7 +110,7 @@ service_mapper_start ( const service_mapper_conf_t *conf, htsmsg_t *uuids )
     if (conf->check_availability) {
       tvhtrace(LS_SERVICE_MAPPER, "  queue for checking");
       qd = 1;
-      smi = malloc(sizeof(*smi));
+      smi = tvh_malloc(sizeof(*smi));
       smi->s = s;
       smi->conf = *conf;
       TAILQ_INSERT_TAIL(&service_mapper_queue, smi, link);
@@ -556,7 +556,7 @@ service_mapper_services_get ( void *obj )
 static char *
 service_mapper_services_rend ( void *obj, const char *lang )
 {
-  return strdup("");
+  return tvh_strdup("");
 }
 
 static int

@@ -88,7 +88,7 @@ psi_desc_add_ca
     }
   }
 
-  c = malloc(sizeof(caid_t));
+  c = tvh_malloc(sizeof(caid_t));
 
   c->caid = caid;
   c->providerid = provid;

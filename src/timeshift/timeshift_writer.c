@@ -265,7 +265,7 @@ static void _update_smt_start ( timeshift_t *ts, streaming_start_t *ss )
  */
 static void _handle_sstart ( timeshift_t *ts, timeshift_file_t *tsf, streaming_message_t *sm )
 {
-  timeshift_index_data_t *ti = calloc(1, sizeof(timeshift_index_data_t));
+  timeshift_index_data_t *ti = tvh_calloc(1, sizeof(timeshift_index_data_t));
 
   memoryinfo_alloc(&timeshift_memoryinfo, sizeof(*ti));
   ti->pos  = tsf->size;
@@ -285,7 +285,7 @@ static void add_frame_to_index ( timeshift_t *ts, timeshift_file_t *tsf, streami
       (ts->vididx == -1 && pkt->pkt_componentindex == ts->audidx)) {
 
     if(ts->vididx != -1 || ts->audio_packet_counter > 100) {    
-      timeshift_index_iframe_t *ti = calloc(1, sizeof(timeshift_index_iframe_t));
+      timeshift_index_iframe_t *ti = tvh_calloc(1, sizeof(timeshift_index_iframe_t));
       memoryinfo_alloc(&timeshift_memoryinfo, sizeof(*ti));
       ti->pos  = tsf->size;
       ti->time = sm->sm_time;

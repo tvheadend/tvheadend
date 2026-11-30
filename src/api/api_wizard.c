@@ -31,7 +31,7 @@ wizard_page ( const char *page )
   tvh_mutex_lock(&global_lock);
   if (strcmp(page, config.wizard ?: "")) {
     free(config.wizard);
-    config.wizard = page[0] ? strdup(page) : NULL;
+    config.wizard = page[0] ? tvh_strdup(page) : NULL;
     idnode_changed(&config.idnode);
   }
   tvh_mutex_unlock(&global_lock);

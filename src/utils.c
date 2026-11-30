@@ -415,7 +415,7 @@ sbuf_alloc_(sbuf_t *sb, int len)
 {
   if(sb->sb_data == NULL) {
     sb->sb_size = len * 4 > 4000 ? len * 4 : 4000;
-    sb->sb_data = malloc(sb->sb_size);
+    sb->sb_data = tvh_malloc(sb->sb_size);
     return;
   } else {
     sb->sb_size += len * 4;
@@ -728,7 +728,7 @@ regexp_escape(const char* str)
   if (!str)
     return NULL;
   a = str;
-  b = tmp = malloc(strlen(str) * 2);
+  b = tmp = tvh_malloc(strlen(str) * 2);
   while (*a) {
     switch (*a) {
       case '?':
@@ -766,7 +766,7 @@ char to_hex(char code) {
    http://www.geekhideout.com/urlcode.shtml */
 char *url_encode(const char *str)
 {
-  char *buf = malloc(strlen(str) * 3 + 1), *pbuf = buf;
+  char *buf = tvh_malloc(strlen(str) * 3 + 1), *pbuf = buf;
   while (*str) {
     if (isalnum(*str) || *str == '-' || *str == '_' || *str == '.' || *str == '~')
       *pbuf++ = *str;
@@ -961,7 +961,7 @@ deferred_unlink(const char *filename, const char *rootdir)
       return -ENOMEM;
     }
     du->filename = s;
-    du->rootdir = strdup(rootdir);
+    du->rootdir = tvh_strdup(rootdir);
     dvr_cutpoint_delete_files (filename);
     tasklet_arm_alloc(deferred_unlink_dir_cb, du);
   }

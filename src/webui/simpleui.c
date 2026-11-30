@@ -63,7 +63,7 @@ dvr_query_add_entry(dvr_query_result_t *dqr, dvr_entry_t *de)
     /* Need to alloc more space */
 
     dqr->dqr_alloced = MAX(100, dqr->dqr_alloced * 2);
-    dqr->dqr_array = realloc(dqr->dqr_array,
+    dqr->dqr_array = tvh_realloc(dqr->dqr_array,
 			     dqr->dqr_alloced * sizeof(dvr_entry_t *));
   }
   dqr->dqr_array[dqr->dqr_entries++] = de;
@@ -197,9 +197,9 @@ page_simple(http_connection_t *hc,
     epg_query_t eq;
 
     memset(&eq, 0, sizeof(eq));
-    eq.lang = strdup(lang);
+    eq.lang = tvh_strdup(lang);
     eq.fulltext = 1;
-    eq.stitle = strdup(s);
+    eq.stitle = tvh_strdup(s);
 
     //Note: force min/max durations for this interface to 0 and INT_MAX seconds respectively
     epg_query(&eq, hc->hc_access);

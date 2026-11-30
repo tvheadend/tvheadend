@@ -253,9 +253,9 @@ mpegts_table_add
            mm, name, tableid, mask, tableid, pid, pid);
 
   /* Create */
-  mt = calloc(1, sizeof(mpegts_table_t));
+  mt = tvh_calloc(1, sizeof(mpegts_table_t));
   mt->mt_arefcount  = 1;
-  mt->mt_name       = strdup(name);
+  mt->mt_name       = tvh_strdup(name);
   mt->mt_subsys     = subsys;
   mt->mt_callback   = callback;
   mt->mt_opaque     = opaque;

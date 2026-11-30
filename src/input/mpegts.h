@@ -798,10 +798,10 @@ mpegts_input_t *mpegts_input_create0
   ( mpegts_input_t *mi, const idclass_t *idc, const char *uuid, htsmsg_t *c );
 
 #define mpegts_input_create(t, u, c)\
-  (struct t*)mpegts_input_create0(calloc(1, sizeof(struct t)), &t##_class, u, c)
+  (struct t*)mpegts_input_create0(tvh_calloc(1, sizeof(struct t)), &t##_class, u, c)
 
 #define mpegts_input_create1(u, c)\
-  mpegts_input_create0(calloc(1, sizeof(mpegts_input_t)),\
+  mpegts_input_create0(tvh_calloc(1, sizeof(mpegts_input_t)),\
                        &mpegts_input_class, u, c)
 
 void mpegts_input_stop_all ( mpegts_input_t *mi );
@@ -857,7 +857,7 @@ mpegts_network_t *mpegts_network_create0
     const char *name, htsmsg_t *conf );
 
 #define mpegts_network_create(t, u, n, c)\
-  (struct t*)mpegts_network_create0(calloc(1, sizeof(struct t)), &t##_class, u, n, c)
+  (struct t*)mpegts_network_create0(tvh_calloc(1, sizeof(struct t)), &t##_class, u, n, c)
 
 extern const idclass_t mpegts_network_class;
 
@@ -893,11 +893,11 @@ mpegts_mux_t *mpegts_mux_create0
     htsmsg_t *conf );
 
 #define mpegts_mux_create(type, uuid, mn, onid, tsid, conf)\
-  (struct type*)mpegts_mux_create0(calloc(1, sizeof(struct type)),\
+  (struct type*)mpegts_mux_create0(tvh_calloc(1, sizeof(struct type)),\
                                    &type##_class, uuid,\
                                    mn, onid, tsid, conf)
 #define mpegts_mux_create1(uuid, mn, onid, tsid, conf)\
-  mpegts_mux_create0(calloc(1, sizeof(mpegts_mux_t)), &mpegts_mux_class, uuid,\
+  mpegts_mux_create0(tvh_calloc(1, sizeof(mpegts_mux_t)), &mpegts_mux_class, uuid,\
                      mn, onid, tsid, conf)
 
 mpegts_mux_t *mpegts_mux_post_create(mpegts_mux_t *mm);
@@ -943,7 +943,7 @@ mpegts_mux_instance_t *mpegts_mux_instance_create0
 mpegts_service_t *mpegts_mux_find_service(mpegts_mux_t *ms, uint16_t sid);
 
 #define mpegts_mux_instance_create(type, uuid, mi, mm)\
-  (struct type*)mpegts_mux_instance_create0(calloc(1, sizeof(struct type)),\
+  (struct type*)mpegts_mux_instance_create0(tvh_calloc(1, sizeof(struct type)),\
                                             &type##_class, uuid,\
                                             mi, mm);
 
@@ -1112,11 +1112,11 @@ mpegts_service_t *mpegts_service_create0
     mpegts_mux_t *mm, uint16_t sid, uint16_t pmt_pid, htsmsg_t *conf );
 
 #define mpegts_service_create(t, u, m, s, p, c)\
-  (struct t*)mpegts_service_create0(calloc(1, sizeof(struct t)),\
+  (struct t*)mpegts_service_create0(tvh_calloc(1, sizeof(struct t)),\
                                     &t##_class, u, m, s, p, c)
 
 #define mpegts_service_create1(u, m, s, p, c)\
-  mpegts_service_create0(calloc(1, sizeof(mpegts_service_t)),\
+  mpegts_service_create0(tvh_calloc(1, sizeof(mpegts_service_t)),\
                          &mpegts_service_class, u, m, s, p, c)
 
 mpegts_service_t *mpegts_service_create_raw(mpegts_mux_t *mm);

@@ -230,7 +230,7 @@ hts_settings_load_one(const char *filename)
   size = fb_size(fp);
 
   /* Load data */
-  mem    = malloc(size+1);
+  mem    = tvh_malloc(size+1);
   n      = fb_read(fp, mem, size);
   if (n >= 0) mem[n] = 0;
 

@@ -201,7 +201,7 @@ streaming_target_disconnect(streaming_pad_t *sp, streaming_target_t *st)
 streaming_message_t *
 streaming_msg_create(streaming_message_type_t type)
 {
-  streaming_message_t *sm = malloc(sizeof(streaming_message_t));
+  streaming_message_t *sm = tvh_malloc(sizeof(streaming_message_t));
   memoryinfo_alloc(&streaming_msg_memoryinfo, sizeof(*sm));
   sm->sm_type = type;
 #if ENABLE_TIMESHIFT
@@ -256,7 +256,7 @@ streaming_msg_create_code(streaming_message_type_t type, int code)
 streaming_message_t *
 streaming_msg_clone(streaming_message_t *src)
 {
-  streaming_message_t *dst = malloc(sizeof(streaming_message_t));
+  streaming_message_t *dst = tvh_malloc(sizeof(streaming_message_t));
   streaming_start_t *ss;
 
   memoryinfo_alloc(&streaming_msg_memoryinfo, sizeof(*dst));
@@ -280,22 +280,22 @@ streaming_msg_clone(streaming_message_t *src)
     break;
 
   case SMT_SKIP:
-    dst->sm_data = malloc(sizeof(streaming_skip_t));
+    dst->sm_data = tvh_malloc(sizeof(streaming_skip_t));
     memcpy(dst->sm_data, src->sm_data, sizeof(streaming_skip_t));
     break;
 
   case SMT_SIGNAL_STATUS:
-    dst->sm_data = malloc(sizeof(signal_status_t));
+    dst->sm_data = tvh_malloc(sizeof(signal_status_t));
     memcpy(dst->sm_data, src->sm_data, sizeof(signal_status_t));
     break;
 
   case SMT_DESCRAMBLE_INFO:
-    dst->sm_data = malloc(sizeof(descramble_info_t));
+    dst->sm_data = tvh_malloc(sizeof(descramble_info_t));
     memcpy(dst->sm_data, src->sm_data, sizeof(descramble_info_t));
     break;
 
   case SMT_TIMESHIFT_STATUS:
-    dst->sm_data = malloc(sizeof(timeshift_status_t));
+    dst->sm_data = tvh_malloc(sizeof(timeshift_status_t));
     memcpy(dst->sm_data, src->sm_data, sizeof(timeshift_status_t));
     break;
 
@@ -529,7 +529,7 @@ streaming_start_copy(const streaming_start_t *src)
   size_t siz = sizeof(streaming_start_t) +
     sizeof(streaming_start_component_t) * src->ss_num_components;
 
-  streaming_start_t *dst = malloc(siz);
+  streaming_start_t *dst = tvh_malloc(siz);
 
   memcpy(dst, src, siz);
   service_source_info_copy(&dst->ss_si, &src->ss_si);

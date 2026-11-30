@@ -353,7 +353,7 @@ http_client_ssl_read_update( http_client_t *hc )
   len = r - (r2 < 0 ? 0 : r2);
   if (len) {
     if (ssl->rbio_pos + len > ssl->rbio_size) {
-      ssl->rbio_buf = realloc(ssl->rbio_buf, ssl->rbio_pos + len);
+      ssl->rbio_buf = tvh_realloc(ssl->rbio_buf, ssl->rbio_pos + len);
       ssl->rbio_size += len;
     }
     memcpy(ssl->rbio_buf + ssl->rbio_pos, rbuf + (len - r), len);
@@ -392,7 +392,7 @@ http_client_ssl_write_update( http_client_t *hc )
     len = r - (r2 < 0 ? 0 : r2);
     if (len) {
       if (ssl->wbio_pos + len > ssl->wbio_size) {
-        ssl->wbio_buf = realloc(ssl->wbio_buf, ssl->wbio_pos + len);
+        ssl->wbio_buf = tvh_realloc(ssl->wbio_buf, ssl->wbio_pos + len);
         ssl->wbio_size += len;
       }
       memcpy(ssl->wbio_buf + ssl->wbio_pos, rbuf + (len - r), len);
@@ -611,7 +611,7 @@ http_client_send( http_client_t *hc, enum http_cmd cmd,
                   const char *path, const char *query,
                   http_arg_list_t *header, void *body, size_t body_size )
 {
-  http_client_wcmd_t *wcmd = calloc(1, sizeof(*wcmd));
+  http_client_wcmd_t *wcmd = tvh_calloc(1, sizeof(*wcmd));
   http_arg_t *h;
   htsbuf_queue_t q;
   const char *s;
@@ -680,7 +680,7 @@ error:
     htsbuf_append(&q, body, body_size);
 
   body_size = q.hq_size;
-  body = malloc(body_size);
+  body = tvh_malloc(body_size);
   htsbuf_read(&q, body, body_size);
 
   if (tvhtrace_enabled()) {
@@ -739,7 +739,7 @@ http_client_finish( http_client_t *hc )
        hc->hc_code == HTTP_STATUS_NOT_MODIFIED)) {
     const char *p = http_arg_get(&hc->hc_args, "Location");
     if (p) {
-      hc->hc_location = strdup(p);
+      hc->hc_location = tvh_strdup(p);
       res = http_client_redirected(hc);
       if (res < 0)
         return http_client_flush(hc, res);
@@ -795,7 +795,7 @@ http_client_data_copy( http_client_t *hc, char *buf, size_t len )
     if (res < 0)
       return res;
   } else {
-    hc->hc_data = realloc(hc->hc_data, hc->hc_data_size + len + 1);
+    hc->hc_data = tvh_realloc(hc->hc_data, hc->hc_data_size + len + 1);
     memcpy(hc->hc_data + hc->hc_data_size, buf, len);
     hc->hc_data_size += len;
     hc->hc_data[hc->hc_data_size] = '\0';
@@ -872,7 +872,7 @@ http_client_data_chunked( http_client_t *hc, char *buf, size_t len, int *end )
           return -EMSGSIZE;
         hc->hc_chunk_size += 2; /* CR-LF */
         if (hc->hc_chunk_alloc < hc->hc_chunk_size) {
-          hc->hc_chunk = realloc(hc->hc_chunk, hc->hc_chunk_size + 1);
+          hc->hc_chunk = tvh_realloc(hc->hc_chunk, hc->hc_chunk_size + 1);
           hc->hc_chunk[hc->hc_chunk_size] = '\0';
           hc->hc_chunk_alloc = hc->hc_chunk_size;
         }
@@ -882,7 +882,7 @@ http_client_data_chunked( http_client_t *hc, char *buf, size_t len, int *end )
     } else {
       l2 = hc->hc_chunk_csize + len;
       if (l2 > hc->hc_chunk_alloc) {
-        hc->hc_chunk = realloc(hc->hc_chunk, l2 + 1);
+        hc->hc_chunk = tvh_realloc(hc->hc_chunk, l2 + 1);
         hc->hc_chunk[l2] = '\0';
         hc->hc_chunk_alloc = l2;
       }
@@ -940,7 +940,7 @@ http_client_data_received( http_client_t *hc, char *buf, ssize_t len, int hdr )
   if (l < len) {
     l2 = len - l;
     if (l2 + 1 > hc->hc_rsize)
-      hc->hc_rbuf = realloc(hc->hc_rbuf, hc->hc_rsize = l2 + 1);
+      hc->hc_rbuf = tvh_realloc(hc->hc_rbuf, hc->hc_rsize = l2 + 1);
     memcpy(hc->hc_rbuf, buf + l, l2);
     hc->hc_rbuf[l2] = '\0';
     hc->hc_rpos = l2;
@@ -953,7 +953,7 @@ http_arg_contains(const char *arg, const char *val)
 {
   char *a, *next, *p;
   /* copy will be modified by strsep() */
-  a = strdup(arg);
+  a = tvh_strdup(arg);
   for (next = p = a; p != NULL; p = strsep(&next, ",")) {
     /* skip whitespace */
     p += strspn(p, " \t\r\n");
@@ -1063,7 +1063,7 @@ retry:
       return http_client_flush(hc, -EMSGSIZE);
     }
     hc->hc_rsize += hc->hc_rpos + r + 4*1024;
-    hc->hc_rbuf = realloc(hc->hc_rbuf, hc->hc_rsize + 1);
+    hc->hc_rbuf = tvh_realloc(hc->hc_rbuf, hc->hc_rsize + 1);
   }
   memcpy(hc->hc_rbuf + hc->hc_rpos, buf, r);
   hc->hc_rpos += r;
@@ -1372,7 +1372,7 @@ http_client_simple_reconnect ( http_client_t *hc, const url_t *u,
 
   hc->hc_reconnected = 1;
   free(hc->hc_url);
-  hc->hc_url = u->raw ? strdup(u->raw) : NULL;
+  hc->hc_url = u->raw ? tvh_strdup(u->raw) : NULL;
   return HTTP_CON_RECEIVING;
 }
 
@@ -1422,7 +1422,7 @@ http_client_simple( http_client_t *hc, const url_t *url )
   http_arg_init(&h);
   hc->hc_hdr_create(hc, &h, url, 0);
   free(hc->hc_url);
-  hc->hc_url = url->raw ? strdup(url->raw) : NULL;
+  hc->hc_url = url->raw ? tvh_strdup(url->raw) : NULL;
   r = http_client_send(hc, HTTP_CMD_GET, url->path, url->query,
                        &h, NULL, 0);
   tvh_mutex_unlock(&hc->hc_mutex);
@@ -1549,13 +1549,13 @@ http_client_reconnect
   hc->hc_version = ver;
   hc->hc_redirv  = ver;
   hc->hc_port    = port;
-  hc->hc_scheme  = strdup(scheme);
-  hc->hc_host    = strdup(host);
+  hc->hc_scheme  = tvh_strdup(scheme);
+  hc->hc_host    = tvh_strdup(host);
   hc->hc_einprogress = 1;
   tvhtrace(LS_HTTPC, "%04X: Connected to %s:%i", shortid(hc), host, port);
   http_client_ssl_free(hc);
   if (strcasecmp(scheme, "https") == 0 || strcasecmp(scheme, "rtsps") == 0) {
-    ssl = calloc(1, sizeof(*ssl));
+    ssl = tvh_calloc(1, sizeof(*ssl));
     hc->hc_ssl = ssl;
 #if OPENSSL_VERSION_NUMBER < 0x10100000L
     ssl->ctx   = SSL_CTX_new(SSLv23_client_method());
@@ -1630,14 +1630,14 @@ http_client_connect
   static int tally;
   int r;
 
-  hc             = calloc(1, sizeof(http_client_t));
+  hc             = tvh_calloc(1, sizeof(http_client_t));
   tvh_mutex_init(&hc->hc_mutex, NULL);
   hc->hc_id      = atomic_add(&tally, 1);
   hc->hc_aux     = aux;
   hc->hc_io_size = 2048;
   hc->hc_rtsp_stream_id = -1;
   hc->hc_verify_peer = -1;
-  hc->hc_bindaddr = bindaddr ? strdup(bindaddr) : NULL;
+  hc->hc_bindaddr = bindaddr ? tvh_strdup(bindaddr) : NULL;
 
   TAILQ_INIT(&hc->hc_args);
   TAILQ_INIT(&hc->hc_wqueue);

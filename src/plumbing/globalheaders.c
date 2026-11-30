@@ -437,7 +437,7 @@ static streaming_ops_t globalheaders_input_ops = {
 streaming_target_t *
 globalheaders_create(streaming_target_t *output)
 {
-  globalheaders_t *gh = calloc(1, sizeof(globalheaders_t));
+  globalheaders_t *gh = tvh_calloc(1, sizeof(globalheaders_t));
 
   TAILQ_INIT(&gh->gh_holdq);
 

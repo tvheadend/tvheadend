@@ -127,7 +127,7 @@ rtsp_setup_decode( http_client_t *hc, int satip )
   n = http_tokenize(p, argv, 32, ';');
   if (n < 1)
     return -EIO;
-  hc->hc_rtsp_session = strdup(argv[0]);
+  hc->hc_rtsp_session = tvh_strdup(argv[0]);
   for (i = 1; i < n; i++) {
     if (strncasecmp(argv[i], "timeout=", 8) == 0) {
       hc->hc_rtp_timeout = atoi(argv[i] + 8);
@@ -190,7 +190,7 @@ rtsp_setup_decode( http_client_t *hc, int satip )
       return -EIO;
     for (i = 2; i < n; i++) {
       if (strncmp(argv[i], "destination=", 12) == 0)
-        hc->hc_rtp_dest = strdup(argv[i] + 12);
+        hc->hc_rtp_dest = tvh_strdup(argv[i] + 12);
       else if (strncmp(argv[i], "client_port=", 12) == 0) {
         j = http_tokenize(argv[i] + 12, argv2, 2, '-');
         if (j > 0) {

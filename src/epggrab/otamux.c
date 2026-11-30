@@ -428,7 +428,7 @@ epggrab_ota_register
   /* Find module map */
   map = epggrab_ota_find_map(ota, mod);
   if (!map) {
-    map = calloc(1, sizeof(epggrab_ota_map_t));
+    map = tvh_calloc(1, sizeof(epggrab_ota_map_t));
     RB_INIT(&map->om_svcs);
     map->om_module   = mod;
     LIST_INSERT_HEAD(&ota->om_modules, map, om_link);
@@ -878,7 +878,7 @@ epggrab_ota_load_one
   }
   tvhtrace(LS_EPGGRAB, "loading config for %s", mm->mm_nicename);
 
-  ota = calloc(1, sizeof(epggrab_ota_mux_t));
+  ota = tvh_calloc(1, sizeof(epggrab_ota_mux_t));
   LIST_INIT(&ota->om_eit_plist);
   ota->om_mux_uuid = mm->mm_id.in_uuid;
   if (RB_INSERT_SORTED(&epggrab_ota_all, ota, om_global_link, om_id_cmp)) {
@@ -894,7 +894,7 @@ epggrab_ota_load_one
     if (!(mod = (epggrab_module_ota_t*)epggrab_module_find_by_id(id)))
       continue;
 
-    map = calloc(1, sizeof(epggrab_ota_map_t));
+    map = tvh_calloc(1, sizeof(epggrab_ota_map_t));
     RB_INIT(&map->om_svcs);
     map->om_module   = mod;
     if ((l2 = htsmsg_get_list(e, "services")) != NULL) {
@@ -918,7 +918,7 @@ epggrab_ota_init ( void )
 
   epggrab_conf.ota_initial = 1;
   epggrab_conf.ota_timeout = 600;
-  epggrab_conf.ota_cron    = strdup("# Default config (02:04 and 14:04 everyday)\n4 2 * * *\n4 14 * * *");
+  epggrab_conf.ota_cron    = tvh_strdup("# Default config (02:04 and 14:04 everyday)\n4 2 * * *\n4 14 * * *");
   epggrab_ota_cron_multi   = cron_multi_set(epggrab_conf.ota_cron);
   epggrab_ota_pending_flag = 0;
 
@@ -1085,7 +1085,7 @@ epggrab_ota_set_genre_translation ( void )
 
   //Make sure that this is large enough to take the whole config string in one go
   //to allow for it being full of nonsense entered by the user.
-  tempPair = calloc(tempLen + 1, 1);
+  tempPair = tvh_calloc(tempLen + 1, 1);
 
   //Read through the user input byte by byte and parse out the lines
   for(tempPos = 0; tempPos < tempLen; tempPos++)

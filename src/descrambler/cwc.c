@@ -791,7 +791,7 @@ const idclass_t caclient_cwc_class =
  */
 caclient_t *cwc_create(void)
 {
-  cwc_t *cwc = calloc(1, sizeof(*cwc));
+  cwc_t *cwc = tvh_calloc(1, sizeof(*cwc));
 
   cwc->cc_subsys = LS_CWC;
   cwc->cc_id     = "newcamd";
@@ -897,7 +897,7 @@ crypt_md5(const char *pw, const char *salt)
             MD5_Update(&ctx, (unsigned char *)pw+j, 1);
 
     /* Now make the output string */
-    char *passwd = malloc(120);
+    char *passwd = tvh_malloc(120);
 
     strcpy(passwd,magic);
     strncat(passwd,sp,sl);

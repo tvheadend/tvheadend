@@ -136,7 +136,7 @@ iptv_service_create0
     const char *uuid, htsmsg_t *conf )
 {
   iptv_service_t *is = (iptv_service_t*)
-    mpegts_service_create0(calloc(1, sizeof(iptv_service_t)),
+    mpegts_service_create0(tvh_calloc(1, sizeof(iptv_service_t)),
                            &mpegts_service_class, uuid,
                            (mpegts_mux_t*)im, sid, pmt, conf);
   
@@ -151,7 +151,7 @@ iptv_service_create0
   /* Set default service name */
   if (!is->s_dvb_svcname || !*is->s_dvb_svcname)
     if (im->mm_iptv_svcname)
-      is->s_dvb_svcname = strdup(im->mm_iptv_svcname);
+      is->s_dvb_svcname = tvh_strdup(im->mm_iptv_svcname);
 
   return is;
 }

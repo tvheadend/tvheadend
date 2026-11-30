@@ -138,7 +138,7 @@ dvb_psi_parse_hbbtv
       map = htsmsg_create_map();
       htsmsg_add_msg(map, "title", titles);
       titles = NULL;
-      str = malloc(strlen(name) + strlen(location) + 1);
+      str = tvh_malloc(strlen(name) + strlen(location) + 1);
       strcpy(str, name);
       strcat(str, location);
       htsmsg_add_str(map, "url", str);

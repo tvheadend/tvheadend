@@ -41,7 +41,7 @@ elementary_stream_make_nicename(elementary_stream_t *st, const char *nicename)
              streaming_component_type2txt(st->es_type));
 
   free(st->es_nicename);
-  st->es_nicename = strdup(buf);
+  st->es_nicename = tvh_strdup(buf);
 }
 
 /**
@@ -84,7 +84,7 @@ void elementary_set_update_nicename(elementary_set_t *set, const char *nicename)
   elementary_stream_t *st;
 
   free(set->set_nicename);
-  set->set_nicename = nicename ? strdup(nicename) : NULL;
+  set->set_nicename = nicename ? tvh_strdup(nicename) : NULL;
   TAILQ_FOREACH(st, &set->set_all, es_link)
     elementary_stream_make_nicename(st, nicename);
 }
@@ -475,7 +475,7 @@ elementary_stream_create_parent
       return st;
   }
 
-  st = calloc(1, sizeof(elementary_stream_t));
+  st = tvh_calloc(1, sizeof(elementary_stream_t));
   st->es_index = idx + 1;
 
   st->es_type = type;
@@ -643,7 +643,7 @@ elementary_stream_build_start(elementary_set_t *set)
   TAILQ_FOREACH(st, &set->set_filter, es_filter_link)
     n++;
 
-  ss = calloc(1, sizeof(streaming_start_t) +
+  ss = tvh_calloc(1, sizeof(streaming_start_t) +
 	      sizeof(streaming_start_component_t) * n);
 
   ss->ss_num_components = n;
@@ -678,7 +678,7 @@ elementary_stream_create_from_start
 
   for (n = 0; n < ss->ss_num_components; n++) {
     streaming_start_component_t *ssc = &ss->ss_components[n];
-    st = calloc(1, es_size ?: sizeof(*st));
+    st = tvh_calloc(1, es_size ?: sizeof(*st));
     *(elementary_info_t *)st = *(elementary_info_t *)ssc;
     st->es_service = set->set_service;
     elementary_stream_make_nicename(st, set->set_nicename);

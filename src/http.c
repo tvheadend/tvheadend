@@ -258,7 +258,7 @@ http_get_digest_hash(int algo, const char *msg)
 static int
 http_get_nonce(http_connection_t *hc)
 {
-  struct http_nonce *n = calloc(1, sizeof(*n));
+  struct http_nonce *n = tvh_calloc(1, sizeof(*n));
   char stamp[33], *m;
   int64_t mono;
   static int64_t xor;
@@ -621,7 +621,7 @@ http_get_header_value(const char *hdr, const char *name)
       }
     }
     if (*start && strcmp(name, start) == 0)
-      return strdup(val);
+      return tvh_strdup(val);
   }
   return NULL;
 }
@@ -633,7 +633,7 @@ int
 http_check_local_ip( http_connection_t *hc )
 {
   if (hc->hc_local_ip == NULL) {
-    hc->hc_local_ip = malloc(sizeof(*hc->hc_local_ip));
+    hc->hc_local_ip = tvh_malloc(sizeof(*hc->hc_local_ip));
     *hc->hc_local_ip = *hc->hc_self;
     hc->hc_is_local_ip = ip_check_is_local_address(hc->hc_peer, hc->hc_self, hc->hc_local_ip) > 0;
   }
@@ -794,7 +794,7 @@ http_redirect(http_connection_t *hc, const char *location,
     loc = htsbuf_to_string(&hq);
     htsbuf_queue_flush(&hq);
   } else if (!external && tvheadend_webroot && location[0] == '/') {
-    loc = malloc(strlen(location) + strlen(tvheadend_webroot) + 1);
+    loc = tvh_malloc(strlen(location) + strlen(tvheadend_webroot) + 1);
     strcpy((char *)loc, tvheadend_webroot);
     strcat((char *)loc, location);
   }
@@ -943,7 +943,7 @@ int
 http_extra_send(http_connection_t *hc, const void *data,
                 size_t data_len, int may_discard)
 {
-  uint8_t *b = malloc(data_len);
+  uint8_t *b = tvh_malloc(data_len);
   memcpy(b, data, data_len);
   return http_extra_send_prealloc(hc, b, data_len, may_discard);
 }
@@ -1113,9 +1113,9 @@ http_verify_prepare(http_connection_t *hc, struct http_verify_structure *v)
         snprintf(all, sizeof(all), "%s:%s:%s:%s:%s",
                  hc->hc_nonce, nonce_count, cnonce, qop, m);
 set:
-        v->d_all = strdup(all);
+        v->d_all = tvh_strdup(all);
         snprintf(all, sizeof(all), "%s:%s", hc->hc_username, realm);
-        v->d_ha1 = strdup(all);
+        v->d_ha1 = tvh_strdup(all);
         v->d_response = response;
         v->hc = hc;
         response = NULL;
@@ -1376,7 +1376,7 @@ http_cmd_post(http_connection_t *hc, htsbuf_queue_t *spill)
   /* Allocate space for data, we add a terminating null char to ease
      string processing on the content */
 
-  hc->hc_post_data = malloc(hc->hc_post_len + 1);
+  hc->hc_post_data = tvh_malloc(hc->hc_post_len + 1);
   hc->hc_post_data[hc->hc_post_len] = 0;
 
   if(tcp_read_data(hc->hc_fd, hc->hc_post_data, hc->hc_post_len, spill) < 0)
@@ -1445,7 +1445,7 @@ process_request(http_connection_t *hc, htsbuf_queue_t *spill)
   v = (config.proxy) ? http_arg_get(&hc->hc_args, "X-Forwarded-For") : NULL;
   if (v) {
     if (hc->hc_proxy_ip == NULL)
-      hc->hc_proxy_ip = malloc(sizeof(*hc->hc_proxy_ip));
+      hc->hc_proxy_ip = tvh_malloc(sizeof(*hc->hc_proxy_ip));
     *hc->hc_proxy_ip = *hc->hc_peer;
     if (tcp_get_ip_from_str(v, hc->hc_peer) == NULL) {
       http_error(hc, HTTP_STATUS_BAD_REQUEST);
@@ -1643,10 +1643,10 @@ http_arg_set(struct http_arg_list *list, const char *key, const char *val)
 {
   http_arg_t *ra;
 
-  ra = malloc(sizeof(http_arg_t));
+  ra = tvh_malloc(sizeof(http_arg_t));
   TAILQ_INSERT_TAIL(list, ra, link);
-  ra->key = strdup(key);
-  ra->val = val ? strdup(val) : NULL;
+  ra->key = tvh_strdup(key);
+  ra->val = val ? tvh_strdup(val) : NULL;
 }
 
 /*
@@ -1711,15 +1711,15 @@ http_path_t *
 http_path_add_modify(const char *path, void *opaque, http_callback_t *callback,
                      uint32_t accessmask, http_path_modify_t *path_modify)
 {
-  http_path_t *hp = malloc(sizeof(http_path_t));
+  http_path_t *hp = tvh_malloc(sizeof(http_path_t));
   char *tmp;
 
   if (tvheadend_webroot) {
     size_t len = strlen(tvheadend_webroot) + strlen(path) + 1;
-    hp->hp_path     = tmp = malloc(len);
+    hp->hp_path     = tmp = tvh_malloc(len);
     sprintf(tmp, "%s%s", tvheadend_webroot, path);
   } else
-    hp->hp_path     = strdup(path);
+    hp->hp_path     = tvh_strdup(path);
   hp->hp_len      = strlen(hp->hp_path);
   hp->hp_opaque   = opaque;
   hp->hp_callback = callback;

@@ -315,7 +315,7 @@ dvbcam_pmt_data(mpegts_service_t *s, const uint8_t *ptr, int len)
     is_update = 1;
   }
 
-  as->last_pmt = malloc(len);
+  as->last_pmt = tvh_malloc(len);
   memcpy(as->last_pmt, ptr, len);
   as->last_pmt_len = len;
 
@@ -575,7 +575,7 @@ end_of_search_for_cam:
   td = (th_descrambler_t *)as;
   snprintf(buf, sizeof(buf), "dvbcam-%i-%i-%04X",
            ac->ca->lca_adapnum, ac->ca->lca_slotnum, (int)as->caid_list[0]);
-  td->td_nicename = strdup(buf);
+  td->td_nicename = tvh_strdup(buf);
   td->td_service = t;
   td->td_stop = dvbcam_service_destroy;
   dr = t->s_descramble;
@@ -715,7 +715,7 @@ dvbcam_cat_update(caclient_t *cac, mpegts_mux_t *mux, const uint8_t *data, int l
         memcmp(data, as->cat_data, len) == 0)
       continue;
     free(as->cat_data);
-    as->cat_data = malloc(len);
+    as->cat_data = tvh_malloc(len);
     memcpy(as->cat_data, data, len);
     as->cat_data_len = len;
     if (services_count < ARRAY_SIZE(services)) {
@@ -900,7 +900,7 @@ const idclass_t caclient_dvbcam_class =
  */
 caclient_t *dvbcam_create(void)
 {
-  dvbcam_t *dc = calloc(1, sizeof(*dc));
+  dvbcam_t *dc = tvh_calloc(1, sizeof(*dc));
 
   dc->cac_free         = dvbcam_free;
   dc->cac_start        = dvbcam_service_start;

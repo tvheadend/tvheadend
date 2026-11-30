@@ -32,8 +32,8 @@ iptv_url_set0 ( char **url, char **sane_url,
 {
   free(*url);
   free(*sane_url);
-  *url = url1 ? strdup(url1) : NULL;
-  *sane_url = sane_url1 ? strdup(sane_url1) : NULL;
+  *url = url1 ? tvh_strdup(url1) : NULL;
+  *sane_url = sane_url1 ? tvh_strdup(sane_url1) : NULL;
 }
 
 int

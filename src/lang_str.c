@@ -47,7 +47,7 @@ static int _lang_cmp ( void *a, void *b )
 /* Create new instance */
 lang_str_t *lang_str_create ( void )
 {
-  return calloc(1, sizeof(lang_str_t));
+  return tvh_calloc(1, sizeof(lang_str_t));
 }
 
 lang_str_t *lang_str_create2 ( const char *s, const char *lang )
@@ -139,7 +139,7 @@ static int _lang_str_add
 
   /* Create */
   if (!e) {
-    e = malloc(sizeof(*e) + strlen(str) + 1);
+    e = tvh_malloc(sizeof(*e) + strlen(str) + 1);
     strlcpy(e->lang, lang, sizeof(e->lang));
     strcpy(e->str, str);
     RB_INSERT_SORTED(ls, e, link, _lang_cmp);

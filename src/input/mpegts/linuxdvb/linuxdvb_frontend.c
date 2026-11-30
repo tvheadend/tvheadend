@@ -2165,11 +2165,11 @@ linuxdvb_frontend_create
   // Note: there is a bit of a chicken/egg issue below, without the
   //       correct "fe_type" we cannot set the network (which is done
   //       in mpegts_input_create()). So we must set early.
-  lfe = calloc(1, sizeof(linuxdvb_frontend_t));
+  lfe = tvh_calloc(1, sizeof(linuxdvb_frontend_t));
   lfe->lfe_number = number;
   lfe->lfe_type   = type;
-  lfe->lfe_master = muuid ? strdup(muuid) : NULL;
-  lfe->lfe_name   = strdup(name);
+  lfe->lfe_master = muuid ? tvh_strdup(muuid) : NULL;
+  lfe->lfe_name   = tvh_strdup(name);
   lfe->lfe_ibuf_size = 188000;
   lfe->lfe_status_period = 1000;
   lfe->lfe_pids_max = 32;
@@ -2187,7 +2187,7 @@ linuxdvb_frontend_create
     if (r == sizeof(buf)) r--;
     buf[r] = '\0';
     if (strncmp(str = buf, "../../", 6) == 0) str += 6;
-    lfe->lfe_sysfs = strdup(str);
+    lfe->lfe_sysfs = tvh_strdup(str);
   }
 
   /* Callbacks */
@@ -2198,13 +2198,13 @@ linuxdvb_frontend_create
   /* Default name */
   if (!lfe->mi_name) {
     snprintf(lname, sizeof(lname), "%s : %s", name, id);
-    lfe->mi_name = strdup(lname);
+    lfe->mi_name = tvh_strdup(lname);
   }
 
   /* Set paths */
-  lfe->lfe_fe_path  = strdup(fe_path);
-  lfe->lfe_dmx_path = strdup(dmx_path);
-  lfe->lfe_dvr_path = strdup(dvr_path);
+  lfe->lfe_fe_path  = tvh_strdup(fe_path);
+  lfe->lfe_dmx_path = tvh_strdup(dmx_path);
+  lfe->lfe_dvr_path = tvh_strdup(dvr_path);
 
   /* Input callbacks */
   lfe->ti_wizard_get          = linuxdvb_frontend_wizard_get;

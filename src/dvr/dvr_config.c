@@ -174,8 +174,8 @@ dvr_charset_update(dvr_config_t *cfg, const char *charset)
   free(cfg->dvr_charset_id);
   s = charset ? charset : intlconv_filesystem_charset();
   id = intlconv_charset_id(s, 1, 1);
-  cfg->dvr_charset = s ? strdup(s) : NULL;
-  cfg->dvr_charset_id = id ? strdup(id) : NULL;
+  cfg->dvr_charset = s ? tvh_strdup(s) : NULL;
+  cfg->dvr_charset_id = id ? tvh_strdup(id) : NULL;
   return change;
 }
 
@@ -191,7 +191,7 @@ dvr_config_create(const char *name, const char *uuid, htsmsg_t *conf)
   if (name == NULL)
     name = "";
 
-  cfg = calloc(1, sizeof(dvr_config_t));
+  cfg = tvh_calloc(1, sizeof(dvr_config_t));
   LIST_INIT(&cfg->dvr_entries);
   LIST_INIT(&cfg->dvr_autorec_entries);
   LIST_INIT(&cfg->dvr_timerec_entries);
@@ -205,7 +205,7 @@ dvr_config_create(const char *name, const char *uuid, htsmsg_t *conf)
   }
 
   cfg->dvr_enabled = 1;
-  cfg->dvr_config_name = strdup(name);
+  cfg->dvr_config_name = tvh_strdup(name);
   cfg->dvr_retention_days = DVR_RET_ONREMOVE;
   cfg->dvr_removal_days = DVR_RET_REM_FOREVER;
   cfg->dvr_max_data_errors = DVR_MAX_DATA_ERRORS;
@@ -216,12 +216,12 @@ dvr_config_create(const char *name, const char *uuid, htsmsg_t *conf)
   dvr_charset_update(cfg, dvr_default_charset(conf));
   cfg->dvr_warm_time = 30;
   cfg->dvr_update_window = 24 * 3600;
-  cfg->dvr_pathname = strdup("$t$n.$x");
+  cfg->dvr_pathname = tvh_strdup("$t$n.$x");
   cfg->dvr_cleanup_threshold_free = 1000; // keep 1000 MiB of free space on disk by default
   cfg->dvr_cleanup_threshold_used = 0;    // disabled
   cfg->dvr_autorec_max_count = 50;
-  cfg->dvr_format_tvmovies_subdir = strdup("tvmovies");
-  cfg->dvr_format_tvshows_subdir = strdup("tvshows");
+  cfg->dvr_format_tvmovies_subdir = tvh_strdup("tvmovies");
+  cfg->dvr_format_tvshows_subdir = tvh_strdup("tvshows");
   cfg->dvr_autorec_dedup = DVR_AUTOREC_RECORD_ALL;
 
   /* Muxer config */
@@ -340,13 +340,13 @@ dvr_config_storage_check(dvr_config_t *cfg)
   }
 
   if ((stat(recordings_dir, &st) == 0) && (st.st_uid == uid))
-    cfg->dvr_storage = strndup(recordings_dir, sizeof(recordings_dir));
+    cfg->dvr_storage = tvh_strndup(recordings_dir, sizeof(recordings_dir));
   else if((stat(dvr_dir, &st) == 0) && S_ISDIR(st.st_mode))
-      cfg->dvr_storage = strndup(dvr_dir, PATH_MAX);
+      cfg->dvr_storage = tvh_strndup(dvr_dir, PATH_MAX);
   else if(stat(home_dir, &st) == 0 && S_ISDIR(st.st_mode))
-      cfg->dvr_storage = strndup(home_dir, sizeof(home_dir));
+      cfg->dvr_storage = tvh_strndup(home_dir, sizeof(home_dir));
   else
-      cfg->dvr_storage = strdup(getcwd(buf, sizeof(buf)));
+      cfg->dvr_storage = tvh_strdup(getcwd(buf, sizeof(buf)));
 
   tvhwarn(LS_DVR,
           "Output directory for video recording is not yet configured "
@@ -415,7 +415,7 @@ dvr_insert_fmtstr(dvr_config_t *cfg, int idx, const char *str)
 {
   size_t t = strlen(cfg->dvr_pathname);
   size_t l = strlen(str);
-  char *n = malloc(t + l + 1);
+  char *n = tvh_malloc(t + l + 1);
   memcpy(n, cfg->dvr_pathname, idx);
   memcpy(n + idx, str, l);
   memcpy(n + idx + l, cfg->dvr_pathname + idx, t - idx);
@@ -488,7 +488,7 @@ dvr_update_pathname_safe(dvr_config_t *cfg)
 {
   if (cfg->dvr_pathname[0] == '\0') {
     free(cfg->dvr_pathname);
-    cfg->dvr_pathname = strdup("$t$n.$x");
+    cfg->dvr_pathname = tvh_strdup("$t$n.$x");
   }
 
   if (strstr(cfg->dvr_pathname, "%n"))
@@ -684,7 +684,7 @@ dvr_config_class_name_set(void *o, const void *v)
     if (dvr_config_is_valid(cfg) && tvh_str_default(v, NULL) == NULL)
       return 0;
     free(cfg->dvr_config_name);
-    cfg->dvr_config_name = strdup(v ?: "");
+    cfg->dvr_config_name = tvh_strdup(v ?: "");
     return 1;
   }
   return 0;
@@ -730,7 +730,7 @@ dvr_config_class_profile_rend(void *o, const char *lang)
 {
   dvr_config_t *cfg = (dvr_config_t *)o;
   if (cfg->dvr_profile)
-    return strdup(profile_get_name(cfg->dvr_profile));
+    return tvh_strdup(profile_get_name(cfg->dvr_profile));
   return NULL;
 }
 
@@ -923,7 +923,7 @@ dvr_config_class_pathname_set(void *o, const void *v)
   const char *s = v;
   if (strcmp(cfg->dvr_pathname ?: "", s ?: "")) {
     free(cfg->dvr_pathname);
-    cfg->dvr_pathname = s ? strdup(s) : NULL;
+    cfg->dvr_pathname = s ? tvh_strdup(s) : NULL;
     cfg->dvr_pathname_changed = 1;
     return 1;
   }

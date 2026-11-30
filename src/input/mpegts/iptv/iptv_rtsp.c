@@ -272,9 +272,9 @@ iptv_rtsp_start
     return SM_CODE_TUNING_FAILED;
 
   if (u->user)
-    hc->hc_rtsp_user = strdup(u->user);
+    hc->hc_rtsp_user = tvh_strdup(u->user);
   if (u->pass)
-    hc->hc_rtsp_pass = strdup(u->pass);
+    hc->hc_rtsp_pass = tvh_strdup(u->pass);
   
   rtp_port = config.rtsp_udp_min_port;
   max_rtp_port = config.rtsp_udp_max_port;
@@ -317,10 +317,10 @@ iptv_rtsp_start
     tvherror(LS_IPTV, "rtsp: DESCRIBE failed");
     return SM_CODE_TUNING_FAILED;
   }
-  rp = calloc(1, sizeof(*rp));
+  rp = tvh_calloc(1, sizeof(*rp));
   rp->hc = hc;
-  rp->path = strdup(u->path ?: "");
-  rp->query = strdup(u->query ?: "");
+  rp->path = tvh_strdup(u->path ?: "");
+  rp->query = tvh_strdup(u->query ?: "");
 
   rtcp_init(&im->im_rtcp_info);
   im->im_data = rp;

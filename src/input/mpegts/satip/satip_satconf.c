@@ -436,7 +436,7 @@ satip_satconf_create0
 {
   static const char *tbl[] = {" (AA)", " (AB)", " (BA)", " (BB)"};
   const char *uuid = NULL;
-  satip_satconf_t *sfc = calloc(1, sizeof(*sfc));
+  satip_satconf_t *sfc = tvh_calloc(1, sizeof(*sfc));
   char buf[32];
   const char *s;
 
@@ -460,7 +460,7 @@ satip_satconf_create0
     free(sfc->sfc_name);
     s = position < 4 ? tbl[position] : "";
     snprintf(buf, sizeof(buf), "Position #%i%s", position + 1, s);
-    sfc->sfc_name = strdup(buf);
+    sfc->sfc_name = tvh_strdup(buf);
   }
 
   return sfc;

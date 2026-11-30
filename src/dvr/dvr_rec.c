@@ -151,7 +151,7 @@ dvr_rec_subscribe(dvr_entry_t *de)
   }
 
   pro = de->de_config->dvr_profile;
-  prch = malloc(sizeof(*prch));
+  prch = tvh_malloc(sizeof(*prch));
   profile_chain_init(prch, pro, de->de_channel, 1);
   if (profile_chain_open(prch, &de->de_config->dvr_muxcnf, NULL, 0, 0)) {
     profile_chain_close(prch);
@@ -1321,7 +1321,7 @@ cut1:
     tvhdebug(LS_DVR, "Overwrite protection, file \"%s\" exists", path);
 
     free(lastpath);
-    lastpath = strdup(path);
+    lastpath = tvh_strdup(path);
     tally++;
   }
 
@@ -1768,7 +1768,7 @@ dvr_thread(void *aux)
   if (!dvr_thread_global_lock(de, &run))
     return NULL;
   comm_skip = de->de_config->dvr_skip_commercials;
-  postproc  = de->de_config->dvr_postproc ? strdup(de->de_config->dvr_postproc) : NULL;
+  postproc  = de->de_config->dvr_postproc ? tvh_strdup(de->de_config->dvr_postproc) : NULL;
   running_disabled = dvr_entry_get_epg_running(de) <= 0;
   real_start = dvr_entry_get_start_time(de, 0);
   tvhtrace(LS_DVR, "%s - recoding thread started for \"%s\"",

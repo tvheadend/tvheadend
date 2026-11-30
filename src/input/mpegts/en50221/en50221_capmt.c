@@ -247,7 +247,7 @@ int en50221_capmt_build_query
   if (l + 6 > capmtlen)
     return -EINVAL;
 
-  d = malloc(capmtlen);
+  d = tvh_malloc(capmtlen);
   memcpy(d, capmt, capmtlen);
   
   p  = capmt + 6;

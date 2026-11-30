@@ -437,7 +437,7 @@ linuxdvb_lnb_create0
       }
   }
 
-  lsc2 = malloc(sizeof(linuxdvb_lnb_conf_t));
+  lsc2 = tvh_malloc(sizeof(linuxdvb_lnb_conf_t));
   *lsc2 = *lsc;
   return (linuxdvb_lnb_t *)
             linuxdvb_diseqc_create0((linuxdvb_diseqc_t *)lsc2,

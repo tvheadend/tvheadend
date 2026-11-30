@@ -136,7 +136,7 @@ tvhdhomerun_device_class_override_set( void *obj, const void * p )
   if ( s != NULL && strlen(s) > 0 ) {
     if ( hd->hd_override_type != NULL && strcmp(hd->hd_override_type,s) != 0 ) {
       free(hd->hd_override_type);
-      hd->hd_override_type = strdup(p);
+      hd->hd_override_type = tvh_strdup(p);
       tvhinfo(LS_TVHDHOMERUN, "Setting override_type : %s", hd->hd_override_type);
       return 1;
     }
@@ -303,7 +303,7 @@ tvhdhomerun_device_find( uint32_t device_id )
 
 static void tvhdhomerun_device_create(struct hdhomerun_discover_device_t *dInfo) {
 
-  tvhdhomerun_device_t *hd = calloc(1, sizeof(tvhdhomerun_device_t));
+  tvhdhomerun_device_t *hd = tvh_calloc(1, sizeof(tvhdhomerun_device_t));
   htsmsg_t *conf = NULL, *feconf = NULL;
   char uhex[UUID_HEX_SIZE];
   int j, save = 0;
@@ -316,7 +316,7 @@ static void tvhdhomerun_device_create(struct hdhomerun_discover_device_t *dInfo)
   {
     const char *deviceModel =  hdhomerun_device_get_model_str(hdhomerun_tuner);
     if(deviceModel != NULL) {
-      hd->hd_info.deviceModel = strdup(deviceModel);
+      hd->hd_info.deviceModel = tvh_strdup(deviceModel);
     }
     hdhomerun_device_destroy(hdhomerun_tuner);
   }
@@ -347,7 +347,7 @@ static void tvhdhomerun_device_create(struct hdhomerun_discover_device_t *dInfo)
       type = DVB_TYPE_ISDB_T;
   }
 
-  hd->hd_override_type = strdup(dvb_type2str(type));
+  hd->hd_override_type = tvh_strdup(dvb_type2str(type));
   tvhinfo(LS_TVHDHOMERUN, "Using Network type : %s", hd->hd_override_type);
 
   /* some sane defaults */
@@ -372,8 +372,8 @@ static void tvhdhomerun_device_create(struct hdhomerun_discover_device_t *dInfo)
   memset(&hd->hd_info.ip_address, 0, sizeof(hd->hd_info.ip_address));
   hd->hd_info.ip_address.ss_family = AF_INET;
   ((struct sockaddr_in *)&hd->hd_info.ip_address)->sin_addr.s_addr = htonl(dInfo->ip_addr);
-  hd->hd_info.uuid = strdup(uhex);
-  hd->hd_info.friendlyname = strdup(fName);
+  hd->hd_info.uuid = tvh_strdup(uhex);
+  hd->hd_info.friendlyname = tvh_strdup(fName);
 
   if (conf)
     feconf = htsmsg_get_map(conf, "frontends");

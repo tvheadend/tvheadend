@@ -847,11 +847,11 @@ dvb_network_create_service
     if (!s->s_dvb_provider && lm->mm_provider_network_name)
       s->s_dvb_provider = strdup(lm->mm_provider_network_name);
     if (!s->s_dvb_provider && ln->mn_provider_network_name)
-      s->s_dvb_provider = strdup(ln->mn_provider_network_name);
+      s->s_dvb_provider = tvh_strdup(ln->mn_provider_network_name);
     if (!s->s_dvb_channel_num)
       s->s_dvb_channel_num = lm->lm_tuning.u.dmc_fe_cablecard.vchannel;
     if (!s->s_dvb_svcname && lm->lm_tuning.u.dmc_fe_cablecard.name)
-      s->s_dvb_svcname = strdup(lm->lm_tuning.u.dmc_fe_cablecard.name);
+      s->s_dvb_svcname = tvh_strdup(lm->lm_tuning.u.dmc_fe_cablecard.name);
   }
 
   return s;
@@ -882,7 +882,7 @@ dvb_network_create0
   htsmsg_field_t *f;
   const char *s;
 
-  ln = calloc(1, sizeof(dvb_network_t));
+  ln = tvh_calloc(1, sizeof(dvb_network_t));
   ln->ln_type = dvb_fe_type_by_network_class(idc);
   assert(ln->ln_type != DVB_TYPE_NONE);
 

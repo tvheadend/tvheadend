@@ -250,7 +250,7 @@ mpegts_table_state_find
   st = RB_FIND(&mt->mt_state, &st_cmp, link, sect_cmp);
   if (st)
     return st;
-  st = calloc(1, sizeof(*st));
+  st = tvh_calloc(1, sizeof(*st));
   st->tableid = tableid;
   st->extraid = extraid;
   st2 = RB_INSERT_SORTED(&mt->mt_state, st, link, sect_cmp);
@@ -439,7 +439,7 @@ void dvb_table_parse_init
     uint8_t table, uint8_t mask, void *opaque )
 {
   memset(mt, 0, sizeof(*mt));
-  mt->mt_name = strdup(name);
+  mt->mt_name = tvh_strdup(name);
   mt->mt_subsys = subsys;
   mt->mt_opaque = opaque;
   mt->mt_pid = pid;
@@ -524,7 +524,7 @@ int dvb_table_remux
   int ol = 0, l, m;
 
   /* try to guess the output size here */
-  obuf = malloc(((len + 183 + 1 /* pusi */) / 184) * 188);
+  obuf = tvh_malloc(((len + 183 + 1 /* pusi */) / 184) * 188);
 
   pusi = 0x40;
   while (len > 0) {

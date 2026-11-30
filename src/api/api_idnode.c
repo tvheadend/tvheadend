@@ -35,7 +35,7 @@ api_idnode_flist_conf( htsmsg_t *args, const char *name )
     s++;
   }
   if (s && s[0] != '\0') {
-    s = r = strdup(s);
+    s = r = tvh_strdup(s);
     r = strtok_r(r, ",;:", &saveptr);
     while (r) {
       while (*r != '\0' && *r <= ' ')

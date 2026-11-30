@@ -539,7 +539,7 @@ static int _lang_code_lookup_add
     int (*func)(void*, void*) )
 {
   lang_code_lookup_element_t *element;
-  element = (lang_code_lookup_element_t *)calloc(1, sizeof(lang_code_lookup_element_t));
+  element = (lang_code_lookup_element_t *)tvh_calloc(1, sizeof(lang_code_lookup_element_t));
   element->lang_code = code;
   RB_INSERT_SORTED(lookup_table, element, link, func);
   return 0;
@@ -553,9 +553,9 @@ static const lang_code_t *_lang_code_get ( const char *code, size_t len )
   if (lang_codes_code2b == NULL) {
     const lang_code_t *c = lang_codes;
 
-    lang_codes_code2b = (lang_code_lookup_t *)calloc(1, sizeof(lang_code_lookup_t));
-    lang_codes_code1 = (lang_code_lookup_t *)calloc(1, sizeof(lang_code_lookup_t));
-    lang_codes_code2t = (lang_code_lookup_t *)calloc(1, sizeof(lang_code_lookup_t));
+    lang_codes_code2b = (lang_code_lookup_t *)tvh_calloc(1, sizeof(lang_code_lookup_t));
+    lang_codes_code1 = (lang_code_lookup_t *)tvh_calloc(1, sizeof(lang_code_lookup_t));
+    lang_codes_code2t = (lang_code_lookup_t *)tvh_calloc(1, sizeof(lang_code_lookup_t));
 
     while (c->code2b) {
       _lang_code_lookup_add(lang_codes_code2b, c, _lang_code2b_cmp);
@@ -670,7 +670,7 @@ const lang_code_list_t *lang_code_split ( const char *codes )
         ret->codes[n++] = co;
     }
     ret->codeslen = n;
-    ret->langs = strdup(codes);
+    ret->langs = tvh_strdup(codes);
     RB_INSERT_SORTED(&lang_code_split_tree, ret, link, _split_cmp);
   }
 
@@ -711,10 +711,10 @@ char *lang_code_user( const char *ucode )
   char *ret;
 
   if (!codes)
-    return ucode ? strdup(ucode) : NULL;
+    return ucode ? tvh_strdup(ucode) : NULL;
   if (!ucode)
-    return strdup(codes);
-  ret = malloc(strlen(codes) + strlen(ucode) + 2);
+    return tvh_strdup(codes);
+  ret = tvh_malloc(strlen(codes) + strlen(ucode) + 2);
   strcpy(ret, ucode);
   while (codes && *codes) {
     s = codes;

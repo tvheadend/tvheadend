@@ -23,6 +23,7 @@
 #include <stdlib.h>
 
 #include "build.h"
+#include "tvh_alloc.h"
 
 static inline int strempty(const char *c)
   { return c == NULL || *c == '\0'; }
@@ -115,7 +116,7 @@ static inline size_t strlcat(char *dst, const char *src, size_t count)
 static inline void mystrset(char **p, const char *s)
 {
   free(*p);
-  *p = s ? strdup(s) : NULL;
+  *p = s ? tvh_strdup(s) : NULL;
 }
 
 static inline unsigned int tvh_strhash(const char *s, unsigned int mod)

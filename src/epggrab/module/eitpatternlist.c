@@ -34,7 +34,7 @@ static char *get_languages_string(htsmsg_field_t *field)
 
   s = htsmsg_field_get_str(field);
   if (s) {
-    return strdup(s);
+    return tvh_strdup(s);
   } else {
     langlist = htsmsg_field_get_list(field);
     if (langlist) {
@@ -48,7 +48,7 @@ static char *get_languages_string(htsmsg_field_t *field)
           tvh_strlcatf(langbuf, MAX_TEXT_LEN, l, "%s|", s);
       }
       if (l > 0)
-        return strdup(langbuf);
+        return tvh_strdup(langbuf);
     }
   }
   return NULL;
@@ -76,8 +76,8 @@ void eit_pattern_compile_list ( eit_pattern_list_t *list, htsmsg_t *l, int flags
       filter = htsmsg_get_bool_or_default(m, "filter", 0);
       langs = get_languages_string(htsmsg_field_find(m, "lang"));
     }
-    pattern = calloc(1, sizeof(eit_pattern_t));
-    pattern->text = strdup(text);
+    pattern = tvh_calloc(1, sizeof(eit_pattern_t));
+    pattern->text = tvh_strdup(text);
     pattern->filter = filter;
     pattern->langs = langs;
     if (regex_compile(&pattern->compiled, pattern->text, flags, LS_EPGGRAB)) {

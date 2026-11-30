@@ -105,7 +105,7 @@ iptv_file_start
     return -1;
   }
 
-  fp = calloc(1, sizeof(*fp));
+  fp = tvh_calloc(1, sizeof(*fp));
   fp->fd = fd;
   tvh_cond_init(&fp->cond, 1);
   im->im_data = fp;

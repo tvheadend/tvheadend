@@ -677,7 +677,7 @@ idnode_find_all ( const idclass_t *idc, const idnodes_rb_t *domain )
   const idclass_t *ic;
   char ubuf[UUID_HEX_SIZE];
   tvhtrace(LS_IDNODE, "find class %s", idc->ic_class);
-  idnode_set_t *is = calloc(1, sizeof(idnode_set_t));
+  idnode_set_t *is = tvh_calloc(1, sizeof(idnode_set_t));
   if (domain == NULL)
     domain = idnode_domain(idc);
   if (domain == NULL) {
@@ -937,8 +937,8 @@ void
 idnode_filter_add_str
   ( idnode_filter_t *filt, const char *key, const char *val, int comp )
 {
-  idnode_filter_ele_t *ele = calloc(1, sizeof(idnode_filter_ele_t));
-  ele->key  = strdup(key);
+  idnode_filter_ele_t *ele = tvh_calloc(1, sizeof(idnode_filter_ele_t));
+  ele->key  = tvh_strdup(key);
   ele->type = IF_STR;
   ele->comp = comp;
   if (comp == IC_RE) {
@@ -948,7 +948,7 @@ idnode_filter_add_str
       return;
     }
   } else
-    ele->u.s  = strdup(val);
+    ele->u.s  = tvh_strdup(val);
   LIST_INSERT_HEAD(filt, ele, link);
 }
 
@@ -956,8 +956,8 @@ void
 idnode_filter_add_num
   ( idnode_filter_t *filt, const char *key, int64_t val, int comp, int64_t intsplit )
 {
-  idnode_filter_ele_t *ele = calloc(1, sizeof(idnode_filter_ele_t));
-  ele->key  = strdup(key);
+  idnode_filter_ele_t *ele = tvh_calloc(1, sizeof(idnode_filter_ele_t));
+  ele->key  = tvh_strdup(key);
   ele->type = IF_NUM;
   ele->comp = comp;
   ele->u.n.n = val;
@@ -969,8 +969,8 @@ void
 idnode_filter_add_dbl
   ( idnode_filter_t *filt, const char *key, double dbl, int comp )
 {
-  idnode_filter_ele_t *ele = calloc(1, sizeof(idnode_filter_ele_t));
-  ele->key   = strdup(key);
+  idnode_filter_ele_t *ele = tvh_calloc(1, sizeof(idnode_filter_ele_t));
+  ele->key   = tvh_strdup(key);
   ele->type  = IF_DBL;
   ele->comp  = comp;
   ele->u.dbl = dbl;
@@ -981,8 +981,8 @@ void
 idnode_filter_add_bool
   ( idnode_filter_t *filt, const char *key, int val, int comp )
 {
-  idnode_filter_ele_t *ele = calloc(1, sizeof(idnode_filter_ele_t));
-  ele->key  = strdup(key);
+  idnode_filter_ele_t *ele = tvh_calloc(1, sizeof(idnode_filter_ele_t));
+  ele->key  = tvh_strdup(key);
   ele->type = IF_BOOL;
   ele->comp = comp;
   ele->u.b  = val;
@@ -1013,7 +1013,7 @@ idnode_set_alloc
 {
   if (is->is_alloc < alloc) {
     is->is_alloc = alloc;
-    is->is_array = realloc(is->is_array, alloc * sizeof(idnode_t*));
+    is->is_array = tvh_realloc(is->is_array, alloc * sizeof(idnode_t*));
   }
 }
 
@@ -1187,7 +1187,7 @@ idnode_save_queue ( idnode_t *self )
 
   if (self->in_save)
     return;
-  ise = malloc(sizeof(*ise));
+  ise = tvh_malloc(sizeof(*ise));
   ise->ise_node = self;
   ise->ise_reqtime = mclk();
   if (TAILQ_EMPTY(&idnodes_save) && atomic_get(&save_running))
@@ -1451,7 +1451,7 @@ idclass_find_all(void)
     count++;
   if (count == 0)
     return NULL;
-  ret = calloc(count + 1, sizeof(idclass_t *));
+  ret = tvh_calloc(count + 1, sizeof(idclass_t *));
   RB_FOREACH(l, &idclasses, link)
     ret[i++] = l->idc;
   ret[i] = NULL;
@@ -1477,13 +1477,13 @@ idclass_find_children(const char *clazz)
     if (root == idnode_root_class(l->idc)) {
       if (i <= count) {
         count += 50;
-        ret = realloc(ret, count * sizeof(const idclass_t *));
+        ret = tvh_realloc(ret, count * sizeof(const idclass_t *));
       }
       ret[i++] = ic;
     }
   }
   if (i <= count)
-    ret = realloc(ret, (count + 1) * sizeof(const idclass_t *));
+    ret = tvh_realloc(ret, (count + 1) * sizeof(const idclass_t *));
   ret[i] = NULL;
   return ret;
 }
@@ -1630,7 +1630,7 @@ idnode_slist_rend ( idnode_t *in, idnode_slist_t *options, const char *lang )
      tvh_strlcatf(prop_sbuf, PROP_SBUF_LEN, l, "%s%s", prop_sbuf[0] ? "," : "",
                    tvh_gettext_lang(lang, options->name));
   }
-  return strdup(prop_sbuf);
+  return tvh_strdup(prop_sbuf);
 }
 
 /* **************************************************************************
@@ -1677,7 +1677,7 @@ idnode_list_link ( idnode_t *in1, idnode_list_head_t *in1_list,
     }
 
   /* Link */
-  ilm = calloc(1, sizeof(idnode_list_mapping_t));
+  ilm = tvh_calloc(1, sizeof(idnode_list_mapping_t));
   ilm->ilm_in1 = in1;
   ilm->ilm_in2 = in2;
   LIST_INSERT_HEAD(in1_list, ilm, ilm_in1_link);

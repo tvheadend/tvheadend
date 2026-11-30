@@ -1456,7 +1456,7 @@ htsmsg_list_2_csv(htsmsg_t *m, char delim, int human)
 #define REALLOC(l)\
   if ((alloc - used) < l) {\
     alloc = MAX((l)*2, alloc*2);\
-    ret   = realloc(ret, alloc);\
+    ret   = tvh_realloc(ret, alloc);\
   }\
 
   ret  = malloc(alloc = 512);
@@ -1507,7 +1507,7 @@ htsmsg_csv_2_list(const char *str, char delim)
   htsmsg_t *m = htsmsg_create_list();
 
   if (str) {
-    tokbuf = strdup(str);
+    tokbuf = tvh_strdup(str);
     tok = strtok_r(tokbuf, d, &saveptr);
     while (tok) {
       if (tok[0] == '"') {
@@ -1617,7 +1617,7 @@ htsmsg_add_str_ap(htsmsg_t *msg, const char *name, const char *fmt, va_list ap0)
   // Else, do allocations
   size = sizeof(buf) * 2;
 
-  p = malloc(size);
+  p = tvh_malloc(size);
   while (1) {
     // Try to print in the allocated space. 
     va_copy(ap, ap0);

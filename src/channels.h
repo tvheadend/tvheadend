@@ -128,7 +128,7 @@ channel_t *channel_create0
   (channel_t *ch, const idclass_t *idc, const char *uuid, htsmsg_t *conf,
    const char *name);
 #define channel_create(u, c, n)\
-  channel_create0(calloc(1, sizeof(channel_t)), &channel_class, u, c, n)
+  channel_create0(tvh_calloc(1, sizeof(channel_t)), &channel_class, u, c, n)
 
 void channel_delete(channel_t *ch, int delconf);
 

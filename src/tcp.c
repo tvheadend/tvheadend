@@ -301,10 +301,10 @@ tcp_fill_htsbuf_from_fd(int fd, htsbuf_queue_t *hq)
     }
   }
   
-  hd = malloc(sizeof(htsbuf_data_t));
+  hd = tvh_malloc(sizeof(htsbuf_data_t));
   
   hd->hd_data_size = 1000;
-  hd->hd_data = malloc(hd->hd_data_size);
+  hd->hd_data = tvh_malloc(hd->hd_data_size);
 
   do {
     r = read(fd, hd->hd_data, hd->hd_data_size);
@@ -340,7 +340,7 @@ tcp_read_line(int fd, htsbuf_queue_t *spill)
     }
   } while (len == -1);
 
-  buf = malloc(len+1);
+  buf = tvh_malloc(len+1);
   
   htsbuf_read(spill, buf, len);
   buf[len] = 0;
@@ -663,7 +663,7 @@ try_again:
     }
   }
 
-  res->representative = aa->aa_representative ? strdup(aa->aa_representative) : NULL;
+  res->representative = aa->aa_representative ? tvh_strdup(aa->aa_representative) : NULL;
   res->status = status;
   res->streaming = streaming;
   LIST_INSERT_HEAD(&tcp_server_launches, res, link);
@@ -832,7 +832,7 @@ next:
     } 
 
     if(ev.events & TVHPOLL_IN) {
-      tsl = malloc(sizeof(tcp_server_launch_t));
+      tsl = tvh_malloc(sizeof(tcp_server_launch_t));
       tsl->ops            = ts->ops;
       tsl->opaque         = ts->opaque;
       tsl->status         = NULL;
@@ -978,7 +978,7 @@ void *tcp_server_create
   memcpy(&bound, use->ai_addr, use->ai_addrlen);
   freeaddrinfo(ressave);
 
-  ts = malloc(sizeof(tcp_server_t));
+  ts = tvh_malloc(sizeof(tcp_server_t));
   ts->serverfd = fd;
   ts->bound  = bound;
   ts->ops    = *ops;
@@ -1045,7 +1045,7 @@ tcp_server_create
 
   if (found) {
     /* use the systemd provided socket */
-    ts = malloc(sizeof(tcp_server_t));
+    ts = tvh_malloc(sizeof(tcp_server_t));
     ts->serverfd = fd;
     ts->bound  = bound;
     ts->ops    = *ops;

@@ -118,8 +118,8 @@ static void page_free(wizard_page_t *page)
 static wizard_page_t *page_init
   (const char *name, const char *class_name, const char *caption)
 {
-  wizard_page_t *page = calloc(1, sizeof(*page));
-  idclass_t *ic = calloc(1, sizeof(*ic));
+  wizard_page_t *page = tvh_calloc(1, sizeof(*page));
+  idclass_t *ic = tvh_calloc(1, sizeof(*ic));
   page->name = name;
   page->idnode.in_class = ic;
   ic->ic_caption = caption;
@@ -151,7 +151,7 @@ static void hello_changed(idnode_t *in)
 
   if (w->ui_lang[0] && strcmp(config.language_ui ?: "", w->ui_lang)) {
     free(config.language_ui);
-    config.language_ui = strdup(w->ui_lang);
+    config.language_ui = tvh_strdup(w->ui_lang);
     save = 1;
   }
   buf[0] = '\0';
@@ -163,7 +163,7 @@ static void hello_changed(idnode_t *in)
     tvh_strlcatf(buf, sizeof(buf), l, "%s%s", l > 0 ? "," : "", w->epg_lang3);
   if (buf[0] && strcmp(buf, config.language ?: "")) {
     free(config.language);
-    config.language = strdup(buf);
+    config.language = tvh_strdup(buf);
     save = 1;
   }
   if (save)
@@ -251,7 +251,7 @@ wizard_page_t *wizard_hello(const char *lang)
   ic->ic_properties = props;
   ic->ic_groups = groups;
   ic->ic_changed = hello_changed;
-  page->aux = w = calloc(1, sizeof(wizard_hello_t));
+  page->aux = w = tvh_calloc(1, sizeof(wizard_hello_t));
 
   if (config.language_ui)
     strlcpy(w->ui_lang, config.language_ui, sizeof(w->ui_lang));
@@ -475,7 +475,7 @@ wizard_page_t *wizard_login(const char *lang)
   ic->ic_properties = props;
   ic->ic_groups = groups;
   ic->ic_changed = login_changed;
-  page->aux = w = calloc(1, sizeof(wizard_login_t));
+  page->aux = w = tvh_calloc(1, sizeof(wizard_login_t));
 
   TAILQ_FOREACH(ae, &access_entries, ae_link) {
     if (!ae->ae_wizard)
@@ -679,7 +679,7 @@ wizard_page_t *wizard_network(const char *lang)
   htsmsg_t *m;
   int idx, nidx = 0;
 
-  page->aux = w = calloc(1, sizeof(wizard_network_t));
+  page->aux = w = tvh_calloc(1, sizeof(wizard_network_t));
   ic->ic_groups = groups;
   ic->ic_properties = w->props;
   ic->ic_changed = network_changed;
@@ -971,7 +971,7 @@ wizard_page_t *wizard_muxes(const char *lang)
   mpegts_network_t *mn;
   int idx, midx = 0;
 
-  page->aux = w = calloc(1, sizeof(wizard_muxes_t));
+  page->aux = w = tvh_calloc(1, sizeof(wizard_muxes_t));
   ic->ic_groups = groups;
   ic->ic_properties = w->props;
   ic->ic_changed = muxes_changed;
@@ -1147,7 +1147,7 @@ wizard_page_t *wizard_mapping(const char *lang)
   wizard_mapping_t *w;
   ic->ic_properties = props;
   ic->ic_changed = mapping_changed;
-  page->aux = w = calloc(1, sizeof(wizard_mapping_t));
+  page->aux = w = tvh_calloc(1, sizeof(wizard_mapping_t));
   w->provtags = service_mapper_conf.d.provider_tags;
   w->nettags = service_mapper_conf.d.network_tags;
   return page;

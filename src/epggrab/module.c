@@ -351,10 +351,10 @@ epggrab_module_t *epggrab_module_create
   assert(skel);
 
   /* Setup */
-  skel->id       = strdup(id);
+  skel->id       = tvh_strdup(id);
   skel->subsys   = subsys;
-  skel->saveid   = strdup(saveid ?: id);
-  skel->name     = strdup(name);
+  skel->saveid   = tvh_strdup(saveid ?: id);
+  skel->name     = tvh_strdup(name);
   skel->priority = priority;
   RB_INIT(&skel->channels);
   TAILQ_INIT(&skel->data_queue);
@@ -474,7 +474,7 @@ epggrab_module_int_t *epggrab_module_int_create
     htsmsg_t* (*trans) (void *mod, char *data) )
 {
   /* Allocate data */
-  if (!skel) skel = calloc(1, sizeof(epggrab_module_int_t));
+  if (!skel) skel = tvh_calloc(1, sizeof(epggrab_module_int_t));
 
   /* Pass through */
   epggrab_module_create((epggrab_module_t*)skel,
@@ -483,7 +483,7 @@ epggrab_module_int_t *epggrab_module_int_create
 
   /* Int data */
   skel->type     = EPGGRAB_INT;
-  skel->path     = strdup(path);
+  skel->path     = tvh_strdup(path);
   skel->args     = NULL;
   skel->grab     = grab  ?: epggrab_module_grab_spawn;
   skel->trans    = trans ?: epggrab_module_trans_xml;
@@ -655,7 +655,7 @@ epggrab_module_activate_socket ( void *m, int a )
 
   /* Disable */
   if (!a) {
-    path = strdup(mod->path);
+    path = tvh_strdup(mod->path);
     epggrab_module_done_socket(m);
     mod->path = path;
   /* Enable */
@@ -704,7 +704,7 @@ epggrab_module_ext_t *epggrab_module_ext_create
   char path[512];
 
   /* Allocate data */
-  if (!skel) skel = calloc(1, sizeof(epggrab_module_ext_t));
+  if (!skel) skel = tvh_calloc(1, sizeof(epggrab_module_ext_t));
   atomic_set(&skel->sock, -1);
 
   /* Pass through */
@@ -733,7 +733,7 @@ epggrab_module_ota_t *epggrab_module_ota_create
     const char *name, int priority, const idclass_t *idclass,
     const epggrab_ota_module_ops_t *ops )
 {
-  if (!skel) skel = calloc(1, sizeof(epggrab_module_ota_t));
+  if (!skel) skel = tvh_calloc(1, sizeof(epggrab_module_ota_t));
 
   /* Pass through */
   epggrab_module_create((epggrab_module_t*)skel,

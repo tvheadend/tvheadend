@@ -92,7 +92,7 @@ bouquet_create(const char *uuid, htsmsg_t *conf,
 
   lock_assert(&global_lock);
 
-  bq = calloc(1, sizeof(bouquet_t));
+  bq = tvh_calloc(1, sizeof(bouquet_t));
   bq->bq_services = idnode_set_create(1);
   bq->bq_active_services = idnode_set_create(1);
   bq->bq_ext_url_period = 60;
@@ -118,7 +118,7 @@ bouquet_create(const char *uuid, htsmsg_t *conf,
 
   if (name) {
     free(bq->bq_name);
-    bq->bq_name = strdup(name);
+    bq->bq_name = tvh_strdup(name);
   }
 
   if (src) {
@@ -133,8 +133,8 @@ bouquet_create(const char *uuid, htsmsg_t *conf,
     } else {
       free(bq->bq_src);
       snprintf(buf, sizeof(buf), "exturl://%s", idnode_uuid_as_str(&bq->bq_id, ubuf));
-      bq->bq_src = strdup(buf);
-      bq->bq_download = bqd = calloc(1, sizeof(*bqd));
+      bq->bq_src = tvh_strdup(buf);
+      bq->bq_download = bqd = tvh_calloc(1, sizeof(*bqd));
       bqd->bq = bq;
       download_init(&bqd->download, LS_BOUQUET);
       bqd->download.process = bouquet_download_process;
@@ -226,7 +226,7 @@ bouquet_find_by_source(const char *name, const char *src, int create)
     if (name && *name && bq->bq_name && strcmp(name, bq->bq_name)) {
       tvhwarn(LS_BOUQUET, "bouquet name '%s' changed to '%s'", bq->bq_name ?: "", name);
       free(bq->bq_name);
-      bq->bq_name = strdup(name);
+      bq->bq_name = tvh_strdup(name);
       idnode_changed(&bq->bq_id);
     }
     return bq;
@@ -503,7 +503,7 @@ bouquet_add_service(bouquet_t *bq, service_t *s, uint64_t lcn, const char *tag)
       break;
 
   if (!tl) {
-    tl = calloc(1, sizeof(*tl));
+    tl = tvh_calloc(1, sizeof(*tl));
     tl->sl_bouquet = bq;
     LIST_INSERT_HEAD(&s->s_lcns, tl, sl_link);
     bq->bq_saveflag = 1;
@@ -783,7 +783,7 @@ bouquet_change_comment ( bouquet_t *bq, const char *comment, int replace )
   if (!replace && bq->bq_comment && bq->bq_comment[0])
     return;
   free(bq->bq_comment);
-  bq->bq_comment = comment ? strdup(comment) : NULL;
+  bq->bq_comment = comment ? tvh_strdup(comment) : NULL;
   bq->bq_saveflag = 1;
 }
 
@@ -1111,9 +1111,9 @@ bouquet_class_chtag_ref_rend ( void *obj, const char *lang )
 {
   bouquet_t *bq = obj;
   if (bq->bq_chtag_ptr)
-    return strdup(bq->bq_chtag_ptr->ct_name ?: "");
+    return tvh_strdup(bq->bq_chtag_ptr->ct_name ?: "");
   else
-    return strdup("");
+    return tvh_strdup("");
 }
 
 static int
@@ -1124,7 +1124,7 @@ bouquet_class_chtag_ref_set ( void *obj, const void *p )
   free((char *)bq->bq_chtag_waiting);
   bq->bq_chtag_waiting = NULL;
   if (bq->bq_in_load)
-    bq->bq_chtag_waiting = strdup((const char *)p);
+    bq->bq_chtag_waiting = tvh_strdup((const char *)p);
   return 0;
 }
 
@@ -1160,7 +1160,7 @@ bouquet_class_services_rend ( void *obj, const char *lang )
   const char *sc = N_("Service count %zi");
   char buf[32];
   snprintf(buf, sizeof(buf), tvh_gettext_lang(lang, sc), bq->bq_services->is_count);
-  return strdup(buf);
+  return tvh_strdup(buf);
 }
 
 static int
@@ -1400,7 +1400,7 @@ parse_enigma2(bouquet_t *bq, char *data)
       for (data += 6, p = data; *data && *data != '\r' && *data != '\n'; data++);
       if (*data) { *data = '\0'; data++; }
       if (bq->bq_name == NULL || bq->bq_name[0] == '\0')
-        bq->bq_name = strdup(p);
+        bq->bq_name = tvh_strdup(p);
     } else if (strncmp(data, "#SERVICE ", 9) == 0) {
       data += 9, p = data;
 service:

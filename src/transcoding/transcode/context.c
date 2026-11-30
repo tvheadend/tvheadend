@@ -518,7 +518,7 @@ tvh_context_get_str_opt(AVDictionary **opts, const char *key, char **value)
 
     if (*opts &&
         (entry = av_dict_get(*opts, key, NULL, AV_DICT_MATCH_CASE))) {
-        *value = strdup(entry->value);
+        *value = tvh_strdup(entry->value);
         return (av_dict_set(opts, key, NULL, 0) < 0) ? -1 : 0;
     }
     return 0;

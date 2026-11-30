@@ -100,7 +100,7 @@ tvh_thread_create
    void *(*start_routine) (void *), void *arg, const char *name)
 {
   int r;
-  struct thread_state *ts = calloc(1, sizeof(struct thread_state));
+  struct thread_state *ts = tvh_calloc(1, sizeof(struct thread_state));
   pthread_attr_t _attr;
   if (attr == NULL) {
     pthread_attr_init(&_attr);
@@ -219,7 +219,7 @@ static void tvh_mutex_remove_from_list(tvh_mutex_t *mutex, const char **filename
 static tvh_mutex_waiter_t *
 tvh_mutex_add_to_waiters(tvh_mutex_t *mutex, const char *filename, int lineno)
 {
-  tvh_mutex_waiter_t *w = malloc(sizeof(*w));
+  tvh_mutex_waiter_t *w = tvh_malloc(sizeof(*w));
 
   pthread_mutex_lock(&thrwatch_mutex);
   if (filename != NULL) {

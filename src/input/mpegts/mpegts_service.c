@@ -555,30 +555,30 @@ mpegts_service_setsourceinfo(service_t *t, source_info_t *si)
   uuid_duplicate(&si->si_mux_uuid, &m->mm_id.in_uuid);
 
   if(m->mm_network->mn_network_name != NULL)
-    si->si_network = strdup(m->mm_network->mn_network_name);
+    si->si_network = tvh_strdup(m->mm_network->mn_network_name);
   mpegts_network_get_type_str(m->mm_network, buf, sizeof(buf));
-  si->si_network_type = strdup(buf);
+  si->si_network_type = tvh_strdup(buf);
 
   m->mm_display_name(m, buf, sizeof(buf));
-  si->si_mux = strdup(buf);
+  si->si_mux = tvh_strdup(buf);
 
   if(s->s_dvb_active_input) {
     mpegts_input_t *mi = s->s_dvb_active_input;
     uuid_duplicate(&si->si_adapter_uuid, &mi->ti_id.in_uuid);
     mi->mi_display_name(mi, buf, sizeof(buf));
-    si->si_adapter = strdup(buf);
+    si->si_adapter = tvh_strdup(buf);
   }
 
   if(s->s_dvb_provider != NULL)
-    si->si_provider = strdup(s->s_dvb_provider);
+    si->si_provider = tvh_strdup(s->s_dvb_provider);
 
   if(s->s_dvb_svcname != NULL)
-    si->si_service = strdup(s->s_dvb_svcname);
+    si->si_service = tvh_strdup(s->s_dvb_svcname);
 
 #if ENABLE_MPEGTS_DVB
  if(m->mm_network != NULL && m->mm_network->mn_satpos != INT_MAX) {
     dvb_sat_position_to_str(m->mm_network->mn_satpos, buf, sizeof(buf));
-    si->si_satpos = strdup(buf);
+    si->si_satpos = tvh_strdup(buf);
   }
 #endif
 
@@ -1090,7 +1090,7 @@ mpegts_service_raw_setsourceinfo(service_t *t, source_info_t *si)
   mpegts_service_setsourceinfo(t, si);
 
   free(si->si_service);
-  si->si_service = strdup("Raw PID Subscription");
+  si->si_service = tvh_strdup("Raw PID Subscription");
 }
 
 static int
@@ -1105,7 +1105,7 @@ mpegts_service_raw_update_pids(mpegts_service_t *t, mpegts_apids_t *pids)
 
   lock_assert(&global_lock);
   if (pids) {
-    p = calloc(1, sizeof(*p));
+    p = tvh_calloc(1, sizeof(*p));
     mpegts_pid_init(p);
     mpegts_pid_copy(p, pids);
   } else
@@ -1246,7 +1246,7 @@ mpegts_service_raw_pid_list ( service_t *t )
 mpegts_service_t *
 mpegts_service_create_raw ( mpegts_mux_t *mm )
 {
-  mpegts_service_t *s = calloc(1, sizeof(*s));
+  mpegts_service_t *s = tvh_calloc(1, sizeof(*s));
 
   if (service_create0((service_t*)s, STYPE_RAW,
                       &mpegts_service_raw_class, NULL,
@@ -1283,7 +1283,7 @@ mpegts_service_create_raw ( mpegts_mux_t *mm )
 
   tvh_mutex_lock(&s->s_stream_mutex);
   free(s->s_nicename);
-  s->s_nicename = strdup(mm->mm_nicename);
+  s->s_nicename = tvh_strdup(mm->mm_nicename);
   tvh_mutex_unlock(&s->s_stream_mutex);
 
   tvhdebug(LS_MPEGTS, "%s - add raw service", mm->mm_nicename);

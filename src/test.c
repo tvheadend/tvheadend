@@ -59,8 +59,8 @@ obj_b_create ( const char *uuid )
   b->b_bool2 = 1;
   b->a_int1  = 2;
   b->b_int2  = 3;
-  b->a_str1  = strdup("HELLO");
-  b->b_str2  = strdup("WORLD");
+  b->a_str1  = tvh_strdup("HELLO");
+  b->b_str2  = tvh_strdup("WORLD");
   return b;
 }
 

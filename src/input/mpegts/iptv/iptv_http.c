@@ -374,7 +374,7 @@ static char * merge_absolute_and_relative_urls(const char * absolute_url, const 
 
   // allocate enough memory to contain `s` + `url` + \0
   absoute_key_url_len = strlen(absolute_url) + strlen(relative_url) + 1;
-  absolute_key_url = (char*)malloc(absoute_key_url_len);
+  absolute_key_url = (char*)tvh_malloc(absoute_key_url_len);
   memset(absolute_key_url, 0, absoute_key_url_len);
 
   // copy the url up to the last /
@@ -431,7 +431,7 @@ iptv_http_complete
 
     if (hc->hc_url) {
       free(hp->host_url);
-      hp->host_url = strdup(hc->hc_url);
+      hp->host_url = tvh_strdup(hc->hc_url);
     }
     m = parse_m3u((char *)hp->m3u_sbuf.sb_data, NULL, hp->host_url);
     sbuf_free(&hp->m3u_sbuf);
@@ -498,7 +498,7 @@ fin:
         r = htsmsg_get_bool_or_default(m, "x-endlist", 0);
         hp->hls_url2 = 0;
         if (r == 0) {
-          url = strdup(hp->hls_url);
+          url = tvh_strdup(hp->hls_url);
           goto new_m3u;
         }
         htsmsg_destroy(m);
@@ -580,7 +580,7 @@ iptv_http_start
 
   sbuf_reset_and_alloc(&im->mm_iptv_buffer, IPTV_BUF_SIZE);
 
-  hp = calloc(1, sizeof(*hp));
+  hp = tvh_calloc(1, sizeof(*hp));
   hp->mi = mi;
   hp->im = im;
   if (!(hc = http_client_connect(hp, HTTP_VERSION_1_1, u->scheme,

@@ -21,6 +21,7 @@
 #include <ctype.h>
 #include <string.h>
 #include "htsmsg.h"
+#include "tvh_alloc.h"
 
 /// Sorted string list helper functions.
 void
@@ -32,7 +33,7 @@ string_list_init(string_list_t *l)
 string_list_t *
 string_list_create(void)
 {
-  string_list_t *ret = calloc(1, sizeof(string_list_t));
+  string_list_t *ret = tvh_calloc(1, sizeof(string_list_t));
   string_list_init(ret);
   return ret;
 }
@@ -75,7 +76,7 @@ string_list_insert(string_list_t *l, const char *id)
 {
   if (!id) return;
 
-  string_list_item_t *item = calloc(1, sizeof(string_list_item_t) + strlen(id) + 1);
+  string_list_item_t *item = tvh_calloc(1, sizeof(string_list_item_t) + strlen(id) + 1);
   strcpy(item->id, id);
   if (RB_INSERT_SORTED(l, item, h_link, string_list_item_cmp)) {
     /* Duplicate, so not inserted. */
