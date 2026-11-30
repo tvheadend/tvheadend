@@ -41,8 +41,13 @@ withDefaults(
   defineProps<{
     /** Stacked icon + short value pill when true; full row when false. */
     compact?: boolean
+    /** Compact mode: show the whole username, cut off with an
+     * ellipsis, instead of its initial. For the collapsed rail,
+     * whose column bounds the width; the phone top bar keeps the
+     * initial. */
+    fullUsername?: boolean
   }>(),
-  { compact: false },
+  { compact: false, fullUsername: false },
 )
 
 const access = useAccessStore()
@@ -76,11 +81,14 @@ const infoItems = computed<string[]>(() => {
  * from "the server has no auth backend" or "the wizard prompt
  * fired but the rail hasn't caught up yet". `loginLabel` /
  * `loginTooltip` here pick a state-appropriate label; the compact
- * one-letter `usernameInitial` falls through to `·` for any state
+ * one-letter `usernameInitial` (or the whole `usernameShort` with
+ * `fullUsername`; CSS cuts long ones off with an ellipsis, the
+ * tooltip has the full one) falls through to `·` for any state
  * that doesn't have a name to show, except --noacl, which gets its
  * own icon in the template. */
 const username = computed(() => access.data?.username ?? '')
 const usernameInitial = computed(() => (username.value[0] ?? '·').toUpperCase())
+const usernameShort = computed(() => username.value || '·')
 const loginLabel = computed<string>(() => {
   switch (access.authMode) {
     case 'pre-auth':
@@ -196,7 +204,12 @@ const dayTimeWide = computed(() => {
           <span v-else class="info-row__text--muted">{{ loginLabel }}</span>
         </span>
       </div>
-      <div v-else class="info-stack" :title="loginTooltip">
+      <div
+        v-else
+        class="info-stack"
+        :class="{ 'info-stack--login': fullUsername }"
+        :title="loginTooltip"
+      >
         <UserCircle2 v-if="!access.userGlyph" :size="16" :stroke-width="2" />
         <span v-else class="info-glyph info-glyph--lg">{{ access.userGlyph }}</span>
         <ShieldOff
@@ -206,6 +219,9 @@ const dayTimeWide = computed(() => {
           :stroke-width="2"
           aria-hidden="true"
         />
+        <span v-else-if="fullUsername" class="info-stack__value info-stack__value--name">{{
+          usernameShort
+        }}</span>
         <span v-else class="info-stack__value">{{ usernameInitial }}</span>
       </div>
     </template>
@@ -302,6 +318,20 @@ const dayTimeWide = computed(() => {
    * separate hook here so consumers can override (e.g. the
    * TopBar's at-a-glance strip might want full-strength text on
    * a denser background). */
+}
+
+/* Full username in the compact stack (collapsed rail): capped to
+ * the rail column, cut off with an ellipsis beyond that. */
+.info-stack--login {
+  max-width: 6em;
+}
+
+.info-stack__value--name {
+  align-self: stretch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
 }
 
 .info-glyph {

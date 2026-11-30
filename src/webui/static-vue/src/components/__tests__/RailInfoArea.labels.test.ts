@@ -20,14 +20,14 @@ const DISK = {
   totaldiskspace: 13.9 * GIB,
 }
 
-function mountWith(data: Access, compact = false) {
+function mountWith(data: Access, compact = false, fullUsername = false) {
   const pinia = createPinia()
   setActivePinia(pinia)
   const access = useAccessStore()
   /* The server's default Information area items (config.info_area). */
   access.data = { info_area: 'login,storage,time', ...data }
   access.loaded = true
-  return mount(RailInfoArea, { props: { compact }, global: { plugins: [pinia] } })
+  return mount(RailInfoArea, { props: { compact, fullUsername }, global: { plugins: [pinia] } })
 }
 
 function storageRow(wrapper: ReturnType<typeof mountWith>) {
@@ -111,5 +111,11 @@ describe('RailInfoArea compact login', () => {
     const stack = wrapper.findAll('.info-stack')[0]
     expect(stack.find('.lucide-shield-off-icon').exists()).toBe(false)
     expect(stack.find('.info-stack__value').text()).toBe('P')
+  })
+
+  it('shows the whole username with fullUsername', () => {
+    const wrapper = mountWith({ admin: true, dvr: true, username: 'pepe' }, true, true)
+    const stack = wrapper.findAll('.info-stack')[0]
+    expect(stack.find('.info-stack__value').text()).toBe('pepe')
   })
 })
