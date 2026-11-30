@@ -75,7 +75,7 @@ describe('compareEvents — Table EPG ordering', () => {
     expect(compareEvents(higherId, lowerId)).toBeGreaterThan(0)
   })
 
-  it('treats missing channelNumber as MAX_SAFE_INTEGER (sinks unnumbered to bottom of the start group)', () => {
+  it('sinks a missing channelNumber to the bottom of the start group', () => {
     const numbered = ev(1, 1000, 5, 'Five')
     const unnumbered = ev(2, 1000, undefined, 'AAA') /* alphabetically first by name, but no LCN */
     expect(compareEvents(numbered, unnumbered)).toBeLessThan(0)
@@ -113,6 +113,11 @@ describe('compareEvents — Table EPG ordering', () => {
     /* Spot-check the canonical order: lower LCN first; within
      * the same LCN+name pair, lower eventId first. */
     expect(sorted1.map((e) => e.eventId)).toEqual([2, 3, 1, 4, 5, 6, 7, 9, 8, 10])
+  })
+  it('treats channelNumber 0 as unnumbered within a start group', () => {
+    const numbered = ev(1, 1000, 5, 'Five')
+    const zero = ev(2, 1000, 0, 'AAA')
+    expect(compareEvents(numbered, zero)).toBeLessThan(0)
   })
 })
 
@@ -155,10 +160,17 @@ describe('sortChannels — Timeline / Magazine ordering', () => {
     expect(sortChannels(a, b, true)).toBeLessThan(0)
   })
 
-  it('treats missing number as MAX_SAFE_INTEGER (sinks unnumbered to bottom in number-sort mode)', () => {
+  it('sinks a missing number to the bottom in number-sort mode', () => {
     const numbered = ch('uuid-1', 5, 'Beta')
     const unnumbered = ch('uuid-2', undefined, 'Alpha') /* alphabetically first but no number */
     expect(sortChannels(numbered, unnumbered, false)).toBeLessThan(0)
+  })
+
+  it('treats number 0 as unnumbered (the server sends 0, not a missing field)', () => {
+    const numbered = ch('uuid-1', 5, 'Beta')
+    const zero = ch('uuid-2', 0, 'Alpha')
+    expect(sortChannels(numbered, zero, false)).toBeLessThan(0)
+    expect(sortChannels(zero, numbered, false)).toBeGreaterThan(0)
   })
 
   it('toggling sortByName re-orders the array deterministically', () => {
