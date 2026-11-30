@@ -524,6 +524,14 @@ mpegts_network_delete
   while ((mnl = LIST_FIRST(&mn->mn_inputs)))
     mpegts_network_link_delete(mnl);
 
+  /* Remove from the satconfs (their positions keep a list of networks) */
+#if ENABLE_LINUXDVB
+  linuxdvb_satconf_network_delete(mn, delconf);
+#endif
+#if ENABLE_SATIP_CLIENT
+  satip_satconf_network_delete(mn, delconf);
+#endif
+
   /* Free memory */
   idnode_unlink(&mn->mn_id);
   free(mn->mn_network_name);
