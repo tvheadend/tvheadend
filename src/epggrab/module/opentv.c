@@ -244,7 +244,7 @@ static void opentv_add_entry(opentv_status_t *sta, opentv_event_t *ev)
 {
   if (sta == NULL) return;
 
-  opentv_entry_t *entry, *nentry = calloc(1, sizeof(*nentry));
+  opentv_entry_t *entry, *nentry = tvh_calloc(1, sizeof(*nentry));
 
   nentry->event = *ev;
   entry = RB_INSERT_SORTED(&sta->os_entries, nentry, link, _entry_cmp);
@@ -266,7 +266,7 @@ static char *_opentv_parse_string
   if (len <= 0) return NULL;
 
   // Note: unlikely decoded string will be longer (though its possible)
-  ret = tmp = malloc(2*len);
+  ret = tmp = tvh_malloc(2*len);
   *ret = 0;
   if (huffman_decode(prov->dict->codes, buf, len, 0x20, tmp, 2*len)) {
 
@@ -417,7 +417,7 @@ opentv_do_event
     lang_str_destroy(ls);
   }
   if (ev->cat) {
-    epg_genre_list_t *egl = calloc(1, sizeof(epg_genre_list_t));
+    epg_genre_list_t *egl = tvh_calloc(1, sizeof(epg_genre_list_t));
     epg_genre_list_add_by_eit(egl, ev->cat);
     save |= epg_broadcast_set_genre(ebc, egl, changes);
     epg_genre_list_destroy(egl);
@@ -835,7 +835,7 @@ static int _opentv_start
   t   = mod->channel;
   while (*t) {
     if (!sta) {
-      sta = calloc(1, sizeof(opentv_status_t));
+      sta = tvh_calloc(1, sizeof(opentv_status_t));
       sta->os_mod = mod;
       sta->os_map = map;
     }
@@ -873,7 +873,7 @@ static int* _pid_list_to_array ( htsmsg_t *m )
   htsmsg_field_t *f;
   HTSMSG_FOREACH(f, m) 
     if (f->hmf_s64) i++;
-  ret = calloc(i, sizeof(int));
+  ret = tvh_calloc(i, sizeof(int));
   i   = 0;
   HTSMSG_FOREACH(f, m) 
     if (f->hmf_s64) {
@@ -886,14 +886,14 @@ static int* _pid_list_to_array ( htsmsg_t *m )
 static int _opentv_genre_load_one ( const char *id, htsmsg_t *m )
 {
   htsmsg_field_t *f;
-  opentv_genre_t *genre = calloc(1, sizeof(opentv_genre_t));
+  opentv_genre_t *genre = tvh_calloc(1, sizeof(opentv_genre_t));
   genre->id = (char*)id;
   if (RB_INSERT_SORTED(&_opentv_genres, genre, h_link, _genre_cmp)) {
     tvhdebug(LS_OPENTV, "ignore duplicate genre map %s", id);
     free(genre);
     return 0;
   } else {
-    genre->id = strdup(id);
+    genre->id = tvh_strdup(id);
     int i = 0;
     HTSMSG_FOREACH(f, m) {
       genre->map[i] = (uint8_t)f->hmf_s64;
@@ -923,7 +923,7 @@ static void _opentv_genre_load ( htsmsg_t *m )
 
 static int _opentv_dict_load_one ( const char *id, htsmsg_t *m )
 {
-  opentv_dict_t *dict = calloc(1, sizeof(opentv_dict_t));
+  opentv_dict_t *dict = tvh_calloc(1, sizeof(opentv_dict_t));
   dict->id = (char*)id;
   if (RB_INSERT_SORTED(&_opentv_dicts, dict, h_link, _dict_cmp)) {
     tvhdebug(LS_OPENTV, "ignore duplicate dictionary %s", id);
@@ -936,7 +936,7 @@ static int _opentv_dict_load_one ( const char *id, htsmsg_t *m )
       free(dict);
       return -1;
     } else {
-      dict->id = strdup(id);
+      dict->id = tvh_strdup(id);
       return 1;
     }
   }
@@ -1033,7 +1033,7 @@ static int _opentv_prov_load_one ( const char *id, htsmsg_t *m )
   /* Create */
   sprintf(nbuf, "OpenTV: %s", name);
   mod = (opentv_module_t *)
-    epggrab_module_ota_create(calloc(1, sizeof(opentv_module_t)),
+    epggrab_module_ota_create(tvh_calloc(1, sizeof(opentv_module_t)),
                               ibuf, LS_OPENTV, NULL, nbuf, 2, NULL, &ops);
 
   /* Add provider details */

@@ -213,7 +213,7 @@ rtsp_new_session(const char *ipstr, int delsys, uint32_t nsession, int session)
   if (rs == NULL)
     return NULL;
 
-  rs->peer_ipstr = strdup(ipstr);
+  rs->peer_ipstr = tvh_strdup(ipstr);
   rs->nsession = nsession ?: session_number;
   snprintf(rs->session, sizeof(rs->session), "%08X", session_number);
   if (!nsession) {
@@ -390,7 +390,7 @@ rtsp_slave_add
   (session_t *rs, mpegts_service_t *master, mpegts_service_t *slave)
 {
   char buf[128];
-  slave_subscription_t *sub = calloc(1, sizeof(*sub));
+  slave_subscription_t *sub = tvh_calloc(1, sizeof(*sub));
 
   tvh_mutex_lock(&master->s_stream_mutex);
   if (master->s_slaves_pids == NULL)
@@ -1897,17 +1897,17 @@ void satip_server_rtsp_init
     reg = 1;
   }
   s = rtsp_ip;
-  rtsp_ip = strdup(bindaddr);
+  rtsp_ip = tvh_strdup(bindaddr);
   free(s);
   rtsp_port = port;
   rtsp_descramble = descramble;
   rtsp_rewrite_pmt = rewrite_pmt;
   rtsp_muxcnf = muxcnf;
   s = rtp_src_ip;
-  rtp_src_ip = rtp_src ? strdup(rtp_src) : NULL;
+  rtp_src_ip = rtp_src ? tvh_strdup(rtp_src) : NULL;
   free(s);
   s = rtsp_nat_ip;
-  rtsp_nat_ip = nat_ip ? strdup(nat_ip) : NULL;
+  rtsp_nat_ip = nat_ip ? tvh_strdup(nat_ip) : NULL;
   free(s);
   rtsp_nat_port = nat_port;
   if (!rtsp_server)

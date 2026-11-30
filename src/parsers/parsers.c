@@ -1210,8 +1210,8 @@ parser_global_data_move(parser_es_t *st, const uint8_t *data, size_t len, int re
     st->es_global_data_len = 0;
   } else {
     int len2 = drop_trailing_zeroes(data, len);
-    st->es_global_data = realloc(st->es_global_data,
-                                 st->es_global_data_len + len2);
+    st->es_global_data = tvh_realloc(st->es_global_data,
+                                     st->es_global_data_len + len2);
     memcpy(st->es_global_data + st->es_global_data_len, data, len2);
     st->es_global_data_len += len2;
   }

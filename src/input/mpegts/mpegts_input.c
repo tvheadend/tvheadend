@@ -166,11 +166,11 @@ mpegts_input_class_linked_set ( void *self, const void *val )
     }
     mpegts_mux_unsubscribe_linked(mi, NULL);
     if (val && ((char *)val)[0]) {
-      mi->mi_linked = strdup((char *)val);
+      mi->mi_linked = tvh_strdup((char *)val);
       mi2 = mpegts_input_find((char *)val);
       if (mi2) {
         free(mi2->mi_linked);
-        mi2->mi_linked = strdup(idnode_uuid_as_str(&mi->ti_id, ubuf));
+        mi2->mi_linked = tvh_strdup(idnode_uuid_as_str(&mi->ti_id, ubuf));
       }
     }
     if (mi2)
@@ -517,7 +517,7 @@ mpegts_input_open_pid
     mpegts_input_close_pids(mi, mm, owner, 1);
 
   if ((mp = mpegts_mux_find_pid(mm, pid, 1))) {
-    mps = calloc(1, sizeof(*mps));
+    mps = tvh_calloc(1, sizeof(*mps));
     mps->mps_type   = type;
     mps->mps_weight = weight;
     mps->mps_owner  = owner;
@@ -729,7 +729,7 @@ mpegts_input_cat_pass_entry
       }
     }
     if (c == NULL) {
-      c = malloc(sizeof(caid_t));
+      c = tvh_malloc(sizeof(caid_t));
       c->caid = caid;
       c->providerid = 0;
       c->use = 1;
@@ -1266,7 +1266,7 @@ retry:
 
   /* Pass */
   if (len2 >= MIN_TS_SYN || (flags & MPEGTS_DATA_CC_RESTART)) {
-    mp = malloc(sizeof(mpegts_packet_t) + len2);
+    mp = tvh_malloc(sizeof(mpegts_packet_t) + len2);
     mp->mp_mux        = mmi->mmi_mux;
     mp->mp_len        = len2;
     mp->mp_cc_restart = (flags & MPEGTS_DATA_CC_RESTART) ? 1 : 0;
@@ -1365,7 +1365,7 @@ mpegts_input_table_feed_create ( mpegts_input_t *mi, mpegts_mux_t *mm, uint8_t *
 {
   mpegts_table_feed_t *mtf;
 
-  mtf = malloc(sizeof(mpegts_table_feed_t) + MAX(llen, MPEGTS_MTF_ALLOC_CHUNK));
+  mtf = tvh_malloc(sizeof(mpegts_table_feed_t) + MAX(llen, MPEGTS_MTF_ALLOC_CHUNK));
   mtf->mtf_cc_restart = 0;
   mtf->mtf_len = llen;
   memcpy(mtf->mtf_tsb, tsb, llen);
@@ -1887,11 +1887,11 @@ mpegts_input_stream_status
         w = MAX(w, ths->ths_weight);
       }
 
-  st->uuid        = strdup(idnode_uuid_as_str(&mmi->tii_id, ubuf));
+  st->uuid        = tvh_strdup(idnode_uuid_as_str(&mmi->tii_id, ubuf));
   mi->mi_display_name(mi, buf, sizeof(buf));
-  st->input_name  = strdup(buf);
+  st->input_name  = tvh_strdup(buf);
   mpegts_mux_nice_name(mm, buf, sizeof(buf));
-  st->stream_name = strdup(buf);
+  st->stream_name = tvh_strdup(buf);
   st->subs_count  = s;
   st->max_weight  = w;
 
@@ -1930,9 +1930,9 @@ mpegts_input_empty_status
   tvh_input_instance_t *mmi_;
   mpegts_mux_instance_t *mmi;
 
-  st->uuid        = strdup(idnode_uuid_as_str(&mi->ti_id, ubuf));
+  st->uuid        = tvh_strdup(idnode_uuid_as_str(&mi->ti_id, ubuf));
   mi->mi_display_name(mi, buf, sizeof(buf));
-  st->input_name  = strdup(buf);
+  st->input_name  = tvh_strdup(buf);
   LIST_FOREACH(mmi_, &mi->mi_mux_instances, tii_input_link) {
     mmi = (mpegts_mux_instance_t *)mmi_;
     st->stats.unc += atomic_get(&mmi->tii_stats.unc);
@@ -1955,12 +1955,12 @@ mpegts_input_get_streams
 
   tvh_mutex_lock(&mi->mi_output_lock);
   LIST_FOREACH(mmi, &mi->mi_mux_active, mmi_active_link) {
-    st = calloc(1, sizeof(tvh_input_stream_t));
+    st = tvh_calloc(1, sizeof(tvh_input_stream_t));
     mpegts_input_stream_status(mmi, st);
     LIST_INSERT_HEAD(isl, st, link);
   }
   if (st == NULL && mi->mi_empty_status && mi->mi_enabled) {
-    st = calloc(1, sizeof(tvh_input_stream_t));
+    st = tvh_calloc(1, sizeof(tvh_input_stream_t));
     mi->mi_empty_status(mi, st);
     LIST_INSERT_HEAD(isl, st, link);
   }
@@ -2199,7 +2199,7 @@ mpegts_input_add_network ( mpegts_input_t *mi, mpegts_network_t *mn )
   }
 
   /* Create new */
-  mnl = calloc(1, sizeof(mpegts_network_link_t));
+  mnl = tvh_calloc(1, sizeof(mpegts_network_link_t));
   mnl->mnl_input    = mi;
   mnl->mnl_network  = mn;
   LIST_INSERT_HEAD(&mi->mi_networks, mnl, mnl_mi_link);

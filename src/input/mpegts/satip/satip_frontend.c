@@ -84,9 +84,9 @@ udp_rtp_packet_destroy_all( satip_frontend_t *lfe )
 static void
 udp_rtp_packet_append( satip_frontend_t *lfe, uint8_t *p, int len, uint16_t seq )
 {
-  struct satip_udppkt *up = malloc(sizeof(*up));
+  struct satip_udppkt *up = tvh_malloc(sizeof(*up));
   if (len > 0) {
-    up->up_data = malloc(len);
+    up->up_data = tvh_malloc(len);
     memcpy(up->up_data, p, len);
   } else {
     up->up_data = NULL;
@@ -186,7 +186,7 @@ satip_frontend_set_new_type
   ( satip_frontend_t *lfe, const char *type )
 {
   free(lfe->sf_type_override);
-  lfe->sf_type_override = strdup(type);
+  lfe->sf_type_override = tvh_strdup(type);
   satip_device_destroy_later(lfe->sf_device, 100);
   return 1;
 }
@@ -854,7 +854,7 @@ satip_frontend_start_mux
     }
   }
 
-  tr = calloc(1, sizeof(*tr));
+  tr = tvh_calloc(1, sizeof(*tr));
   tr->sf_mmi        = mmi;
 
   mpegts_pid_init(&tr->sf_pids);
@@ -1355,7 +1355,7 @@ satip_frontend_extra_shutdown
   if (rtsp == NULL)
     goto done;
 
-  rtsp->hc_rtsp_session = strdup((char *)session);
+  rtsp->hc_rtsp_session = tvh_strdup((char *)session);
 
   tvhpoll_add1(efd, rtsp->hc_fd, TVHPOLL_IN, rtsp);
   rtsp->hc_efd = efd;
@@ -2330,13 +2330,13 @@ satip_frontend_create
   // Note: there is a bit of a chicken/egg issue below, without the
   //       correct "fe_type" we cannot set the network (which is done
   //       in mpegts_input_create()). So we must set early.
-  lfe = calloc(1, sizeof(satip_frontend_t));
+  lfe = tvh_calloc(1, sizeof(satip_frontend_t));
   lfe->sf_device   = sd;
   lfe->sf_number   = num;
   lfe->sf_type     = type;
   lfe->sf_type_v2  = v2;
   lfe->sf_master   = master;
-  lfe->sf_type_override = override ? strdup(override) : NULL;
+  lfe->sf_type_override = override ? tvh_strdup(override) : NULL;
   lfe->sf_pass_weight = 1;
   satip_frontend_hacks(lfe);
   TAILQ_INIT(&lfe->sf_satconf);
@@ -2361,7 +2361,7 @@ satip_frontend_create
        strstr(lfe->mi_name, " Tuner"))) {
     snprintf(lname, sizeof(lname), "SAT>IP %s Tuner", dvb_type2str(type));
     free(lfe->mi_name);
-    lfe->mi_name = strdup(lname);
+    lfe->mi_name = tvh_strdup(lname);
   }
 
   /* Input callbacks */

@@ -275,7 +275,7 @@ tvhlog_set_subsys ( bitops_ulong_t *c, const char *subsys )
   if (!subsys)
     return;
 
-  s = strdup(subsys);
+  s = tvh_strdup(subsys);
   t = strtok_r(s, ",", &r);
   while ( t ) {
     subsys = NULL;
@@ -493,9 +493,9 @@ void tvhlogv ( const char *file, int line, int severity,
     snprintf(buf + l, sizeof(buf) - l, "%s", fmt);
 
   /* Store */
-  tvhlog_msg_t *msg = calloc(1, sizeof(tvhlog_msg_t));
+  tvhlog_msg_t *msg = tvh_calloc(1, sizeof(tvhlog_msg_t));
   gettimeofday(&msg->time, NULL);
-  msg->msg      = strdup(buf);
+  msg->msg      = tvh_strdup(buf);
   msg->severity = severity;
   msg->notify   = notify;
 #if TVHLOG_THREAD
@@ -626,7 +626,7 @@ tvhlog_init ( int level, int options, const char *path )
 {
   atomic_set(&tvhlog_level, level);
   tvhlog_options = options;
-  tvhlog_path    = path ? strdup(path) : NULL;
+  tvhlog_path    = path ? tvh_strdup(path) : NULL;
   memset(tvhlog_trace, 0, sizeof(tvhlog_trace));
   memset(tvhlog_debug, 0, sizeof(tvhlog_debug));
   tvhlog_run     = 1;

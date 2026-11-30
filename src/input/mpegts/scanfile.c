@@ -311,10 +311,10 @@ scanfile_region_create
 
   if (!reg) {
     tvhtrace(LS_SCANFILE, "%s region %s created", type, id);
-    reg = calloc(1, sizeof(scanfile_region_t));
+    reg = tvh_calloc(1, sizeof(scanfile_region_t));
     memoryinfo_alloc(&scanfile_memoryinfo, sizeof(*reg) + strlen(id) + 1 + strlen(desc) + 1);
-    reg->sfr_id   = strdup(id);
-    reg->sfr_name = strdup(desc);
+    reg->sfr_id   = tvh_strdup(id);
+    reg->sfr_name = tvh_strdup(desc);
     LIST_INSERT_SORTED(&list->srl_regions, reg, sfr_link, scanfile_region_cmp);
   }
   
@@ -336,7 +336,7 @@ scanfile_create_network
   int opos;
 
   /* Region */
-  buf = malloc(strlen(name) + 1);
+  buf = tvh_malloc(strlen(name) + 1);
   strcpy(buf, name);
   if (!strcmp(type, "dvb-s")) {
     reg = scanfile_region_create(type, "geo", "Geo-synchronous Orbit");
@@ -372,7 +372,7 @@ scanfile_create_network
                                                    abs(opos) / 10, abs(opos) % 10,
                                                    opos < 0 ? 'W' :'E', buf);
 
-    buf3 = malloc(sizeneeded + 1);
+    buf3 = tvh_malloc(sizeneeded + 1);
 
     snprintf(buf3, sizeneeded, "%c%3i.%i%c:%s", opos < 0 ? '<' : '>',
                                                    abs(opos) / 10, abs(opos) % 10,
@@ -381,15 +381,15 @@ scanfile_create_network
     buf = buf3;
   }
   int sizeneeded = snprintf(NULL, 0, "%s_%s", type, buf);
-  buf2 = malloc(sizeneeded + 1);
+  buf2 = tvh_malloc(sizeneeded + 1);
   snprintf(buf2, sizeneeded, "%s_%s", type, buf);
-  net = calloc(1, sizeof(scanfile_network_t));
+  net = tvh_calloc(1, sizeof(scanfile_network_t));
   memoryinfo_alloc(&scanfile_memoryinfo, sizeof(*net) + strlen(buf2) + 1 + strlen(buf) + 1 +
                                                         strlen(path) + 1 + strlen(type) + 1);
-  net->sfn_id   = strdup(buf2);
-  net->sfn_name = strdup(buf);
-  net->sfn_path = strdup(path);
-  net->sfn_type = strdup(type);
+  net->sfn_id   = tvh_strdup(buf2);
+  net->sfn_name = tvh_strdup(buf);
+  net->sfn_path = tvh_strdup(path);
+  net->sfn_type = tvh_strdup(type);
   net->sfn_satpos = opos;
   LIST_INSERT_SORTED(&reg->sfr_networks, net, sfn_link, scanfile_network_cmp);
 
@@ -409,7 +409,7 @@ scanfile_load_one
     const char *name, const char *line, int test )
 {
   int r = 1;
-  dvb_mux_conf_t *mux = malloc(sizeof(dvb_mux_conf_t));
+  dvb_mux_conf_t *mux = tvh_malloc(sizeof(dvb_mux_conf_t));
   
   switch (line[0]) {
     case 'A':
@@ -517,7 +517,7 @@ scanfile_load_dvbv5
     htsmsg_add_str(l, s, t);
   }
 
-  mux = calloc(1, sizeof(dvb_mux_conf_t));
+  mux = tvh_calloc(1, sizeof(dvb_mux_conf_t));
   mux->dmc_fe_delsys = -1;
   mux->dmc_fe_inversion = DVB_INVERSION_AUTO;
 
@@ -935,7 +935,7 @@ scanfile_init ( const char *muxconf_path, int lock )
   }
 
   scanfile_total_load = 0;
-  scanfile_regions_load = calloc(REGIONS, sizeof(scanfile_region_list_t));
+  scanfile_regions_load = tvh_calloc(REGIONS, sizeof(scanfile_region_list_t));
   memoryinfo_alloc(&scanfile_memoryinfo, REGIONS * sizeof(scanfile_region_list_t));
   for (i = 0; i < REGIONS; i++) {
     scanfile_regions_load[i].srl_type = scanfile_region_types[i][0];
@@ -1023,7 +1023,7 @@ scanfile_find ( const char *id )
   scanfile_network_t *n = NULL;
   scanfile_region_list_t *l;
   fb_file *fp;
-  tmp = strdup(id);
+  tmp = tvh_strdup(id);
 
   /* Type */
   if (!(tok = strtok_r(tmp, "/", &s)))

@@ -56,7 +56,7 @@ _epgdb_v3_process( char **sect, htsmsg_t *m, epggrab_stats_t *stats )
   /* New section */
   if ( (s = htsmsg_get_str(m, "__section__")) ) {
     if (*sect) free(*sect);
-    *sect = strdup(s);
+    *sect = tvh_strdup(s);
   
   /* Broadcasts */
   } else if ( !strcmp(*sect, "broadcasts") ) {

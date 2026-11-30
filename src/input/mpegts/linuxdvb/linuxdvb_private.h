@@ -491,7 +491,7 @@ linuxdvb_diseqc_t *linuxdvb_diseqc_create0
 void linuxdvb_diseqc_destroy ( linuxdvb_diseqc_t *ld );
 
 #define linuxdvb_diseqc_create(_d, _u, _c, _t, _p)\
-  linuxdvb_diseqc_create0(calloc(1, sizeof(struct _d)),\
+  linuxdvb_diseqc_create0(tvh_calloc(1, sizeof(struct _d)),\
                                  _u, &_d##_class, _c, _t, _p)
   
 linuxdvb_lnb_t    *linuxdvb_lnb_create0

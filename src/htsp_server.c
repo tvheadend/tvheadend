@@ -422,7 +422,7 @@ static void
 htsp_send(htsp_connection_t *htsp, htsmsg_t *m, pktbuf_t *pb,
 	  htsp_msg_q_t *hmq, int payloadsize)
 {
-  htsp_msg_t *hm = malloc(sizeof(htsp_msg_t));
+  htsp_msg_t *hm = tvh_malloc(sizeof(htsp_msg_t));
 
   hm->hm_msg = m;
   hm->hm_pb = pb;
@@ -780,10 +780,10 @@ htsp_file_open(htsp_connection_t *htsp, const char *path, int fd, dvr_entry_t *d
       return htsp_error(htsp, N_("Unable to open file"));
   }
 
-  htsp_file_t *hf = calloc(1, sizeof(htsp_file_t));
+  htsp_file_t *hf = tvh_calloc(1, sizeof(htsp_file_t));
   hf->hf_fd = fd;
   hf->hf_id = ++htsp->htsp_file_id;
-  hf->hf_path = strdup(path);
+  hf->hf_path = tvh_strdup(path);
   hf->hf_de_id = de ? idnode_get_short_uuid(&de->de_id) : 0;
 
   if (de) {
@@ -1707,7 +1707,7 @@ htsp_method_async(htsp_connection_t *htsp, htsmsg_t *in)
   }
   if ((lang = htsmsg_get_str(in, "language")) != NULL) {
     if (lang[0]) {
-      htsp->htsp_language = strdup(lang);
+      htsp->htsp_language = tvh_strdup(lang);
     } else {
       free(htsp->htsp_language);
       htsp->htsp_language = NULL;
@@ -1914,7 +1914,7 @@ htsp_method_epgQuery(htsp_connection_t *htsp, htsmsg_t *in)
   if(htsmsg_get_bool_or_default(in, "mergetext", 0))
     eq.mergetext = 1;
 
-  eq.stitle = strdup(query);
+  eq.stitle = tvh_strdup(query);
 
   /* Optional */
   if(!(htsmsg_get_u32(in, "channelId", &u32))) {
@@ -1922,7 +1922,7 @@ htsp_method_epgQuery(htsp_connection_t *htsp, htsmsg_t *in)
 	  epg_query_free(&eq);
       return htsp_error(htsp, N_("Channel does not exist"));
 	} else {
-      eq.channel = strdup(idnode_uuid_as_str(&ch->ch_id, ubuf));
+      eq.channel = tvh_strdup(idnode_uuid_as_str(&ch->ch_id, ubuf));
 	}
   }
   if(!(htsmsg_get_u32(in, "tagId", &u32))) {
@@ -1930,7 +1930,7 @@ htsp_method_epgQuery(htsp_connection_t *htsp, htsmsg_t *in)
 	  epg_query_free(&eq);
       return htsp_error(htsp, N_("Channel tag does not exist"));
 	} else {
-      eq.channel_tag = strdup(idnode_uuid_as_str(&ct->ct_id, ubuf));
+      eq.channel_tag = tvh_strdup(idnode_uuid_as_str(&ct->ct_id, ubuf));
 	}
   }
   if (!htsmsg_get_u32(in, "contentType", &u32)) {
@@ -1940,7 +1940,7 @@ htsp_method_epgQuery(htsp_connection_t *htsp, htsmsg_t *in)
     eq.genre[0] = u32;
   }
   lang = htsmsg_get_str(in, "language") ?: htsp->htsp_language;
-  eq.lang = lang ? strdup(lang) : NULL;
+  eq.lang = lang ? tvh_strdup(lang) : NULL;
   full = htsmsg_get_u32_or_default(in, "full", 0);
 
   min_duration = htsmsg_get_u32_or_default(in, "minduration", 0);
@@ -2698,7 +2698,7 @@ htsp_method_subscribe(htsp_connection_t *htsp, htsmsg_t *in)
 
   /* Initialize the HTSP subscription structure */
 
-  hs = calloc(1, sizeof(htsp_subscription_t));
+  hs = tvh_calloc(1, sizeof(htsp_subscription_t));
 
   hs->hs_htsp = htsp;
   hs->hs_90khz = req90khz;
@@ -3322,7 +3322,7 @@ htsp_authenticate(htsp_connection_t *htsp, htsmsg_t *m)
     htsp->htsp_granted_access = rights;
 
     if (htsp->htsp_language == NULL && rights->aa_lang)
-      htsp->htsp_language = strdup(rights->aa_lang);
+      htsp->htsp_language = tvh_strdup(rights->aa_lang);
 
   } else {
 
@@ -3634,7 +3634,7 @@ htsp_serve(int fd, void **opaque, struct sockaddr_storage *source,
   htsp_init_queue(&htsp.htsp_hmq_qstatus, 1);
   htsp_init_queue(&htsp.htsp_hmq_epg, 0);
 
-  htsp.htsp_peername = strdup(buf);
+  htsp.htsp_peername = tvh_strdup(buf);
   htsp_update_logname(&htsp);
 
   htsp.htsp_fd = fd;

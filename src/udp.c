@@ -161,13 +161,13 @@ udp_bind ( int subsystem, const char *name,
   char buf[256];
   socklen_t addrlen;
 
-  uc = calloc(1, sizeof(udp_connection_t));
+  uc = tvh_calloc(1, sizeof(udp_connection_t));
   uc->fd                   = -1;
-  uc->host                 = bindaddr ? strdup(bindaddr) : NULL;
+  uc->host                 = bindaddr ? tvh_strdup(bindaddr) : NULL;
   uc->port                 = port;
-  uc->ifname               = ifname ? strdup(ifname) : NULL;
+  uc->ifname               = ifname ? tvh_strdup(ifname) : NULL;
   uc->subsystem            = subsystem;
-  uc->name                 = name ? strdup(name) : NULL;
+  uc->name                 = name ? tvh_strdup(name) : NULL;
   uc->rxsize               = rxsize;
   uc->txsize               = txsize;
 
@@ -383,11 +383,11 @@ udp_sendinit ( int subsystem, const char *name,
   int fd, ifindex;
   udp_connection_t *uc;
 
-  uc = calloc(1, sizeof(udp_connection_t));
+  uc = tvh_calloc(1, sizeof(udp_connection_t));
   uc->fd                   = -1;
-  uc->ifname               = ifname ? strdup(ifname) : NULL;
+  uc->ifname               = ifname ? tvh_strdup(ifname) : NULL;
   uc->subsystem            = subsystem;
-  uc->name                 = name ? strdup(name) : NULL;
+  uc->name                 = name ? tvh_strdup(name) : NULL;
   uc->txsize               = txsize;
 
   /* Open socket */
@@ -463,7 +463,7 @@ udp_connect( udp_connection_t *uc, const char *name,
   if (uc == NULL || uc == UDP_FATAL_ERROR)
     return -1;
 
-  uc->peer_host = host ? strdup(host) : NULL;
+  uc->peer_host = host ? tvh_strdup(host) : NULL;
   uc->peer_port = port;
   uc->peer_multicast = 0;
 
@@ -615,10 +615,10 @@ udp_multirecv_init( udp_multirecv_t *um, int packets, int psize )
   assert(um);
   um->um_psize   = psize;
   um->um_packets = packets;
-  um->um_data    = malloc(packets * psize);
-  um->um_iovec   = malloc(packets * sizeof(struct iovec));
-  um->um_riovec  = malloc(packets * sizeof(struct iovec));
-  um->um_msg     = calloc(packets,  sizeof(struct mmsghdr));
+  um->um_data    = tvh_malloc(packets * psize);
+  um->um_iovec   = tvh_malloc(packets * sizeof(struct iovec));
+  um->um_riovec  = tvh_malloc(packets * sizeof(struct iovec));
+  um->um_msg     = tvh_calloc(packets,  sizeof(struct mmsghdr));
   for (i = 0; i < packets; i++) {
     ((struct mmsghdr *)um->um_msg)[i].msg_hdr.msg_iov    = &um->um_iovec[i];
     ((struct mmsghdr *)um->um_msg)[i].msg_hdr.msg_iovlen = 1;
@@ -734,9 +734,9 @@ udp_multisend_init( udp_multisend_t *um, int packets, int psize,
   assert(um);
   um->um_psize   = psize;
   um->um_packets = packets;
-  um->um_data    = malloc(packets * psize);
-  um->um_iovec   = malloc(packets * sizeof(struct iovec));
-  um->um_msg     = calloc(packets,  sizeof(struct mmsghdr));
+  um->um_data    = tvh_malloc(packets * psize);
+  um->um_iovec   = tvh_malloc(packets * sizeof(struct iovec));
+  um->um_msg     = tvh_calloc(packets,  sizeof(struct mmsghdr));
   for (i = 0; i < packets; i++) {
     ((struct mmsghdr *)um->um_msg)[i].msg_hdr.msg_iov    = &um->um_iovec[i];
     ((struct mmsghdr *)um->um_msg)[i].msg_hdr.msg_iovlen = 1;

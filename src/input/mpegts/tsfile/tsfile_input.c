@@ -238,7 +238,7 @@ tsfile_input_create ( int idx )
 
   /* Create object */
   mi = (tsfile_input_t*)
-    mpegts_input_create0(calloc(1, sizeof(tsfile_input_t)),
+    mpegts_input_create0(tvh_calloc(1, sizeof(tsfile_input_t)),
                          &mpegts_input_class,
                          NULL, NULL);
   mi->mi_instance       = idx;
@@ -247,7 +247,7 @@ tsfile_input_create ( int idx )
   mi->mi_stop_mux       = tsfile_input_stop_mux;
   LIST_INSERT_HEAD(&tsfile_inputs, mi, tsi_link);
   if (!mi->mi_name)
-    mi->mi_name = strdup("TSFile");
+    mi->mi_name = tvh_strdup("TSFile");
 
   mi->ti_thread_pipe.rd = mi->ti_thread_pipe.wr = -1;
 

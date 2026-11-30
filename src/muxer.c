@@ -296,7 +296,7 @@ muxer_config_free(muxer_config_t *m_cfg)
 muxer_hints_t *
 muxer_hints_create(const char *agent)
 {
-  muxer_hints_t *hints = calloc(1, sizeof(*hints));
+  muxer_hints_t *hints = tvh_calloc(1, sizeof(*hints));
   mystrset(&hints->mh_agent, agent);
   return hints;
 }

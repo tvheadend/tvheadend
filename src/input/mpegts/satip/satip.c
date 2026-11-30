@@ -90,15 +90,15 @@ satip_device_addr( void *aux, const char *path, char *value )
 {
   if (strcmp(path, "/stop") == 0) {
     satip_device_block(value, -1);
-    return strdup("ok");
+    return tvh_strdup("ok");
   } else if (strcmp(path, "/disable") == 0) {
     satip_device_block(value, 0);
-    return strdup("ok");
+    return tvh_strdup("ok");
   } else if (strcmp(path, "/allow") == 0) {
     satip_device_block(value, 1);
-    return strdup("ok");
+    return tvh_strdup("ok");
   }
-  return strdup("err");
+  return tvh_strdup("err");
 }
 
 /*
@@ -641,7 +641,7 @@ satip_device_hack( satip_device_t *sd )
 static satip_device_t *
 satip_device_create( satip_device_info_t *info )
 {
-  satip_device_t *sd = calloc(1, sizeof(satip_device_t));
+  satip_device_t *sd = tvh_calloc(1, sizeof(satip_device_t));
   char uhex[UUID_HEX_SIZE];
   htsmsg_t *conf = NULL, *feconf = NULL;
   char *argv[10], *tunercfg;
@@ -716,7 +716,7 @@ satip_device_create( satip_device_info_t *info )
 
   tunercfg = sd->sd_tunercfg;
   if (tunercfg == NULL)
-    tunercfg = sd->sd_tunercfg = strdup("Auto");
+    tunercfg = sd->sd_tunercfg = tvh_strdup("Auto");
   if (strncmp(tunercfg, "DVB", 3) && strncmp(tunercfg, "ATSC", 4))
     tunercfg = sd->sd_info.tunercfg;
 
@@ -972,7 +972,7 @@ satip_discovery_http_closed(http_client_t *hc, int errn)
     getsockname(hc->hc_fd, (struct sockaddr *)&ip, &addrlen);
     inet_ntop(ip.ss_family, IP_IN_ADDR(ip), errbuf, sizeof(errbuf));
     free(d->myaddr);
-    d->myaddr = strdup(errbuf);
+    d->myaddr = tvh_strdup(errbuf);
   }
 
   s = hc->hc_data + hc->hc_data_size - 1;
@@ -1050,23 +1050,23 @@ satip_discovery_http_closed(http_client_t *hc, int errn)
       info.srcs = i;
   }
 
-  info.myaddr = strdup(d->myaddr);
-  info.addr = strdup(d->url.host);
-  info.uuid = strdup(uuid);
-  info.bootid = strdup(d->bootid);
-  info.configid = strdup(d->configid);
-  info.deviceid = strdup(d->deviceid);
-  info.location = strdup(d->location);
-  info.server = strdup(d->server);
-  info.friendlyname = strdup(friendlyname);
-  info.manufacturer = strdup(manufacturer);
-  info.manufacturerURL = strdup(manufacturerURL);
-  info.modeldesc = strdup(modeldesc);
-  info.modelname = strdup(modelname);
-  info.modelnum = strdup(modelnum);
-  info.serialnum = strdup(serialnum);
-  info.presentation = strdup(presentation);
-  info.tunercfg = strdup(tunercfg);
+  info.myaddr = tvh_strdup(d->myaddr);
+  info.addr = tvh_strdup(d->url.host);
+  info.uuid = tvh_strdup(uuid);
+  info.bootid = tvh_strdup(d->bootid);
+  info.configid = tvh_strdup(d->configid);
+  info.deviceid = tvh_strdup(d->deviceid);
+  info.location = tvh_strdup(d->location);
+  info.server = tvh_strdup(d->server);
+  info.friendlyname = tvh_strdup(friendlyname);
+  info.manufacturer = tvh_strdup(manufacturer);
+  info.manufacturerURL = tvh_strdup(manufacturerURL);
+  info.modeldesc = tvh_strdup(modeldesc);
+  info.modelname = tvh_strdup(modelname);
+  info.modelnum = tvh_strdup(modelnum);
+  info.serialnum = tvh_strdup(serialnum);
+  info.presentation = tvh_strdup(presentation);
+  info.tunercfg = tvh_strdup(tunercfg);
   htsmsg_destroy(xml);
   xml = NULL;
   tvh_mutex_lock(&global_lock);
@@ -1212,19 +1212,19 @@ satip_discovery_service_received
 
   /* Forward information to next layer */
 
-  d = calloc(1, sizeof(satip_discovery_t));
+  d = tvh_calloc(1, sizeof(satip_discovery_t));
   if (inet_ntop(conn->ip.ss_family, IP_IN_ADDR(conn->ip),
                 sockbuf, sizeof(sockbuf)) == NULL) {
     satip_discovery_destroy(d, 0);
     return;
   }
-  d->myaddr   = strdup(sockbuf);
-  d->location = strdup(location);
-  d->server   = strdup(server);
-  d->uuid     = strdup(uuid);
-  d->bootid   = strdup(bootid ?: "");
-  d->configid = strdup(configid ?: "");
-  d->deviceid = strdup(deviceid ?: "");
+  d->myaddr   = tvh_strdup(sockbuf);
+  d->location = tvh_strdup(location);
+  d->server   = tvh_strdup(server);
+  d->uuid     = tvh_strdup(uuid);
+  d->bootid   = tvh_strdup(bootid ?: "");
+  d->configid = tvh_strdup(configid ?: "");
+  d->deviceid = tvh_strdup(deviceid ?: "");
   if (urlparse(d->location, &d->url)) {
     satip_discovery_destroy(d, 0);
     return;
@@ -1262,19 +1262,19 @@ satip_discovery_static(const char *descurl)
 
   if (satip_device_find_by_descurl(descurl))
     return;
-  d = calloc(1, sizeof(satip_discovery_t));
+  d = tvh_calloc(1, sizeof(satip_discovery_t));
   urlinit(&d->url);
   if (urlparse(descurl, &d->url)) {
     satip_discovery_destroy(d, 0);
     return;
   }
-  d->myaddr   = strdup("");
-  d->location = strdup(descurl);
-  d->server   = strdup("");
-  d->uuid     = strdup("");
-  d->bootid   = strdup("");
-  d->configid = strdup("");
-  d->deviceid = strdup("");
+  d->myaddr   = tvh_strdup("");
+  d->location = tvh_strdup(descurl);
+  d->server   = tvh_strdup("");
+  d->uuid     = tvh_strdup("");
+  d->bootid   = tvh_strdup("");
+  d->configid = tvh_strdup("");
+  d->deviceid = tvh_strdup("");
   TAILQ_INSERT_TAIL(&satip_discoveries, d, disc_link);
   atomic_add(&satip_discoveries_count, 1);
   satip_discovery_timerq_cb(NULL);

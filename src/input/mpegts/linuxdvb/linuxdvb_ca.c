@@ -301,7 +301,7 @@ linuxdvb_ca_thread ( void *aux )
   en50221_slot_t *slot;
   
   tvhtrace(LS_EN50221, "ca thread start");
-  ev = malloc(sizeof(*ev) * evsize);
+  ev = tvh_malloc(sizeof(*ev) * evsize);
   poll = tvhpoll_create(evsize + 1);
   tvh_mutex_lock(&linuxdvb_ca_mutex);
   linuxdvb_ca_poll = poll;
@@ -735,13 +735,13 @@ linuxdvb_ca_create
   char id[32], buf[32];
   const char *uuid = NULL;
 
-  lca = calloc(1, sizeof(linuxdvb_ca_t));
+  lca = tvh_calloc(1, sizeof(linuxdvb_ca_t));
   lca->lca_state = CA_SLOT_STATE_EMPTY;
   lca->lca_transport = lcat;
   lca->lca_adapnum = lcat->lcat_adapter->la_dvb_number;
   lca->lca_slotnum = slotnum;
   snprintf(buf, sizeof(buf), "dvbca%d-%d", lcat->lcat_number, slotnum);
-  lca->lca_name = strdup(buf);
+  lca->lca_name = tvh_strdup(buf);
   lca->lca_capmt_query_interval = 300;
   TAILQ_INIT(&lca->lca_write_queue);
 
@@ -940,7 +940,7 @@ static int linuxdvb_ca_ops_appinfo
   linuxdvb_transport_t *lcat = aux;
   linuxdvb_ca_t *lca = linuxdvb_ca_find_slot(lcat, slot);
   if (lca)
-    free(atomic_set_ptr((atomic_refptr_t)&lca->lca_modulename, strdup(name)));
+    free(atomic_set_ptr((atomic_refptr_t)&lca->lca_modulename, tvh_strdup(name)));
   return 0;
 }
 
@@ -1034,15 +1034,15 @@ linuxdvb_transport_t *linuxdvb_transport_create
   char buf[32];
   int r;
 
-  lcat = calloc(1, sizeof(*lcat));
+  lcat = tvh_calloc(1, sizeof(*lcat));
 
   lcat->lcat_adapter = la;
   lcat->lcat_number = number;
-  lcat->lcat_ca_path  = strdup(ca_path);
+  lcat->lcat_ca_path  = tvh_strdup(ca_path);
   lcat->lcat_ca_fd = -1;
 
   snprintf(buf, sizeof(buf), "dvbca%d", la->la_dvb_number);
-  lcat->lcat_name = strdup(buf);
+  lcat->lcat_name = tvh_strdup(buf);
 
   r = en50221_create_transport(&linuxdvb_ca_ops, lcat, slots,
                                buf, &lcat->lcat_transport);

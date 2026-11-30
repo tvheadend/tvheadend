@@ -185,7 +185,7 @@ prop_write_values
             const char *x = snew;
             char *y;
             while (*x && *x <= ' ') x++;
-            snew = dnew = strdup(x);
+            snew = dnew = tvh_strdup(x);
             if (*x) {
               y = dnew + strlen(dnew);
               while (y != x) {
@@ -199,7 +199,7 @@ prop_write_values
         if (!p->set && strcmp((*str) ?: "", snew)) {
           /* make sure that the string is valid all time */
           void *old = *str;
-          *str = strdup(snew);
+          *str = tvh_strdup(snew);
           free(old);
           save = 1;
         }
@@ -644,11 +644,11 @@ prop_md_doc(const char **doc, const char *lang)
       s = *doc;
     }
     if (r == NULL) {
-      r = strdup(s);
+      r = tvh_strdup(s);
       l = strlen(s);
     } else {
       l += strlen(s) + 1;
-      r = realloc(r, l);
+      r = tvh_realloc(r, l);
       strcat(r, s);
     }
   }

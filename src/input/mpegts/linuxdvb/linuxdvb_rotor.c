@@ -613,7 +613,7 @@ linuxdvb_rotor_create0
 
   for (i = 0; i < ARRAY_SIZE(linuxdvb_rotor_all); i++) {
     if (!strcmp(name ?: "", linuxdvb_rotor_all[i].name)) {
-      ld = linuxdvb_diseqc_create0(calloc(1, sizeof(linuxdvb_rotor_t)),
+      ld = linuxdvb_diseqc_create0(tvh_calloc(1, sizeof(linuxdvb_rotor_t)),
                                    NULL, linuxdvb_rotor_all[i].idc, conf,
                                    linuxdvb_rotor_all[i].name, ls);
       if (ld) {

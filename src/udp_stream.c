@@ -38,10 +38,10 @@ create_udp_stream ( udp_connection_t *uc, const char *hint )
   }
 
   ustream->us_uc = uc;
-  ustream->us_hint = strdup(hint);
+  ustream->us_hint = tvh_strdup(hint);
   snprintf(port_buf, 6, "%d", uc->port);  
   unlen = strlen(uc->host) + strlen(port_buf) + 8;
-  ustream->us_udp_url = malloc(unlen);
+  ustream->us_udp_url = tvh_malloc(unlen);
   snprintf(ustream->us_udp_url, unlen, "udp://%s:%s", uc->host, port_buf);  
 
   tvh_mutex_lock(&udp_streams_mutex);

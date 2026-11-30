@@ -833,7 +833,7 @@ config_modify_dvr_log( htsmsg_t *c, uint32_t id, const char *uuid, const void *a
 
   htsmsg_delete_field(c, "index");
   if (chname == NULL || (chuuid != NULL && uuid_set(&uuid0, chuuid))) {
-    chname = strdup(chuuid ?: "");
+    chname = tvh_strdup(chuuid ?: "");
     htsmsg_delete_field(c, "channelname");
     htsmsg_delete_field(c, "channel");
     htsmsg_add_str(c, "channelname", chname);
@@ -1309,7 +1309,7 @@ config_migrate_v20_helper ( htsmsg_t *e, const char *fname )
   char *p;
 
   if ((str = htsmsg_get_str(e, fname)) != NULL) {
-    p = strdup(str);
+    p = tvh_strdup(str);
     htsmsg_delete_field(e, fname);
     l = htsmsg_create_list();
     htsmsg_add_str(l, NULL, p);
@@ -1781,11 +1781,11 @@ static char *config_get_dir ( uid_t uid )
    * and any file pre-seeded here (e.g. debian's superuser) is never read. */
   snprintf(hts_home, sizeof(hts_home), "/var/lib/tvheadend");
   if ((stat(hts_home, &st) == 0) && (st.st_uid == uid))
-    return strndup(hts_home, sizeof(hts_home));
+    return tvh_strndup(hts_home, sizeof(hts_home));
 
   snprintf(hts_home, sizeof(hts_home), "/etc/tvheadend");
   if ((stat(hts_home, &st) == 0) && (st.st_uid == uid))
-    return strndup(hts_home, sizeof(hts_home));
+    return tvh_strndup(hts_home, sizeof(hts_home));
 
   if (realpath(getenv("HOME"), home_dir) == NULL) {
     tvherror(LS_CONFIG, "environment variable HOME is not set");
@@ -1816,7 +1816,7 @@ static char *config_get_dir ( uid_t uid )
     snprintf(hts_home, sizeof(hts_home), "%s/.config/hts", home_dir);
   }
 
-  return strndup(hts_home, sizeof(hts_home));
+  return tvh_strndup(hts_home, sizeof(hts_home));
 }
 
 void
@@ -1834,8 +1834,8 @@ config_boot
   config.http_auth = HTTP_AUTH_DIGEST;
   config.http_auth_algo = HTTP_AUTH_ALGO_MD5;
   config.proxy = 0;
-  config.realm = strdup("tvheadend");
-  config.info_area = strdup("login,storage,time");
+  config.realm = tvh_strdup("tvheadend");
+  config.info_area = tvh_strdup("login,storage,time");
   config.cookie_expires = 7;
   config.ticket_expires = 5 * 60;
   config.dscp = -1;
@@ -1844,14 +1844,14 @@ config_boot
   config.epg_cut_window = 5*60;
   config.epg_update_window = 24*3600;
   config_scanfile_ok = 0;
-  config.theme_ui = strdup("auto");
+  config.theme_ui = tvh_strdup("auto");
   config.chname_num = 1;
   config.iptv_tpool_count = 2;
-  config.date_mask = strdup("");
+  config.date_mask = tvh_strdup("");
   config.label_formatting = 0;
   config.dvr_show_seconds = 1;
-  config.hdhomerun_ip = strdup("");
-  config.local_ip = strdup("");
+  config.hdhomerun_ip = tvh_strdup("");
+  config.local_ip = tvh_strdup("");
   config.local_port = 0;
   config.page_size_ui = 50;
 
@@ -1907,7 +1907,7 @@ config_boot
   config2 = hts_settings_load("config");
   if (!config2) {
     tvhlog(LOG_DEBUG, LS_CONFIG, "no configuration, loading defaults");
-    config.wizard = strdup("hello");
+    config.wizard = tvh_strdup("hello");
     config_newcfg = 1;
   } else {
     f = htsmsg_field_find(config2, "language");
@@ -1922,7 +1922,7 @@ config_boot
     config.version = htsmsg_get_u32_or_default(config2, "config", 0);
     s = htsmsg_get_str(config2, "full_version");
     if (s)
-      config.full_version = strdup(s);
+      config.full_version = tvh_strdup(s);
     idnode_load(&config.idnode, config2);
 #if ENABLE_SATIP_SERVER
     idnode_load(&satip_server_conf.idnode, config2);
@@ -1930,11 +1930,11 @@ config_boot
   }
   htsmsg_destroy(config2);
   if (tvh_str_default(config.server_name, NULL) == NULL)
-    config.server_name = strdup("Tvheadend");
+    config.server_name = tvh_strdup("Tvheadend");
   if (tvh_str_default(config.realm, NULL) == NULL)
-    config.realm = strdup("tvheadend");
+    config.realm = tvh_strdup("tvheadend");
   if (tvh_str_default(config.http_server_name, NULL) == NULL)
-    config.http_server_name = strdup("HTS/tvheadend");
+    config.http_server_name = tvh_strdup("HTS/tvheadend");
   if ((config.http_user_agent &&
        strncmp(config.http_user_agent, "TVHeadend/", 10) == 0) ||
       tvh_str_default(config.http_user_agent, NULL) == NULL) {
@@ -2049,7 +2049,7 @@ wrong:
   }
   if (strcmp(prop_sbuf, config.cors_origin ?: "")) {
     free(config.cors_origin);
-    config.cors_origin = strdup(prop_sbuf);
+    config.cors_origin = tvh_strdup(prop_sbuf);
     return 1;
   }
   return 0;
@@ -2256,7 +2256,7 @@ config_muxconfpath_notify ( void *o, const char *lang )
 #if ENABLE_MPEGTS_DVB
   config_scanfile_ok = 1;
   tasklet_arm_alloc(config_muxconfpath_notify_cb,
-                    config.muxconf_path ? strdup(config.muxconf_path) : NULL);
+                    config.muxconf_path ? tvh_strdup(config.muxconf_path) : NULL);
 #endif
 }
 

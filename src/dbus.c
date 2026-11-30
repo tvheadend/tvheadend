@@ -69,12 +69,12 @@ dbus_emit_signal(const char *obj_name, const char *sig_name, htsmsg_t *msg)
     htsmsg_destroy(msg);
     return;
   }
-  ds = calloc(1, sizeof(dbus_sig_t));
+  ds = tvh_calloc(1, sizeof(dbus_sig_t));
   l = strlen(obj_name);
-  ds->obj_name = malloc(l + 15);
+  ds->obj_name = tvh_malloc(l + 15);
   strcpy(ds->obj_name, "/org/tvheadend");
   strcpy(ds->obj_name + 14, obj_name);
-  ds->sig_name = strdup(sig_name);
+  ds->sig_name = tvh_strdup(sig_name);
   ds->msg = msg;
   tvh_mutex_lock(&dbus_lock);
   TAILQ_INSERT_TAIL(&dbus_signals, ds, link);
@@ -269,8 +269,8 @@ void
 dbus_register_rpc_s64(const char *call_name, void *opaque,
                       int64_t (*fcn)(void *, const char *, int64_t))
 {
-  dbus_rpc_t *rpc = calloc(1, sizeof(*rpc));
-  rpc->call_name = strdup(call_name);
+  dbus_rpc_t *rpc = tvh_calloc(1, sizeof(*rpc));
+  rpc->call_name = tvh_strdup(call_name);
   rpc->rpc_s64 = fcn;
   rpc->opaque = opaque;
   tvh_mutex_lock(&dbus_lock);
@@ -285,8 +285,8 @@ void
 dbus_register_rpc_str(const char *call_name, void *opaque,
                       char *(*fcn)(void *, const char *, char *))
 {
-  dbus_rpc_t *rpc = calloc(1, sizeof(*rpc));
-  rpc->call_name = strdup(call_name);
+  dbus_rpc_t *rpc = tvh_calloc(1, sizeof(*rpc));
+  rpc->call_name = tvh_strdup(call_name);
   rpc->rpc_str = fcn;
   rpc->opaque = opaque;
   tvh_mutex_lock(&dbus_lock);

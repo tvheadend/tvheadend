@@ -129,13 +129,13 @@ static void dvr_inotify_add_one ( dvr_entry_t *de, htsmsg_t *m )
   if (!e) {
     e       = dvr_inotify_entry_skel;
     SKEL_USED(dvr_inotify_entry_skel);
-    e->path = strdup(e->path);
+    e->path = tvh_strdup(e->path);
     e->fd   = inotify_add_watch(fd, e->path, EVENT_MASK);
   }
 
   if (!dvr_inotify_exists(e, de)) {
 
-    dif = malloc(sizeof(*dif));
+    dif = tvh_malloc(sizeof(*dif));
     dif->de = de;
 
     LIST_INSERT_HEAD(&e->entries, dif, link);

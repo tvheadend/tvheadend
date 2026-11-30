@@ -22,6 +22,7 @@
 #include "huffman.h"
 #include "htsmsg.h"
 #include "settings.h"
+#include "tvh_alloc.h"
 
 void huffman_tree_destroy ( huffman_node_t *n )
 {
@@ -47,7 +48,7 @@ huffman_node_t *huffman_tree_build ( htsmsg_t *m )
   const char *code, *data, *c;
   htsmsg_t *e;
   htsmsg_field_t *f;
-  huffman_node_t *root = calloc(1, sizeof(huffman_node_t));
+  huffman_node_t *root = tvh_calloc(1, sizeof(huffman_node_t));
   HTSMSG_FOREACH(f, m) {
     e = htsmsg_get_map_by_field(f);
     c = code = htsmsg_get_str(e, "code");
@@ -56,10 +57,10 @@ huffman_node_t *huffman_tree_build ( htsmsg_t *m )
       huffman_node_t *node = root;
       while (*c) {
         if ( *c == '0' ) {
-          if (!node->b0) node->b0 = calloc(1, sizeof(huffman_node_t));
+          if (!node->b0) node->b0 = tvh_calloc(1, sizeof(huffman_node_t));
           node = node->b0;
         } else if ( *c == '1' ) {
-          if (!node->b1) node->b1 = calloc(1, sizeof(huffman_node_t));
+          if (!node->b1) node->b1 = tvh_calloc(1, sizeof(huffman_node_t));
           node = node->b1;
         } else {
           huffman_tree_destroy(root);
@@ -67,7 +68,7 @@ huffman_node_t *huffman_tree_build ( htsmsg_t *m )
         }
         c++;
       }
-      node->data = strdup(data);
+      node->data = tvh_strdup(data);
     }
   }
   return root; 

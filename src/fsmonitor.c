@@ -138,7 +138,7 @@ fsmonitor_add ( const char *path, fsmonitor_t *fsm )
 
   lock_assert(&global_lock);
 
-  skel = calloc(1, sizeof(fsmonitor_path_t));
+  skel = tvh_calloc(1, sizeof(fsmonitor_path_t));
   skel->fmp_path = (char*)path;
 
   /* Build mask */
@@ -164,7 +164,7 @@ fsmonitor_add ( const char *path, fsmonitor_t *fsm )
     }
 
     /* Setup */
-    fmp->fmp_path = strdup(path);
+    fmp->fmp_path = tvh_strdup(path);
     tvhdebug(LS_FSMONITOR, "watch %s", fmp->fmp_path);
   } else {
     free(skel);
@@ -177,7 +177,7 @@ fsmonitor_add ( const char *path, fsmonitor_t *fsm )
       return 0;
 
   /* Add */
-  fml = calloc(1, sizeof(fsmonitor_link_t));
+  fml = tvh_calloc(1, sizeof(fsmonitor_link_t));
   fml->fml_path    = fmp;
   fml->fml_monitor = fsm;
   LIST_INSERT_HEAD(&fmp->fmp_monitors, fml, fml_plink);

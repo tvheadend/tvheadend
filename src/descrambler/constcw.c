@@ -160,10 +160,10 @@ constcw_service_start(caclient_t *cac, service_t *t)
       return;
   }
 
-  ct                   = calloc(1, sizeof(constcw_service_t));
+  ct                   = tvh_calloc(1, sizeof(constcw_service_t));
   td                   = (th_descrambler_t *)ct;
   snprintf(buf, sizeof(buf), "constcw-%s", constcw_name(ccw));
-  td->td_nicename      = strdup(buf);
+  td->td_nicename      = tvh_strdup(buf);
   td->td_service       = t;
   td->td_stop          = constcw_service_destroy;
   td->td_ecm_reset     = constcw_ecm_reset;
@@ -608,7 +608,7 @@ const idclass_t caclient_ccw_aes128_ecb_class =
  */
 caclient_t *constcw_create(void)
 {
-  constcw_t *ccw = calloc(1, sizeof(*ccw));
+  constcw_t *ccw = tvh_calloc(1, sizeof(*ccw));
 
   ccw->cac_free         = constcw_free;
   ccw->cac_start        = constcw_service_start;

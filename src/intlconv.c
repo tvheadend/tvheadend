@@ -238,7 +238,7 @@ intlconv_utf8safestr( const char *dst_charset_id,
   size_t i;
 
   if (max_size == 0 || *src_utf8 == '\0')
-    return strdup("");
+    return tvh_strdup("");
 
   str = alloca(max_size);
   r = intlconv_utf8(str, max_size, dst_charset_id, src_utf8);
@@ -325,7 +325,7 @@ intlconv_to_utf8safestr( const char *src_charset_id,
   ssize_t r;
 
   if (max_size == 0 || *src_str == '\0')
-    return strdup("");
+    return tvh_strdup("");
 
   str = alloca(max_size);
   r = intlconv_to_utf8(str, max_size, src_charset_id, src_str, strlen(src_str));

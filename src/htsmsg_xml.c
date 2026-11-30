@@ -108,7 +108,7 @@ add_unicode(struct cdata_content_queue *ccq, int c)
   cdata_content_t *cc;
   int r;
 
-  cc = malloc(sizeof(cdata_content_t) + 6);
+  cc = tvh_malloc(sizeof(cdata_content_t) + 6);
   r = put_utf8(cc->cc_buf, c);
   if(r == 0) {
     free(cc);
@@ -280,14 +280,14 @@ htsmsg_xml_parse_attrib
     attribname += 6;
     attriblen  -= 6;
 
-    ns = malloc(sizeof(xmlns_t));
+    ns = tvh_malloc(sizeof(xmlns_t));
 
-    ns->xmlns_prefix = malloc(attriblen + 1);
+    ns->xmlns_prefix = tvh_malloc(attriblen + 1);
     memcpy(ns->xmlns_prefix, attribname, attriblen);
     ns->xmlns_prefix[attriblen] = 0;
     ns->xmlns_prefix_len = attriblen;
 
-    ns->xmlns_norm = malloc(payloadlen + 1);
+    ns->xmlns_norm = tvh_malloc(payloadlen + 1);
     memcpy(ns->xmlns_norm, payload, payloadlen);
     ns->xmlns_norm[payloadlen] = 0;
     ns->xmlns_norm_len = payloadlen;
@@ -387,7 +387,7 @@ htsmsg_xml_parse_tag(xmlparser_t *xp, htsmsg_t *parent, char *src)
 	   !memcmp(ns->xmlns_prefix, tagname, ns->xmlns_prefix_len)) {
 
 	  int llen = taglen - i - 1;
-	  char *n = malloc(ns->xmlns_norm_len + llen + 1);
+	  char *n = tvh_malloc(ns->xmlns_norm_len + llen + 1);
 
 	  n[ns->xmlns_norm_len + llen] = 0;
 	  memcpy(n, ns->xmlns_norm, ns->xmlns_norm_len);
@@ -637,7 +637,7 @@ htsmsg_xml_parse_cd0
 	src++;
 	continue;
       }
-      cc = malloc(sizeof(cdata_content_t));
+      cc = tvh_malloc(sizeof(cdata_content_t));
       cc->cc_encoding = xp->xp_encoding;
       TAILQ_INSERT_TAIL(ccq, cc, cc_link);
       cc->cc_start = src;
@@ -704,7 +704,7 @@ htsmsg_xml_parse_cd(xmlparser_t *xp, htsmsg_t *parent, char *src)
     free(cc);
 
   } else if(c > 0) {
-    body = malloc(c + 1);
+    body = tvh_malloc(c + 1);
     c = 0;
 
     while((cc = TAILQ_FIRST(&ccq)) != NULL) {

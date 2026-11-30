@@ -27,7 +27,7 @@
 char *
 hts_strndup(const char *src, size_t len)
 {
-  char *r = malloc(len + 1);
+  char *r = tvh_malloc(len + 1);
   r[len] = 0;
   return memcpy(r, src, len);
 }
@@ -126,7 +126,7 @@ htsstr_argsplit_add
   char *s = NULL;
   if (start)
     s = htsstr_unescape(hts_strndup(start, stop - start));
-  *argv = realloc(*argv, sizeof((*argv)[0]) * (*argc + 1));
+  *argv = tvh_realloc(*argv, sizeof((*argv)[0]) * (*argc + 1));
   (*argv)[(*argc)++] = s;
 }
 

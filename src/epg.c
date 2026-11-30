@@ -274,7 +274,7 @@ static int _epg_object_set_str
   if (!*old && !newstr) return 0;
   if (!*old || !newstr || strcmp(*old, newstr)) {
     free(*old);
-    *old = newstr ? strdup(newstr) : NULL;
+    *old = newstr ? tvh_strdup(newstr) : NULL;
     _epg_object_set_updated(eo);
     save = 1;
   }
@@ -416,7 +416,7 @@ void epg_episode_epnum_deserialize
       !htsmsg_get_u32(m, "p_cnt", &u32))
     num->p_cnt = u32;
   if ((str = htsmsg_get_str(m, "text")))
-    num->text = strdup(str);
+    num->text = tvh_strdup(str);
 }
 
 size_t epg_episode_num_format
@@ -875,12 +875,12 @@ epg_set_t *epg_set_broadcast_insert
     return NULL;
   es = epg_set_broadcast_find_by_uri(tree, uri);
   if (!es) {
-    es = malloc(sizeof(*es) + strlen(uri) + 1);
+    es = tvh_malloc(sizeof(*es) + strlen(uri) + 1);
     LIST_INIT(&es->broadcasts);
     strcpy(es->uri, uri);
     RB_INSERT_SORTED(tree, es, set_link, _set_uri_cmp);
   }
-  item = malloc(sizeof(*item));
+  item = tvh_malloc(sizeof(*item));
   item->broadcast = b;
   LIST_INSERT_HEAD(&es->broadcasts, item, item_link);
   return es;
@@ -1006,7 +1006,7 @@ static epg_broadcast_t **_epg_broadcast_skel ( void )
 {
   static epg_broadcast_t *skel = NULL;
   if (!skel) {
-    skel = calloc(1, sizeof(epg_broadcast_t));
+    skel = tvh_calloc(1, sizeof(epg_broadcast_t));
     skel->type = EPG_BROADCAST;
     skel->ops  = &_epg_broadcast_ops;
   }
@@ -1973,7 +1973,7 @@ epg_broadcast_t *epg_broadcast_deserialize
       *save |= epg_broadcast_set_typed_image(ebc, t, str, &changes);
 
   if ((hm = htsmsg_get_list(m, "genre"))) {
-    epg_genre_list_t *egl = calloc(1, sizeof(epg_genre_list_t));
+    epg_genre_list_t *egl = tvh_calloc(1, sizeof(epg_genre_list_t));
     HTSMSG_FOREACH(f, hm) {
       epg_genre_t genre;
       genre.code = (uint8_t)f->hmf_s64;
@@ -2312,7 +2312,7 @@ int epg_genre_list_add ( epg_genre_list_t *list, epg_genre_t *genre )
   if (!list || !genre || !genre->code) return 0;
   g1 = LIST_FIRST(list);
   if (!g1) {
-    g2 = calloc(1, sizeof(epg_genre_t));
+    g2 = tvh_calloc(1, sizeof(epg_genre_t));
     g2->code = genre->code;
     LIST_INSERT_HEAD(list, g2, link);
   } else {
@@ -2329,7 +2329,7 @@ int epg_genre_list_add ( epg_genre_list_t *list, epg_genre_t *genre )
 
       /* Insert before */
       if (g1->code > genre->code) {
-        g2 = calloc(1, sizeof(epg_genre_t));
+        g2 = tvh_calloc(1, sizeof(epg_genre_t));
         g2->code = genre->code;
         LIST_INSERT_BEFORE(g1, g2, link);
         break;
@@ -2337,7 +2337,7 @@ int epg_genre_list_add ( epg_genre_list_t *list, epg_genre_t *genre )
 
       /* Insert after (end) */
       if (!(g2 = LIST_NEXT(g1, link))) {
-        g2 = calloc(1, sizeof(epg_genre_t));
+        g2 = tvh_calloc(1, sizeof(epg_genre_t));
         g2->code = genre->code;
         LIST_INSERT_AFTER(g1, g2, link);
         break;
@@ -2563,7 +2563,7 @@ _eq_add ( epg_query_t *eq, epg_broadcast_t *e )
   /* More space */
   if (eq->entries == eq->allocated) {
     eq->allocated = MAX(100, eq->allocated + 100);
-    eq->result    = realloc(eq->result, eq->allocated * sizeof(epg_broadcast_t *));
+    eq->result    = tvh_realloc(eq->result, eq->allocated * sizeof(epg_broadcast_t *));
   }
 
   /* Store */
@@ -2716,7 +2716,7 @@ static int _epg_sort_extratext_descending ( const void *a, const void *b, void *
 
 static int _epg_sort_channel_ascending ( const void *a, const void *b, void *eq )
 {
-  char *s1 = strdup(channel_get_name((*(epg_broadcast_t**)a)->channel, ""));
+  char *s1 = tvh_strdup(channel_get_name((*(epg_broadcast_t**)a)->channel, ""));
   const char *s2 =  channel_get_name((*(epg_broadcast_t**)b)->channel, "");
   int r = strcmp(s1, s2);
   free(s1);

@@ -405,7 +405,7 @@ service_t *service_create0(service_t *t, int service_type, const idclass_t *idc,
                            const char *uuid, int source_type, htsmsg_t *conf);
 
 #define service_create(t, y, c, u, s, m)\
-  (struct t*)service_create0(calloc(1, sizeof(struct t), y, &t##_class, c, u, s, m)
+  (struct t*)service_create0(tvh_calloc(1, sizeof(struct t), y, &t##_class, c, u, s, m)
 
 void service_unref(service_t *t);
 

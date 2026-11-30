@@ -422,7 +422,7 @@ dvr_autorec_create(const char *uuid, htsmsg_t *conf)
 {
   dvr_autorec_entry_t *dae;
 
-  dae = calloc(1, sizeof(*dae));
+  dae = tvh_calloc(1, sizeof(*dae));
 
   if (idnode_insert(&dae->dae_id, uuid, &dvr_autorec_entry_class, 0)) {
     if (uuid)
@@ -665,7 +665,7 @@ dvr_autorec_entry_class_channel_rend(void *o, const char *lang)
 {
   dvr_autorec_entry_t *dae = (dvr_autorec_entry_t *)o;
   if (dae->dae_channel)
-    return strdup(channel_get_name(dae->dae_channel, tvh_gettext_lang(lang, channel_blank_name)));
+    return tvh_strdup(channel_get_name(dae->dae_channel, tvh_gettext_lang(lang, channel_blank_name)));
   return NULL;
 }
 
@@ -679,7 +679,7 @@ dvr_autorec_entry_class_title_set(void *o, const void *v)
       autorec_regfree(dae);
     dae->dae_error = 0;
     if (!regex_compile(&dae->dae_title_regex, title, TVHREGEX_CASELESS, LS_DVR))
-      dae->dae_title = strdup(title);
+      dae->dae_title = tvh_strdup(title);
     else
       dae->dae_error = 1;
     return 1;
@@ -723,7 +723,7 @@ dvr_autorec_entry_class_tag_rend(void *o, const char *lang)
 {
   dvr_autorec_entry_t *dae = (dvr_autorec_entry_t *)o;
   if (dae->dae_channel_tag)
-    return strdup(dae->dae_channel_tag->ct_name);
+    return tvh_strdup(dae->dae_channel_tag->ct_name);
   return NULL;
 }
 
@@ -866,7 +866,7 @@ dvr_autorec_entry_class_config_name_rend(void *o, const char *lang)
 {
   dvr_autorec_entry_t *dae = (dvr_autorec_entry_t *)o;
   if (dae->dae_config)
-    return strdup(dae->dae_config->dvr_config_name);
+    return tvh_strdup(dae->dae_config->dvr_config_name);
   return NULL;
 }
 
@@ -947,7 +947,7 @@ dvr_autorec_entry_class_weekdays_rend(uint32_t weekdays, const char *lang)
                  tvh_gettext_lang(lang, val2str(i + 1, dvr_autorec_entry_class_weekdays_tab)));
       }
   }
-  return strdup(buf + 1);
+  return tvh_strdup(buf + 1);
 }
 
 static char *

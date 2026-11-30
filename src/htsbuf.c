@@ -46,7 +46,7 @@ htsbuf_queue_init(htsbuf_queue_t *hq, unsigned int maxsize)
 htsbuf_queue_t *
 htsbuf_queue_alloc(unsigned int maxsize)
 {
-  htsbuf_queue_t *hq = malloc(sizeof(htsbuf_queue_t));
+  htsbuf_queue_t *hq = tvh_malloc(sizeof(htsbuf_queue_t));
   htsbuf_queue_init(hq, maxsize);
   return hq;
 }
@@ -109,12 +109,12 @@ htsbuf_append(htsbuf_queue_t *hq, const void *buf, size_t len)
   if(len == 0)
     return;
   
-  hd = malloc(sizeof(htsbuf_data_t));
+  hd = tvh_malloc(sizeof(htsbuf_data_t));
   TAILQ_INSERT_TAIL(&hq->hq_q, hd, hd_link);
   
   c = MAX(len, 1000); /* Allocate 1000 bytes to support lots of small writes */
 
-  hd->hd_data = malloc(c);
+  hd->hd_data = tvh_malloc(c);
   hd->hd_data_size = c;
   hd->hd_data_len = len;
   hd->hd_data_off = 0;
@@ -132,7 +132,7 @@ htsbuf_append_prealloc(htsbuf_queue_t *hq, const void *buf, size_t len)
 
   hq->hq_size += len;
 
-  hd = malloc(sizeof(htsbuf_data_t));
+  hd = tvh_malloc(sizeof(htsbuf_data_t));
   TAILQ_INSERT_TAIL(&hq->hq_q, hd, hd_link);
   
   hd->hd_data = (void *)buf;
@@ -265,7 +265,7 @@ htsbuf_vqprintf(htsbuf_queue_t *hq, const char *fmt, va_list ap0)
   // Else, do allocations
   size = sizeof(buf) * 2;
 
-  p = malloc(size);
+  p = tvh_malloc(size);
   while (1) {
     /* Try to print in the allocated space. */
     va_copy(ap, ap0);
@@ -338,7 +338,7 @@ htsbuf_dump_raw_stderr(htsbuf_queue_t *hq)
 void
 htsbuf_hexdump(htsbuf_queue_t *hq, const char *prefix)
 {
-  void *r = malloc(hq->hq_size);
+  void *r = tvh_malloc(hq->hq_size);
   htsbuf_peek(hq, r, hq->hq_size);
   hexdump(prefix, r, hq->hq_size);
   free(r);
@@ -590,7 +590,7 @@ htsbuf_append_and_escape_jsonstr(htsbuf_queue_t *hq, const char *str)
 char *
 htsbuf_to_string(htsbuf_queue_t *hq)
 {
-  char *r = malloc(hq->hq_size + 1);
+  char *r = tvh_malloc(hq->hq_size + 1);
   r[hq->hq_size] = 0;
   htsbuf_read(hq, r, hq->hq_size);
   return r;

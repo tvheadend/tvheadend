@@ -3,8 +3,32 @@
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <fcntl.h>
+#include <syslog.h>
 #include "tvheadend.h"
 #include "tvhregex.h"
+
+/*
+ * memory allocation failure
+ */
+
+void
+tvh_alloc_fail(const char *fn, size_t nmemb, size_t size,
+               const char *file, int line)
+{
+  char buf[128];
+
+  /* tvhlog allocates, so report directly */
+  if (nmemb != 1)
+    snprintf(buf, sizeof(buf), "out of memory: %s(%zu, %zu) at %s:%d",
+             fn, nmemb, size, file, line);
+  else
+    snprintf(buf, sizeof(buf), "out of memory: %s(%zu) at %s:%d",
+             fn, size, file, line);
+  fprintf(stderr, "tvheadend: %s\n", buf);
+  if (tvhlog_options & TVHLOG_OPT_SYSLOG)
+    syslog(LOG_CRIT, "%s", buf);
+  abort();
+}
 
 /*
  * filedescriptor routines

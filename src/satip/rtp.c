@@ -313,7 +313,7 @@ satip_rtp_append_tcp_data(satip_rtp_session_t *rtp, uint8_t *data, size_t len)
   int r = 0;
 
   if (v->iov_base == NULL) {
-    v->iov_base = malloc(rtp->tcp_payload);
+    v->iov_base = tvh_malloc(rtp->tcp_payload);
     satip_rtp_header(rtp, v, 4);
   }
   assert(v->iov_len + len <= rtp->tcp_payload);
@@ -591,7 +591,7 @@ void satip_rtp_update_pmt_pids(void *_rtp, mpegts_apids_t *pmt_pids)
       if (tbl->pid == pid)
         break;
     if (!tbl) {
-      tbl = calloc(1, sizeof(*tbl));
+      tbl = tvh_calloc(1, sizeof(*tbl));
       dvb_table_parse_init(&tbl->tbl, "satip-pmt", LS_TBL_SATIP, pid,
                            DVB_PMT_BASE, DVB_PMT_MASK, rtp);
       tbl->pid = pid;

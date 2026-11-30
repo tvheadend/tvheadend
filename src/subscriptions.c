@@ -766,7 +766,7 @@ subscription_create
    int flags, streaming_ops_t *ops, const char *hostname,
    const char *username, const char *client)
 {
-  th_subscription_t *s = calloc(1, sizeof(th_subscription_t));
+  th_subscription_t *s = tvh_calloc(1, sizeof(th_subscription_t));
   profile_t *pro = prch ? prch->prch_pro : NULL;
   streaming_target_t *st = prch ? prch->prch_st : NULL;
   static int tally;
@@ -775,17 +775,17 @@ subscription_create
 
   if (!ops) ops = &subscription_input_direct_ops;
   if (!st) {
-    st = calloc(1, sizeof(streaming_target_t));
+    st = tvh_calloc(1, sizeof(streaming_target_t));
     streaming_target_init(st, &subscription_input_null_ops, s, 0);
   }
 
   streaming_target_init(&s->ths_input, ops, s, 0);
 
   s->ths_prch              = prch && prch->prch_st ? prch : NULL;
-  s->ths_title             = strdup(name);
-  s->ths_hostname          = hostname ? strdup(hostname) : NULL;
-  s->ths_username          = username ? strdup(username) : NULL;
-  s->ths_client            = client   ? strdup(client)   : NULL;
+  s->ths_title             = tvh_strdup(name);
+  s->ths_hostname          = hostname ? tvh_strdup(hostname) : NULL;
+  s->ths_username          = username ? tvh_strdup(username) : NULL;
+  s->ths_client            = client   ? tvh_strdup(client)   : NULL;
   s->ths_output            = st;
   s->ths_flags             = flags;
   s->ths_timeout           = pro ? pro->pro_timeout : 0;
@@ -978,8 +978,8 @@ subscription_create_from_file(const char *name,
     str = intlconv_to_utf8safestr(intlconv_charset_id("ASCII", 1, 1),
                                   filename, strlen(filename) * 3);
   if (str == NULL)
-    str = strdup("error");
-  url = malloc(strlen(str) + 7 + 1);
+    str = tvh_strdup("error");
+  url = tvh_malloc(strlen(str) + 7 + 1);
   strcpy(url, "file://");
   strcat(url, str);
   ts->ths_dvrfile = url;
@@ -1232,7 +1232,7 @@ subscription_set_skip ( th_subscription_t *s, const streaming_skip_t *skip )
   tvh_mutex_lock(&t->s_stream_mutex);
 
   sm = streaming_msg_create(SMT_SKIP);
-  sm->sm_data = malloc(sizeof(streaming_skip_t));
+  sm->sm_data = tvh_malloc(sizeof(streaming_skip_t));
   memcpy(sm->sm_data, skip, sizeof(streaming_skip_t));
 
   streaming_target_deliver(s->ths_output, sm);
@@ -1304,7 +1304,7 @@ subscription_dummy_join(const char *id, int first)
   th_subscription_t *s;
 
   if(first) {
-    mtimer_arm_rel(&dummy_sub_timer, dummy_retry, strdup(id), sec2mono(2));
+    mtimer_arm_rel(&dummy_sub_timer, dummy_retry, tvh_strdup(id), sec2mono(2));
     return;
   }
 
@@ -1312,13 +1312,13 @@ subscription_dummy_join(const char *id, int first)
     tvherror(LS_SUBSCRIPTION, 
 	    "Unable to dummy join %s, service not found, retrying...", id);
 
-    mtimer_arm_rel(&dummy_sub_timer, dummy_retry, strdup(id), sec2mono(1));
+    mtimer_arm_rel(&dummy_sub_timer, dummy_retry, tvh_strdup(id), sec2mono(1));
     return;
   }
 
-  prch = calloc(1, sizeof(*prch));
+  prch = tvh_calloc(1, sizeof(*prch));
   prch->prch_id = t;
-  st = calloc(1, sizeof(*st));
+  st = tvh_calloc(1, sizeof(*st));
   streaming_target_init(st, &dummy_ops, NULL, 0);
   prch->prch_st = st;
   s = subscription_create_from_service(prch, NULL, 1, "dummy", 0, NULL, NULL, "dummy", NULL);

@@ -1260,7 +1260,7 @@ dvb_mux_create0
   }
 
   /* Create */
-  mm = calloc(1, sizeof(dvb_mux_t));
+  mm = tvh_calloc(1, sizeof(dvb_mux_t));
   lm = (dvb_mux_t*)mm;
 
   /* Defaults */

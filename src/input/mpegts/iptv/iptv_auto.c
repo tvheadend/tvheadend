@@ -230,7 +230,7 @@ skip_url:
       change = 0;
       if (strcmp(im->mm_iptv_svcname ?: "", name)) {
         free(im->mm_iptv_svcname);
-        im->mm_iptv_svcname = strdup(name);
+        im->mm_iptv_svcname = tvh_strdup(name);
         change = 1;
       }
       if (im->mm_iptv_chnum != chnum) {
@@ -240,27 +240,27 @@ skip_url:
       }
       if ((im->mm_iptv_muxname == NULL || im->mm_iptv_muxname[0] == '\0') && n && *n) {
         free(im->mm_iptv_muxname);
-        im->mm_iptv_muxname = strdup(n);
+        im->mm_iptv_muxname = tvh_strdup(n);
         change = 1;
       }
       if (strcmp(im->mm_iptv_icon ?: "", logo ?: "")) {
         free(im->mm_iptv_icon);
-        im->mm_iptv_icon = logo ? strdup(logo) : NULL;
+        im->mm_iptv_icon = logo ? tvh_strdup(logo) : NULL;
         change = 1;
       }
       if (strcmp(im->mm_iptv_epgid ?: "", epgid ?: "")) {
         free(im->mm_iptv_epgid);
-        im->mm_iptv_epgid = epgid ? strdup(epgid) : NULL;
+        im->mm_iptv_epgid = epgid ? tvh_strdup(epgid) : NULL;
         change = 1;
       }
       if (strcmp(im->mm_iptv_hdr ?: "", custom)) {
         free(im->mm_iptv_hdr);
-        im->mm_iptv_hdr = strdup(custom);
+        im->mm_iptv_hdr = tvh_strdup(custom);
         change = 1;
       }
       if (strcmp(im->mm_iptv_tags ?: "", tags ?: "")) {
         free(im->mm_iptv_tags);
-        im->mm_iptv_tags = tags ? strdup(tags) : NULL;
+        im->mm_iptv_tags = tags ? tvh_strdup(tags) : NULL;
         change = 1;
       }
       if (epgcfg >= 0 && im->mm_epg != epgcfg) {
@@ -269,7 +269,7 @@ skip_url:
       }
       if (moduleid[0] && strcmp(im->mm_epg_module_id ?: "", moduleid)) {
         free(im->mm_epg_module_id);
-        im->mm_epg_module_id = strdup(moduleid);
+        im->mm_epg_module_id = tvh_strdup(moduleid);
         change = 1;
       }
       if (muxprio >= 0 && im->mm_iptv_priority != muxprio) {
@@ -490,7 +490,7 @@ iptv_auto_network_trigger( iptv_network_t *in )
 void
 iptv_auto_network_init( iptv_network_t *in )
 {
-  auto_private_t *ap = calloc(1, sizeof(auto_private_t));
+  auto_private_t *ap = tvh_calloc(1, sizeof(auto_private_t));
   ap->in_network = in;
   in->in_auto = ap;
   download_init(&ap->in_download, LS_IPTV);

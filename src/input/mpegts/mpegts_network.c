@@ -586,7 +586,7 @@ mpegts_network_create0
     idnode_load(&mn->mn_id, conf);
 
   /* Name */
-  if (netname) mn->mn_network_name = strdup(netname);
+  if (netname) mn->mn_network_name = tvh_strdup(netname);
   mn->mn_display_name(mn, buf, sizeof(buf));
   tvhtrace(LS_MPEGTS, "created network %s", buf);
 
@@ -723,7 +723,7 @@ mpegts_network_register_builder
   ( const idclass_t *idc,
     mpegts_network_t *(*build) (const idclass_t *idc, htsmsg_t *conf) )
 {
-  mpegts_network_builder_t *mnb = calloc(1, sizeof(mpegts_network_builder_t));
+  mpegts_network_builder_t *mnb = tvh_calloc(1, sizeof(mpegts_network_builder_t));
   mnb->idc   = idc;
   mnb->build = build;
   LIST_INSERT_HEAD(&mpegts_network_builders, mnb, link);

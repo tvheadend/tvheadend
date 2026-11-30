@@ -408,7 +408,7 @@ htsmsg_binary2_serialize0
   if((size_t)len > maxlen)
     return -1;
 
-  data = malloc(len);
+  data = tvh_malloc(len);
 
   htsmsg_binary2_write(msg, data);
 
@@ -432,7 +432,7 @@ htsmsg_binary2_serialize
   if((size_t)len + (size_t)llen > maxlen)
     return -1;
 
-  data = malloc(len + llen);
+  data = tvh_malloc(len + llen);
 
   p = htsmsg_binary2_set_length(data, len);
   htsmsg_binary2_write(msg, p);

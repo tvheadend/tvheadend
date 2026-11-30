@@ -71,7 +71,7 @@ static void msg_add_strings(struct lng *lng, const char **strings)
   const char **p;
 
   for (p = strings; *p; p += 2) {
-    m = calloc(1, sizeof(*m));
+    m = tvh_calloc(1, sizeof(*m));
     m->src = p[0];
     m->dst = p[1];
     if (RB_INSERT_SORTED(&lng->msgs, m, link, msg_cmp))
@@ -101,7 +101,7 @@ static inline int lng_cmp(const struct lng *a, const struct lng *b)
 
 static struct lng *lng_add(const char *tvh_lang, const char *locale_lang)
 {
-  struct lng *l = calloc(1, sizeof(*l));
+  struct lng *l = tvh_calloc(1, sizeof(*l));
   l->tvh_lang = tvh_lang;
   l->locale_lang = locale_lang;
   if (RB_INSERT_SORTED(&lngs, l, link, lng_cmp))

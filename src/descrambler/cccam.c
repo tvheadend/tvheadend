@@ -1049,7 +1049,7 @@ const idclass_t caclient_cccam_class =
  */
 caclient_t *cccam_create(void)
 {
-  cccam_t *cccam = calloc(1, sizeof(*cccam));
+  cccam_t *cccam = tvh_calloc(1, sizeof(*cccam));
 
   cccam->cc_subsys = LS_CCCAM;
   cccam->cc_id     = "cccam";

@@ -275,7 +275,7 @@ tvhdhomerun_frontend_monitor_cb( void *aux )
         tvh_mutex_unlock(&hfe->hf_hdhomerun_device_mutex);
         if (res < 1)
           tvhwarn(LS_TVHDHOMERUN, "tuner_vstatus (%d)", res);
-        lm->lm_tuning.u.dmc_fe_cablecard.name = strdup(tuner_vstatus.name);
+        lm->lm_tuning.u.dmc_fe_cablecard.name = tvh_strdup(tuner_vstatus.name);
         sscanf(strstr(tuner_status.channel, ":"), ":%u", &lm->lm_tuning.dmc_fe_freq);
       }
 
@@ -818,7 +818,7 @@ tvhdhomerun_frontend_create(tvhdhomerun_device_t *hd, struct hdhomerun_discover_
     return NULL;
   }
 
-  hfe = calloc(1, sizeof(tvhdhomerun_frontend_t));
+  hfe = tvh_calloc(1, sizeof(tvhdhomerun_frontend_t));
   hfe->hf_device   = hd;
   hfe->hf_type     = type;
 
@@ -855,7 +855,7 @@ tvhdhomerun_frontend_create(tvhdhomerun_device_t *hd, struct hdhomerun_discover_
     snprintf(lname, sizeof(lname), "HDHomeRun %s Tuner #%i (%s)",
              dvb_type2str(type), hfe->hf_tunerNumber, ip);
     free(hfe->mi_name);
-    hfe->mi_name = strdup(lname);
+    hfe->mi_name = tvh_strdup(lname);
   }
 
   /* Input callbacks */

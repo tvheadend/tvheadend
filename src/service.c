@@ -821,7 +821,7 @@ service_make_nicename(service_t *t)
   prefidx = service_make_nicename0(t, buf, sizeof(buf), 0);
 
   free(t->s_nicename);
-  t->s_nicename = strdup(buf);
+  t->s_nicename = tvh_strdup(buf);
   t->s_nicename_prefidx = prefidx;
 
   elementary_set_update_nicename(&t->s_components, t->s_nicename);
@@ -1320,7 +1320,7 @@ void
 service_source_info_copy(source_info_t *dst, const source_info_t *src)
 {
   *dst = *src;
-#define COPY(x) if (src->si_##x) dst->si_##x = strdup(src->si_##x)
+#define COPY(x) if (src->si_##x) dst->si_##x = tvh_strdup(src->si_##x)
   COPY(adapter);
   COPY(network);
   COPY(network_type);
@@ -1451,7 +1451,7 @@ service_instance_add(service_instance_list_t *sil,
       break;
 
   if(si == NULL) {
-    si = calloc(1, sizeof(service_instance_t));
+    si = tvh_calloc(1, sizeof(service_instance_t));
     si->si_s = s;
     service_ref(s);
     si->si_instance = instance;
@@ -1714,7 +1714,7 @@ service_remove_unseen(const char *type, int days)
 static void
 add_caid(elementary_stream_t *st, uint16_t caid, uint32_t providerid)
 {
-  caid_t *c = malloc(sizeof(caid_t));
+  caid_t *c = tvh_malloc(sizeof(caid_t));
   c->caid = caid;
   c->providerid = providerid;
   c->pid = 0;

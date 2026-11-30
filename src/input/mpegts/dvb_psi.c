@@ -230,7 +230,7 @@ dvb_fs_mux_add ( mpegts_table_t *mt, mpegts_mux_t *mm, mpegts_mux_t *mux )
 
   uuid = idnode_uuid_as_str(&mux->mm_id, ubuf);
   if (mm->mm_fastscan_muxes == NULL)
-    mm->mm_fastscan_muxes = calloc(DVB_FASTSCAN_MUXES, UUID_HEX_SIZE);
+    mm->mm_fastscan_muxes = tvh_calloc(DVB_FASTSCAN_MUXES, UUID_HEX_SIZE);
   for (i = 0; i < DVB_FASTSCAN_MUXES * UUID_HEX_SIZE; i += UUID_HEX_SIZE) {
     s = mm->mm_fastscan_muxes + i;
     if (s[0] == '\0')
@@ -552,7 +552,7 @@ dvb_bat_find_service( dvb_bat_id_t *bi, mpegts_service_t *s,
     if (bs->svc == s)
       break;
   if (!bs) {
-    bs = calloc(1, sizeof(*bs));
+    bs = tvh_calloc(1, sizeof(*bs));
     bs->svc = s;
     service_ref((service_t *)s);
     TAILQ_INSERT_TAIL(&bi->services, bs, link);
@@ -660,7 +660,7 @@ dvb_freesat_local_channels
         if (fs->sid == sid && fs->regionid == regionid)
           break;
       if (!fs) {
-        fs = calloc(1, sizeof(*fs));
+        fs = tvh_calloc(1, sizeof(*fs));
         fs->sid = sid;
         fs->regionid = regionid;
         fs->lcn = lcn;
@@ -697,7 +697,7 @@ dvb_freesat_regions
       if (fr->regionid == id)
         break;
     if (!fr) {
-      fr = calloc(1, sizeof(*fr));
+      fr = tvh_calloc(1, sizeof(*fr));
       fr->regionid = id;
       strlcpy(fr->name, name, sizeof(fr->name));
       TAILQ_INIT(&fr->services);
@@ -924,7 +924,7 @@ dvb_bskyb_local_channels
       if (fs->sid == sid && fs->regionid == regionid)
         break;
     if (!fs) {
-      fs = calloc(1, sizeof(*fs));
+      fs = tvh_calloc(1, sizeof(*fs));
       fs->sid = sid;
       fs->regionid = regionid;
       fs->lcn = lcn != 0xffff ? lcn : 0;
@@ -937,7 +937,7 @@ dvb_bskyb_local_channels
     if (mm && !bs) {
       s = mpegts_service_find(mm, sid, 0, 0, NULL);
       if (s) {
-        bs = calloc(1, sizeof(*bs));
+        bs = tvh_calloc(1, sizeof(*bs));
         bs->svc = s;
         service_ref((service_t *)s);
         TAILQ_INSERT_TAIL(&bi->services, bs, link);
@@ -949,7 +949,7 @@ dvb_bskyb_local_channels
         if (fr->regionid == regionid)
           break;
       if (!fr) {
-        fr = calloc(1, sizeof(*fr));
+        fr = tvh_calloc(1, sizeof(*fr));
         fr->regionid = regionid;
         /* Note: Poland provider on 13E uses also this bouquet format */
         if (bi->nbid < 0x1000 || bi->nbid > 0x1010 ||
@@ -1471,14 +1471,14 @@ dvb_nit_callback
   if (dvb_bouquets_parse &&
       (tableid == 0x4A || tableid == DVB_FASTSCAN_NIT_BASE)) {
     if ((b = mt->mt_bat) == NULL) {
-      b = calloc(1, sizeof(*b));
+      b = tvh_calloc(1, sizeof(*b));
       mt->mt_bat = b;
     }
     LIST_FOREACH(bi, &b->bats, link)
       if (bi->nbid == nbid)
         break;
     if (!bi) {
-      bi = calloc(1, sizeof(*bi));
+      bi = tvh_calloc(1, sizeof(*bi));
       bi->nbid = nbid;
       TAILQ_INIT(&bi->services);
       TAILQ_INIT(&bi->fservices);

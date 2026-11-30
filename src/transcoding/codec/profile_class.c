@@ -158,7 +158,7 @@ codec_profile_class_name_set(void *obj, const void *val)
             }
             else {
                 free(self->name);
-                self->name = strdup(name);
+                self->name = tvh_strdup(name);
                 return 1;
             }
         }

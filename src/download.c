@@ -50,7 +50,7 @@ download_file(download_t *dn, const char *filename)
     close(fd);
     return -1;
   }
-  data = malloc(st.st_size+1);
+  data = tvh_malloc(st.st_size+1);
   off = 0;
   do {
     r = read(fd, data + off, st.st_size - off);
@@ -319,7 +319,7 @@ download_start( download_t *dn, const char *url, void *aux )
   }
   if (url) {
     free(dn->url);
-    dn->url = strdup(url);
+    dn->url = tvh_strdup(url);
   }
   dn->aux = aux;
   mtimer_arm_rel(&dn->fetch_timer, download_fetch, dn, 0);

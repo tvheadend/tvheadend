@@ -1002,16 +1002,16 @@ static void satip_server_init_common(const char *prefix, int announce)
       return;
     }
     tcp_get_str_from_ip(&http, http_ip, sizeof(http_ip));
-    http_server_ip = strdup(satip_server_bindaddr ?: http_ip);
+    http_server_ip = tvh_strdup(satip_server_bindaddr ?: http_ip);
     http_server_port = ntohs(IP_PORT(http));
   }
 
   descramble = satip_server_conf.satip_descramble;
   rewrite_pmt = satip_server_conf.satip_rewrite_pmt;
   muxcnf = satip_server_conf.satip_muxcnf;
-  nat_ip = strdup(satip_server_conf.satip_nat_ip ?: "");
+  nat_ip = tvh_strdup(satip_server_conf.satip_nat_ip ?: "");
   nat_port = satip_server_conf.satip_nat_rtsp ?: satip_server_rtsp_port;
-  rtp_src_ip = strdup(satip_server_conf.satip_rtp_src_ip ?: "");
+  rtp_src_ip = tvh_strdup(satip_server_conf.satip_rtp_src_ip ?: "");
   bound_port = satip_server_rtsp_port;
 
   if (announce)
@@ -1077,7 +1077,7 @@ void satip_server_init(const char *bindaddr, int rtsp_port)
 
   http_server_ip = NULL;
 
-  satip_server_bindaddr = bindaddr ? strdup(bindaddr) : NULL;
+  satip_server_bindaddr = bindaddr ? tvh_strdup(bindaddr) : NULL;
   satip_server_rtsp_port_locked = rtsp_port > 0;
   satip_server_rtsp_port = rtsp_port;
   satips_rtsp_port(rtsp_port);

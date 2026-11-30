@@ -53,7 +53,7 @@ dvr_vfs_find(dvr_vfs_t *old, tvh_fsid_t *id)
   LIST_FOREACH(dv, &dvrvfs_list, link)
     if (tvh_vfs_fsid_match(&dv->fsid, id))
       return dv;
-  dv = calloc(1, sizeof(*dv));
+  dv = tvh_calloc(1, sizeof(*dv));
   dv->fsid = *id;
   LIST_INSERT_HEAD(&dvrvfs_list, dv, link);
   return dv;
@@ -439,7 +439,7 @@ dvr_get_disk_space_cb(void *aux)
 
   cfg = dvr_config_find_by_name_default(NULL);
   if (cfg->dvr_storage && cfg->dvr_storage[0]) {
-    path = strdup(cfg->dvr_storage);
+    path = tvh_strdup(cfg->dvr_storage);
     tasklet_arm(&dvr_disk_space_tasklet, dvr_get_disk_space_tcb, path);
   }
   mtimer_arm_rel(&dvr_disk_space_timer, dvr_get_disk_space_cb, NULL, sec2mono(15));

@@ -1081,7 +1081,7 @@ iptv_network_t *
 iptv_network_create0
   ( const char *uuid, htsmsg_t *conf, const idclass_t *idc )
 {
-  iptv_network_t *in = calloc(1, sizeof(*in));
+  iptv_network_t *in = tvh_calloc(1, sizeof(*in));
   iptv_mux_t *im;
   htsmsg_t *c;
   char ubuf[UUID_HEX_SIZE];
@@ -1091,7 +1091,7 @@ iptv_network_create0
   in->in_priority           = 1;
   in->in_streaming_priority = 1;
   if (idc == &iptv_auto_network_class)
-    in->in_remove_args = strdup("ticket");
+    in->in_remove_args = tvh_strdup("ticket");
   if (!mpegts_network_create0((mpegts_network_t *)in, idc,
                               uuid, NULL, conf)) {
     free(in->in_remove_args);
@@ -1215,7 +1215,7 @@ iptv_input_wizard_set( tvh_input_t *ti, htsmsg_t *conf, const char *lang )
 static iptv_input_t *
 iptv_create_input ( void *tpool )
 {
-  iptv_input_t *input = calloc(1, sizeof(iptv_input_t));
+  iptv_input_t *input = tvh_calloc(1, sizeof(iptv_input_t));
   mpegts_network_t *mn;
 
   /* Init Input */
@@ -1249,7 +1249,7 @@ iptv_input_thread_manage(int count, int force)
   iptv_thread_pool_t *pool;
 
   while (iptv_tpool_count < count) {
-    pool = calloc(1, sizeof(*pool));
+    pool = tvh_calloc(1, sizeof(*pool));
     pool->poll = tvhpoll_create(10);
     pool->input = iptv_create_input(pool);
     tvh_pipe(O_NONBLOCK, &pool->pipe);

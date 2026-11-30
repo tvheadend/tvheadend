@@ -21,6 +21,7 @@
 #include "tvhlog.h"
 #include "clock.h"
 #include "tprofile.h"
+#include "tvh_alloc.h"
 
 int tprofile_running;
 static tvh_mutex_t tprofile_mutex;
@@ -31,7 +32,7 @@ static LIST_HEAD(, qprofile) qprofile_all;
 void tprofile_init1(tprofile_t *tprof, const char *name)
 {
   memset(tprof, 0, sizeof(*tprof));
-  tprof->name = strdup(name);
+  tprof->name = tvh_strdup(name);
   tvh_mutex_lock(&tprofile_mutex);
   LIST_INSERT_HEAD(&tprofile_all, tprof, link);
   tvh_mutex_unlock(&tprofile_mutex);
@@ -74,11 +75,11 @@ void tprofile_start1(tprofile_t *tprof, const char *id)
   assert(tprof->start == 0);
   tprof->start = getfastmonoclock();
   if (id) {
-    tprof->start_id = strdup(id);
+    tprof->start_id = tvh_strdup(id);
   } else {
     char buf[32];
     snprintf(buf, sizeof(buf), "[%p]", tprof);
-    tprof->start_id = strdup(buf);
+    tprof->start_id = tvh_strdup(buf);
   }
   tvh_mutex_unlock(&tprofile_mutex);
 }
@@ -87,7 +88,7 @@ static void
 tprofile_time_replace(tprofile_time_t *tpt, const char *id, uint64_t t)
 {
   free(tpt->id);
-  tpt->id = strdup(id);
+  tpt->id = tvh_strdup(id);
   tpt->t = t;
 }
 
@@ -119,7 +120,7 @@ void tprofile_finish1(tprofile_t *tprof)
 void tprofile_queue_init1(qprofile_t *qprof, const char *name)
 {
   memset(qprof, 0, sizeof(*qprof));
-  qprof->name = strdup(name);
+  qprof->name = tvh_strdup(name);
   tvh_mutex_lock(&qprofile_mutex);
   LIST_INSERT_HEAD(&qprofile_all, qprof, link);
   tvh_mutex_unlock(&qprofile_mutex);
@@ -159,7 +160,7 @@ static void
 qprofile_time_replace(qprofile_time_t *qpt, const char *id, uint64_t t, uint64_t pos)
 {
   free(qpt->id);
-  qpt->id = strdup(id);
+  qpt->id = tvh_strdup(id);
   qpt->t = t;
   qpt->pos = pos;
 }

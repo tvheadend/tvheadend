@@ -1424,7 +1424,7 @@ mpegts_mux_update_nice_name( mpegts_mux_t *mm )
 
   mpegts_mux_nice_name(mm, buf, sizeof(buf));
   free(mm->mm_nicename);
-  mm->mm_nicename = strdup(buf);
+  mm->mm_nicename = tvh_strdup(buf);
 }
 
 /* **************************************************************************
@@ -1535,7 +1535,7 @@ mpegts_mux_find_pid_ ( mpegts_mux_t *mm, int pid, int create )
   mp = RB_FIND(&mm->mm_pids, &skel, mp_link, mp_cmp);
   if (mp == NULL) {
     if (create) {
-      mp = calloc(1, sizeof(*mp));
+      mp = tvh_calloc(1, sizeof(*mp));
       mp->mp_pid = pid;
       if (!RB_INSERT_SORTED(&mm->mm_pids, mp, mp_link, mp_cmp)) {
         mp->mp_cc = -1;

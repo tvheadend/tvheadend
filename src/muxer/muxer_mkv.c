@@ -262,7 +262,7 @@ mk_build_tracks(mk_muxer_t *mk, streaming_start_t *ss)
   uint32_t bit_depth = 0;
   mk_track_t *tr;
 
-  mk->tracks = calloc(1, sizeof(mk_track_t) * ss->ss_num_components);
+  mk->tracks = tvh_calloc(1, sizeof(mk_track_t) * ss->ss_num_components);
   mk->ntracks = ss->ss_num_components;
   mk->cluster_maxsize = 4000000;
   for(i = 0; i < ss->ss_num_components; i++) {
@@ -1002,7 +1002,7 @@ mk_build_segment(mk_muxer_t *mk,
 static void
 addcue(mk_muxer_t *mk, int64_t pts, int tracknum)
 {
-  mk_cue_t *mc = malloc(sizeof(mk_cue_t));
+  mk_cue_t *mc = tvh_malloc(sizeof(mk_cue_t));
   mc->ts = pts;
   mc->tracknum = tracknum;
   mc->cluster_pos = mk->cluster_pos;
@@ -1018,7 +1018,7 @@ mk_add_chapter0(mk_muxer_t *mk, uint32_t uuid, int64_t ts)
 {
   mk_chapter_t *ch;
 
-  ch = malloc(sizeof(mk_chapter_t));
+  ch = tvh_malloc(sizeof(mk_chapter_t));
 
   ch->uuid = uuid;
   ch->ts = ts;
@@ -1390,9 +1390,9 @@ mkv_muxer_init(muxer_t *m, streaming_start_t *ss, const char *name)
   uuid_random(mk->uuid, sizeof(mk->uuid));
 
   if(name)
-    mk->title = strdup(name);
+    mk->title = tvh_strdup(name);
   else
-    mk->title = strdup(mk->filename);
+    mk->title = tvh_strdup(mk->filename);
 
   TAILQ_INIT(&mk->cues);
   TAILQ_INIT(&mk->chapters);
@@ -1459,7 +1459,7 @@ mkv_muxer_open_stream(muxer_t *m, int fd)
 {
   mk_muxer_t *mk = (mk_muxer_t*)m;
 
-  mk->filename = strdup("Live stream");
+  mk->filename = tvh_strdup("Live stream");
   mk->fd = fd;
   mk->cluster_maxsize = 0;
   mk->totduration = 0;
@@ -1495,7 +1495,7 @@ mkv_muxer_open_file(muxer_t *m, const char *filename)
     tvherror(LS_MKV, "%s: Unable to change permissions -- %s",
              filename, strerror(errno));
 
-  mk->filename = strdup(filename);
+  mk->filename = tvh_strdup(filename);
   mk->fd = fd;
   mk->cluster_maxsize = 2000000;
   mk->seekable = 1;
@@ -1610,7 +1610,7 @@ mkv_muxer_create(const muxer_config_t *m_cfg,
   if(m_cfg->m_type != MC_MATROSKA && m_cfg->m_type != MC_WEBM)
     return NULL;
 
-  mk = calloc(1, sizeof(mk_muxer_t));
+  mk = tvh_calloc(1, sizeof(mk_muxer_t));
   mk->m_open_stream  = mkv_muxer_open_stream;
   mk->m_open_file    = mkv_muxer_open_file;
   mk->m_mime         = mkv_muxer_mime;

@@ -236,7 +236,7 @@ static timeshift_file_t * timeshift_filemgr_file_init
 {
   timeshift_file_t *tsf;
 
-  tsf = calloc(1, sizeof(timeshift_file_t));
+  tsf = tvh_calloc(1, sizeof(timeshift_file_t));
   memoryinfo_alloc(&timeshift_memoryinfo, sizeof(*tsf));
   tsf->time     = mono2sec(start_time) / TIMESHIFT_FILE_PERIOD;
   tsf->last     = start_time;
@@ -354,7 +354,7 @@ timeshift_file_t *timeshift_filemgr_get ( timeshift_t *ts, int64_t start_time )
         if (!ts->path) {
           if (timeshift_filemgr_makedirs(ts->id, path, sizeof(path)))
             return NULL;
-          ts->path = strdup(path);
+          ts->path = tvh_strdup(path);
         }
 
         /* Create File */
@@ -363,7 +363,7 @@ timeshift_file_t *timeshift_filemgr_get ( timeshift_t *ts, int64_t start_time )
         if ((fd = tvh_open(path, O_WRONLY | O_CREAT, 0600)) > 0) {
           tsf_tmp = timeshift_filemgr_file_init(ts, start_time);
           tsf_tmp->wfd = fd;
-          tsf_tmp->path = strdup(path);
+          tsf_tmp->path = tvh_strdup(path);
           ts->file_segments++;
         }
       }
@@ -373,7 +373,7 @@ timeshift_file_t *timeshift_filemgr_get ( timeshift_t *ts, int64_t start_time )
         if ((ti = TAILQ_LAST(&tsf_tl->sstart, timeshift_index_data_list)) || ts->smt_start) {
           tvhtrace(LS_TIMESHIFT, "ts %d copy smt_start to new file%s",
                    ts->id, ti ? " (from last file)" : "");
-          timeshift_index_data_t *ti2 = calloc(1, sizeof(timeshift_index_data_t));
+          timeshift_index_data_t *ti2 = tvh_calloc(1, sizeof(timeshift_index_data_t));
           if (ti) {
             memoryinfo_alloc(&timeshift_memoryinfo, sizeof(timeshift_index_data_t));
             sm = streaming_msg_clone(ti->data);

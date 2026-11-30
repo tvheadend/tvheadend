@@ -132,7 +132,7 @@ descrambler_data_append(th_descrambler_runtime_t *dr, const uint8_t *tsb, int le
       return;
     }
   }
-  dd = malloc(sizeof(*dd));
+  dd = tvh_malloc(sizeof(*dd));
   dd->dd_key = NULL;
   dd->dd_timestamp = mclk();
   debug2("%p: data append2 %d, timestamp %ld, %s[%d]", dr, len, dd->dd_timestamp, keystr(tsb), extractpid(tsb));
@@ -147,7 +147,7 @@ descrambler_data_add_key(th_descrambler_runtime_t *dr, th_descrambler_key_t *tk,
 {
   th_descrambler_data_t *dd;
 
-  dd = calloc(1, sizeof(*dd));
+  dd = tvh_calloc(1, sizeof(*dd));
   dd->dd_timestamp = mclk();
   dd->dd_key = tk;
   dd->dd_key_changed = change;
@@ -327,7 +327,7 @@ descrambler_load_hints(htsmsg_t *m)
                             hint.dh_paritycheck,
                             val2str(hint.dh_ecmparity, ecmparitytab),
                             htsmsg_get_str(e, "name") ?: "unknown");
-    dhint = malloc(sizeof(*dhint));
+    dhint = tvh_malloc(sizeof(*dhint));
     *dhint = hint;
     TAILQ_INSERT_TAIL(&ca_hints, dhint, dh_link);
     if (hint.dh_quickecm) ca_hints_quickecm++;
@@ -450,7 +450,7 @@ descrambler_service_start ( service_t *t )
   tvh_mutex_lock(&t->s_stream_mutex);
   ((mpegts_service_t *)t)->s_dvb_mux->mm_descrambler_flush = 0;
   if (t->s_descramble == NULL) {
-    t->s_descramble = dr = calloc(1, sizeof(th_descrambler_runtime_t));
+    t->s_descramble = dr = tvh_calloc(1, sizeof(th_descrambler_runtime_t));
     dr->dr_service = t;
     TAILQ_INIT(&dr->dr_queue);
     for (i = 0; i < DESCRAMBLER_MAX_KEYS; i++) {
@@ -532,7 +532,7 @@ descrambler_notify_deliver( mpegts_service_t *t, descramble_info_t *di )
 
   lock_assert(&t->s_stream_mutex);
   if (!t->s_descramble_info) {
-    t->s_descramble_info = calloc(1, sizeof(*di));
+    t->s_descramble_info = tvh_calloc(1, sizeof(*di));
   } else {
     r = memcmp(t->s_descramble_info, di, sizeof(*di));
     if (r == 0) { /* identical */
@@ -555,7 +555,7 @@ descrambler_notify_nokey( th_descrambler_runtime_t *dr )
 
   tvhdebug(LS_DESCRAMBLER, "no key for service='%s'", t->s_dvb_svcname);
 
-  di = calloc(1, sizeof(*di));
+  di = tvh_calloc(1, sizeof(*di));
 
   di->pid = t->s_components.set_pmt_pid;
   descrambler_notify_deliver(t, di);
@@ -581,7 +581,7 @@ descrambler_notify( th_descrambler_t *td,
   if (t->s_descrambler != td)
     return;
 
-  di = calloc(1, sizeof(*di));
+  di = tvh_calloc(1, sizeof(*di));
 
   di->pid     = pid;
   di->caid    = caid;
@@ -1327,7 +1327,7 @@ descrambler_table_callback
       des = LIST_FIRST(&ds->ecmsecs);
     }
     if (des == NULL) {
-      des = calloc(1, sizeof(*des));
+      des = tvh_calloc(1, sizeof(*des));
       des->number = emm ? 0 : ptr[4];
       atomic_add(&des->refcnt, 1);
       LIST_INSERT_HEAD(&ds->ecmsecs, des, link);
@@ -1469,7 +1469,7 @@ descrambler_open_pid_( mpegts_mux_t *mux, void *opaque, int pid,
     break;
   }
   if (!dt) {
-    dt = calloc(1, sizeof(*dt));
+    dt = tvh_calloc(1, sizeof(*dt));
     TAILQ_INIT(&dt->sections);
     dt->table = mpegts_table_add(mux, 0, 0, descrambler_table_callback,
                                  dt, (flags & MT_FAST) ? "ecm" : "emm",
@@ -1479,7 +1479,7 @@ descrambler_open_pid_( mpegts_mux_t *mux, void *opaque, int pid,
       dt->table->mt_service = (mpegts_service_t *)service;
     TAILQ_INSERT_TAIL(&mux->mm_descrambler_tables, dt, link);
   }
-  ds = calloc(1, sizeof(*ds));
+  ds = tvh_calloc(1, sizeof(*ds));
   ds->callback    = callback;
   ds->opaque      = opaque;
   LIST_INIT(&ds->ecmsecs);
@@ -1654,7 +1654,7 @@ unlock:
       return 0;
     }
   }
-  emm = calloc(1, sizeof(*emm));
+  emm = tvh_calloc(1, sizeof(*emm));
   emm->caid     = caid;
   emm->prov     = prov;
   emm->pid      = EMM_PID_UNKNOWN;

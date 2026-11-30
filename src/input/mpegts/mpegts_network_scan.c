@@ -526,7 +526,7 @@ tsid_lookup:
         dvb_mux_conf_t *mux;
         mpegts_mux_t *mm = NULL;
 
-        mux = malloc(sizeof(dvb_mux_conf_t));
+        mux = tvh_malloc(sizeof(dvb_mux_conf_t));
         dvb_mux_conf_init(mn, mux, dvbs2 ? DVB_SYS_DVBS2 : DVB_SYS_DVBS);
         mux->dmc_fe_freq = freq;
         mux->u.dmc_fe_qpsk.symbol_rate = symbol;

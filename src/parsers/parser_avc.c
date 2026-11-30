@@ -135,14 +135,14 @@ isom_write_avcc(sbuf_t *sb, const uint8_t *data, int len)
     nal_type = buf[0] & 0x1f;
 
     if ((nal_type == H264_NAL_SPS) && (size >= 4) && (size <= UINT16_MAX)) {
-      sps_array = realloc(sps_array,sizeof(uint8_t*)*(sps_count+1));
-      sps_size_array = realloc(sps_size_array,sizeof(uint32_t)*(sps_count+1));
+      sps_array = tvh_realloc(sps_array,sizeof(uint8_t*)*(sps_count+1));
+      sps_size_array = tvh_realloc(sps_size_array,sizeof(uint32_t)*(sps_count+1));
       sps_array[sps_count] = buf;
       sps_size_array[sps_count] = size;
       sps_count++;
     } else if ((nal_type == H264_NAL_PPS) && (size <= UINT16_MAX)) {
-      pps_size_array = realloc(pps_size_array,sizeof(uint32_t)*(pps_count+1));
-      pps_array = realloc(pps_array,sizeof (uint8_t*)*(pps_count+1));
+      pps_size_array = tvh_realloc(pps_size_array,sizeof(uint32_t)*(pps_count+1));
+      pps_array = tvh_realloc(pps_array,sizeof (uint8_t*)*(pps_count+1));
       pps_array[pps_count] = buf;
       pps_size_array[pps_count] = size;
       pps_count++;

@@ -81,7 +81,7 @@ upnp_send( htsbuf_queue_t *q, struct sockaddr_storage *storage,
 
   if (!atomic_get(&upnp_running))
     return;
-  data = calloc(1, sizeof(upnp_data_t));
+  data = tvh_calloc(1, sizeof(upnp_data_t));
   htsbuf_queue_init(&data->queue, 0);
   htsbuf_appendq(&data->queue, q);
   if (storage == NULL)

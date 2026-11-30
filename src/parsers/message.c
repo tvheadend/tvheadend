@@ -376,7 +376,7 @@ parser_output(streaming_target_t *pad)
 streaming_target_t *
 parser_create(streaming_target_t *output, th_subscription_t *ts)
 {
-  parser_t *prs = calloc(1, sizeof(parser_t));
+  parser_t *prs = tvh_calloc(1, sizeof(parser_t));
   service_t *t = ts->ths_service;
 
   prs->prs_output = output;

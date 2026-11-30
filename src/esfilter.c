@@ -140,7 +140,7 @@ esfilter_t *
 esfilter_create
   (esfilter_class_t cls, const char *uuid, htsmsg_t *conf, int save)
 {
-  esfilter_t *esf = calloc(1, sizeof(*esf));
+  esfilter_t *esf = tvh_calloc(1, sizeof(*esf));
   const idclass_t *c = NULL;
   uint32_t ct;
 

@@ -23,6 +23,7 @@
 #include "queue.h"
 #include "sbuf.h"
 #include "en50221.h"
+#include "tvh_alloc.h"
 
 /*
  * Implementation note: For simplicity, the session is tied with
@@ -117,7 +118,7 @@ int en50221_create_transport
     return -ENOMEM;
   cit->cit_ops = ops;
   cit->cit_ops_aux = ops_aux;
-  cit->cit_name = strdup(name);
+  cit->cit_name = tvh_strdup(name);
   cit->cit_slot_count = slots;
   sbuf_init(&cit->cit_rmsg);
   *_cit = cit;
@@ -377,7 +378,7 @@ en50221_slot_create
   if (slot == NULL)
     return -ENOMEM;
   snprintf(buf, sizeof(buf), "%s-slot%d", cit->cit_name, number);
-  slot->cil_name = strdup(buf);
+  slot->cil_name = tvh_strdup(buf);
   slot->cil_transport = cit;
   slot->cil_number = number;
   slot->cil_monitor_read = mclk();
@@ -436,7 +437,7 @@ static inline int en50221_slot_pdu_send
 {
   en50221_slot_wmsg_t *wmsg;
 
-  wmsg = malloc(sizeof(*wmsg) + datalen);
+  wmsg = tvh_malloc(sizeof(*wmsg) + datalen);
   wmsg->tag = tag;
   wmsg->len = datalen;
   wmsg->reply_is_expected = reply_is_expected;
@@ -741,7 +742,7 @@ static int en50221_create_app
     return -ENOMEM;
   snprintf(buf, sizeof(buf), "%s-app%08x/%04X", cil->cil_name,
                              resource_id, session_id);
-  app->cia_name = strdup(buf);
+  app->cia_name = tvh_strdup(buf);
   app->cia_slot = cil;
   app->cia_resource_id = resource_id;
   app->cia_session_id = session_id;

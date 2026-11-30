@@ -73,7 +73,7 @@ json_parse_string(const char *s, const char **endp,
 
       /* End */
       l = s - start;
-      r = malloc(l + 1);
+      r = tvh_malloc(l + 1);
       memcpy(r, start, l);
       r[l] = 0;
 

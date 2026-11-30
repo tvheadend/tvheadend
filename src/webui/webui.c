@@ -1075,7 +1075,7 @@ http_playlist_disposition(const char *name, const char *ext)
   ascii = intlconv_utf8safestr(intlconv_charset_id("ASCII", 1, 1),
                                base, strlen(base) * 3);
   if (ascii == NULL)
-    ascii = strdup("playlist");
+    ascii = tvh_strdup("playlist");
   sanitize_filename(ascii);
 
   /* RFC 8187 percent-encoded UTF-8 for the filename*=... parameter */
@@ -1352,7 +1352,7 @@ udp_stream_service(http_connection_t *hc, service_t *service, int weight)
   }
 
   unlen = strlen(str) + strlen(address) + 2;
-  hc->hc_username = malloc(unlen);
+  hc->hc_username = tvh_malloc(unlen);
   snprintf(hc->hc_username, unlen, "%s:%s", address, str);
 
   if (!(uc = udp_bind(LS_UDP, "udp_streamer",
@@ -1385,7 +1385,7 @@ udp_stream_service(http_connection_t *hc, service_t *service, int weight)
     return HTTP_STATUS_NOT_ALLOWED;
   }
 
-  stop_url = strdup(hc->hc_url_orig);
+  stop_url = tvh_strdup(hc->hc_url_orig);
   unlen = strlen(hc->hc_url_orig) - 1;
   str = strstr(hc->hc_url_orig, "start");
   pos = str - hc->hc_url_orig;
@@ -1417,7 +1417,7 @@ udp_stream_service(http_connection_t *hc, service_t *service, int weight)
 		                         http_arg_get(&hc->hc_args, "User-Agent"),
                              NULL);
     if(s) {
-      ustream->us_content_name = strdup(service->s_nicename);
+      ustream->us_content_name = tvh_strdup(service->s_nicename);
       ustream->us_subscript = s;
       ustream->us_global_lock = &global_lock;
       udp_stream_run(ustream);
@@ -1612,7 +1612,7 @@ udp_stream_channel(http_connection_t *hc, channel_t *ch, int weight)
   }
 
   unlen = strlen(str) + strlen(address) + 2;
-  hc->hc_username = malloc(unlen);
+  hc->hc_username = tvh_malloc(unlen);
   snprintf(hc->hc_username, unlen, "%s:%s", address, str);
 
   if (!(uc = udp_bind(LS_UDP, "udp_streamer",
@@ -1635,7 +1635,7 @@ udp_stream_channel(http_connection_t *hc, channel_t *ch, int weight)
     return HTTP_STATUS_NOT_ALLOWED;
   }  
 
-  stop_url = strdup(hc->hc_url_orig);
+  stop_url = tvh_strdup(hc->hc_url_orig);
   unlen = strlen(hc->hc_url_orig) - 1;
   str = strstr(hc->hc_url_orig, "start");
   pos = str - hc->hc_url_orig;
@@ -1666,7 +1666,7 @@ udp_stream_channel(http_connection_t *hc, channel_t *ch, int weight)
 		                         http_arg_get(&hc->hc_args, "User-Agent"),
                              NULL);
     if(s) {
-      ustream->us_content_name = strdup(channel_get_name(ch, channel_blank_name));
+      ustream->us_content_name = tvh_strdup(channel_get_name(ch, channel_blank_name));
       ustream->us_subscript = s;
       ustream->us_global_lock = &global_lock;
       udp_stream_run(ustream);
@@ -1945,7 +1945,7 @@ page_play_path_modify_(http_connection_t *hc, const char *path, int *cut, int sk
     direct = 1;
 
   if (direct)
-    return strdup(path + skip); /* note: skip the prefix */
+    return tvh_strdup(path + skip); /* note: skip the prefix */
   return NULL;
 }
 

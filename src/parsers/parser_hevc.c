@@ -1298,7 +1298,7 @@ hevc_decode_vps(parser_es_t *st, bitstream_t *bs)
     return -1;
 
   if((p = st->es_priv) == NULL)
-    p = st->es_priv = calloc(1, sizeof(hevc_private_t));
+    p = st->es_priv = tvh_calloc(1, sizeof(hevc_private_t));
 
   skip_bits(bs, 15);  /* NAL type, Layer ID, Temporal ID */
 
@@ -1437,7 +1437,7 @@ hevc_decode_sps(parser_es_t *st, bitstream_t *bs)
     return -1;
 
   if((p = st->es_priv) == NULL)
-    p = st->es_priv = calloc(1, sizeof(hevc_private_t));
+    p = st->es_priv = tvh_calloc(1, sizeof(hevc_private_t));
 
   skip_bits(bs, 15);  /* NAL type, Layer ID, Temporal ID */
 
@@ -1609,7 +1609,7 @@ hevc_decode_pps(parser_es_t *st, bitstream_t *bs)
     return -1;
 
   if((p = st->es_priv) == NULL)
-    p = st->es_priv = calloc(1, sizeof(hevc_private_t));
+    p = st->es_priv = tvh_calloc(1, sizeof(hevc_private_t));
 
   skip_bits(bs, 15);  /* NAL type, Layer ID, Temporal ID */
 
@@ -1647,7 +1647,7 @@ hevc_decode_slice_header(parser_es_t *st, bitstream_t *bs, int *pkttype)
     return -1;
 
   if((p = st->es_priv) == NULL)
-      p = st->es_priv = calloc(1, sizeof(hevc_private_t));
+      p = st->es_priv = tvh_calloc(1, sizeof(hevc_private_t));
 
   nal_type = read_bits(bs, 6);
   skip_bits(bs, 6);   /* Layer ID */

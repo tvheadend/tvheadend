@@ -135,11 +135,11 @@ dvb_fastscan_create(htsmsg_t *e)
     LIST_INIT(&fs->items);
   }
 
-  fsi = calloc(1, sizeof(*fsi));
+  fsi = tvh_calloc(1, sizeof(*fsi));
   fsi->pid = pid;
   if ((fsi->name = htsmsg_get_str(e, "name")) == NULL)
     goto fail;
-  fsi->name = strdup(name);
+  fsi->name = tvh_strdup(name);
 
   LIST_INSERT_HEAD(&fs->items, fsi, ilink);
 

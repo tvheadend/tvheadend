@@ -215,7 +215,7 @@ int epggrab_channel_set_name ( epggrab_channel_t *ec, const char *name )
   if (!ec || !name) return 0;
   if (!ec->newnames && (!ec->name || strcmp(ec->name, name))) {
     if (ec->name) free(ec->name);
-    ec->name = strdup(name);
+    ec->name = tvh_strdup(name);
     if (epggrab_conf.channel_rename) {
       LIST_FOREACH(ilm, &ec->channels, ilm_in1_link) {
         ch = (channel_t *)ilm->ilm_in2;
@@ -241,7 +241,7 @@ int epggrab_channel_set_icon ( epggrab_channel_t *ec, const char *icon )
   if (!ec || !icon) return 0;
   if (!ec->icon || strcmp(ec->icon, icon) ) {
     if (ec->icon) free(ec->icon);
-    ec->icon = strdup(icon);
+    ec->icon = tvh_strdup(icon);
     if (epggrab_conf.channel_reicon) {
       LIST_FOREACH(ilm, &ec->channels, ilm_in1_link) {
         ch = (channel_t *)ilm->ilm_in2;
@@ -353,7 +353,7 @@ epggrab_channel_t *epggrab_channel_create
 {
   epggrab_channel_t *ec;
 
-  ec = calloc(1, sizeof(*ec));
+  ec = tvh_calloc(1, sizeof(*ec));
   if (idnode_insert(&ec->idnode, uuid, &epggrab_channel_class, 0)) {
     if (uuid)
       tvherror(LS_EPGGRAB, "invalid uuid '%s'", uuid);
@@ -371,7 +371,7 @@ epggrab_channel_t *epggrab_channel_create
     idnode_load(&ec->idnode, conf);
 
   if (ec->id == NULL)
-    ec->id = strdup("");
+    ec->id = tvh_strdup("");
 
   TAILQ_INSERT_TAIL(&epggrab_channel_entries, ec, all_link);
   if (RB_INSERT_SORTED(&owner->channels, ec, link, _ch_id_cmp)) {
@@ -416,7 +416,7 @@ epggrab_channel_t *epggrab_channel_find
       ec       = epggrab_channel_skel;
       SKEL_USED(epggrab_channel_skel);
       ec->enabled = 1;
-      ec->id   = strdup(ec->id);
+      ec->id   = tvh_strdup(ec->id);
       ec->mod  = mod;
       TAILQ_INSERT_TAIL(&epggrab_channel_entries, ec, all_link);
 

@@ -39,7 +39,7 @@ tsfile_mux_instance_create
   tsfile_mux_instance_t *mmi =
     mpegts_mux_instance_create(tsfile_mux_instance, NULL, mi, mm);
 #undef tsfile_mux_instance_class
-  mmi->mmi_tsfile_path    = strdup(path);
+  mmi->mmi_tsfile_path    = tvh_strdup(path);
   mmi->mmi_tsfile_pcr_pid = MPEGTS_PID_NONE;
   mmi->tii_delete         = tsfile_mux_instance_delete;
   tvhtrace(LS_TSFILE, "mmi created %p path %s", mmi, mmi->mmi_tsfile_path);

@@ -321,7 +321,7 @@ void idnode_filter_clear
 int  idnode_filter
   ( idnode_t *in, idnode_filter_t *filt, const char *lang );
 static inline idnode_set_t * idnode_set_create(int sorted)
-  { idnode_set_t *is = calloc(1, sizeof(idnode_set_t));
+  { idnode_set_t *is = tvh_calloc(1, sizeof(idnode_set_t));
     is->is_sorted = sorted; return is; }
 void idnode_set_alloc ( idnode_set_t *is, size_t alloc );
 void idnode_set_add

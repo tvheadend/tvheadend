@@ -64,7 +64,7 @@ struct tvhpoll
 static void
 tvhpoll_alloc_events ( tvhpoll_t *tp, int fd )
 {
-  tp->events = calloc(1, tp->nevents = 8);
+  tp->events = tvh_calloc(1, tp->nevents = 8);
   tp->events_off = fd;
 }
 
@@ -72,7 +72,7 @@ static void
 tvhpoll_realloc_events1 ( tvhpoll_t *tp, int fd )
 {
   uint32_t diff = tp->events_off - fd;
-  uint8_t *evs = malloc(tp->nevents + diff);
+  uint8_t *evs = tvh_malloc(tp->nevents + diff);
   memset(evs, 0, diff);
   memcpy(evs + diff, tp->events, tp->nevents);
   free(tp->events);
@@ -85,7 +85,7 @@ static void
 tvhpoll_realloc_events2 ( tvhpoll_t *tp, int fd )
 {
   uint32_t size = (fd - tp->events_off) + 4;
-  tp->events = realloc(tp->events, size);
+  tp->events = tvh_realloc(tp->events, size);
   memset(tp->events + tp->nevents, 0, size - tp->nevents);
   tp->nevents = size;
 }
@@ -121,7 +121,7 @@ tvhpoll_alloc ( tvhpoll_t *tp, uint32_t n )
 {
 #if ENABLE_EPOLL || ENABLE_KQUEUE
   if (n > tp->nev) {
-    tp->ev  = realloc(tp->ev, n * EV_SIZE);
+    tp->ev  = tvh_realloc(tp->ev, n * EV_SIZE);
     tp->nev = n;
   }
 #else
@@ -145,7 +145,7 @@ tvhpoll_create ( size_t n )
 #else
   fd = -1;
 #endif
-  tvhpoll_t *tp = calloc(1, sizeof(tvhpoll_t));
+  tvhpoll_t *tp = tvh_calloc(1, sizeof(tvhpoll_t));
   tvh_mutex_init(&tp->lock, NULL);
   tp->fd = fd;
   tvhpoll_alloc(tp, n);

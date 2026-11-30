@@ -191,12 +191,12 @@ tvhcsa_set_type( tvhcsa_t *csa, struct mpegts_service *s, int type )
     tvhtrace(LS_CSA, "%p: service \"%s\" using CSA batch size = %d for decryption",
              csa, ((mpegts_service_t *)s)->s_dvb_svcname, csa->csa_cluster_size );
 
-    csa->csa_tsbcluster    = malloc(csa->csa_fill_size * 188);
+    csa->csa_tsbcluster    = tvh_malloc(csa->csa_fill_size * 188);
 #if ENABLE_DVBCSA
-    csa->csa_tsbbatch_even = malloc((csa->csa_cluster_size + 1) *
-                                    sizeof(struct dvbcsa_bs_batch_s));
-    csa->csa_tsbbatch_odd  = malloc((csa->csa_cluster_size + 1) *
-                                    sizeof(struct dvbcsa_bs_batch_s));
+    csa->csa_tsbbatch_even = tvh_malloc((csa->csa_cluster_size + 1) *
+                                        sizeof(struct dvbcsa_bs_batch_s));
+    csa->csa_tsbbatch_odd  = tvh_malloc((csa->csa_cluster_size + 1) *
+                                        sizeof(struct dvbcsa_bs_batch_s));
     csa->csa_key_even      = dvbcsa_bs_key_alloc();
     csa->csa_key_odd       = dvbcsa_bs_key_alloc();
 #endif

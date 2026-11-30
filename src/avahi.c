@@ -161,10 +161,10 @@ create_services(AvahiClient *c)
     /* Add the service for HTTP */
     if (tvheadend_webui_port > 0) {
       if (tvheadend_webroot) {
-        path = malloc(strlen(tvheadend_webroot) + 6);
+        path = tvh_malloc(strlen(tvheadend_webroot) + 6);
         sprintf(path, "path=%s", tvheadend_webroot);
       } else {
-        path = strdup("path=/");
+        path = tvh_strdup("path=/");
       }
 
       if ((ret = avahi_entry_group_add_service(group, AVAHI_IF_UNSPEC,

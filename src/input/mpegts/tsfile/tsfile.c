@@ -84,7 +84,7 @@ void tsfile_init ( int tuners )
   tvh_mutex_init(&tsfile_lock, NULL);
 
   /* Shared network */
-  tsfile_network = calloc(1, sizeof(*tsfile_network));
+  tsfile_network = tvh_calloc(1, sizeof(*tsfile_network));
   mpegts_network_create0(tsfile_network, &mpegts_network_class, NULL,
                          "TSfile Network", NULL);
   tsfile_network->mn_create_service = tsfile_network_create_service;

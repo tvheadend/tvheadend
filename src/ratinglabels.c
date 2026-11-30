@@ -308,7 +308,7 @@ ratinglabel_create(const char *uuid, htsmsg_t *conf,
 
   lock_assert(&global_lock);
 
-  rl = calloc(1, sizeof(ratinglabel_t));
+  rl = tvh_calloc(1, sizeof(ratinglabel_t));
 
   if (idnode_insert(&rl->rl_id, uuid, &ratinglabel_class, 0)) {
     if (uuid)
@@ -522,12 +522,12 @@ ratinglabel_class_save(idnode_t *self, char *filename, size_t fsize)
             tvhtrace(LS_RATINGLABELS, "Updating rating label for scheduled recording '%s', from '%s' / '%d' to '%s' / '%d'.", de->de_title->first->str, de->de_rating_label_saved, de->de_age_rating, rl->rl_display_label, rl->rl_display_age);
 
             //Update the recording's RL details.
-            de->de_rating_label_saved = strdup(rl->rl_display_label);
+            de->de_rating_label_saved = tvh_strdup(rl->rl_display_label);
             de->de_age_rating = rl->rl_display_age;
 
             //If this RL has an icon, save that, else, ensure that the recording's RL icon is empty.
             if(rl->rl_icon){
-                de->de_rating_icon_saved = strdup(rl->rl_icon);
+                de->de_rating_icon_saved = tvh_strdup(rl->rl_icon);
             }
             else {
                 de->de_rating_icon_saved = NULL;
@@ -535,7 +535,7 @@ ratinglabel_class_save(idnode_t *self, char *filename, size_t fsize)
 
             //If this RL has a country, save that, else, ensure that the recording's RL country is empty.
             if(rl->rl_icon){
-                de->de_rating_country_saved = strdup(rl->rl_country);
+                de->de_rating_country_saved = tvh_strdup(rl->rl_country);
             }
             else {
                 de->de_rating_country_saved = NULL;
@@ -543,7 +543,7 @@ ratinglabel_class_save(idnode_t *self, char *filename, size_t fsize)
 
             //If this RL has an authority, save that, else, ensure that the recording's RL authority is empty.
             if(rl->rl_icon){
-                de->de_rating_authority_saved = strdup(rl->rl_authority);
+                de->de_rating_authority_saved = tvh_strdup(rl->rl_authority);
             }
             else {
                 de->de_rating_authority_saved = NULL;

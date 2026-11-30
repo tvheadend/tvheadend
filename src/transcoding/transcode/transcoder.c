@@ -320,7 +320,7 @@ tvh_transcoder_setup(TVHTranscoder *self,
                 return -1;
             }
             if (src_codecs[i])
-                self->src_codecs[i] = strdup(src_codecs[i]);
+                self->src_codecs[i] = tvh_strdup(src_codecs[i]);
         }
     }
     return 0;

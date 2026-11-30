@@ -47,7 +47,7 @@ h264_nal_deescape(bitstream_t *bs, const uint8_t *data, int size)
   uint8_t *d;
   const uint8_t *end, *end2;
 
-  bs->rdata = d = malloc(size);
+  bs->rdata = d = tvh_malloc(size);
   bs->offset = 0;
 
   end2 = data + size;
@@ -231,7 +231,7 @@ h264_decode_seq_parameter_set(parser_es_t *st, bitstream_t *bs)
   h264_sps_t *sps;
 
   if ((p = st->es_priv) == NULL) {
-    p = st->es_priv = calloc(1, sizeof(h264_private_t));
+    p = st->es_priv = tvh_calloc(1, sizeof(h264_private_t));
     p->start = mclk();
   }
 
@@ -347,7 +347,7 @@ h264_decode_pic_parameter_set(parser_es_t *st, bitstream_t *bs)
   uint32_t pps_id, sps_id;
 
   if((p = st->es_priv) == NULL) {
-    p = st->es_priv = calloc(1, sizeof(h264_private_t));
+    p = st->es_priv = tvh_calloc(1, sizeof(h264_private_t));
     p->start = mclk();
   }
   

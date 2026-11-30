@@ -411,7 +411,7 @@ static int _eit_desc_content
     if (tempPtr == 0xb1)  //0xB1 is the genre code for 'Black and White'
       ev->bw = 1;
     else if (tempPtr < 0xb0) {  //0xB0 is the start of the 'Special Characteristics' block.
-      if (!ev->genre) ev->genre = calloc(1, sizeof(epg_genre_list_t));
+      if (!ev->genre) ev->genre = tvh_calloc(1, sizeof(epg_genre_list_t));
       epg_genre_list_add_by_eit(ev->genre, (const uint8_t)tempPtr);  //Cast as a 'const'
     }
     len -= 2;
@@ -1581,7 +1581,7 @@ static void eit_queue_priv
       return;
 
   tvhtrace(LS_TBL_EIT, "%s - detected module '%s'", src, priv->module->id);
-  plist = calloc(1, sizeof(*plist));
+  plist = tvh_calloc(1, sizeof(*plist));
   plist->src = src;
   plist->priv = priv;
   LIST_INSERT_HEAD(&om->om_eit_plist, plist, link);
@@ -1819,7 +1819,7 @@ static eit_module_t *eit_module_ota_create
     epggrab_ota_module_ops_t *ops )
 {
   eit_module_t * mod = (eit_module_t *)
-    epggrab_module_ota_create(calloc(1, sizeof(eit_module_t)),
+    epggrab_module_ota_create(tvh_calloc(1, sizeof(eit_module_t)),
                               id, subsys, saveid, name, priority,
                               &epggrab_mod_eit_class, ops);
   return mod;
@@ -1863,8 +1863,8 @@ static void eit_init_one ( const char *id, htsmsg_t *conf )
   int prio = htsmsg_get_s32_or_default(conf, "prio", 1);
   lang_str_t *name_str = lang_str_deserialize(conf, "name");
 
-  ops = calloc(1, sizeof(*ops));
-  priv = calloc(1, sizeof(*priv));
+  ops = tvh_calloc(1, sizeof(*ops));
+  priv = tvh_calloc(1, sizeof(*priv));
   ops->start = _eit_start;
   ops->handlers = _eit_install_handlers;
   ops->done = _eit_done;
@@ -1881,8 +1881,8 @@ static void eit_init_one ( const char *id, htsmsg_t *conf )
   map = htsmsg_get_map(conf, "nit");
   if (map) {
     HTSMSG_FOREACH(f, map) {
-      nit = calloc(1, sizeof(*nit));
-      nit->name = htsmsg_field_name(f)[0] ? strdup(htsmsg_field_name(f)) : NULL;
+      nit = tvh_calloc(1, sizeof(*nit));
+      nit->name = htsmsg_field_name(f)[0] ? tvh_strdup(htsmsg_field_name(f)) : NULL;
       if ((e = htsmsg_field_get_map(f)) != NULL) {
         eit_parse_list(e, "onid", nit->onid, ARRAY_SIZE(nit->onid), &nit->onid_count);
         eit_parse_list(e, "tsid", nit->tsid, ARRAY_SIZE(nit->tsid), &nit->tsid_count);
@@ -1895,7 +1895,7 @@ static void eit_init_one ( const char *id, htsmsg_t *conf )
   map = htsmsg_get_map(conf, "sdt");
   if (map) {
     HTSMSG_FOREACH(f, map) {
-      sdt = calloc(1, sizeof(*sdt));
+      sdt = tvh_calloc(1, sizeof(*sdt));
       if ((e = htsmsg_field_get_map(f)) != NULL) {
         eit_parse_list(e, "onid", sdt->onid, ARRAY_SIZE(sdt->onid), &sdt->onid_count);
         eit_parse_list(e, "tsid", sdt->tsid, ARRAY_SIZE(sdt->tsid), &sdt->tsid_count);

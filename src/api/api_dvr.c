@@ -153,7 +153,7 @@ api_dvr_entry_create
       for (s = (char *)lang; *s && *s != ','; s++);
       *s = '\0';
     } else {
-      lang = strdup(lang_code_preferred());
+      lang = tvh_strdup(lang_code_preferred());
     }
 
     s1 = htsmsg_get_str(conf, "disp_title");

@@ -578,7 +578,7 @@ show_usage
       else
         strcpy(sopt, "   ");
       snprintf(buf, sizeof(buf), "  %s --%s", sopt, opts[i].lopt);
-      desc = strdup(tvh_gettext(opts[i].desc));
+      desc = tvh_strdup(tvh_gettext(opts[i].desc));
       tok  = strtok(desc, "\n");
       while (tok) {
         printf("%-30s%s\n", buf, tok);
@@ -1036,7 +1036,7 @@ main(int argc, char **argv)
   } else {
     char *p, *e;
     char *r = NULL;
-    char *dvb_adapters = strdup(opt_dvb_adapters);
+    char *dvb_adapters = tvh_strdup(opt_dvb_adapters);
     adapter_mask = 0x0;
     i = 0;
     p = strtok_r(dvb_adapters, ",", &r);
@@ -1064,9 +1064,9 @@ main(int argc, char **argv)
   if (tvheadend_webroot) {
     char *tmp;
     if (*tvheadend_webroot == '/')
-      tmp = strdup(tvheadend_webroot);
+      tmp = tvh_strdup(tvheadend_webroot);
     else {
-      tmp = malloc(strlen(tvheadend_webroot)+2);
+      tmp = tvh_malloc(strlen(tvheadend_webroot)+2);
       *tmp = '/';
       strcpy(tmp+1, tvheadend_webroot);
     }
@@ -1509,7 +1509,7 @@ void
 tvh_str_set(char **strp, const char *src)
 {
   free(*strp);
-  *strp = src ? strdup(src) : NULL;
+  *strp = src ? tvh_strdup(src) : NULL;
 }
 
 
@@ -1522,7 +1522,7 @@ tvh_str_update(char **strp, const char *src)
   if(src == NULL)
     return 0;
   free(*strp);
-  *strp = strdup(src);
+  *strp = tvh_strdup(src);
   return 1;
 }
 

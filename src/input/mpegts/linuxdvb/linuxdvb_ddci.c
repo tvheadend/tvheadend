@@ -310,7 +310,7 @@ linuxdvb_ddci_send_buffer_put
     }
 #endif
 
-    sp = malloc(sizeof(linuxdvb_ddci_send_packet_t) + len);
+    sp = tvh_malloc(sizeof(linuxdvb_ddci_send_packet_t) + len);
     sp->lddci_send_pkt_len = len;
     memcpy(sp->lddci_send_pkt_data, tsb, len);
     ddci_snd_buf->lddci_send_buf_size += len;
@@ -740,9 +740,9 @@ linuxdvb_ddci_create ( linuxdvb_transport_t *lcat, const char *ci_path)
 {
   linuxdvb_ddci_t *lddci;
 
-  lddci = calloc(1, sizeof(*lddci));
+  lddci = tvh_calloc(1, sizeof(*lddci));
   lddci->lcat = lcat;
-  lddci->lddci_path = strdup(ci_path);
+  lddci->lddci_path = tvh_strdup(ci_path);
   snprintf(lddci->lddci_id, sizeof(lddci->lddci_id), "ci%u",
            lcat->lcat_adapter->la_dvb_number);
   lddci->lddci_fdW = -1;
