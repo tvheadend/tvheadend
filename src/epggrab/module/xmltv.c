@@ -1476,8 +1476,8 @@ static int _xmltv_parse_tv
 
   if (htsmsg_xml_deserialize_cb(src, "tv", _xmltv_parse_item, &xs,
                                 errbuf, sizeof(errbuf)))
-    tvherror(mod->subsys, "%s: htsmsg_xml_deserialize error %s",
-             mod->id, errbuf);
+    tvherror(mod->subsys, "%s: htsmsg_xml_deserialize error %s, "
+             "import incomplete", mod->id, errbuf);
 
   tvh_mutex_lock(&global_lock);
   epggrab_channel_end_scan(mod);
