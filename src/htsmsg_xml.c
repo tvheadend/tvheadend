@@ -262,7 +262,6 @@ typedef struct htsmsg_xml_reader {
   const char *root;
   htsmsg_xml_item_cb_t cb;
   void *opaque;
-  int root_ok;
   int roots;
   int depth;
   char *errbuf;
@@ -398,11 +397,10 @@ htsmsg_xml_frame_close(htsmsg_xml_reader_t *x)
   }
   if (keep) {
     htsmsg_add_msg(parent->tags, fr->name, fr->m);
-  } else if (x->depth == 2 && x->root_ok) {
+  } else if (x->depth == 2) {
     x->cb(x->opaque, fr->name, fr->m);
   } else {
-    /* streaming mode: the root element is not kept, nor are the
-       children of a root element with another name */
+    /* streaming mode: the root element itself is not kept */
     htsmsg_destroy(fr->m);
   }
   fr->m = NULL;
@@ -425,8 +423,12 @@ htsmsg_xml_reader_element(htsmsg_xml_reader_t *x)
   x->depth++;
   if (htsmsg_xml_frame_open(x, &x->st[x->depth], node))
     return -1;
-  if (x->depth == 1 && x->cb != NULL)
-    x->root_ok = !strcmp(x->st[1].name, x->root);
+  if (x->depth == 1 && x->cb != NULL && strcmp(x->st[1].name, x->root)) {
+    snprintf(x->errbuf, x->errbufsize,
+             "Unexpected root element '%s', expected '%s'",
+             x->st[1].name, x->root);
+    return -1;
+  }
   if (xmlTextReaderIsEmptyElement(x->r))
     return htsmsg_xml_frame_close(x);
   return 0;
@@ -495,6 +497,9 @@ htsmsg_xml_reader_run(htsmsg_xml_reader_t *x, const char *src)
   if (len > INT_MAX)
     return htsmsg_xml_reader_fail(x, "XML input too large");
   xmlResetLastError();
+  /* The input comes from outside: keep XML_PARSE_NOENT and
+     XML_PARSE_DTDLOAD off, so a document can't expand entities or
+     make libxml2 read local files. */
   x->r = xmlReaderForMemory(src, (int)len, NULL, NULL,
                             XML_PARSE_NONET | XML_PARSE_NOERROR |
                             XML_PARSE_NOWARNING);
