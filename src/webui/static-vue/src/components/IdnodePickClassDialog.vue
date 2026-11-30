@@ -17,15 +17,16 @@
  *   - parent passes `:visible` true → component fetches the
  *     builders list (cached per session per endpoint), renders a
  *     labelled `<select>` + Continue / Cancel.
- *   - Continue → emits `pick(classKey)` with the chosen class.
- *     Parent then opens its IdnodeEditor against that class.
+ *   - Continue → emits `pick(value, entry)`, the chosen value and
+ *     the entry it came from. Parent then opens its IdnodeEditor.
  *   - Cancel / X / Esc / outside-click → emits `close`.
  *
  * A `<base>/builders` entry carries `class` + `caption` (plus
- * `props`); a plain list endpoint such as `codec/list` carries
- * `name` + `title`. The picker reads whichever pair is present and
- * emits the chosen key — the caller's create endpoint takes it as
- * its `class` parameter either way.
+ * `props`). A `codec/list` entry is a serialized codec class, so it
+ * carries `class` too, next to the codec `name` and a `title`. The
+ * picker emits the class by default. `valueKey="name"` emits the
+ * name instead, which codec/list needs: libvpx and libvpx-vp9 share
+ * one class, and codec_profile/create takes the codec name.
  */
 import { computed, ref, watch } from 'vue'
 import Dialog from 'primevue/dialog'
@@ -34,9 +35,9 @@ import { useI18n } from '@/composables/useI18n'
 
 const { t } = useI18n()
 
-/* Builders endpoints emit `class` + `caption`; plain list
- * endpoints such as `codec/list` emit `name` + `title`. The picker
- * accepts either pair. */
+/* Builders endpoints emit `class` + `caption`. `codec/list` also
+ * sends the codec `name` and a `title`, and plain lists may send only
+ * `name` + `title`. The picker accepts any of these. */
 interface BuilderEntry {
   class?: string
   name?: string
@@ -77,6 +78,10 @@ const props = defineProps<{
    * (e.g. `'mpegts/network/builders'`). The component is class-
    * agnostic; the endpoint determines what subclasses appear. */
   buildersEndpoint: string
+  /* What a pick emits. `class` (the default) for builders. `name`
+   * for codec/list, where libvpx and libvpx-vp9 share one class and
+   * the server creates a profile from the codec name. */
+  valueKey?: 'class' | 'name'
   /* Title shown at the top of the dialog (e.g. "Add Network"). */
   title: string
   /* Label for the picker field (e.g. "Network type"). */
@@ -84,9 +89,14 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  pick: [classKey: string]
+  /* The picked value and the entry it came from. */
+  pick: [value: string, entry: BuilderEntry]
   close: []
 }>()
+
+function entryValue(e: BuilderEntry): string {
+  return props.valueKey === 'name' ? (e.name ?? '') : entryKey(e)
+}
 
 const loading = ref(false)
 const error = ref<string | null>(null)
@@ -103,7 +113,7 @@ async function loadBuilders() {
   error.value = null
   try {
     const res = await apiCall<BuildersResponse>(props.buildersEndpoint)
-    const list = (res.entries ?? []).filter((e) => !!entryKey(e))
+    const list = (res.entries ?? []).filter((e) => !!entryValue(e))
     /* Sort by label so the dropdown reads alphabetically; the
      * server's order is registration-order, which is fine but
      * label-sorted is more findable. */
@@ -111,7 +121,7 @@ async function loadBuilders() {
     entries.value = list
     /* Pre-select the first option so Continue is immediately
      * clickable; the user can change before continuing. */
-    selected.value = list[0] ? entryKey(list[0]) : ''
+    selected.value = list[0] ? entryValue(list[0]) : ''
   } catch (e) {
     error.value = e instanceof Error ? e.message : String(e)
     entries.value = []
@@ -138,7 +148,8 @@ const canContinue = computed(() => !loading.value && !!selected.value)
 
 function onContinue() {
   if (!canContinue.value) return
-  emit('pick', selected.value)
+  const entry = entries.value.find((e) => entryValue(e) === selected.value)
+  if (entry) emit('pick', selected.value, entry)
 }
 
 function onClose() {
@@ -169,7 +180,7 @@ function onClose() {
           class="idnode-pick-class__select"
           :aria-label="label"
         >
-          <option v-for="opt in entries" :key="entryKey(opt)" :value="entryKey(opt)">
+          <option v-for="opt in entries" :key="entryValue(opt)" :value="entryValue(opt)">
             {{ entryLabel(opt) }}
           </option>
         </select>

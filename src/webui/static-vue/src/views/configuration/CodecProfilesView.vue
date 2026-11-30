@@ -78,6 +78,9 @@ const cloneInflight = ref(false)
  * the source's values + codec into it. */
 interface CreateSession {
   codecName: string
+  /* The codec's own class (e.g. `codec_profile_aac`), which has the
+   * codec's fields. Empty when it is not known. */
+  codecClass: string
   /* Clone pre-fill; null for a blank Add. */
   preselect: Record<string, unknown> | null
 }
@@ -94,9 +97,10 @@ async function onCloneClick(): Promise<void> {
     /* Mirror ExtJS Clone (`idnode.js:2385`) — open the same Add
      * form pre-filled with the source row's current values. */
     const resp = await apiCall<{
-      entries?: Array<{ params?: Array<{ id: string; value?: unknown }> }>
+      entries?: Array<{ class?: string; params?: Array<{ id: string; value?: unknown }> }>
     }>('idnode/load', { uuid: selected.value })
     const params = resp.entries?.[0]?.params ?? []
+    const codecClass = resp.entries?.[0]?.class ?? ''
     const conf: Record<string, unknown> = {}
     for (const p of params) conf[p.id] = p.value
     const codecName = typeof conf.codec_name === 'string' ? conf.codec_name : ''
@@ -113,7 +117,7 @@ async function onCloneClick(): Promise<void> {
     const rawName = conf.name
     conf.name =
       (typeof rawName === 'string' && rawName ? rawName : 'unnamed') + ' (copy)'
-    creating.value = { codecName, preselect: conf }
+    creating.value = { codecName, codecClass, preselect: conf }
   } catch (e) {
     toast.error(e instanceof Error ? e.message : String(e), {
       summary: t('Clone failed'),
@@ -123,9 +127,9 @@ async function onCloneClick(): Promise<void> {
   }
 }
 
-function onCodecPicked(codecName: string): void {
+function onCodecPicked(codecName: string, entry: { class?: string }): void {
   pickerVisible.value = false
-  creating.value = { codecName, preselect: null }
+  creating.value = { codecName, codecClass: entry.class ?? '', preselect: null }
 }
 
 function onCreateClose(): void {
@@ -177,19 +181,28 @@ function onRowClick(row: Record<string, unknown>, select: (uuid: string | null) 
   select(typeof uuid === 'string' ? uuid : null)
 }
 
-/* IdnodeEditor's parent-scoped create strategy — fetches the form
- * metadata from `codec_profile/class` and POSTs the new profile to
- * `codec_profile/create` with `class: <codecName>` (codec_profile
- * keys on the codec name, not the idnode class). */
-const parentScoped = computed(() =>
-  creating.value
+/* IdnodeEditor's parent-scoped create strategy. The form comes from
+ * the codec's own class, so it has the codec's fields, and the new
+ * profile is POSTed to `codec_profile/create` with `class:
+ * <codecName>` (codec_profile keys on the codec name, not the idnode
+ * class). Both requests get both params: `idnode/class` reads only
+ * `name`, `codec_profile/create` reads only `class`.
+ * `codec_profile/class` is the fallback, it has the base fields only. */
+const parentScoped = computed(() => {
+  if (!creating.value) return null
+  const { codecName, codecClass } = creating.value
+  return codecClass
     ? {
+        classEndpoint: 'idnode/class',
+        createEndpoint: 'codec_profile/create',
+        params: { name: codecClass, class: codecName },
+      }
+    : {
         classEndpoint: 'codec_profile/class',
         createEndpoint: 'codec_profile/create',
-        params: { class: creating.value.codecName },
+        params: { class: codecName },
       }
-    : null,
-)
+})
 
 const createTitle = computed(() => {
   if (!creating.value) return undefined
@@ -237,6 +250,7 @@ const createTitle = computed(() => {
     <IdnodePickClassDialog
       :visible="pickerVisible"
       builders-endpoint="codec/list"
+      value-key="name"
       :title="t('Add Codec Profile')"
       :label="t('Codec')"
       @pick="onCodecPicked"

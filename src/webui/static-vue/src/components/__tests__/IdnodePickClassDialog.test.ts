@@ -24,13 +24,22 @@ vi.mock('@/api/client', () => ({
 
 resetMockEachTest(apiMock)
 
-function mountDialog(visible = true, buildersEndpoint = 'mpegts/network/builders') {
+async function clickContinue(wrapper: ReturnType<typeof mountDialog>) {
+  await wrapper.findAll('button').find((b) => b.text() === 'Continue')!.trigger('click')
+}
+
+function mountDialog(
+  visible = true,
+  buildersEndpoint = 'mpegts/network/builders',
+  valueKey?: 'class' | 'name',
+) {
   return mount(IdnodePickClassDialog, {
     props: {
       visible,
       buildersEndpoint,
       title: 'Add Network',
       label: 'Network type',
+      valueKey,
     },
     global: { stubs: { Dialog: DIALOG_STUB } },
   })
@@ -81,7 +90,10 @@ describe('IdnodePickClassDialog', () => {
       .find((b) => b.text() === 'Continue')!
     await continueBtn.trigger('click')
     expect(wrapper.emitted('pick')).toBeTruthy()
-    expect(wrapper.emitted('pick')![0]).toEqual(['dvb_network_dvbt'])
+    expect(wrapper.emitted('pick')![0]).toEqual([
+      'dvb_network_dvbt',
+      { class: 'dvb_network_dvbt', caption: 'DVB-T Network' },
+    ])
   })
 
   it('falls back to class ID when caption is missing', async () => {
@@ -126,8 +138,51 @@ describe('IdnodePickClassDialog', () => {
     ])
   })
 
-  /* A plain list endpoint (e.g. `codec/list` for Codec Profiles)
-   * emits `{ name, title }` instead of `{ class, caption }`. */
+  /* codec/list as the server sends it: each entry is a serialized
+   * class, so it has `class` next to `name`, and libvpx and
+   * libvpx-vp9 share one class. With valueKey="name" the options
+   * and the pick use the codec name. */
+  const CODEC_LIST = {
+    entries: [
+      { class: 'codec_profile_libvpx', caption: 'libvpx', name: 'libvpx-vp9', title: 'libvpx-vp9: libvpx VP9' },
+      { class: 'codec_profile_libvpx', caption: 'libvpx', name: 'libvpx', title: 'libvpx: libvpx VP8' },
+      { class: 'codec_profile_aac', caption: 'aac', name: 'aac', title: 'aac: AAC (Advanced Audio Coding)' },
+    ],
+  }
+
+  it('with valueKey="name" gives codecs that share a class their own options', async () => {
+    apiMock.mockResolvedValueOnce(CODEC_LIST)
+    const wrapper = mountDialog(true, 'codec/list', 'name')
+    await flushPromises()
+    expect(wrapper.findAll('option').map((o) => o.attributes('value'))).toEqual([
+      'aac',
+      'libvpx-vp9',
+      'libvpx',
+    ])
+  })
+
+  it('with valueKey="name" emits the codec name and its entry', async () => {
+    apiMock.mockResolvedValueOnce(CODEC_LIST)
+    const wrapper = mountDialog(true, 'codec/list', 'name')
+    await flushPromises()
+    await wrapper.find('select').setValue('libvpx-vp9')
+    await clickContinue(wrapper)
+    const [value, entry] = wrapper.emitted('pick')![0] as [string, { class: string }]
+    expect(value).toBe('libvpx-vp9')
+    expect(entry.class).toBe('codec_profile_libvpx')
+  })
+
+  it('without valueKey still emits the class', async () => {
+    apiMock.mockResolvedValueOnce(CODEC_LIST)
+    const wrapper = mountDialog(true, 'codec/list')
+    await flushPromises()
+    await wrapper.find('select').setValue('codec_profile_aac')
+    await clickContinue(wrapper)
+    expect(wrapper.emitted('pick')![0][0]).toBe('codec_profile_aac')
+  })
+
+  /* A plain list whose entries have `{ name, title }` and no class.
+   * codec/list itself also sends `class`, see CODEC_LIST above. */
   it('accepts {name,title} list entries and renders the title', async () => {
     apiMock.mockResolvedValueOnce({
       entries: [
@@ -156,8 +211,7 @@ describe('IdnodePickClassDialog', () => {
     const wrapper = mountDialog(true, 'codec/list')
     await flushPromises()
     await wrapper.find('select').setValue('libx264')
-    const continueBtn = wrapper.findAll('button').find((b) => b.text() === 'Continue')!
-    await continueBtn.trigger('click')
-    expect(wrapper.emitted('pick')![0]).toEqual(['libx264'])
+    await clickContinue(wrapper)
+    expect(wrapper.emitted('pick')![0]).toEqual(['libx264', { name: 'libx264', title: 'H.264 (libx264)' }])
   })
 })
