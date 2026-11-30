@@ -61,12 +61,12 @@ Pull request titles use the same `subsystem: description` format.
 
 ## Attribution
 
-Commits should be attributed to their human creator with supporting tools identified.
+Commits are attributed to their human creator, who is responsible for the whole change.
 
 * Sign commits with a real name or unique nickname and a valid email address, not a GitHub no-reply address.
 * Only humans use `Signed-off-by` or `Co-developed-by`.
-* Identify the agent with an `Assisted-by` trailer, using the model ID as the tool reports it and no email address, e.g. `Assisted-by: Claude:claude-opus-5-5`. Use `Assisted-by: LLM` if the model is unknown.
-* Do not add `Co-authored-by` trailers for agents, even when a tool adds one by default.
+* Do not add `Assisted-by`, `Co-authored-by` or other trailers that name an agent or a model, even when a tool adds one by default.
+* Say in the pull request description what an agent was used for.
 
 ## Building and testing
 
