@@ -470,7 +470,7 @@ async function onLoginClick() {
       drawer focused on navigation only.
     -->
     <div class="nav-rail__footer">
-      <RailInfoArea :compact="compact" />
+      <RailInfoArea :compact="compact" full-username />
     </div>
     <!--
       Login / logout — a SIBLING of the info-area footer, not
