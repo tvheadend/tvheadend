@@ -643,7 +643,7 @@ int
 makedirs ( int subsys, const char *inpath, int mode,
            int mstrict, gid_t gid, uid_t uid )
 {
-  int err, ok;
+  int err, ok, fd;
   size_t x;
   struct stat st;
   char *path;
@@ -659,12 +659,17 @@ makedirs ( int subsys, const char *inpath, int mode,
     if (path[x] == '/' || !path[x]) {
       path[x] = 0;
       if (stat(path, &st)) {
-        err = mkdir(path, mode);
+        fd = -1;
+        err = mkdir(path, mode | S_IRUSR); /* readable for open() */
+        if (!err) {
+          fd = open(path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW);
+          err = fd < 0;
+        }
         if (!err && gid != -1 && uid != -1)
-          err = chown(path, uid, gid);
-        if (!err && !stat(path, &st) &&
+          err = fchown(fd, uid, gid);
+        if (!err && !fstat(fd, &st) &&
             FILE_MODE_BITS(mode) != FILE_MODE_BITS(st.st_mode)) {
-          err = chmod(path, mode); /* override umode */
+          err = fchmod(fd, mode); /* override umode */
           if (err && !mstrict) {
             err = 0;
             tvhwarn(subsys, "Unable to change directory permissions "
@@ -673,6 +678,8 @@ makedirs ( int subsys, const char *inpath, int mode,
             mode = FILE_MODE_BITS(st.st_mode);
           }
         }
+        if (fd >= 0)
+          close(fd);
         tvhtrace(subsys, "Creating directory \"%s\" with octal permissions "
                          "\"%o\" gid %d uid %d", path, mode, gid, uid);
       } else {
