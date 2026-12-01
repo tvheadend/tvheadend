@@ -47,7 +47,8 @@ const props = defineProps<{
   /*
    * Icons-only collapsed mode. Driven by AppShell from the OR of
    * (a) the user's stored manual preference and (b) the auto rule
-   * at mid widths (768–1279px) for routes that declare meta.hasL2.
+   * at mid widths (768–1279px for routes that declare meta.hasL2,
+   * 768–1023px for the others).
    * Labels move to title-attribute tooltips. Below 768px the
    * existing phone drawer takes over and `compact` is ignored (the
    * @media block in CSS shadows it).
@@ -830,7 +831,8 @@ async function onLoginClick() {
 /*
  * Compact (icons-only) mode — applied at mid widths (768–1279px) when
  * the active route has its own L2 sidebar, so the L1 + L2 + content
- * trio fits without crowding. Labels become title-attribute tooltips
+ * trio fits without crowding, and at tablet widths (768–1023px) on
+ * the other routes. Labels become title-attribute tooltips
  * on the link, the disk-free footer is hidden (re-add as an icon +
  * tooltip in a follow-up if missed). Below 768px the phone block
  * above takes over and this class is effectively ignored.

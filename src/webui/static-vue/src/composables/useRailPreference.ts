@@ -3,9 +3,9 @@
 
 /*
  * useRailPreference — manual collapse state for the L1 NavRail.
- * Auto rule fires when the active route declares meta.hasL2 AND the
- * viewport sits in the 768–1279 mid range; AppShell writes
- * `autoActive` via a watchEffect.
+ * Auto rule fires at mid widths, 768–1279 when the active route
+ * declares meta.hasL2 and 768–1023 otherwise (railAutoCompact.ts).
+ * AppShell writes `autoActive` via a watchEffect.
  *
  * All shared logic — singletons, toggle semantics, localStorage
  * persistence — lives in `createRailPreference`.
