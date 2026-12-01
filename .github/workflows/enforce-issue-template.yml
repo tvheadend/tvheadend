@@ -6,6 +6,8 @@ on:
 jobs:
   auto_close_issues:
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
     steps:
     - name: Autoclose issues that did not follow issue template
       if: startsWith(github.event.issue.title, '[BUG]:')

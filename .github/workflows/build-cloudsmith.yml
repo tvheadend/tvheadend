@@ -10,6 +10,9 @@ on:
 env:
   SECCOMP: ''
 
+permissions:
+  contents: read
+
 jobs:
   vue:
     # Build the Vue UI once; every package job below depends on this and
@@ -78,6 +81,10 @@ jobs:
   build-crosscompile:
     # The host should always be linux
     runs-on: ubuntu-26.04-arm
+    # run-on-arch-action caches its build containers in ghcr.io
+    permissions:
+      contents: read
+      packages: write
     needs: vue
     continue-on-error: true
     name: Build on ${{ matrix.distro }} ${{ matrix.arch }}
