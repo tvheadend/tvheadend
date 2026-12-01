@@ -59,6 +59,7 @@ import {
   channelName as channelNameOf,
   channelNumber as channelNumberOf,
   computeVisibleIndexRange,
+  eventAriaLabel,
   eventOverlapsTimeRange,
   iconUrl as iconUrlOf,
 } from './epgGridShared'
@@ -478,6 +479,17 @@ function dispText(s: string | undefined): string {
   return access.data?.label_formatting ? flattenKodiText(s) : s
 }
 
+/* Name of an event block for screen readers: its text, time and
+ * channel. See `epgGridShared.ts → eventAriaLabel`. */
+function ariaLabelFor(ev: TimelineEvent, ch: TimelineChannel) {
+  return eventAriaLabel({
+    ev,
+    extra: props.titleOnly ? undefined : extraText(ev),
+    channel: channelName(ch),
+    labelFormatting: !!access.data?.label_formatting,
+  })
+}
+
 /* Hover-tooltip content. See `epgGridShared.ts → buildTooltip` for the
  * three layered gates (global quicktips, local mode, content non-
  * emptiness) and the PrimeVue width-mode rationale. The class hook
@@ -651,6 +663,7 @@ defineExpose({
               v-tooltip.bottom="tooltipFor(ev)"
               type="button"
               class="epg-timeline__event"
+              :aria-label="ariaLabelFor(ev, ch) || undefined"
               @click="emit('eventClick', ev)"
             >
               <span class="epg-timeline__event-title">{{ dispText(ev.title) }}</span>
