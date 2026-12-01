@@ -892,7 +892,7 @@ msgstr "Dowolny"
 
 #: src/esfilter.c:369
 msgid "Any code for local use"
-msgstr ""
+msgstr "Dowolny kod do użytku lokalnego"
 
 #: src/input/mpegts/mpegts_service.c:91
 msgid "Append to Description"
@@ -1152,7 +1152,7 @@ msgstr "BB"
 
 #: src/epggrab/module/xmltv.c:1604
 msgid "Backdrop"
-msgstr ""
+msgstr "Tło"
 
 #: src/subscriptions.c:1029
 msgid "Bad"
@@ -4858,6 +4858,9 @@ msgid ""
 "Disabled by default. Each type can add image cache downloads and memory "
 "usage. Backdrops and stills prefer landscape images."
 msgstr ""
+"Importuj wybrane typy obrazów programów XMLTV oprócz ikon. Domyślnie "
+"wyłączone. Każdy typ może zwiększyć liczbę pobieranych obrazów z pamięci "
+"podręcznej i zużycie pamięci. Tła i zdjęcia preferują obrazy poziome."
 
 #: src/profile.c:255 src/dvr/dvr_db.c:3788
 msgid "Important"
@@ -7087,7 +7090,7 @@ msgstr "Komenda po usunięciu"
 
 #: src/epggrab/module/xmltv.c:1599
 msgid "Poster"
-msgstr ""
+msgstr "Plakat"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:162
 msgid "Power save"
@@ -7281,15 +7284,15 @@ msgstr ""
 
 #: src/dvr/dvr_db.c:4710
 msgid "Programme backdrop"
-msgstr ""
+msgstr "Tło programu"
 
 #: src/dvr/dvr_db.c:4710
 msgid "Programme backdrop image."
-msgstr ""
+msgstr "Obraz tła programu."
 
 #: src/epggrab/module/xmltv.c:1639
 msgid "Programme image types"
-msgstr ""
+msgstr "Typy obrazów programu"
 
 #: src/dvr/dvr_db.c:4708
 msgid "Programme poster"
@@ -7297,15 +7300,15 @@ msgstr "Plakat programu"
 
 #: src/dvr/dvr_db.c:4708
 msgid "Programme poster image."
-msgstr ""
+msgstr "Obraz plakatu programu."
 
 #: src/dvr/dvr_db.c:4712
 msgid "Programme still"
-msgstr ""
+msgstr "Kadr programu"
 
 #: src/dvr/dvr_db.c:4712
 msgid "Programme still image."
-msgstr ""
+msgstr "Obraz kadru programu."
 
 #: src/wizard.c:782
 msgid "Progress"
@@ -9050,7 +9053,7 @@ msgstr "Status-Subskrypcje"
 
 #: src/epggrab/module/xmltv.c:1609
 msgid "Still"
-msgstr ""
+msgstr "Kadr"
 
 #: src/dvr/dvr_timerec.c:593
 msgid "Stop"
