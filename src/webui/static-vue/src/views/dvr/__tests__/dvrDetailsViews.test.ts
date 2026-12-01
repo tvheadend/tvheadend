@@ -156,6 +156,29 @@ describe.each(VIEWS)('%s — recording details', (_name, view) => {
     expect(stubs.captured.editor.uuid).toBe('r7')
   })
 
+  it('gives the focus back to the info icon when an editor opened by Edit closes', async () => {
+    const icon = document.createElement('button')
+    const root = document.createElement('div')
+    root.className = 'dvr-entry-drawer__root'
+    const edit = document.createElement('button')
+    root.append(edit)
+    document.body.append(icon, root)
+
+    const wrapper = stubs.mountSelected(view)
+    icon.focus()
+    stubs.gridColumn('_details')?.onInfo?.({ uuid: 'r7' })
+    await nextTick()
+    edit.focus()
+    drawer.emit('edit', 'r7')
+    await nextTick()
+    root.remove()
+    icon.blur()
+    wrapper.findComponent({ name: 'IdnodeEditor' }).vm.$emit('close')
+    await nextTick()
+    expect(document.activeElement).toBe(icon)
+    icon.remove()
+  })
+
   it('closes the drawer when the editor opens from the toolbar', async () => {
     stubs.mountSelected(view, ['r1'])
     stubs.gridColumn('_details')?.onInfo?.({ uuid: 'r7' })
