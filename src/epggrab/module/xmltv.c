@@ -216,7 +216,7 @@ static void parse_xmltv_ns_episode
 
 static void parse_xmltv_dd_progid
   (epggrab_module_t *mod, const char *s, char **uri, char **suri,
-   epg_episode_num_t *epnum)
+   uint16_t *e_num)
 {
   const int s_len = strlen(s);
   if (s_len < 2) return;
@@ -238,7 +238,7 @@ static void parse_xmltv_dd_progid
     if (e) {
       buf[e] = '\0';
       *suri = strdup(buf);
-      if (buf[e+1]) sscanf(&buf[e+1], "%hu", &(epnum->e_num));
+      if (buf[e+1]) sscanf(&buf[e+1], "%hu", e_num);
     }
   }
   free(buf);
@@ -255,6 +255,7 @@ static void get_episode_info
   htsmsg_field_t *f;
   htsmsg_t *c, *a;
   const char *sys, *cdata;
+  uint16_t dd_e_num = 0;
 
   HTSMSG_FOREACH(f, tags) {
     if((c = htsmsg_get_map_by_field(f)) == NULL ||
@@ -269,8 +270,12 @@ static void get_episode_info
     else if(!strcmp(sys, "xmltv_ns"))
       parse_xmltv_ns_episode(cdata, epnum);
     else if(!strcmp(sys, "dd_progid"))
-      parse_xmltv_dd_progid(mod, cdata, uri, suri, epnum);
+      parse_xmltv_dd_progid(mod, cdata, uri, suri, &dd_e_num);
   }
+
+  /* The dd_progid suffix is a programme id, so only use it as a fallback */
+  if (!epnum->e_num)
+    epnum->e_num = dd_e_num;
 }
 
 /*
