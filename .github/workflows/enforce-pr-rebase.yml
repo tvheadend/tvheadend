@@ -11,6 +11,8 @@ jobs:
   rebase_job:
     runs-on: ubuntu-latest
     name: Enforce rebasing
+    permissions:
+      contents: read
 
     steps:
     - name: Check out code

@@ -6,6 +6,9 @@ on:
 jobs:
   pr-labeler:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
     - name: Label the PR
       uses: gerrymanoim/pr-prefix-labeler@v3
