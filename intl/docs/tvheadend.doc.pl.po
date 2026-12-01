@@ -4474,7 +4474,7 @@ msgstr "Język"
 
 #: src/docs_inc.c:4113
 msgid "Languages for Local Use"
-msgstr ""
+msgstr "Języki do użytku lokalnego"
 
 #: src/docs_inc.c:5384
 msgid "Languages to use for searching for episode."
@@ -7713,6 +7713,11 @@ msgid ""
 "Each of them is a language of its own in the _Language_ list, and a rule "
 "matches the one code it names."
 msgstr ""
+"Kody językowe z zakresu od _qaa_ do _qtz_ są zarezerwowane do użytku "
+"lokalnego: nadawcy oznaczają nimi strumienie, które nie mają własnego kodu –"
+" na przykład oryginalny język programu (_qaa_) lub audiodeskrypcję (_qad_). "
+"Każdy z nich stanowi odrębną pozycję na liście języków, a reguła odnosi się "
+"do konkretnego kodu, który wskazuje."
 
 #: src/docs_inc.c:3111
 msgid ""
@@ -8666,6 +8671,8 @@ msgid ""
 "To match all of them with one rule, select the entry _Any code for local "
 "use_ , which the list shows with the code _q??_ ."
 msgstr ""
+"Aby objąć je wszystkie jedną regułą, wybierz pozycję _Dowolny kod do użytku "
+"lokalnego_, która na liście oznaczona jest kodem _q??_ ."
 
 #: src/docs_inc.c:1506
 msgid "To open the log click the bar at the very bottom of the interface.."
