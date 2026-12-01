@@ -331,13 +331,12 @@ dvr_cutpoint_delete_files (const char *s)
     }
     strcat(path, dvr_cutpoint_parsers[i].ext);
 
-    /* Check file exists */
-    if (access(path, F_OK))
-      continue;
-
     /* Delete File */
+    if (unlink(path)) {
+      if (errno != ENOENT)
+        tvherror(LS_DVR, "unable to remove cutpoint file '%s'", (const char *)path);
+      continue;
+    }
     tvhinfo(LS_DVR, "Erasing cutpoint file '%s'", (const char *)path);
-    if (unlink(path))
-      tvherror(LS_DVR, "unable to remove cutpoint file '%s'", (const char *)path);
   }
 }
