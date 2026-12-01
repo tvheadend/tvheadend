@@ -87,6 +87,8 @@ declare module 'vue-router' {
   interface RouteMeta {
     title?: string
     permission?: PermissionKey
+    /* The page renders its own h1, so AppShell adds no hidden one. */
+    ownHeading?: boolean
     /*
      * Layouts that manage their own padding (e.g. Configuration with
      * its L2 sidebar) opt out of AppShell's default `<main>` padding
@@ -387,7 +389,12 @@ const routes: RouteRecordRaw[] = [
    * placeholder above (which stays a default-tab redirect).
    * Reachable via the nav rail; not yet the default landing.
    */
-  leaf('/home', 'dashboard', () => import('@/views/home/HomeView.vue'), N_('Home')),
+  {
+    path: '/home',
+    name: 'dashboard',
+    component: () => import('@/views/home/HomeView.vue'),
+    meta: { title: N_('Home'), ownHeading: true },
+  },
   {
     /*
      * /epg is a parent layout (PageTabs + nested router-view); the

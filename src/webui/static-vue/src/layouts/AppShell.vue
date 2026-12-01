@@ -29,7 +29,7 @@ const { t } = useI18n()
 
 /* Mount the document.title manager once, here at the persistent
  * root, so it survives every navigation. See usePageTitle.ts. */
-usePageTitle()
+const { heading } = usePageTitle()
 
 /* Singleton DVR-entry editor — overlays whatever view is currently
  * shown. EPG callers (TimelineView / MagazineView / EpgEventDrawer)
@@ -219,6 +219,10 @@ function skipToMain(): void {
         class="app-shell__main"
         :class="{ 'app-shell__main--full-bleed': fullBleed }"
       >
+        <!-- The pages show their name in the tabs and the tab title
+             only. A hidden h1 gives screen readers a heading to jump
+             to. Home has a visible one of its own. -->
+        <h1 v-if="heading && !route.meta?.ownHeading" class="app-shell__heading">{{ heading }}</h1>
         <RouterView />
       </main>
       <div v-if="railOpen" class="app-shell__scrim" aria-hidden="true" @click="closeRail" />
@@ -335,6 +339,19 @@ function skipToMain(): void {
    * could go to grid rows. Side + bottom keep the 24 px
    * breathing room from NavRail and the page bottom. */
   padding: var(--tvh-space-2) var(--tvh-space-6) var(--tvh-space-6);
+}
+
+/* Read by screen readers, takes no room on the page. */
+.app-shell__heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /*
