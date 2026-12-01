@@ -113,9 +113,10 @@ const tabs = computed(() =>
       :l1-icon="Settings"
       :aria-label="t('Configuration sub-section navigation')"
     />
-    <main class="config-layout__main">
+    <!-- A div, the page's one <main> is AppShell's. -->
+    <div class="config-layout__main">
       <router-view />
-    </main>
+    </div>
   </article>
 </template>
 
