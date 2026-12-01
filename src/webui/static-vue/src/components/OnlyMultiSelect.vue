@@ -53,7 +53,7 @@ const {
   modelValue: T[]
   options: ReadonlyArray<Option<T>>
   placeholder?: string
-  ariaLabel: string
+  ariaLabel?: string
   filter?: boolean
   showToggleAll?: boolean
   /* Where PrimeVue teleports the dropdown panel. Defaults to
