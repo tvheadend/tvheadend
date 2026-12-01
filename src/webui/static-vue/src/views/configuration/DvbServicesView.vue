@@ -47,6 +47,7 @@ import { useConfirmDialog } from '@/composables/useConfirmDialog'
 import { useToastNotify } from '@/composables/useToastNotify'
 import { apiCall } from '@/api/client'
 import { useI18n } from '@/composables/useI18n'
+import { DATE_COLUMN_WIDTH } from '@/utils/formatTime'
 import PlayCell from '@/components/PlayCell.vue'
 
 const { t } = useI18n()
@@ -373,8 +374,8 @@ const cols: ColumnDef[] = [
   /* `created` / `last_seen` are PT_TIME — time-typed cells
    * are not yet wired for inline edit (deferred); stripped
    * at runtime. */
-  { field: 'created', sortable: true, filterType: 'numeric', width: 150, editable: true },
-  { field: 'last_seen', sortable: true, filterType: 'numeric', width: 150, editable: true },
+  { field: 'created', sortable: true, filterType: 'numeric', width: DATE_COLUMN_WIDTH, editable: true },
+  { field: 'last_seen', sortable: true, filterType: 'numeric', width: DATE_COLUMN_WIDTH, editable: true },
 ]
 
 /* No `list` filter — IdnodeEditor surfaces the full prop table

@@ -35,7 +35,7 @@ import DrillDownCell from '@/components/DrillDownCell.vue'
 import DvrStateCell from '@/components/DvrStateCell.vue'
 import EnumNameCell from '@/components/EnumNameCell.vue'
 import { getResolvedDeferredEnum } from '@/components/idnode-fields/deferredEnum'
-import { fmtDate, fmtGroupDate } from '@/utils/formatTime'
+import { DATE_COLUMN_WIDTH, fmtDate, fmtGroupDate } from '@/utils/formatTime'
 import { t } from '@/composables/useI18n'
 import { useAccessStore } from '@/stores/access'
 import { makeKodiPlainFmt } from '@/views/epg/kodiText'
@@ -296,16 +296,16 @@ export const DVR_FIELDS = {
    * scheduled `start` (Upcoming) and the actual `start_real`
    * (Finished/Failed/Removed) both sit at phoneOrder 2 so they
    * pair with the channel column on the same secondary row. */
-  start: { sortable: true, format: fmtDate, minVisible: 'phone', phoneOrder: 2, width: 170 },
-  stop: { sortable: true, format: fmtDate, minVisible: 'desktop', width: 170 },
+  start: { sortable: true, format: fmtDate, minVisible: 'phone', phoneOrder: 2, width: DATE_COLUMN_WIDTH },
+  stop: { sortable: true, format: fmtDate, minVisible: 'desktop', width: DATE_COLUMN_WIDTH },
   start_real: {
     sortable: true,
     format: fmtDate,
     minVisible: 'phone',
     phoneOrder: 2,
-    width: 170,
+    width: DATE_COLUMN_WIDTH,
   },
-  stop_real: { sortable: true, format: fmtDate, minVisible: 'desktop', width: 170 },
+  stop_real: { sortable: true, format: fmtDate, minVisible: 'desktop', width: DATE_COLUMN_WIDTH },
   duration: { sortable: true, format: fmtDuration, minVisible: 'desktop', phoneOrder: 4, width: 100 },
 
   /* Recording state icon (DvrStateCell), the leading column of
