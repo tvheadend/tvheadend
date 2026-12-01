@@ -42,9 +42,10 @@ export function useDvrListView(opts: {
     () => editor.gridRef.value,
     () => editor.editingUuid.value !== null || editor.editingUuids.value !== null,
   )
-  /* Edit from the details drawer. The details close as the editor
-   * opens, see useDvrDetails. */
+  /* Edit from the details drawer. Closing the details first puts the
+   * focus back on their opener, which the editor then returns to. */
   function editFromDetails(uuid: string) {
+    details.closeDetails()
     editor.openEditor([{ uuid }])
   }
   return {
