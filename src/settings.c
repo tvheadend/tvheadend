@@ -383,20 +383,15 @@ hts_settings_remove(const char *pathfmt, ...)
 {
   char fullpath[PATH_MAX];
   va_list ap;
-  struct stat st;
 
   va_start(ap, pathfmt);
   _hts_settings_buildpath(fullpath, sizeof(fullpath),
                           pathfmt, ap, settingspath);
   va_end(ap);
-  if (stat(fullpath, &st) == 0) {
-    if (S_ISDIR(st.st_mode))
-      rmtree(fullpath);
-    else {
-      unlink(fullpath);
-      while (rmdir(dirname(fullpath)) == 0);
-    }
-  }
+  if (unlink(fullpath) == 0)
+    while (rmdir(dirname(fullpath)) == 0);
+  else if (errno == EISDIR || errno == EPERM)
+    rmtree(fullpath);
 }
 
 /**
