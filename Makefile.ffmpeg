@@ -68,21 +68,21 @@ LIBX265_DIFFS  += libx265-silence.patch
 LIBX265_DIFFS  += libx265-substring.patch
 LIBX265_DIFFS  += libx265-armv9.patch
 
-LIBVPX_VER     = 1.14.1
+LIBVPX_VER     = 1.17.0
 LIBVPX         = libvpx-$(LIBVPX_VER)
 LIBVPX_TB      = $(LIBVPX).tar.gz
 LIBVPX_URL     = https://github.com/webmproject/libvpx/archive/v$(LIBVPX_VER)/$(LIBVPX_TB)
-LIBVPX_SHA1    = 04af9fed7d7e2d686dc164d78c85908499420dd4
+LIBVPX_SHA1    = 421f075d49c983054af842556c5aaac164f1aac8
 
-LIBOGG         = libogg-1.3.5
+LIBOGG         = libogg-1.3.6
 LIBOGG_TB      = $(LIBOGG).tar.gz
 LIBOGG_URL     = https://ftp.osuosl.org/pub/xiph/releases/ogg/$(LIBOGG_TB)
-LIBOGG_SHA1    = 56f24c585af430e6714f96d096c60ddf9539ebfd
+LIBOGG_SHA1    = 8f50ef58f4d4ba56a0d274b6ba7661066b3d4505
 
-LIBTHEORA      = libtheora-1.2.0alpha1
+LIBTHEORA      = libtheora-1.2.0
 LIBTHEORA_TB   = $(LIBTHEORA).tar.gz
 LIBTHEORA_URL  = https://ftp.osuosl.org/pub/xiph/releases/theora/$(LIBTHEORA_TB)
-LIBTHEORA_SHA1 = f03e6b1648b7574a249ee19cd386ff3d5c9deb84
+LIBTHEORA_SHA1 = 4ff09d71466d5869e5750ff84b59952c7335e693
 
 LIBVORBIS      = libvorbis-1.3.7
 LIBVORBIS_TB   = $(LIBVORBIS).tar.gz
@@ -401,6 +401,12 @@ LIBTHEORA_HOST := --host=$(FFMPEG_HOST)
 endif
 endif
 
+# The 1.2.0 tarball lacks lib/arm/armloop.s, so the ARM assembly
+# does not build from it (https://gitlab.xiph.org/xiph/theora/-/issues/2338)
+ifneq (,$(filter arm%,$(ARCH)))
+LIBTHEORA_ASM := --disable-asm
+endif
+
 $(LIB_ROOT)/$(LIBTHEORA)/.tvh_download:
 	$(call DOWNLOAD,$(LIBTHEORA_URL),$(LIB_ROOT)/$(LIBTHEORA_TB),$(LIBTHEORA_SHA1))
 	$(call UNTAR,$(LIBTHEORA_TB),z)
@@ -416,6 +422,7 @@ $(LIB_ROOT)/$(LIBTHEORA)/.tvh_build: \
 		--with-ogg=$(EPREFIX) \
 		--disable-examples \
 		--disable-spec \
+		$(LIBTHEORA_ASM) \
 		$(LIBTHEORA_HOST)
 	DESTDIR=$(EBUILDIR) \
 		$(MAKE) -C $(LIB_ROOT)/$(LIBTHEORA) install
