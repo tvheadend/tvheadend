@@ -61,6 +61,21 @@ describe('DvbMuxesView tuning columns', () => {
   })
 })
 
+describe('DvbMuxesView phone card', () => {
+  /* Phones stay at the Basic level, where `scan_state` is hidden. */
+  it('shows the scan result, a Basic field, next to Enabled', () => {
+    mount(DvbMuxesView)
+    expect(column('scan_result')?.minVisible).toBe('phone')
+    expect(column('scan_result')?.phoneOrder).toBe(2)
+  })
+
+  it('gives the network name a line of its own', () => {
+    mount(DvbMuxesView)
+    expect(column('network')?.phoneFullWidth).toBe(true)
+    expect(column('network')?.phoneOrder).toBe(3)
+  })
+})
+
 describe('formatMuxFrequency', () => {
   it('uses Hz for cable, terrestrial and ATSC muxes', () => {
     expect(formatMuxFrequency(658000000, { uuid: 'a', delsys: 'DVB-C' } as BaseRow)).toBe('658000000 Hz')

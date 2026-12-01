@@ -1000,8 +1000,29 @@ defineExpose({
     display: none;
   }
 
+  /* One line of the narrow column cannot tell "CT 1 JM HD" from
+   * "CT 1 JZC HD". A normal row has the height for two. The half-
+   * height rows of the title-only mode keep one. Stays above the
+   * logo rule below, which has the same weight and must win. */
+  .epg-timeline:not(.epg-timeline--title-only) .epg-timeline__channel-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+
   .epg-timeline__channel-cell:has(.epg-timeline__channel-icon) .epg-timeline__channel-name {
     display: none;
+  }
+
+  /* "CHANNEL" does not fit the narrow column at the desktop size. */
+  .epg-timeline__corner {
+    padding: 0 var(--tvh-space-1);
+    font-size: var(--tvh-text-xs);
+    letter-spacing: 0;
   }
 }
 
