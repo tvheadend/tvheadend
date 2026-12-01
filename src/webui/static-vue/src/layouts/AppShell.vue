@@ -24,6 +24,7 @@ import { useAccessStore } from '@/stores/access'
 import { useCommandPalette } from '@/composables/useCommandPalette'
 import { registerShortcut } from '@/composables/useGlobalShortcuts'
 import { useI18n } from '@/composables/useI18n'
+import { PHONE_BELOW, railAutoCompact } from './railAutoCompact'
 
 const { t } = useI18n()
 
@@ -97,9 +98,11 @@ const fullBleed = computed(() => !!route.meta?.fullBleed)
  * layout already owns a second-column sidebar — so on screens
  * narrower than 1280px we collapse the L1 NavRail to icons-only
  * (56px) to keep two nav columns + content readable. Above 1280px
- * the rail stays at full width. Below 768px the existing phone
+ * the rail stays at full width. Routes without a second column
+ * collapse it below 1024px, where the full rail would take a third
+ * of a tablet's width. Below 768px the existing phone
  * drawer takes over and `compact` is moot — NavRail's @media block
- * shadows it.
+ * shadows it. The widths live in railAutoCompact.ts.
  *
  * Reactive viewport tracking lives here (rather than inside NavRail)
  * because AppShell already orchestrates layout decisions across the
@@ -107,9 +110,6 @@ const fullBleed = computed(() => !!route.meta?.fullBleed)
  * to read, and NavRail stays a dumb presentational component that
  * just consumes the boolean.
  */
-const COMPACT_BELOW = 1280
-const PHONE_BELOW = 768
-
 const viewportWidth = ref(globalThis.window?.innerWidth ?? 1920)
 function onResize() {
   viewportWidth.value = globalThis.window.innerWidth
@@ -140,8 +140,7 @@ onBeforeUnmount(() => globalThis.window.removeEventListener('resize', onResize))
 const { manualCollapsed, autoActive, autoOverride, clearAutoOverride } = useRailPreference()
 
 watchEffect(() => {
-  autoActive.value =
-    !!route.meta?.hasL2 && viewportWidth.value >= PHONE_BELOW && viewportWidth.value < COMPACT_BELOW
+  autoActive.value = railAutoCompact(viewportWidth.value, !!route.meta?.hasL2)
 })
 
 /* Reset the per-view override on every route change so re-entering
