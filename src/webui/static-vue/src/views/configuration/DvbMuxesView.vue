@@ -177,7 +177,10 @@ const cols: ColumnDef[] = [
     filterType: 'string',
     width: 220,
     minVisible: 'phone',
-    phoneOrder: 2,
+    /* A line of its own on a phone card. Half a line cut the name
+     * to a few letters next to the drill-down chevron. */
+    phoneOrder: 3,
+    phoneFullWidth: true,
     editable: true,
     /* Drill-down: chevron opens the network config in the
      * AppShell drill-down drawer. Value is the display name;
@@ -247,7 +250,17 @@ const cols: ColumnDef[] = [
     phoneOrder: 99,
     editable: true,
   },
-  { field: 'scan_result', sortable: true, width: 130, editable: true },
+  /* On the phone card too. Phones are held at the Basic level, which
+   * hides `scan_state` above, so this is the one sign of a failed
+   * scan there. */
+  {
+    field: 'scan_result',
+    sortable: true,
+    width: 130,
+    minVisible: 'phone',
+    phoneOrder: 2,
+    editable: true,
+  },
   { field: 'num_svc', sortable: true, filterType: 'numeric', width: 100, editable: true },
   { field: 'num_chn', sortable: true, filterType: 'numeric', width: 100, editable: true },
   { field: 'charset', sortable: true, filterType: 'string', width: 130, editable: true },
