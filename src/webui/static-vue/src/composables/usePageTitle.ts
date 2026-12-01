@@ -22,13 +22,17 @@
  * after the save handler re-pulls whoami, other sessions follow on
  * their next accessUpdate.
  *
+ * Returns the title without the server name as `heading`. AppShell
+ * renders it as the page's h1 for screen readers, so the heading
+ * and the tab title cannot drift apart.
+ *
  * Lifecycle: the `watchEffect` is registered once at composable
  * call time and persists for the lifetime of the calling component.
  * Mount this from the persistent root (`AppShell.vue`) — calling it
  * from a route-scoped component would lose the title-setter on
  * navigation away from that route.
  */
-import { watchEffect } from 'vue'
+import { computed, watchEffect, type ComputedRef } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from '@/composables/useI18n'
 import { useAccessStore } from '@/stores/access'
@@ -36,12 +40,12 @@ import { useAccessStore } from '@/stores/access'
 const DEFAULT_SERVER_NAME = 'Tvheadend'
 const PART_SEPARATOR = ' · '
 
-export function usePageTitle(): void {
+export function usePageTitle(): { heading: ComputedRef<string> } {
   const route = useRoute()
   const access = useAccessStore()
   const { t } = useI18n()
 
-  watchEffect(() => {
+  const heading = computed(() => {
     const parts: string[] = []
     for (let i = route.matched.length - 1; i >= 0; i--) {
       const title = route.matched[i].meta?.title
@@ -49,8 +53,13 @@ export function usePageTitle(): void {
       const label = t(title)
       if (parts[parts.length - 1] !== label) parts.push(label)
     }
-    const serverName = access.data?.server_name?.trim() || DEFAULT_SERVER_NAME
-    document.title =
-      parts.length > 0 ? `${parts.join(PART_SEPARATOR)} — ${serverName}` : serverName
+    return parts.join(PART_SEPARATOR)
   })
+
+  watchEffect(() => {
+    const serverName = access.data?.server_name?.trim() || DEFAULT_SERVER_NAME
+    document.title = heading.value ? `${heading.value} — ${serverName}` : serverName
+  })
+
+  return { heading }
 }

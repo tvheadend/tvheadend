@@ -57,8 +57,8 @@ function makeRouter(): Router {
 
 const Host = defineComponent({
   setup() {
-    usePageTitle()
-    return () => h(RouterView)
+    const { heading } = usePageTitle()
+    return () => [h('h1', heading.value), h(RouterView)]
   },
 })
 
@@ -84,6 +84,13 @@ describe('usePageTitle', () => {
   it('lists the page and its sections, most specific first', async () => {
     await mountAt('/configuration/general/base')
     expect(document.title).toBe('Base · General · Configuration — Tvheadend')
+  })
+
+  it('returns the title without the server name as the heading', async () => {
+    const { wrapper, access } = await mountAt('/configuration/general/base')
+    access.data = { admin: false, dvr: false, server_name: 'Omnia' }
+    await nextTick()
+    expect(wrapper.find('h1').text()).toBe('Base · General · Configuration')
   })
 
   it('tells Debugging > Configuration apart from the Configuration section', async () => {
