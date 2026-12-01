@@ -3433,8 +3433,8 @@ defineExpose({
 }
 
 /* Toolbar-search width override — desktop has a narrower fixed-ish
- * size, phone takes full row 2. Matches the pre-refactor IdnodeGrid
- * behaviour. The `:deep()` reaches the toolbar shell rendered by
+ * size, phone takes what the toolbar leaves, a narrow phone a fixed
+ * width (below). The `:deep()` reaches the toolbar shell rendered by
  * DataGrid. */
 :deep(.idnode-grid__toolbar:not(.idnode-grid__toolbar--phone)) .idnode-grid__toolbar-search {
   flex: 0 1 280px;
@@ -3444,6 +3444,17 @@ defineExpose({
 
 :deep(.idnode-grid__toolbar--phone) .idnode-grid__toolbar-search {
   flex: 1 1 100%;
+}
+
+/* A fixed 88 px on narrow phones. A text input is about 190 px wide
+ * by default, which left the actions next to it 50 px at 390 px, room
+ * for the `…` button only. Now the first action, Add on most pages,
+ * fits beside it from 360 px up. From 480 px there is room for both. */
+@media (max-width: 479px) {
+  :deep(.idnode-grid__toolbar--phone) .idnode-grid__toolbar-search {
+    flex: 0 0 88px;
+    width: 88px;
+  }
 }
 
 /* Per-column funnel filter inputs (PrimeVue popover content). */
