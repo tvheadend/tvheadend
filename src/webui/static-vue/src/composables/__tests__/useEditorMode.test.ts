@@ -235,6 +235,40 @@ describe('useEditorMode', () => {
       expect(e.creatingBase.value).toBeNull()
     })
 
+    /* Each row opens the editor its own way. */
+    it.each([
+      ['openEditor', (e: ReturnType<typeof useEditorMode>) => e.openEditor([{ uuid: 'row-1' }])],
+      ['openCreate', (e: ReturnType<typeof useEditorMode>) => e.openCreate()],
+    ])('gives the focus back to what %s was called from', (_label, open) => {
+      const e = useEditorMode({ editList: ref('a'), createBase: 'dvr/entry', createList: 'a' })
+      const opener = document.createElement('button')
+      document.body.append(opener)
+      opener.focus()
+      open(e)
+      opener.blur()
+      e.closeEditor()
+      expect(document.activeElement).toBe(opener)
+      opener.remove()
+    })
+
+    /* A selection that opens nothing must not leave an opener behind
+     * for an editor opened some other way, from the URL for example. */
+    it.each([
+      ['one row without a uuid', [{ title: 'foo' }]],
+      ['two rows with one uuid between them', [{ uuid: 'a' }, { title: 'foo' }]],
+    ])('remembers no opener for %s', (_label, selected) => {
+      const e = useEditorMode({ editList: ref('a') })
+      const opener = document.createElement('button')
+      document.body.append(opener)
+      opener.focus()
+      e.openEditor(selected)
+      opener.blur()
+      e.editingUuid.value = 'row-1'
+      e.closeEditor()
+      expect(document.activeElement).toBe(document.body)
+      opener.remove()
+    })
+
     it('nulls both regardless of which was set (defensive)', () => {
       const e = useEditorMode({
         editList: ref('a'),

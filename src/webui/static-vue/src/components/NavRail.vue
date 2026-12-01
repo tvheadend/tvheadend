@@ -343,6 +343,7 @@ async function onLoginClick() {
 
 <template>
   <aside
+    id="main-navigation"
     class="nav-rail"
     :class="{ 'nav-rail--open': open, 'nav-rail--compact': compact }"
     :inert="!open && isPhone"

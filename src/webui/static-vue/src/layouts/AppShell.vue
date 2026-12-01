@@ -3,7 +3,7 @@
   Copyright (C) 2026 Tvheadend contributors
 -->
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import NavRail from '@/components/NavRail.vue'
 import TopBar from '@/components/TopBar.vue'
@@ -18,6 +18,7 @@ import Toast from 'primevue/toast'
 import { HelpCircle } from 'lucide-vue-next'
 import { useRailPreference } from '@/composables/useRailPreference'
 import { usePageTitle } from '@/composables/usePageTitle'
+import { createFocusReturn } from '@/utils/focusReturn'
 import { useDvrEditor } from '@/composables/useDvrEditor'
 import { useEntityEditor } from '@/composables/useEntityEditor'
 import { useAccessStore } from '@/stores/access'
@@ -73,12 +74,29 @@ const dvrEditList =
 const railOpen = ref(false)
 const route = useRoute()
 
+/* The phone drawer behaves as a dialog for the keyboard: opening it
+ * moves the focus to its first link, Escape closes it and gives the
+ * focus back to the menu button. */
+const railFocus = createFocusReturn('#main-navigation')
+
 function toggleRail() {
-  railOpen.value = !railOpen.value
+  if (railOpen.value) {
+    closeRailFromKeyboard()
+    return
+  }
+  railFocus.remember()
+  railOpen.value = true
+  void nextTick(() => document.querySelector<HTMLElement>('#main-navigation a')?.focus())
 }
 
 function closeRail() {
   railOpen.value = false
+}
+
+function closeRailFromKeyboard() {
+  if (!railOpen.value) return
+  railOpen.value = false
+  railFocus.restore()
 }
 
 /*
@@ -208,15 +226,23 @@ function skipToMain(): void {
     t('Skip to main content')
   }}</a>
   <div class="app-shell">
-    <TopBar @toggle-rail="toggleRail" />
+    <TopBar :rail-open="railOpen" @toggle-rail="toggleRail" />
     <!-- Full width above rail and content, so one strip serves both
          the desktop layout and the phone TopBar. -->
     <ConnectionStatusStrip />
     <div class="app-shell__body">
-      <NavRail :open="railOpen" :compact="compactRail" @navigate="closeRail" />
+      <NavRail
+        :open="railOpen"
+        :compact="compactRail"
+        @navigate="closeRail"
+        @keydown.esc="closeRailFromKeyboard"
+      />
+      <!-- Under the open phone drawer the page is out of reach for
+           the keyboard too, not only behind the scrim. -->
       <main
         id="main-content"
         class="app-shell__main"
+        :inert="railOpen && viewportWidth < PHONE_BELOW"
         :class="{ 'app-shell__main--full-bleed': fullBleed }"
       >
         <!-- The pages show their name in the tabs and the tab title

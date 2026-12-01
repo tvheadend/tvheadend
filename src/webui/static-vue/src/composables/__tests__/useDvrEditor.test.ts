@@ -138,6 +138,41 @@ describe('useDvrEditor', () => {
     expect(api.editingUuid.value).toBeNull()
   })
 
+  it('close() gives the focus back to what open() was called from, across two handles', async () => {
+    /* The EPG views open the editor, AppShell closes it. */
+    const { api: epg } = await mountHarness()
+    const { api: shell } = await mountHarness()
+    const opener = document.createElement('button')
+    document.body.append(opener)
+    opener.focus()
+    epg.open('abc-123')
+    opener.blur()
+    shell.close()
+    expect(document.activeElement).toBe(opener)
+    opener.remove()
+  })
+
+  it('an editor closed by a route change leaves no opener behind', async () => {
+    const { api } = await mountHarness()
+    const opener = document.createElement('button')
+    document.body.append(opener)
+    opener.focus()
+    api.open('abc-123')
+    await nextTick()
+    route.path = '/dvr/upcoming'
+    await nextTick()
+    expect(api.editingUuid.value).toBeNull()
+    opener.blur()
+    route.path = '/epg/timeline'
+    await nextTick()
+    route.query = { editUuid: 'def-456' }
+    await nextTick()
+    expect(api.editingUuid.value).toBe('def-456')
+    api.close()
+    expect(document.activeElement).toBe(document.body)
+    opener.remove()
+  })
+
   it('navigating away from the EPG route closes an open editor', async () => {
     const { api } = await mountHarness()
     api.open('abc-123')

@@ -528,3 +528,60 @@ describe('useEpgViewState — day keys across a DST transition', () => {
     expect(startLt?.value).toBe(fallBackDay + 25 * 3600)
   })
 })
+
+describe('useEpgViewState — focus after the drawer closes', () => {
+  function focusedButton(): HTMLButtonElement {
+    const b = document.createElement('button')
+    document.body.append(b)
+    b.focus()
+    return b
+  }
+
+  /* Each row closes the drawer of event 7 its own way. */
+  it.each([
+    ['closeDrawer', (s: UseEpgViewState) => s.closeDrawer()],
+    ['toggleDrawer on the open event', (s: UseEpgViewState) => s.toggleDrawer({ eventId: 7 })],
+  ])('%s gives the focus back to the opener', (_label, close) => {
+    const { state, wrapper } = mountState()
+    wrappers.push(wrapper)
+    state.events.value = [row(7)]
+    const opener = focusedButton()
+    state.toggleDrawer({ eventId: 7 })
+    opener.blur()
+    close(state)
+    expect(state.selectedEvent.value).toBeNull()
+    expect(document.activeElement).toBe(opener)
+    opener.remove()
+  })
+
+  /* The drawer is not modal. Escape closes it while the user types
+   * in the title search, and that field keeps the focus. */
+  it('leaves the focus on a field of the page', () => {
+    const { state, wrapper } = mountState()
+    wrappers.push(wrapper)
+    state.events.value = [row(7)]
+    const opener = focusedButton()
+    state.toggleDrawer({ eventId: 7 })
+    const field = document.createElement('input')
+    document.body.append(field)
+    field.focus()
+    state.closeDrawer()
+    expect(document.activeElement).toBe(field)
+    opener.remove()
+    field.remove()
+  })
+
+  it('leaves the focus alone when no drawer was open', () => {
+    const { state, wrapper } = mountState()
+    wrappers.push(wrapper)
+    state.events.value = [row(7)]
+    const opener = focusedButton()
+    state.toggleDrawer({ eventId: 7 })
+    state.closeDrawer()
+    const other = focusedButton()
+    state.closeDrawer()
+    expect(document.activeElement).toBe(other)
+    opener.remove()
+    other.remove()
+  })
+})

@@ -41,6 +41,11 @@ import { serverUrl } from '@/utils/base'
 
 const { t } = useI18n()
 
+defineProps<{
+  /* The navigation drawer is open. */
+  railOpen: boolean
+}>()
+
 defineEmits<{ toggleRail: [] }>()
 
 const logoUrl = serverUrl('static/img/logo.png')
@@ -120,6 +125,8 @@ onBeforeUnmount(() => {
     <button
       class="top-bar__menu-toggle"
       :aria-label="t('Toggle navigation')"
+      :aria-expanded="railOpen"
+      aria-controls="main-navigation"
       @click="$emit('toggleRail')"
     >
       <Menu :size="20" :stroke-width="2" />
