@@ -106,6 +106,11 @@ function getDateMask(): string {
   return useAccessStore().data?.date_mask ?? ''
 }
 
+/* Width of a grid column that shows `fmtDate`. The default format
+ * ("Tue, 01/12/2026, 07:50:00") needs about 160 px of text in the
+ * usual browser languages, plus 24 px of cell padding. */
+export const DATE_COLUMN_WIDTH = 190
+
 export const fmtDate = (v: unknown): string => {
   /* Guard mirrors the original sentinel logic — `v > 0` rejects
    * negatives, zero (the PT_TIME "not set" marker), AND NaN

@@ -136,7 +136,7 @@ import { useToastNotify } from '@/composables/useToastNotify'
 import type { ColumnDef } from '@/types/column'
 import type { FilterDef, GridResponse, GroupableFieldDef } from '@/types/grid'
 import { apiCall } from '@/api/client'
-import { fmtDate, fmtGroupDate } from '@/utils/formatTime'
+import { DATE_COLUMN_WIDTH, fmtDate, fmtGroupDate } from '@/utils/formatTime'
 
 const { t, tn } = useI18n()
 
@@ -359,8 +359,7 @@ const baseCols: ColumnDef[] = [
     label: t('Start'),
     sortable: true,
     minVisible: 'phone',
-    /* 170 matches DVR start / stop date formatters. */
-    width: 170,
+    width: DATE_COLUMN_WIDTH,
     format: fmtDate,
   },
   {
@@ -369,7 +368,7 @@ const baseCols: ColumnDef[] = [
     sortable: true,
     minVisible: 'phone',
     phoneOrder: 4,
-    width: 170,
+    width: DATE_COLUMN_WIDTH,
     format: fmtDate,
   },
   {

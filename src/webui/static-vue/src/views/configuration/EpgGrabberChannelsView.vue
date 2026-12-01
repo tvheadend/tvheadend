@@ -35,6 +35,7 @@ import type { ActionDef } from '@/types/action'
 import { useEditorMode } from '@/composables/useEditorMode'
 import { useBulkAction } from '@/composables/useBulkAction'
 import { useI18n } from '@/composables/useI18n'
+import { DATE_COLUMN_WIDTH } from '@/utils/formatTime'
 
 const { t } = useI18n()
 
@@ -94,7 +95,7 @@ const cols: ColumnDef[] = [
   /* `updated` — PT_TIME | PO_RDONLY | PO_NOSAVE. IdnodeGrid
    * auto-formats PT_TIME via `fmtDate`, no per-column wiring
    * needed. */
-  { field: 'updated', sortable: true, filterType: 'numeric', width: 150, editable: true },
+  { field: 'updated', sortable: true, filterType: 'numeric', width: DATE_COLUMN_WIDTH, editable: true },
   /* `id` — EPG-source identifier (e.g. `channel-slug.provider.tld`) */
   { field: 'id', sortable: true, filterType: 'string', width: 200, editable: true },
   /* `name` — service name from EPG data; phone primary headline */
