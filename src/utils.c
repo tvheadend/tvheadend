@@ -25,6 +25,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <dirent.h>
+#include <fcntl.h>
 #include <unistd.h>
 #include <ctype.h>
 #include <signal.h>
@@ -690,34 +691,45 @@ makedirs ( int subsys, const char *inpath, int mode,
   return 0;
 }
 
+/* Empty the directory open on fd, which is closed on return */
+static int
+rmtree_fd ( int fd )
+{
+  int err = 0, sub;
+  struct dirent *de;
+  DIR *dir = fdopendir(fd);
+  if (!dir) {
+    close(fd);
+    return -1;
+  }
+  while ((de = readdir(dir)) != NULL) {
+    if (!strcmp("..", de->d_name) || !strcmp(".", de->d_name))
+      continue;
+    if (unlinkat(fd, de->d_name, 0) == 0)
+      continue;
+    /* EPERM is what POSIX specifies for a directory, EISDIR is Linux */
+    if (errno != EISDIR && errno != EPERM) {
+      err = -1;
+      break;
+    }
+    sub = openat(fd, de->d_name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW);
+    if (sub < 0 || rmtree_fd(sub) ||
+        unlinkat(fd, de->d_name, AT_REMOVEDIR)) {
+      err = -1;
+      break;
+    }
+  }
+  closedir(dir);
+  return err;
+}
+
 int
 rmtree ( const char *path )
 {
-  int err = 0;
-  struct dirent de, *der;
-  struct stat st;
-  char buf[PATH_MAX];
-  DIR *dir = opendir(path);
-  if (!dir) return -1;
-  while (!readdir_r(dir, &de, &der) && der) {
-    if (!strcmp("..", de.d_name) || !strcmp(".", de.d_name))
-      continue;
-    if (snprintf(buf, sizeof(buf), "%s/%s", path, de.d_name) >= sizeof(buf)) {
-        err = -ENAMETOOLONG;
-        break;
-    }
-    err = stat(buf, &st);
-    if (err) break;
-    if (S_ISDIR(st.st_mode))
-      err = rmtree(buf);
-    else
-      err = unlink(buf);
-    if (err) break;
-  }
-  closedir(dir);
-  if (!err)
-    err = rmdir(path);
-  return err;
+  int fd = open(path, O_RDONLY | O_DIRECTORY);
+  if (fd < 0 || rmtree_fd(fd))
+    return -1;
+  return rmdir(path);
 }
 
 char *
