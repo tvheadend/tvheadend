@@ -1527,6 +1527,9 @@ http_client_reconnect
 {
   struct http_client_ssl *ssl;
   char errbuf[256];
+#if OPENSSL_VERSION_NUMBER >= 0x10002000L
+  X509_VERIFY_PARAM *param;
+#endif
 
   free(hc->hc_scheme);
   free(hc->hc_host);
@@ -1587,6 +1590,15 @@ http_client_reconnect
       tvherror(LS_HTTPC, "%04X: Unable to set SSL hostname", shortid(hc));
       goto err4;
     }
+#if OPENSSL_VERSION_NUMBER >= 0x10002000L
+    /* checked against the certificate when peer verification is on */
+    param = SSL_get0_param(ssl->ssl);
+    if (!X509_VERIFY_PARAM_set1_ip_asc(param, host) &&
+        !X509_VERIFY_PARAM_set1_host(param, host, 0)) {
+      tvherror(LS_HTTPC, "%04X: Unable to set SSL host for verification", shortid(hc));
+      goto err4;
+    }
+#endif
   }
 
   return 0;
