@@ -12,7 +12,8 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
+import { reactive } from 'vue'
 import PrimeVue from 'primevue/config'
 
 /* Mock the shared phone-breakpoint singleton with a test-driven
@@ -330,6 +331,41 @@ describe('StatusGrid', () => {
     /* Toggling again removes it. */
     exposed.toggleSelect(a)
     expect(exposed.selection.map((r) => r.uuid)).not.toContain('a')
+  })
+
+  it('keeps the store rows in the selection when a column is computed', async () => {
+    /* DataGrid selects from copies of the rows once a column has
+     * computeValue. The Streams bandwidth chart samples the selected
+     * rows, so they have to stay the rows that the pushed updates
+     * change. */
+    const rows = reactive<MockRow[]>([
+      { uuid: 'a', input: 'IPTV #1', bps: 1000 },
+      { uuid: 'b', input: 'IPTV #2', bps: 2000 },
+    ])
+    mockStore = makeStore({ entries: rows, isEmpty: false })
+    const wrapper = mount(StatusGrid, {
+      props: {
+        endpoint: 'status/inputs',
+        notificationClass: 'input_status',
+        columns: [
+          ...cols,
+          { field: 'kbps', label: 'kb/s', computeValue: (row) => Number(row.bps) / 1024 },
+        ],
+        keyField: 'uuid' as const,
+        storageKey: 'status-test-computed',
+        selectable: true,
+      },
+      global: { plugins: [[PrimeVue, {}]] },
+      attachTo: document.body,
+    })
+    await flushPromises()
+    const first = wrapper.findAll('tbody tr').find((tr) => tr.text().includes('IPTV #1'))
+    await first?.trigger('click')
+    const exposed = wrapper.vm as unknown as { selection: MockRow[] }
+    expect(exposed.selection).toHaveLength(1)
+    rows[0].bps = 5000
+    expect(exposed.selection[0].bps).toBe(5000)
+    wrapper.unmount()
   })
 
   it('says the kept rows are from the last update when a refresh fails', () => {
