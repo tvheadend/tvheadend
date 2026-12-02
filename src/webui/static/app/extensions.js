@@ -15,15 +15,20 @@
     };
 
     /* a column without a renderer (the prototype's one is what a column
-     * model finds; its own default is for a column that is none) */
+     * model finds; its own default is for a column that is none). Numbers
+     * and booleans go as they are; everything else is a text - also a
+     * list of texts, which the cell would join into its HTML as it is */
     Ext.grid.Column.prototype.renderer = function(value) {
-        return typeof value === 'string' ? Ext.util.Format.htmlEncode(value) : value;
+        if (typeof value === 'number' || typeof value === 'boolean')
+            return value;
+        return text(value);
     };
 
     Ext.grid.ColumnModel.defaultRenderer = function(value) {
-        if (typeof value === 'string')
-            return value.length < 1 ? '&#160;' : Ext.util.Format.htmlEncode(value);
-        return value;
+        if (typeof value === 'number' || typeof value === 'boolean')
+            return value;
+        value = text(value);
+        return value.length < 1 ? '&#160;' : value;
     };
 
     /* the head of a group of a column without a group renderer */
