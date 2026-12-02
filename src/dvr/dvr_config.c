@@ -636,6 +636,9 @@ dvr_config_class_perm(idnode_t *self, access_t *a, htsmsg_t *msg_to_write)
     return -1;
   if (!access_verify2(a, ACCESS_ADMIN))
     return 0;
+  /* a profile holds the pre/post-processing commands and the storage path */
+  if (msg_to_write)
+    return -1;
   if (a->aa_dvrcfgs) {
     my_uuid = idnode_uuid_as_str(&cfg->dvr_id, ubuf);
     HTSMSG_FOREACH(f, a->aa_dvrcfgs) {
