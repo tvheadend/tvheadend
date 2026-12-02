@@ -327,7 +327,7 @@ tvheadend.renderExtraText = function(value, meta, record) {
         if (!value)
             value = record.data.description;
     }
-  return value;
+  return tvheadend.htmlEncode(value);
 }
 
 tvheadend.displayCategoryIcon = function(value, meta, record, ri, ci, store) {
@@ -352,6 +352,26 @@ tvheadend.contentTypeAction = {
 tvheadend.htmlEncode = function(v) {
   return v == null ? '' : Ext.util.Format.htmlEncode(String(v));
 };
+
+/* a grid column of texts of the server, an empty one as the column model
+ * shows it */
+tvheadend.renderText = function(v) {
+  if (typeof v === 'string')
+    return v.length ? tvheadend.htmlEncode(v) : '&#160;';
+  return v;
+};
+
+/* the default list template of a combo box, with the text encoded */
+(function() {
+  var initList = Ext.form.ComboBox.prototype.initList;
+  Ext.form.ComboBox.prototype.initList = function() {
+    if (!this.tpl)
+      this.tpl = '<tpl for="."><div class="x-combo-list-item">' +
+                 '{[tvheadend.htmlEncode(values["' + this.displayField + '"])]}' +
+                 '</div></tpl>';
+    return initList.apply(this, arguments);
+  };
+})();
 
 tvheadend.getDisplayTitle = function(title, record) {
   if (!title) return title;
