@@ -195,7 +195,7 @@ check_cc_optionf stack-protector-strong
 check_cc_optionf stack-clash-protection
 # Control-flow protection: CET on x86, PAC/BTI on aarch64
 check_cc_optionf cf-protection
-check_cc_option mbranch-protection=standard branch_protection
+check_cc_option branch-protection=standard branch_protection
 # Useful for multi-threaded programs
 check_cc_optionf stack-check
 check_cc_optionf PIE
