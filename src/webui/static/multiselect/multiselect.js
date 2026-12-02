@@ -58,7 +58,7 @@ Ext.ux.Multiselect = Ext.extend(Ext.form.Field,  {
 		tpl = '<tpl for="."><div class="' + cls + '-item';
 		if(Ext.isIE || Ext.isIE7)tpl+='" unselectable=on';
 		else tpl+=' x-unselectable"';
-		tpl+='>{' + this.displayField + '}</div></tpl>';
+		tpl+='>{[Ext.util.Format.htmlEncode(values["' + this.displayField + '"] == null ? "" : String(values["' + this.displayField + '"]))]}</div></tpl>';
 
 		if(!this.store){
 			this.store = new Ext.data.SimpleStore({

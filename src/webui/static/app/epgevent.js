@@ -96,6 +96,7 @@ function epgAlternativeShowingsDialog(eventId, alternative) {
                     header: _("Title"),
                     tooltip: _("Title"),
                     dataIndex: 'title',
+                    renderer: tvheadend.renderText,
                 },
                 {
                     width: 250,
@@ -111,6 +112,7 @@ function epgAlternativeShowingsDialog(eventId, alternative) {
                     header: _("Episode"),
                     tooltip: _("Episode"),
                     dataIndex: 'episodeOnscreen',
+                    renderer: tvheadend.renderText,
                 },
                 {
                     width: 200,
@@ -134,6 +136,7 @@ function epgAlternativeShowingsDialog(eventId, alternative) {
                     header: _("Channel"),
                     tooltip: _("Channel"),
                     dataIndex: 'channelName',
+                    renderer: tvheadend.renderText,
                 },
             ],
         }),

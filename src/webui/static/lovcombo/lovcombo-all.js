@@ -134,7 +134,7 @@ Ext.ux.form.LovCombo = Ext.extend(Ext.ux.form.ComboAny, {
 				+'<img src="' + Ext.BLANK_IMAGE_URL + '" '
 				+'class="ux-lovcombo-icon ux-lovcombo-icon-'
 				+'{[values.' + this.checkField + '?"checked":"unchecked"' + ']}">'
-				+'<div class="ux-lovcombo-item-text">{' + (this.displayField || 'text' )+ '}</div>'
+				+'<div class="ux-lovcombo-item-text">{[Ext.util.Format.htmlEncode(values["' + (this.displayField || 'text') + '"] == null ? "" : String(values["' + (this.displayField || 'text') + '"]))]}</div>'
 				+'</div>'
 				+'</tpl>'
 			;

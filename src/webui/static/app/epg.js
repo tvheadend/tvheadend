@@ -854,7 +854,7 @@ tvheadend.epg = function() {
                     var clickable = record.data['channelUuid'] !==
                                     epgStore.baseParams.channel;
                     setMetaAttr(meta, record, value && clickable);
-                    return !value ? '' : (clickable ? lookup : '') + value;
+                    return !value ? '' : (clickable ? lookup : '') + tvheadend.htmlEncode(value);
                 },
                 listeners: { click: { fn: clicked } }
             },

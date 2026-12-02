@@ -268,7 +268,7 @@ tvheadend.dvrDetails = function(grid, index) {
        var windowHeight = Ext.getBody().getViewSize().height - 150;
 
        win = new Ext.Window({
-            title: dialogTitle,
+            title: tvheadend.htmlEncode(dialogTitle),
             iconCls: 'info',
             layout: 'fit',
             width: 790,
@@ -332,7 +332,7 @@ tvheadend.dvrDetails = function(grid, index) {
         win.removeAll();
         // Can't update buttons at the same time...
         win.update({html: content});
-        win.setTitle(dialogTitle);
+        win.setTitle(tvheadend.htmlEncode(dialogTitle));
         // ...so remove the buttons and re-add them.
         var tbar = win.fbar;
         tbar.removeAll();

@@ -94,6 +94,7 @@ tvheadend.status_subs = function(panel, index)
                 id: 'hostname',
                 header: _("Hostname"),
                 dataIndex: 'hostname',
+                renderer: tvheadend.renderText,
                 sortable: true
             },
             {
@@ -101,6 +102,7 @@ tvheadend.status_subs = function(panel, index)
                 id: 'username',
                 header: _("Username"),
                 dataIndex: 'username',
+                renderer: tvheadend.renderText,
                 sortable: true
             },
             {
@@ -108,6 +110,7 @@ tvheadend.status_subs = function(panel, index)
                 id: 'title',
                 header: _("Title"),
                 dataIndex: 'title',
+                renderer: tvheadend.renderText,
                 sortable: true
             },
             {
@@ -115,6 +118,7 @@ tvheadend.status_subs = function(panel, index)
                 id: 'client',
                 header: _("Client / User agent"),
                 dataIndex: 'client',
+                renderer: tvheadend.renderText,
                 sortable: true
             },
             {
@@ -122,6 +126,7 @@ tvheadend.status_subs = function(panel, index)
                 id: 'channel',
                 header: _("Channel"),
                 dataIndex: 'channel',
+                renderer: tvheadend.renderText,
                 sortable: true
             },
             {
@@ -129,6 +134,7 @@ tvheadend.status_subs = function(panel, index)
                 id: 'service',
                 header: _("Service"),
                 dataIndex: 'service',
+                renderer: tvheadend.renderText,
                 sortable: true
             },
             {
@@ -136,6 +142,7 @@ tvheadend.status_subs = function(panel, index)
                 id: 'profile',
                 header: _("Profile"),
                 dataIndex: 'profile',
+                renderer: tvheadend.renderText,
                 sortable: true
             },
             {
@@ -154,6 +161,7 @@ tvheadend.status_subs = function(panel, index)
                 id: 'state',
                 header: _("State"),
                 dataIndex: 'state',
+                renderer: tvheadend.renderText,
                 sortable: true
             },
             {
@@ -178,6 +186,7 @@ tvheadend.status_subs = function(panel, index)
                 id: 'descramble',
                 header: _("Descramble"),
                 dataIndex: 'descramble',
+                renderer: tvheadend.renderText,
                 sortable: true
             },
             {
@@ -401,12 +410,14 @@ tvheadend.status_streams = function(panel, index)
                 width: 120,
                 header: _("Input"),
                 dataIndex: 'input',
+                renderer: tvheadend.renderText,
                 sortable: true
             },
             {
                 width: 100,
                 header: _("Stream"),
                 dataIndex: 'stream',
+                renderer: tvheadend.renderText,
                 sortable: true
             },
             {
@@ -685,12 +696,14 @@ tvheadend.status_conns = function(panel, index) {
                 id: 'type',
                 header: _("Type"),
                 dataIndex: 'type',
+                renderer: tvheadend.renderText,
                 sortable: true
             }, {
                 width: 50,
                 id: 'peer',
                 header: _("Client Address"),
                 dataIndex: 'peer',
+                renderer: tvheadend.renderText,
                 sortable: true
             }, {
                 width: 50,
@@ -720,6 +733,7 @@ tvheadend.status_conns = function(panel, index) {
                 id: 'user',
                 header: _("Username"),
                 dataIndex: 'user',
+                renderer: tvheadend.renderText,
                 sortable: true
             }, {
                 width: 50,
@@ -733,12 +747,14 @@ tvheadend.status_conns = function(panel, index) {
                 id: 'streaming',
                 header: _("Streaming"),
                 dataIndex: 'streaming',
+                renderer: tvheadend.renderText,
                 sortable: true
             }, {
                 width: 50,
                 id: 'server',
                 header: _("Server Address"),
                 dataIndex: 'server',
+                renderer: tvheadend.renderText,
                 sortable: true
             }, {
                 width: 50,
@@ -751,6 +767,7 @@ tvheadend.status_conns = function(panel, index) {
                 id: 'proxy',
                 header: _("Proxy Address"),
                 dataIndex: 'proxy',
+                renderer: tvheadend.renderText,
                 sortable: true
             }]);
 
@@ -922,7 +939,7 @@ tvheadend.subscription_bw_monitor = function(id) {
             var output = Math.round(r.data.out / 125);
             var ratio = new Number(r.data['in'] / r.data.out).toPrecision(3);
 
-            win.setTitle(r.data.channel);
+            win.setTitle(tvheadend.htmlEncode(r.data.channel));
             inputLbl.setText(_('In') + ': ' + input + ' kb/s');
             outputLbl.setText(_('Out') + ': ' + output + ' kb/s');
             comprLbl.setText(_('Compression ratio') + ': ' + ratio);
@@ -1009,7 +1026,7 @@ tvheadend.stream_bw_monitor = function(id) {
                 return;
             }
 
-            win.setTitle(r.data.input + ' (' + r.data.stream + ')');
+            win.setTitle(tvheadend.htmlEncode(r.data.input) + ' (' + tvheadend.htmlEncode(r.data.stream) + ')');
             var input = Math.round(r.data.bps / 1024);
             inputLbl.setText(_('Input') + ': ' + input + ' kb/s');
             inputSeries.append(new Date().getTime(), input);
