@@ -80,6 +80,9 @@ vi.mock('@/components/IdnodeEditor.vue', () => ({
 vi.mock('@/components/EpgRelatedDialog.vue', () => ({
   default: defineComponent({ name: 'EpgRelatedDialog', render: () => null }),
 }))
+vi.mock('../DvrEntryDrawer.vue', () => ({
+  default: defineComponent({ name: 'DvrEntryDrawer', render: () => null }),
+}))
 /* useEditorMode syncs the edit target with the route — no real
  * router in the harness. */
 vi.mock('vue-router', () => ({

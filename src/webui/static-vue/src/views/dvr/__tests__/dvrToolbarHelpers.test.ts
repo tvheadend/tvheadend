@@ -14,6 +14,7 @@ import {
   adminAwareEditList,
   buildAddEditDeleteActions,
   buildEditDeleteRerecordActions,
+  dvrDetailsAction,
 } from '../dvrToolbarHelpers'
 import { useAccessStore } from '@/stores/access'
 
@@ -335,5 +336,39 @@ describe('buildEditDeleteRerecordActions', () => {
     expect(onEdit).toHaveBeenCalledWith(sel)
     expect(onDelete).toHaveBeenCalledWith(sel, clearSelection)
     expect(onRerecord).toHaveBeenCalledWith(sel, clearSelection)
+  })
+})
+
+/* ---------------------------------------------------------------- */
+/*   dvrDetailsAction                                               */
+/* ---------------------------------------------------------------- */
+
+describe('dvrDetailsAction', () => {
+  it('is the Details action with the Classic tooltip', () => {
+    const action = dvrDetailsAction([], () => {})
+    expect(action.id).toBe('details')
+    expect(action.label).toBe('Details')
+    expect(action.tooltip).toBe('Recording details')
+  })
+
+  it('needs exactly one selected row', () => {
+    const noop = () => {}
+    expect(dvrDetailsAction([], noop).disabled).toBe(true)
+    expect(dvrDetailsAction([{ uuid: 'a' }], noop).disabled).toBe(false)
+    expect(dvrDetailsAction([{ uuid: 'a' }, { uuid: 'b' }], noop).disabled).toBe(true)
+  })
+
+  it('opens the details of the selected row', async () => {
+    const onDetails = vi.fn()
+    const row = { uuid: 'a' }
+    await dvrDetailsAction([row], onDetails).onClick?.()
+    expect(onDetails).toHaveBeenCalledWith(row)
+  })
+
+  it('does nothing when clicked with another selection size', async () => {
+    const onDetails = vi.fn()
+    await dvrDetailsAction([], onDetails).onClick?.()
+    await dvrDetailsAction([{ uuid: 'a' }, { uuid: 'b' }], onDetails).onClick?.()
+    expect(onDetails).not.toHaveBeenCalled()
   })
 })
