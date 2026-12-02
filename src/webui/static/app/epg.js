@@ -1497,8 +1497,12 @@ tvheadend.epg = function() {
         if (!tvheadend.accessUpdate.dvr)
             return;
 
+        /* the message of the box is HTML: what the filters hold are texts
+         * (a title clicked in the grid, the names of a channel and a tag,
+         * categories of the EPG) */
+        var enc = tvheadend.htmlEncode;
         var title = epgStore.baseParams.title ?
-                epgStore.baseParams.title
+                enc(epgStore.baseParams.title)
                 : "<i>" + _("Don't care") + "</i>";
         var fulltext = epgStore.baseParams.fulltext ?
                 " <i>(" + _("Fulltext") + ")</i>"
@@ -1510,23 +1514,23 @@ tvheadend.epg = function() {
                 " <i>(" + _("New only") + ")</i>"
                 : "";
         var channel = epgStore.baseParams.channel ?
-                tvheadend.channelLookupName(epgStore.baseParams.channel)
+                enc(tvheadend.channelLookupName(epgStore.baseParams.channel))
                 : "<i>" + _("Don't care") + "</i>";
         var tag = epgStore.baseParams.channelTag ?
-                tvheadend.channelTagLookupName(epgStore.baseParams.channelTag)
+                enc(tvheadend.channelTagLookupName(epgStore.baseParams.channelTag))
                 : "<i>" + _("Don't care") + "</i>";
         var contentType = epgStore.baseParams.contentType ?
-                tvheadend.contentGroupLookupName(epgStore.baseParams.contentType)
+                enc(tvheadend.contentGroupLookupName(epgStore.baseParams.contentType))
                 : "<i>" + _("Don't care") + "</i>";
         var duration = epgStore.baseParams.durationMin ?
-                tvheadend.durationLookupRange(epgStore.baseParams.durationMin)
+                enc(tvheadend.durationLookupRange(epgStore.baseParams.durationMin))
                 : "<i>" + _("Don't care") + "</i>";
         var cat1 = epgStore.baseParams.cat1 ?
-                '<div class="x-smallhdr">' + _('Category') + ':</div>' + epgStore.baseParams.cat1 + '<br>' : "";
+                '<div class="x-smallhdr">' + _('Category') + ':</div>' + enc(epgStore.baseParams.cat1) + '<br>' : "";
         var cat2 = epgStore.baseParams.cat2 ?
-                '<div class="x-smallhdr">' + _('Category') + ':</div>' + epgStore.baseParams.cat2 + '<br>' : "";
+                '<div class="x-smallhdr">' + _('Category') + ':</div>' + enc(epgStore.baseParams.cat2) + '<br>' : "";
         var cat3 = epgStore.baseParams.cat3 ?
-                '<div class="x-smallhdr">' + _('Category') + ':</div>' + epgStore.baseParams.cat3 + '<br>' : "";
+                '<div class="x-smallhdr">' + _('Category') + ':</div>' + enc(epgStore.baseParams.cat3) + '<br>' : "";
 
         Ext.MessageBox.confirm(_('Auto Recorder'), _('This will create an automatic rule that '
                 + 'continuously scans the EPG for programs '
