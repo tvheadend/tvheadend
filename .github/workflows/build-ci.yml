@@ -309,9 +309,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .staticlib
-          key: staticlib-${{ matrix.container[1] }}-${{ github.sha }}
-          restore-keys: |
-            staticlib-${{ matrix.container[1] }}-
+          key: staticlib-${{ matrix.container[1] }}-${{ hashFiles('Makefile.ffmpeg', 'Makefile.hdhomerun', 'configure', 'support/configure.inc', 'Autobuild/*.sh') }}
       - name: build
         env:
           SCRIPT: |
@@ -381,9 +379,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .staticlib
-          key: staticlib-fedora-${{ matrix.releasever }}-${{ matrix.runner }}-${{ github.sha }}
-          restore-keys: |
-            staticlib-fedora-${{ matrix.releasever }}-${{ matrix.runner }}-
+          key: staticlib-fedora-${{ matrix.releasever }}-${{ matrix.runner }}-${{ hashFiles('Makefile.ffmpeg', 'Makefile.hdhomerun', 'configure', 'support/configure.inc', 'rpm/tvheadend.spec.in', 'support/ci-rpm-build.sh') }}
       - name: build
         run: support/ci-rpm-build.sh ${{ matrix.releasever }}
       - name: copy-result
@@ -426,9 +422,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .staticlib
-          key: staticlib-el-${{ matrix.releasever }}-${{ matrix.runner }}-${{ github.sha }}
-          restore-keys: |
-            staticlib-el-${{ matrix.releasever }}-${{ matrix.runner }}-
+          key: staticlib-el-${{ matrix.releasever }}-${{ matrix.runner }}-${{ hashFiles('Makefile.ffmpeg', 'Makefile.hdhomerun', 'configure', 'support/configure.inc', 'rpm/tvheadend.spec.in', 'support/ci-rpm-build.sh') }}
       - name: build
         run: support/ci-rpm-build.sh ${{ matrix.releasever }}
       - name: copy-result
