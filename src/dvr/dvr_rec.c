@@ -1073,6 +1073,26 @@ static htsstr_substitute_t dvr_subs_postproc_info[] = {
   { .id = NULL, .getval = NULL }
 };
 
+/*
+ * The directory of an entry is set by its owner, who may not be an admin:
+ * a "." or ".." component becomes "_" or "__".
+ */
+static void dvr_directory_confine(char *s)
+{
+  char *c = s, *e;
+  size_t n;
+
+  while (*c) {
+    e = strchr(c, '/');
+    n = e ? (size_t)(e - c) : strlen(c);
+    if ((n == 1 && c[0] == '.') || (n == 2 && c[0] == '.' && c[1] == '.'))
+      memset(c, '_', n);
+    if (e == NULL)
+      break;
+    c = e + 1;
+  }
+}
+
 static char *dvr_find_last_path_component(char *path)
 {
   char *res, *p;
@@ -1181,6 +1201,7 @@ pvr_generate_filename(dvr_entry_t *de, const streaming_start_t *ss)
     while (j > 0 && s[j-1] == '/')
       j--;
     s[j] = '\0';
+    dvr_directory_confine(s);
     snprintf(path + l, sizeof(path) - l, "%s", s);
     snprintf(path + l + j, sizeof(path) - (l + j), "/%s", filename);
   }
