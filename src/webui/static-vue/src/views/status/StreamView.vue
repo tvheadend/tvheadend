@@ -33,6 +33,7 @@ import ActionMenu from '@/components/ActionMenu.vue'
 import BandwidthChartView from '@/components/BandwidthChartView.vue'
 import { ChartLine } from 'lucide-vue-next'
 import type { ColumnDef } from '@/types/column'
+import type { BaseRow } from '@/types/grid'
 import type { ActionDef } from '@/types/action'
 import type { StatusEntry } from '@/stores/status'
 import { apiCall } from '@/api/client'
@@ -42,6 +43,26 @@ import { ref, watch } from 'vue'
 import { useI18n } from '@/composables/useI18n'
 
 const { t } = useI18n()
+
+const berValue = (row: BaseRow) => {
+  const tc = Number(row.tc_bit)
+  if (tc > 0) return Number(row.ec_bit) / tc
+  return typeof row.ber === 'number' ? row.ber : null
+}
+
+const perValue = (row: BaseRow) => {
+  const tc = Number(row.tc_block)
+  return tc > 0 ? Number(row.ec_block) / tc : null
+}
+
+const fmtRatio = (v: number) => (v === 0 ? '0' : v.toExponential(2))
+
+const fmtBer = (v: unknown, row: BaseRow) => {
+  if (typeof v !== 'number') return ''
+  return Number(row.tc_bit) > 0 ? fmtRatio(v) : String(v)
+}
+
+const fmtPer = (v: unknown) => (typeof v === 'number' ? fmtRatio(v) : '')
 
 const fmtKbps = (v: unknown) => (typeof v === 'number' ? Math.round(v / 1024).toString() : '')
 
@@ -118,6 +139,22 @@ const cols: ColumnDef[] = [
     phoneOrder: 2,
     width: 170,
     cellComponent: SignalBarCell,
+  },
+  {
+    field: 'ber',
+    label: t('BER'),
+    sortable: true,
+    minVisible: 'desktop',
+    computeValue: berValue,
+    format: fmtBer,
+  },
+  {
+    field: 'per',
+    label: t('PER'),
+    sortable: true,
+    minVisible: 'desktop',
+    computeValue: perValue,
+    format: fmtPer,
   },
   { field: 'unc', label: t('Uncorrected Blocks'), sortable: true, minVisible: 'desktop' },
   { field: 'te', label: t('Transport Errors'), sortable: true, minVisible: 'desktop' },
