@@ -186,8 +186,8 @@ tvheadend.show_service_streams = function(data) {
         html += '<tr>';
         html += '<td>' + (s.index > 0 ? s.index : '&nbsp;') + '</td>';
         html += '<td>' + p + '</td>';
-        html += '<td>' + s.type + '</td>';
-        html += '<td>' + (s.language || '&nbsp;') + '</td>';
+        html += '<td>' + tvheadend.htmlEncode(s.type) + '</td>';
+        html += '<td>' + (s.language ? tvheadend.htmlEncode(s.language) : '&nbsp;') + '</td>';
         if (s.type === 'CA' || s.type === 'CAT') {
             d = _('CAIDS: ');
             if (s.caids === undefined) {
@@ -239,10 +239,16 @@ tvheadend.show_service_streams = function(data) {
                 for (var titleidx = 0; titleidx < app.title.length; titleidx++) {
                     var title = app.title[titleidx];
                     html += '<tr>';
-                    html += '<td>' + sect + '</td>';
-                    html += '<td>' + title.lang + '</td>';
-                    html += '<td>' + title.name + '</td>';
-                    html += '<td><a href="' + app.url + '" target="_blank">' + app.url + '</td>';
+                    /* the applications are what the broadcast signals:
+                     * texts, and a link only to what is a web address */
+                    var url = tvheadend.htmlEncode(app.url);
+                    html += '<td>' + tvheadend.htmlEncode(sect) + '</td>';
+                    html += '<td>' + tvheadend.htmlEncode(title.lang) + '</td>';
+                    html += '<td>' + tvheadend.htmlEncode(title.name) + '</td>';
+                    if (/^https?:\/\//i.test(app.url || ''))
+                        html += '<td><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a></td>';
+                    else
+                        html += '<td>' + url + '</td>';
                     html += '</tr>';
                 }
             }
@@ -251,7 +257,7 @@ tvheadend.show_service_streams = function(data) {
     }
 
     var win = new Ext.Window({
-        title: _('Service details for') + ' ' + data.name,
+        title: _('Service details for') + ' ' + tvheadend.htmlEncode(data.name),
         iconCls: 'info',
         layout: 'fit',
         width: 650,

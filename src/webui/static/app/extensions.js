@@ -1,4 +1,64 @@
 /*
+ * A text of the server is text, never markup.
+ *
+ * Ext puts a value into the page as HTML wherever nobody says otherwise.
+ * The places that are closed here for the class, not for each grid and
+ * tree that is built somewhere: the cell of a grid column without a
+ * renderer of its own, the head of a group without a group renderer, the
+ * text of a tree node. Who wants markup in one of them says so with a
+ * renderer of its own - and encodes the texts in it with
+ * tvheadend.htmlEncode(). (The list of a combo box: tvheadend.js.)
+ */
+(function() {
+    var text = function(v) {
+        return v == null ? '' : Ext.util.Format.htmlEncode(String(v));
+    };
+
+    /* a column without a renderer (the prototype's one is what a column
+     * model finds; its own default is for a column that is none) */
+    Ext.grid.Column.prototype.renderer = function(value) {
+        return typeof value === 'string' ? Ext.util.Format.htmlEncode(value) : value;
+    };
+
+    Ext.grid.ColumnModel.defaultRenderer = function(value) {
+        if (typeof value === 'string')
+            return value.length < 1 ? '&#160;' : Ext.util.Format.htmlEncode(value);
+        return value;
+    };
+
+    /* the head of a group of a column without a group renderer */
+    Ext.override(Ext.grid.GroupingView, {
+        getGroup: function(v, r, groupRenderer, rowIndex, colIndex, ds) {
+            var column = this.cm.config[colIndex],
+                g = groupRenderer ? groupRenderer.call(column.scope, v, {}, r, rowIndex, colIndex, ds)
+                                  : text(v);
+            if (g === '' || g === '&#160;')
+                g = column.emptyGroupText || this.emptyGroupText;
+            return g;
+        }
+    });
+
+    /* the text of a tree node: when it is drawn and when it changes (the
+     * node keeps the text as it is) */
+    var renderElements = Ext.tree.TreeNodeUI.prototype.renderElements;
+    Ext.override(Ext.tree.TreeNodeUI, {
+        renderElements: function(n, a, targetNode, bulkRender) {
+            var t = n.text;
+            n.text = text(t);
+            try {
+                renderElements.call(this, n, a, targetNode, bulkRender);
+            } finally {
+                n.text = t;
+            }
+        },
+        onTextChange: function(node, t, oldText) {
+            if (this.rendered)
+                this.textNode.innerHTML = text(t);
+        }
+    });
+})();
+
+/*
  * Ext JS Library 2.1
  * Copyright(c) 2006-2008, Ext JS, LLC.
  * licensing@extjs.com

@@ -381,7 +381,7 @@ tvheadend.dvrChannelRenderer = function(st) {
             }
             if (!v)
                 v = rec.data['channelname'];
-            return v;
+            return tvheadend.htmlEncode(v);
         }
     }
 }
@@ -427,6 +427,7 @@ tvheadend.filesizeRenderer = function(st) {
     }
 }
 
+/* v: HTML - the caller encoded the text in it */
 tvheadend.displayDuplicate = function(v, meta, rec) {
     if (v == null)
         return '';
@@ -441,6 +442,8 @@ tvheadend.displayDuplicate = function(v, meta, rec) {
 tvheadend.displayWithDuplicateRenderer = function(v, meta, rec) {
     return function() {
         return function(v, meta, rec) {
+            if (v != null)
+                v = tvheadend.htmlEncode(v);
             return tvheadend.displayDuplicate(v, meta, rec);
         }
     }
@@ -466,7 +469,7 @@ tvheadend.displayWithYearRenderer = function(v, meta, rec) {
 tvheadend.displayWithoutYearRenderer = function(v, meta, rec) {
     return function() {
         return function(v, meta, rec) {
-            return v;
+            return tvheadend.htmlEncode(v);
         }
     }
 }
