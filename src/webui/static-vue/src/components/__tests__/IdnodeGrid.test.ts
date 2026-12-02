@@ -1114,6 +1114,26 @@ describe('IdnodeGrid', () => {
     clearSelection: () => void
   }
 
+  it('exposes the rows in the order the table shows them', async () => {
+    /* The table itself decides that order (grouping sorts by group
+     * first, see DataGrid). The grid passes it on for views that step
+     * from row to row. */
+    setViewport(1280)
+    const rows: MockRow[] = [
+      { uuid: 'a', title: 'Alpha', size: 1 },
+      { uuid: 'b', title: 'Beta', size: 2 },
+    ]
+    mockStore = makeStore({ entries: rows, isEmpty: false })
+    const wrapper = mountGrid()
+    await wrapper.vm.$nextTick()
+    const vm = wrapper.vm as unknown as { displayedEntries: MockRow[] }
+    const shown = (wrapper.findComponent({ name: 'DataGrid' }).vm as unknown as {
+      displayedEntries: MockRow[]
+    }).displayedEntries
+    expect(vm.displayedEntries.map((r) => r.uuid)).toEqual(['a', 'b'])
+    expect(vm.displayedEntries).toBe(shown)
+  })
+
   it('exposes selection helpers; desktop list-header strip shows the entry count or selection summary', async () => {
     /* Since the paginator was retired, the list-header strip
      * renders whenever the grid has rows — it carries both the

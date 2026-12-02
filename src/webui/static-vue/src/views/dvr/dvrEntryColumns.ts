@@ -16,7 +16,8 @@
  *                         filename because the file is gone)
  *
  * All three lead with the recording state icon (`sched_status`,
- * DvrStateCell), as Classic's dvrRowActions column does.
+ * DvrStateCell) and the info icon that opens the recording details,
+ * as Classic's dvrRowActions column does.
  *
  * The Basic / Advanced / Expert grouping (controlled server-side
  * via PO_ADVANCED / PO_EXPERT) and the per-field config
@@ -24,11 +25,17 @@
  * from the shared DVR_FIELDS map.
  */
 import type { ColumnDef } from '@/types/column'
+import type { BaseRow } from '@/types/grid'
+import InfoCell from '@/components/InfoCell.vue'
 import PlayCell from '@/components/PlayCell.vue'
 import { t } from '@/composables/useI18n'
 import { DVR_FIELDS } from './dvrFieldDefs'
 
 export interface DvrEntryColumnsOpts {
+  /** Opens the recording details of a row. Adds the info icon
+   *  right after the state icon (Classic's "Details" column,
+   *  `dvr.js` dvrRowActions). */
+  details?: (row: BaseRow) => void
   /** Per-row Play icon right after the state icon (Classic's Play
    *  column on Finished and Failed, `dvr.js:812-823, 932-944`). */
   play?: boolean
@@ -71,6 +78,25 @@ export function dvrPlayColumn(): ColumnDef {
   }
 }
 
+/* Per-row info icon that opens the recording details drawer.
+ * Synthetic column, the second half of Classic's "Details" column
+ * (the first half is the state icon). Icon-only header, like Play.
+ * Desktop only: a phone card is one button, and a button inside it
+ * would nest two controls. Phones use the toolbar action instead
+ * (`dvrDetailsAction` in dvrToolbarHelpers.ts). */
+export function dvrDetailsColumn(onInfo: (row: BaseRow) => void): ColumnDef {
+  return {
+    field: '_details',
+    label: t('Details'),
+    hideHeaderLabel: true,
+    width: 40,
+    sortable: false,
+    cellComponent: InfoCell,
+    infoLabel: t('Recording details'),
+    onInfo,
+  }
+}
+
 export function dvrEntryColumns(
   kodiFmt: (v: unknown) => string,
   opts: DvrEntryColumnsOpts = {},
@@ -81,7 +107,9 @@ export function dvrEntryColumns(
   const cols: ColumnDef[] = [
     /* Leading state icon — Classic's dvrRowActions column. */
     { field: 'sched_status', ...DVR_FIELDS.sched_status },
-    /* Play right after it, Classic's lcol order. */
+    /* The info icon belongs to the same Classic column. */
+    ...(opts.details ? [dvrDetailsColumn(opts.details)] : []),
+    /* Play after them, Classic's lcol order. */
     ...(opts.play ? [dvrPlayColumn()] : []),
     /* Basic */
     { field: 'disp_title', ...DVR_FIELDS.disp_title, format: kodiFmt },

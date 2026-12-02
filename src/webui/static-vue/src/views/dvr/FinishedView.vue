@@ -30,6 +30,7 @@
 import IdnodeGrid from '@/components/IdnodeGrid.vue'
 import ActionMenu from '@/components/ActionMenu.vue'
 import IdnodeEditor from '@/components/IdnodeEditor.vue'
+import DvrEntryDrawer from './DvrEntryDrawer.vue'
 import type { BaseRow } from '@/types/grid'
 import { serverUrl } from '@/utils/base'
 import { useAccessStore } from '@/stores/access'
@@ -37,6 +38,7 @@ import { useBulkAction } from '@/composables/useBulkAction'
 import { useDvrListView } from '@/composables/useDvrListView'
 import { computed } from 'vue'
 import { buildFinishedActions } from './finishedActions'
+import { dvrDetailsAction } from './dvrToolbarHelpers'
 import { DVR_GROUPABLE_FIELDS } from './dvrFieldDefs'
 import { dvrEntryColumns } from './dvrEntryColumns'
 import { useI18n } from '@/composables/useI18n'
@@ -57,7 +59,23 @@ const editList = computed(() =>
 /* Edit-only here (no createBase / createList) — the Add button is
  * intentionally absent from Finished's toolbar (you don't manually
  * create finished recordings). openCreate() no-ops in this mode. */
-const { kodiFmt, editingUuid, editingUuids, gridRef, editorLevel, openEditor, closeEditor } = useDvrListView({
+const {
+  kodiFmt,
+  editingUuid,
+  editingUuids,
+  gridRef,
+  editorLevel,
+  openEditor,
+  closeEditor,
+  detailUuid,
+  canPrevious,
+  canNext,
+  openDetails,
+  closeDetails,
+  previousDetails,
+  nextDetails,
+  editFromDetails,
+} = useDvrListView({
   editList,
   urlSync: true,
 })
@@ -77,6 +95,7 @@ const { kodiFmt, editingUuid, editingUuids, gridRef, editorLevel, openEditor, cl
  * dvrEntryColumns leads with the recording state icon. Play goes
  * right after it, Classic's lcol order. */
 const cols = dvrEntryColumns(kodiFmt, {
+  details: openDetails,
   play: true,
   filesize: true,
   playcount: true,
@@ -161,7 +180,7 @@ function downloadSelection(selected: BaseRow[]) {
             onDownload: downloadSelection,
             onRerecord: rerecord.run,
             onMoveToFailed: moveToFailed.run,
-          })
+          }).concat(dvrDetailsAction(selection, openDetails))
         "
       />
     </template>
@@ -173,6 +192,16 @@ function downloadSelection(selected: BaseRow[]) {
     :list="editList"
     :title="t('Edit Recording')"
     @close="closeEditor"
+  />
+  <DvrEntryDrawer
+    :uuid="detailUuid"
+    :level="editorLevel"
+    :can-previous="canPrevious"
+    :can-next="canNext"
+    @close="closeDetails"
+    @edit="editFromDetails"
+    @previous="previousDetails"
+    @next="nextDetails"
   />
 </template>
 

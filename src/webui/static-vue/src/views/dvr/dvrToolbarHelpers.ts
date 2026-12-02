@@ -220,3 +220,25 @@ export function buildEditDeleteRerecordActions(
     },
   ]
 }
+
+/*
+ * "Details" for one selected row: opens the recording details
+ * drawer. On a desktop the info icon of the row does the same. A
+ * phone card has no icon columns, so this action is the way in
+ * there. Last on every toolbar, so it never takes the place of an
+ * action that was inline before.
+ */
+export function dvrDetailsAction(
+  selection: BaseRow[],
+  onDetails: (row: BaseRow) => void,
+): ActionDef {
+  return {
+    id: 'details',
+    label: t('Details'),
+    tooltip: t('Recording details'),
+    disabled: selection.length !== 1,
+    onClick: () => {
+      if (selection.length === 1) onDetails(selection[0])
+    },
+  }
+}

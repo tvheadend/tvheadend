@@ -36,6 +36,7 @@
 import IdnodeGrid from '@/components/IdnodeGrid.vue'
 import ActionMenu from '@/components/ActionMenu.vue'
 import IdnodeEditor from '@/components/IdnodeEditor.vue'
+import DvrEntryDrawer from './DvrEntryDrawer.vue'
 import type { BaseRow } from '@/types/grid'
 import { serverUrl } from '@/utils/base'
 import { useAccessStore } from '@/stores/access'
@@ -43,6 +44,7 @@ import { useBulkAction } from '@/composables/useBulkAction'
 import { useDvrListView } from '@/composables/useDvrListView'
 import { computed } from 'vue'
 import { buildFailedActions } from './failedActions'
+import { dvrDetailsAction } from './dvrToolbarHelpers'
 import { dvrEntryColumns } from './dvrEntryColumns'
 import { DVR_GROUPABLE_FIELDS } from './dvrFieldDefs'
 import { useI18n } from '@/composables/useI18n'
@@ -58,7 +60,23 @@ const editList = computed(() =>
   access.data?.admin ? 'playcount,retention,removal,owner,comment' : 'retention,removal,comment',
 )
 
-const { kodiFmt, editingUuid, editingUuids, gridRef, editorLevel, openEditor, closeEditor } = useDvrListView({
+const {
+  kodiFmt,
+  editingUuid,
+  editingUuids,
+  gridRef,
+  editorLevel,
+  openEditor,
+  closeEditor,
+  detailUuid,
+  canPrevious,
+  canNext,
+  openDetails,
+  closeDetails,
+  previousDetails,
+  nextDetails,
+  editFromDetails,
+} = useDvrListView({
   editList,
   urlSync: true,
 })
@@ -73,6 +91,7 @@ const { kodiFmt, editingUuid, editingUuids, gridRef, editorLevel, openEditor, cl
  * width row at the bottom of the card — giving the failure
  * reason the room a 2-up cell wouldn't. */
 const cols = dvrEntryColumns(kodiFmt, {
+  details: openDetails,
   play: true,
   status: true,
   filesize: true,
@@ -154,7 +173,7 @@ function downloadSelection(selected: BaseRow[]) {
             onDownload: downloadSelection,
             onRerecord: rerecord.run,
             onMoveToFinished: moveToFinished.run,
-          })
+          }).concat(dvrDetailsAction(selection, openDetails))
         "
       />
     </template>
@@ -166,6 +185,16 @@ function downloadSelection(selected: BaseRow[]) {
     :list="editList"
     :title="t('Edit Recording')"
     @close="closeEditor"
+  />
+  <DvrEntryDrawer
+    :uuid="detailUuid"
+    :level="editorLevel"
+    :can-previous="canPrevious"
+    :can-next="canNext"
+    @close="closeDetails"
+    @edit="editFromDetails"
+    @previous="previousDetails"
+    @next="nextDetails"
   />
 </template>
 
