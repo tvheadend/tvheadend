@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import {
   channelNumber,
   computeVisibleIndexRange,
+  eventAriaLabel,
   eventOverlapsTimeRange,
 } from '@/views/epg/epgGridShared'
 
@@ -149,5 +150,25 @@ describe('eventOverlapsTimeRange', () => {
       0,
       7200,
     )).toBe(false)
+  })
+})
+
+describe('eventAriaLabel', () => {
+  const start = 1_800_000_000
+  const stop = start + 1800
+  const hhmm = (t: number) =>
+    new Date(t * 1000).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })
+  const range = `${hhmm(start)} – ${hhmm(stop)}`
+
+  it.each([
+    ['title, time and channel', { ev: { title: 'News', start, stop }, channel: 'Nova HD' }, `News, ${range}, Nova HD`],
+    ['the second line comes last', { ev: { title: 'Crime Stories', start, stop }, extra: 'Part 1', channel: 'CT 1' }, `Crime Stories, ${range}, CT 1, Part 1`],
+    ['no channel', { ev: { title: 'News', start, stop } }, `News, ${range}`],
+    ['no times', { ev: { title: 'News' }, channel: 'Nova HD' }, 'News, Nova HD'],
+    ['no title', { ev: { start, stop }, channel: 'Nova HD' }, `${range}, Nova HD`],
+    ['Kodi markup stays with label formatting off', { ev: { title: '[B]News[/B]' } }, '[B]News[/B]'],
+    ['Kodi markup goes with label formatting on', { ev: { title: '[B]News[/B]' }, extra: '[I]late[/I]', labelFormatting: true }, 'News, late'],
+  ])('%s', (_label, opts, expected) => {
+    expect(eventAriaLabel({ labelFormatting: false, ...opts })).toBe(expected)
   })
 })

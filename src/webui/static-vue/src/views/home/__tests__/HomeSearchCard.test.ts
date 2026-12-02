@@ -185,6 +185,22 @@ describe('HomeSearchCard — drawer interaction', () => {
     expect(w.find('.drawer-stub').attributes('data-event-id')).toBe('42')
   })
 
+  it('gives the focus back to the row when the drawer closes', async () => {
+    mockSearch.events.value = [makeEvent({ eventId: 42 })]
+    mockSearch.totalCount.value = 1
+    const w = mount(HomeSearchCard, {
+      attachTo: document.body,
+      global: { stubs: { EpgEventDrawer: drawerStub } },
+    })
+    const row = w.find('.home-search__row')
+    ;(row.element as HTMLElement).focus()
+    await row.trigger('click')
+    ;(row.element as HTMLElement).blur()
+    await w.find('.drawer-close').trigger('click')
+    expect(document.activeElement).toBe(row.element)
+    w.unmount()
+  })
+
   it('row is a native <button> so the browser handles keyboard activation', async () => {
     /* The row used to be a `<li role="button">` with explicit
      * `@keydown.enter` / `@keydown.space` handlers — replaced by a

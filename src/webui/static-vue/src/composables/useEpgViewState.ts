@@ -66,6 +66,7 @@ import {
 import type { GridResponse, FilterDef } from '@/types/grid'
 import type { IdnodeNotification } from '@/types/comet'
 import type { EpgEventDetail } from '@/views/epg/EpgEventDrawer.vue'
+import { createFocusReturn } from '@/utils/focusReturn'
 import {
   STATIC_CHANNEL_DEFAULTS,
   buildDefaults,
@@ -1456,16 +1457,24 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
     return events.value.find((e) => e.eventId === selectedEventId.value) ?? null
   })
 
+  /* The row or event block the drawer was opened from gets the
+   * keyboard focus back when the drawer closes. */
+  const drawerFocus = createFocusReturn('.epg-event-drawer')
+
   function openDrawer(ev: { eventId: number }) {
+    drawerFocus.remember()
     selectedEventId.value = ev.eventId
   }
 
   function toggleDrawer(ev: { eventId: number }) {
-    selectedEventId.value = selectedEventId.value === ev.eventId ? null : ev.eventId
+    if (selectedEventId.value === ev.eventId) closeDrawer()
+    else openDrawer(ev)
   }
 
   function closeDrawer() {
+    const wasOpen = selectedEvent.value !== null
     selectedEventId.value = null
+    if (wasOpen) drawerFocus.restore()
   }
 
   /* ---- View options + persistence ---- */

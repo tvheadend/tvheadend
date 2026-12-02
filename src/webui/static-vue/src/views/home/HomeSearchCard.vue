@@ -33,6 +33,7 @@ import { useI18n } from '@/composables/useI18n'
 import { useEpgTitleSearch } from '@/composables/useEpgTitleSearch'
 import { useStickyBottom } from '@/composables/useStickyBottom'
 import { fmtDate } from '@/utils/formatTime'
+import { createFocusReturn } from '@/utils/focusReturn'
 
 const { t, tn } = useI18n()
 const { query, events, totalCount, loading, error } = useEpgTitleSearch()
@@ -48,12 +49,19 @@ const selectedEvent = ref<EpgEventDetail | null>(null)
 const scrollEl = ref<HTMLElement | null>(null)
 const { isAtBottom } = useStickyBottom(scrollEl, { slopPx: 2 })
 
+/* The result row the drawer was opened from gets the keyboard focus
+ * back when the drawer closes. */
+const drawerFocus = createFocusReturn('.epg-event-drawer')
+
 function onRowClick(event: EpgEventDetail): void {
+  drawerFocus.remember()
   selectedEvent.value = event
 }
 
 function onDrawerClose(): void {
+  const wasOpen = selectedEvent.value !== null
   selectedEvent.value = null
+  if (wasOpen) drawerFocus.restore()
 }
 
 /* Mirrors useEpgTitleSearch's MIN_QUERY_LENGTH; duplicated locally
