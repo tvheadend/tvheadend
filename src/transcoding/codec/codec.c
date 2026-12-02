@@ -29,53 +29,53 @@ struct TVHCodecs tvh_codecs;
 
 /* encoders ================================================================= */
 
-extern TVHCodec tvh_codec_mpeg2video;
-extern TVHCodec tvh_codec_mp2;
-extern TVHCodec tvh_codec_aac;
-extern TVHCodec tvh_codec_vorbis;
-extern TVHCodec tvh_codec_flac;
+extern TVHVideoCodec tvh_codec_mpeg2video;
+extern TVHAudioCodec tvh_codec_mp2;
+extern TVHAudioCodec tvh_codec_aac;
+extern TVHAudioCodec tvh_codec_vorbis;
+extern TVHAudioCodec tvh_codec_flac;
 
 #if ENABLE_LIBX264
-extern TVHCodec tvh_codec_libx264;
+extern TVHVideoCodec tvh_codec_libx264;
 #endif
 #if ENABLE_LIBX265
-extern TVHCodec tvh_codec_libx265;
+extern TVHVideoCodec tvh_codec_libx265;
 #endif
 
 #if ENABLE_LIBVPX
-extern TVHCodec tvh_codec_libvpx_vp8;
-extern TVHCodec tvh_codec_libvpx_vp9;
+extern TVHVideoCodec tvh_codec_libvpx_vp8;
+extern TVHVideoCodec tvh_codec_libvpx_vp9;
 #endif
 
 #if ENABLE_LIBTHEORA
-extern TVHCodec tvh_codec_libtheora;
+extern TVHVideoCodec tvh_codec_libtheora;
 #endif
 #if ENABLE_LIBVORBIS
-extern TVHCodec tvh_codec_libvorbis;
+extern TVHAudioCodec tvh_codec_libvorbis;
 #endif
 
 #if ENABLE_LIBFDKAAC
-extern TVHCodec tvh_codec_libfdk_aac;
+extern TVHAudioCodec tvh_codec_libfdk_aac;
 #endif
 
 #if ENABLE_LIBOPUS
-extern TVHCodec tvh_codec_libopus;
+extern TVHAudioCodec tvh_codec_libopus;
 #endif
 
 #if ENABLE_VAAPI
-extern TVHCodec tvh_codec_vaapi_h264;
-extern TVHCodec tvh_codec_vaapi_hevc;
-extern TVHCodec tvh_codec_vaapi_vp8;
-extern TVHCodec tvh_codec_vaapi_vp9;
+extern TVHVideoCodec tvh_codec_vaapi_h264;
+extern TVHVideoCodec tvh_codec_vaapi_hevc;
+extern TVHVideoCodec tvh_codec_vaapi_vp8;
+extern TVHVideoCodec tvh_codec_vaapi_vp9;
 #endif
 
 #if ENABLE_NVENC
-extern TVHCodec tvh_codec_nvenc_h264;
-extern TVHCodec tvh_codec_nvenc_hevc;
+extern TVHVideoCodec tvh_codec_nvenc_h264;
+extern TVHVideoCodec tvh_codec_nvenc_hevc;
 #endif
 
 #if ENABLE_OMX
-extern TVHCodec tvh_codec_omx_h264;
+extern TVHVideoCodec tvh_codec_omx_h264;
 #endif
 
 
@@ -296,69 +296,69 @@ tvh_codecs_register()
 #endif
 {
     SLIST_INIT(&tvh_codecs);
-    tvh_codec_register(&tvh_codec_mpeg2video);
-    tvh_codec_register(&tvh_codec_mp2);
-    tvh_codec_register(&tvh_codec_aac);
-    tvh_codec_register(&tvh_codec_vorbis);
-    tvh_codec_register(&tvh_codec_flac);
+    tvh_codec_register((TVHCodec *)&tvh_codec_mpeg2video);
+    tvh_codec_register((TVHCodec *)&tvh_codec_mp2);
+    tvh_codec_register((TVHCodec *)&tvh_codec_aac);
+    tvh_codec_register((TVHCodec *)&tvh_codec_vorbis);
+    tvh_codec_register((TVHCodec *)&tvh_codec_flac);
 
 #if ENABLE_LIBX264
-    tvh_codec_register(&tvh_codec_libx264);
+    tvh_codec_register((TVHCodec *)&tvh_codec_libx264);
 #endif
 #if ENABLE_LIBX265
-    tvh_codec_register(&tvh_codec_libx265);
+    tvh_codec_register((TVHCodec *)&tvh_codec_libx265);
 #endif
 
 #if ENABLE_LIBVPX
-    tvh_codec_register(&tvh_codec_libvpx_vp8);
-    tvh_codec_register(&tvh_codec_libvpx_vp9);
+    tvh_codec_register((TVHCodec *)&tvh_codec_libvpx_vp8);
+    tvh_codec_register((TVHCodec *)&tvh_codec_libvpx_vp9);
 #endif
 
 #if ENABLE_LIBTHEORA
-    tvh_codec_register(&tvh_codec_libtheora);
+    tvh_codec_register((TVHCodec *)&tvh_codec_libtheora);
 #endif
 #if ENABLE_LIBVORBIS
-    tvh_codec_register(&tvh_codec_libvorbis);
+    tvh_codec_register((TVHCodec *)&tvh_codec_libvorbis);
 #endif
 
 #if ENABLE_LIBFDKAAC
-    tvh_codec_register(&tvh_codec_libfdk_aac);
+    tvh_codec_register((TVHCodec *)&tvh_codec_libfdk_aac);
 #endif
 
 #if ENABLE_LIBOPUS
-    tvh_codec_register(&tvh_codec_libopus);
+    tvh_codec_register((TVHCodec *)&tvh_codec_libopus);
 #endif
 
 #if ENABLE_VAAPI
     if (vainfo_probe_enabled && !vainfo_init(VAINFO_SHOW_LOGS)) {
         if (vainfo_encoder_isavailable(VAINFO_H264) || 
             vainfo_encoder_isavailable(VAINFO_H264_LOW_POWER))
-            tvh_codec_register(&tvh_codec_vaapi_h264);
+            tvh_codec_register((TVHCodec *)&tvh_codec_vaapi_h264);
         if (vainfo_encoder_isavailable(VAINFO_HEVC) || 
             vainfo_encoder_isavailable(VAINFO_HEVC_LOW_POWER))
-            tvh_codec_register(&tvh_codec_vaapi_hevc);
+            tvh_codec_register((TVHCodec *)&tvh_codec_vaapi_hevc);
         if (vainfo_encoder_isavailable(VAINFO_VP8) || 
             vainfo_encoder_isavailable(VAINFO_VP8_LOW_POWER))
-            tvh_codec_register(&tvh_codec_vaapi_vp8);
+            tvh_codec_register((TVHCodec *)&tvh_codec_vaapi_vp8);
         if (vainfo_encoder_isavailable(VAINFO_VP9) || 
             vainfo_encoder_isavailable(VAINFO_VP9_LOW_POWER))
-            tvh_codec_register(&tvh_codec_vaapi_vp9);
+            tvh_codec_register((TVHCodec *)&tvh_codec_vaapi_vp9);
     }
     else {
-        tvh_codec_register(&tvh_codec_vaapi_h264);
-        tvh_codec_register(&tvh_codec_vaapi_hevc);
-        tvh_codec_register(&tvh_codec_vaapi_vp8);
-        tvh_codec_register(&tvh_codec_vaapi_vp9);
+        tvh_codec_register((TVHCodec *)&tvh_codec_vaapi_h264);
+        tvh_codec_register((TVHCodec *)&tvh_codec_vaapi_hevc);
+        tvh_codec_register((TVHCodec *)&tvh_codec_vaapi_vp8);
+        tvh_codec_register((TVHCodec *)&tvh_codec_vaapi_vp9);
     }
 #endif
 
 #if ENABLE_NVENC
-    tvh_codec_register(&tvh_codec_nvenc_h264);
-    tvh_codec_register(&tvh_codec_nvenc_hevc);
+    tvh_codec_register((TVHCodec *)&tvh_codec_nvenc_h264);
+    tvh_codec_register((TVHCodec *)&tvh_codec_nvenc_hevc);
 #endif
 
 #if ENABLE_OMX
-    tvh_codec_register(&tvh_codec_omx_h264);
+    tvh_codec_register((TVHCodec *)&tvh_codec_omx_h264);
 #endif
 }
 
