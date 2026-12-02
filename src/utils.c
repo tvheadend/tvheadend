@@ -665,7 +665,7 @@ makedirs ( int subsys, const char *inpath, int mode,
         if (!err && !stat(path, &st) &&
             FILE_MODE_BITS(mode) != FILE_MODE_BITS(st.st_mode)) {
           err = chmod(path, mode); /* override umode */
-          if (!mstrict) {
+          if (err && !mstrict) {
             err = 0;
             tvhwarn(subsys, "Unable to change directory permissions "
                             "to \"%o\" for \"%s\" (keeping \"%o\")",
