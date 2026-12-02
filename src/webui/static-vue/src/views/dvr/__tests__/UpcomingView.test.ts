@@ -21,7 +21,8 @@
  *     grid's rowClass hook; normal rows don't,
  *   - the status column formats skipped rows as "Will be skipped".
  *
- * Also pins the leading recording-state icon column.
+ * Also pins the leading recording-state icon column and the inline
+ * edit guard, which has to be one function for the life of the view.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
@@ -193,6 +194,35 @@ describe('UpcomingView — recording state', () => {
     expect(status).toBeDefined()
     expect(status?.hiddenByDefault).not.toBe(true)
     expect(cols.filter((c) => c.field === 'sched_status')).toHaveLength(1)
+  })
+})
+
+describe('UpcomingView — inline edit guard', () => {
+  /* A new function on every render of the view is a new prop value
+   * for the grid, which then draws all its cells again. */
+  it('hands the grid the same beforeEdit function on every render', async () => {
+    mount(UpcomingView)
+    const before = gridProps.current?.['before-edit']
+    expect(typeof before).toBe('function')
+    /* Anything that renders the view again. */
+    const onChange = gridProps.current?.onFilterChange as (k: string, v: string) => void
+    onChange('duplicates', '1')
+    await nextTick()
+    expect(skipFilterSpec()?.current).toBe('1')
+    expect(gridProps.current?.['before-edit']).toBe(before)
+  })
+
+  it('blocks inline edits of a row that is recording', () => {
+    mount(UpcomingView)
+    const beforeEdit = gridProps.current?.['before-edit'] as (row: BaseRow) => boolean | string
+    expect(beforeEdit({ uuid: 'a', sched_status: 'recording' })).toBe(
+      'cannot edit a row currently recording',
+    )
+    expect(beforeEdit({ uuid: 'a', sched_status: 'recordingError' })).toBe(
+      'cannot edit a row currently recording',
+    )
+    expect(beforeEdit({ uuid: 'a', sched_status: 'scheduled' })).toBe(true)
+    expect(beforeEdit({ uuid: 'a' })).toBe(true)
   })
 })
 

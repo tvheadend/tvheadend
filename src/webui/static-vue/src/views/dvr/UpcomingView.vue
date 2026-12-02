@@ -493,6 +493,16 @@ async function onSwitchAiring(event: EpgEventDetail): Promise<void> {
   }
 }
 
+/* Inline editing is off for a row that is recording. A function of
+ * its own, not an arrow in the template: an arrow there is a new prop
+ * value on every render of this view, and the grid then draws all its
+ * cells again. */
+function beforeEdit(row: BaseRow): boolean | string {
+  return row.sched_status?.toString().startsWith('recording')
+    ? t('cannot edit a row currently recording')
+    : true
+}
+
 function buildActions(selection: BaseRow[], clearSelection: () => void): ActionDef[] {
   return [
     /* Standard Add/Edit/Delete leading trio — shared with Autorecs +
@@ -559,7 +569,7 @@ function buildActions(selection: BaseRow[], clearSelection: () => void): ActionD
     :count-label="t('Recordings')"
     :groupable-fields="DVR_GROUPABLE_FIELDS"
     edit-mode="cell"
-    :before-edit="(row) => row.sched_status?.toString().startsWith('recording') ? t('cannot edit a row currently recording') : true"
+    :before-edit="beforeEdit"
     class="upcoming__grid"
     @filter-change="onFilterChange"
     @row-dblclick="(row) => openEditor([row])"
