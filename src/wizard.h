@@ -28,6 +28,7 @@ typedef struct wizard_page {
   char *desc;
   void (*free)(struct wizard_page *);
   void *aux;
+  int refused;  /* set by ic_changed when it kept the old settings */
 } wizard_page_t;
 
 typedef wizard_page_t *(*wizard_build_fcn_t)(const char *lang);
