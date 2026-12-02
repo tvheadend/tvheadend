@@ -1420,7 +1420,7 @@ tvheadend.RootTabPanel = Ext.extend(Ext.TabPanel, {
         if (!('login' in this.extra)) return;
         this.login = login;
         if (login) {
-            text = _('Logged in as') + ' <b>' + login + '</b>';
+            text = _('Logged in as') + ' <b>' + tvheadend.htmlEncode(login) + '</b>';
             cmd = '(' + _('logout') + ')';
         } else {
             text = _('No verified access');
