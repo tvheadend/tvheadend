@@ -159,6 +159,11 @@ static int hvcc_parse_ptl(bitstream_t *gb,
     uint8_t sub_layer_profile_present_flag[MAX_SUB_LAYERS];
     uint8_t sub_layer_level_present_flag[MAX_SUB_LAYERS];
 
+    /* max_sub_layers is the coded value plus 1 (1..8). The loops and
+     * tests below subtract 1, which would wrap if a caller passed the
+     * coded value. */
+    assert(max_sub_layers >= 1);
+
     if (remaining_bits(gb) < 2+1+5 + 32 + 4 + 16 + 16 + 12)
       return -1;
 
