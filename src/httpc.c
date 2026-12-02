@@ -1565,6 +1565,11 @@ http_client_reconnect
     }
     /* do not use SSLv2 */
     SSL_CTX_set_options(ssl->ctx, SSL_OP_NO_SSLv2 | SSL_OP_NO_COMPRESSION);
+#if OPENSSL_VERSION_NUMBER >= 0x1010007fL
+    /* keep a stricter minimum from the system OpenSSL configuration */
+    if (SSL_CTX_get_min_proto_version(ssl->ctx) < TLS1_2_VERSION)
+      SSL_CTX_set_min_proto_version(ssl->ctx, TLS1_2_VERSION);
+#endif
     /* adjust cipher list */
     if (SSL_CTX_set_cipher_list(ssl->ctx, "HIGH:MEDIUM") != 1) {
       tvherror(LS_HTTPC, "%04X: Unable to adjust SSL cipher list", shortid(hc));
