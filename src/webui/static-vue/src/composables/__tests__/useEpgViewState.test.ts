@@ -298,6 +298,111 @@ describe('useEpgViewState — lazy table full refresh', () => {
   })
 })
 
+describe('useEpgViewState — the id the drawer is open on', () => {
+  it('follows toggle, open and close', async () => {
+    answerWith(() => ({ entries: [row(1)], totalCount: 1 }))
+    const { state, wrapper } = mountState({ tableLazyPaging: true })
+    wrappers.push(wrapper)
+    await flushPromises()
+    expect(state.selectedEventId.value).toBeNull()
+
+    state.openDrawer({ eventId: 1 })
+    expect(state.selectedEventId.value).toBe(1)
+    expect(state.selectedEvent.value?.eventId).toBe(1)
+    state.toggleDrawer({ eventId: 1 })
+    expect(state.selectedEventId.value).toBeNull()
+    state.toggleDrawer({ eventId: 1 })
+    state.closeDrawer()
+    expect(state.selectedEventId.value).toBeNull()
+  })
+
+  it('keeps an id that `events` cannot resolve', async () => {
+    /* A row of the Table's title search. The Table finds it among
+     * its own rows. */
+    answerWith(() => ({ entries: [row(1)], totalCount: 1 }))
+    const { state, wrapper } = mountState({ tableLazyPaging: true })
+    wrappers.push(wrapper)
+    await flushPromises()
+    state.toggleDrawer({ eventId: 900 })
+    expect(state.selectedEventId.value).toBe(900)
+    expect(state.selectedEvent.value).toBeNull()
+  })
+})
+
+describe('useEpgViewState — news from the server', () => {
+  async function mountLazyTable(): Promise<UseEpgViewState> {
+    answerWith(() => ({ entries: [row(1)], totalCount: 1 }))
+    const { state, wrapper } = mountState({ tableLazyPaging: true })
+    wrappers.push(wrapper)
+    await flushPromises()
+    return state
+  }
+
+  /* Runs `notice` and waits out the debounce of the refetch. */
+  async function afterDebounce(notice: () => void): Promise<void> {
+    vi.useFakeTimers()
+    try {
+      notice()
+      await vi.advanceTimersByTimeAsync(600)
+    } finally {
+      vi.useRealTimers()
+    }
+    await flushPromises()
+  }
+
+  it('counts an EPG notice that names no loaded event', async () => {
+    /* The lazy Table holds one page. A notice for an event outside
+     * it asks for nothing and leaves `events` alone, but a view with
+     * rows of its own has to hear of it. */
+    const state = await mountLazyTable()
+    const list = state.events.value
+    const before = state.eventsNews.value
+    const calls = apiMock.mock.calls.length
+
+    await afterDebounce(() => cometHandlers.get('epg')?.({ update: ['999'] }))
+
+    expect(state.eventsNews.value).toBe(before + 1)
+    expect(state.events.value).toBe(list)
+    expect(apiMock.mock.calls.length).toBe(calls)
+  })
+
+  it('counts an EPG notice for a loaded event', async () => {
+    const state = await mountLazyTable()
+    const before = state.eventsNews.value
+
+    await afterDebounce(() => cometHandlers.get('epg')?.({ update: ['1'] }))
+
+    expect(state.eventsNews.value).toBe(before + 1)
+  })
+
+  it('counts a reconnect, a recording change and a channel change', async () => {
+    hasDvrAccess = true
+    const state = await mountLazyTable()
+    let before = state.eventsNews.value
+
+    reconnect()
+    await flushPromises()
+    expect(state.eventsNews.value).toBe(before + 1)
+
+    before = state.eventsNews.value
+    await afterDebounce(() => {
+      dvrStore.entries = [{ uuid: 'd1', sched_status: 'scheduled' }]
+    })
+    expect(state.eventsNews.value).toBe(before + 1)
+
+    before = state.eventsNews.value
+    await afterDebounce(() => cometHandlers.get('channel')?.({ change: ['c1'] }))
+    expect(state.eventsNews.value).toBe(before + 1)
+  })
+
+  it('stays put while the server tells nothing', async () => {
+    const state = await mountLazyTable()
+    const before = state.eventsNews.value
+    await state.loadPage({ offset: 0, limit: 100, sort: 'start', dir: 'ASC', append: false })
+    expect(state.eventsNews.value).toBe(before)
+  })
+})
+
 describe('useEpgViewState — refetch of the loaded days', () => {
   /* What the server holds. Tests change it while the connection is
    * lost or while a day fetch is on the way. */
