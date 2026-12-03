@@ -1618,13 +1618,73 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
    * lazy table mode re-fetches the loaded page window in place
    * (it never populates `loadedDays`, so the per-day path would
    * silently no-op there and stale dvrState / channelName columns
-   * would stick until a sort or filter change). Every callsite
-   * (Comet refetch, reconnect-resilience, visibility wake) uses
-   * this so they stay in sync with the strategy. */
+   * would stick until a sort or filter change). The grouped
+   * Table loads no days either and asks for its loaded rows
+   * again by id. Every callsite (Comet refetch, reconnect-
+   * resilience, visibility wake) uses this so they stay in sync
+   * with the strategy. */
   function refreshAllEvents(): Promise<void> {
     if (opts.eagerLoadAll) return loadAllEvents()
     if (isLazyTableMode()) return refreshLoadedPageWindow()
+    if (opts.tableLazyPaging) return refreshLoadedRows()
     return loadAllLoadedDays()
+  }
+
+  /* The grouped Table's full-refresh shape. Its rows come from the
+   * view's fetches per group, which the composable cannot repeat,
+   * and it loads no days, so the per-day path did nothing there:
+   * a row kept its old recording state and channel name until a
+   * filter change. Ask for the loaded rows again by id. That
+   * brings their current state and drops the ones the server no
+   * longer has. It cannot add programmes, a group shows new ones
+   * when its rows are fetched again.
+   *
+   * The answer counts only for a row that is still the object it
+   * was when the request went out. A row written meanwhile (an EPG
+   * update, the view's fetch of a group) keeps what that write
+   * brought, as a rule the later news, and a row the view wiped
+   * stays gone. A row the server sent unchanged keeps its object,
+   * so a refresh that changes nothing redraws nothing and leaves an
+   * open drawer alone. Of two refreshes that overlap, only the
+   * later one counts. */
+  const REFRESH_BY_ID_CHUNK = 500
+  let refreshRowsGeneration = 0
+
+  async function refreshLoadedRows(): Promise<void> {
+    const generation = ++refreshRowsGeneration
+    const asked = new Map<number, EpgRow>()
+    for (const e of events.value) {
+      const id = Number(e.eventId)
+      if (Number.isFinite(id)) asked.set(id, e)
+    }
+    if (asked.size === 0) return
+    const ids = [...asked.keys()]
+    const chunks: number[][] = []
+    for (let i = 0; i < ids.length; i += REFRESH_BY_ID_CHUNK) {
+      chunks.push(ids.slice(i, i + REFRESH_BY_ID_CHUNK))
+    }
+    let fresh: EpgRow[]
+    try {
+      fresh = (await Promise.all(chunks.map((part) => fetchEventsById(part)))).flat()
+    } catch {
+      /* The rows stay as they are. The next refresh tries again. */
+      return
+    }
+    if (generation !== refreshRowsGeneration) return
+    const have = new Map(events.value.map((e) => [e.eventId, e] as const))
+    const untouched = (id: number): boolean => have.get(id) === asked.get(id)
+    const got = new Set(fresh.map((e) => e.eventId))
+    const gone = ids.filter((id) => !got.has(id) && untouched(id))
+    const changed = fresh.filter((e) => {
+      const was = have.get(e.eventId)
+      return (
+        was !== undefined &&
+        untouched(e.eventId) &&
+        JSON.stringify(was) !== JSON.stringify(e)
+      )
+    })
+    const merged = mergeFreshEvents(dropDeletedEvents(events.value, gone), changed)
+    if (merged !== events.value) events.value = merged
   }
 
   /* Lazy table mode's full-refresh shape: one replace fetch at
