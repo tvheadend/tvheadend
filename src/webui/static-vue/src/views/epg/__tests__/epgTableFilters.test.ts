@@ -38,6 +38,7 @@ import {
   timeWindowFilters,
   uniqueChannelUuidByName,
   withGlobalFiltersCleared,
+  withStartFloor,
   type BuildFiltersInput,
 } from '../epgTableFilters'
 import type { FilterDef } from '@/types/grid'
@@ -1295,6 +1296,55 @@ describe('buildClusterFetchFilter', () => {
      * bounds. */
     const out = buildClusterFetchFilter('start', '2026-XX-15', [])
     expect(out.ok).toBe(false)
+  })
+})
+
+describe('withStartFloor', () => {
+  /* The server keeps one `gt` and one `lt` per field and makes a
+   * range of them. A third bound on `start` would replace the
+   * range, so the floor has to go into the `gt` that is there. */
+  const gtStart = (filter: FilterDef[]) =>
+    filter.filter((f) => f.field === 'start' && f.comparison === 'gt')
+
+  it('adds a lower bound to a channel cluster that has none', () => {
+    const out = withStartFloor([], 1000)
+    expect(out).toEqual([{ field: 'start', type: 'numeric', value: '1000', comparison: 'gt' }])
+  })
+
+  it('raises the lower bound of a date cluster and keeps its end of day', () => {
+    const day = buildClusterFilterByDate([], 86400, 172800)
+    const out = withStartFloor(day, 90000)
+    expect(gtStart(out)).toEqual([{ field: 'start', type: 'numeric', value: '90000', comparison: 'gt' }])
+    expect(out).toContainEqual({ field: 'start', type: 'numeric', value: '172800', comparison: 'lt' })
+    expect(out.filter((f) => f.field === 'start')).toHaveLength(2)
+  })
+
+  it('keeps a lower bound that is higher already', () => {
+    const tomorrow = timeWindowFilters('tomorrow', 1000, 5000)
+    const out = withStartFloor(tomorrow, 4000)
+    expect(out).toEqual(tomorrow)
+  })
+
+  it('keeps the bounds of the Now and Today windows', () => {
+    for (const w of ['now', 'today'] as const) {
+      const window = timeWindowFilters(w, 1000, 5000)
+      const out = withStartFloor(window, 900)
+      expect(out.slice(0, window.length)).toEqual(window)
+      expect(gtStart(out)).toEqual([{ field: 'start', type: 'numeric', value: '900', comparison: 'gt' }])
+      expect(out.filter((f) => f.field === 'start')).toHaveLength(2)
+    }
+  })
+
+  it('keeps the other axes and leaves its input alone', () => {
+    const input: FilterDef[] = [
+      { field: 'duration', type: 'numeric', value: '1800', comparison: 'gt' },
+      { field: 'start', type: 'numeric', value: '100', comparison: 'gt' },
+    ]
+    const copy = structuredClone(input)
+    const out = withStartFloor(input, 500)
+    expect(input).toEqual(copy)
+    expect(out[0]).toBe(input[0])
+    expect(gtStart(out)).toEqual([{ field: 'start', type: 'numeric', value: '500', comparison: 'gt' }])
   })
 })
 

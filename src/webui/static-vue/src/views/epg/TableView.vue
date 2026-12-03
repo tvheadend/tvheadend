@@ -107,6 +107,7 @@ import {
   serverParamsFromFilters as serverParamsFromFiltersPure,
   uniqueChannelUuidByName,
   withGlobalFiltersCleared,
+  withStartFloor,
 } from './epgTableFilters'
 import { regexEscape } from '@/utils/regexEscape'
 import { applyInMemorySort } from './epgTableSort'
@@ -116,12 +117,12 @@ import {
   applyResponse,
   buildGroupedVisibleRows,
   emptyClusterPagingState,
-  getLoadedCount,
   hasMore as clusterHasMore,
   invalidate as invalidateClusterPaging,
   isEmpty as clusterIsEmpty,
   isLoaded as clusterIsLoaded,
   isLoading as clusterIsLoading,
+  nextPage,
   startFetch,
   type ClusterPagingState,
 } from './clusterPaging'
@@ -776,32 +777,32 @@ const stubRows = computed<EpgRow[]>(() => {
  * Per-cluster paginated fetch. One helper handles both group
  * axes — branches on `groupField` to build the cluster's filter
  * (channel-name bound vs date range) and sends a server query
- * with `start=<offset>&limit=<CLUSTER_PAGE_SIZE>`. Mirrors the
+ * for the rows from the cluster's floor, at row offset 0 (see
+ * `clusterPaging.ts` for why not by offset). Mirrors the
  * flat-mode `loadPage` shape, scoped to one cluster.
  *
  * State transitions go through the pure reducers in
  * `clusterPaging.ts`:
  *   - `startFetch` records loading + returns the current
  *     generation token (or null when already loading → bail).
- *   - `applyResponse` records the new loadedCount + totalCount
- *     OR discards when the recorded generation no longer
- *     matches (filter / sort / groupField changed mid-fetch).
+ *   - `applyResponse` records the new floor and counts OR
+ *     discards when the recorded generation no longer matches
+ *     (filter / sort / groupField changed mid-fetch).
  *   - `applyError` records the failure + clears loading.
  *
  * Events arrive via `mergeFreshEvents` which dedupes by
  * eventId — the initial flat-mode 100 may overlap a cluster's
- * first page; the dedup keeps `state.events` clean. Note that
- * the cursor advances by the SERVER-reported response length,
- * not the dedup-reduced length — see `clusterPaging.applyResponse`
- * for the rationale.
+ * first page, and a page repeats the rows at the floor of the
+ * page before. The dedup keeps `state.events` clean.
  */
-async function fetchClusterPage(key: string, offset: number): Promise<void> {
+async function fetchClusterPage(key: string): Promise<void> {
   const gf = state.viewOptions.value.groupField
   if (gf !== 'channelName' && gf !== 'start') return
 
   /* Re-entry guard via the reducer — bails when this cluster is
    * already mid-fetch. Otherwise records loading + returns the
    * generation token to compare against later. */
+  const page = nextPage(clusterPaging.value, key, CLUSTER_PAGE_SIZE)
   const started = startFetch(clusterPaging.value, key)
   if (started === null) return
   clusterPaging.value = started.state
@@ -829,16 +830,17 @@ async function fetchClusterPage(key: string, offset: number): Promise<void> {
       return
     }
 
+    const filter = page.floor === null ? built.filter : withStartFloor(built.filter, page.floor)
     const resp = await apiCall<GridResponse<EpgRow>>('epg/events/grid', {
-      start: offset,
-      limit: CLUSTER_PAGE_SIZE,
+      start: 0,
+      limit: page.limit,
       sort: 'start',
       dir: 'ASC',
       ...params,
       /* After `params`: the cluster's own channel overrides an
        * exact channel pick from the global filter state. */
       ...built.params,
-      filter: JSON.stringify(built.filter),
+      filter: JSON.stringify(filter),
     })
     const entries = resp.entries ?? []
     /* Merge first — even if the response turns out to be stale
@@ -847,24 +849,15 @@ async function fetchClusterPage(key: string, offset: number): Promise<void> {
      * by eventId). The state update below is what makes the
      * events visible in the grouped pipeline. */
     state.events.value = mergeFreshEvents(state.events.value, entries)
-    /* End-of-data clamp. A short page (`entries.length <
-     * CLUSTER_PAGE_SIZE`) is the canonical pagination signal
-     * that the server has no further rows under this filter,
-     * regardless of what `resp.totalCount` reports. Without
-     * this clamp, a server whose totalCount drifts above the
-     * actual deliverable row count would leave `hasMore = true`
-     * indefinitely and pin the sentinel "Loading more events…"
-     * at the cluster's tail. */
-    const isShortPage = entries.length < CLUSTER_PAGE_SIZE
-    const newLoadedCount = getLoadedCount(clusterPaging.value, key) + entries.length
-    const reportedTotal = resp.totalCount ?? entries.length
-    const effectiveTotal = isShortPage ? newLoadedCount : reportedTotal
+    /* A reply shorter than the limit is the end of the cluster,
+     * whatever `resp.totalCount` says (`applyResponse`). */
     clusterPaging.value = applyResponse(
       clusterPaging.value,
       key,
       fetchGeneration,
-      entries.length,
-      effectiveTotal,
+      entries.map((e) => e.start ?? 0),
+      resp.totalCount ?? entries.length,
+      page.limit,
     )
   } catch (e) {
     const err = e instanceof Error ? e : new Error(String(e))
@@ -882,15 +875,13 @@ async function fetchClusterPage(key: string, offset: number): Promise<void> {
 /*
  * Sentinel-driven load-more. Called by the
  * `useClusterPagingObserver` callback when a cluster's sentinel
- * row scrolls into view. Advances the cursor to the current
- * loadedCount + fires the next page. The fetchClusterPage
- * helper's own re-entry guard protects against rapid-fire
- * intersection events.
+ * row scrolls into view. Fires the next page from the
+ * cluster's floor. The fetchClusterPage helper's own re-entry
+ * guard protects against rapid-fire intersection events.
  */
 async function onLoadMoreForCluster(key: string): Promise<void> {
   if (!clusterHasMore(clusterPaging.value, key)) return
-  const offset = getLoadedCount(clusterPaging.value, key)
-  await fetchClusterPage(key, offset)
+  await fetchClusterPage(key)
 }
 
 /*
@@ -949,7 +940,7 @@ function onRowGroupExpand(groupValue: unknown): void {
     !clusterIsLoaded(clusterPaging.value, groupValue) &&
     !clusterIsLoading(clusterPaging.value, groupValue)
   ) {
-    fetchClusterPage(groupValue, 0).catch(() => undefined)
+    fetchClusterPage(groupValue).catch(() => undefined)
   }
 }
 
@@ -993,7 +984,7 @@ function invalidateGroupedAndRefetch(): void {
    * the new filter shape. Collapsed clusters lazily re-fetch
    * on the next expand. */
   for (const key of expandedClusterKeys.value) {
-    fetchClusterPage(key, 0).catch(() => undefined)
+    fetchClusterPage(key).catch(() => undefined)
   }
 }
 

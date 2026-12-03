@@ -31,6 +31,9 @@ const mocks = vi.hoisted(() => ({
   routeQuery: null as unknown as Record<string, unknown>,
   apiCall: vi.fn(),
   confirmAsk: vi.fn(),
+  /* What the Table does when a cluster's sentinel row scrolls
+   * into view. A test calls it to load the next page. */
+  clusterSentinelSeen: (() => {}) as (key: string) => void,
 }))
 
 vi.mock('vue-router', async () => {
@@ -43,6 +46,13 @@ vi.mock('@/api/client', () => ({ apiCall: mocks.apiCall }))
 
 vi.mock('@/composables/useConfirmDialog', () => ({
   useConfirmDialog: () => ({ ask: mocks.confirmAsk }),
+}))
+
+vi.mock('@/composables/useClusterPagingObserver', () => ({
+  useClusterPagingObserver: (onIntersect: (key: string) => void) => {
+    mocks.clusterSentinelSeen = onIntersect
+    return { ensureObserver: () => {}, bind: () => {}, destroy: () => {} }
+  },
 }))
 
 vi.mock('@/composables/useToastNotify', () => ({
@@ -287,6 +297,84 @@ describe('TableView — channel hand-off (?channel=<uuid>)', () => {
     expect(calls[0].channel).toBe('u-ct1')
     const filter = JSON.parse(calls[0].filter as string) as FilterDef[]
     expect(filter.some((f) => f.field === 'channelName')).toBe(false)
+  })
+})
+
+describe('TableView — the pages of a channel cluster', () => {
+  /* Channel CT 1 has 150 programmes on the server, half an hour
+   * each. The fake server answers a cluster page as the EPG
+   * endpoint does: start ascending, a `start` filter matched
+   * inclusively, then the row offset and the limit. */
+  let server: EpgRow[]
+
+  function serveCluster(): void {
+    mocks.apiCall.mockImplementation((path: string, params: Record<string, unknown>) => {
+      if (path !== 'epg/events/grid' || params.channel !== 'u-ct1') {
+        return Promise.resolve({ entries: [], totalCount: 0 })
+      }
+      const filter = JSON.parse(String(params.filter ?? '[]')) as FilterDef[]
+      const from = filter
+        .filter((f) => f.field === 'start' && f.comparison === 'gt')
+        .reduce((a, f) => Math.max(a, Number(f.value)), -Infinity)
+      const rows = server.filter((e) => (e.start ?? 0) >= from)
+      const offset = Number(params.start ?? 0)
+      return Promise.resolve({
+        entries: rows.slice(offset, offset + Number(params.limit)),
+        totalCount: rows.length,
+      })
+    })
+  }
+
+  beforeEach(() => {
+    server = Array.from({ length: 150 }, (_, i) => ({
+      eventId: 1000 + i,
+      channelUuid: 'u-ct1',
+      channelName: 'CT 1',
+      title: `Programme ${i}`,
+      start: 1_700_000_000 + i * 1800,
+      stop: 1_700_001_800 + i * 1800,
+    }))
+    fakeState = makeFakeState({ viewOptions: { groupField: 'channelName' } })
+    serveCluster()
+  })
+
+  async function expandCt1(): Promise<VueWrapper> {
+    const wrapper = mountTable()
+    await flushPromises()
+    wrapper.findComponent(DataGridStub).vm.$emit('rowgroup-expand', 'CT 1')
+    await flushPromises()
+    return wrapper
+  }
+
+  it('loads every programme when one of the first page went away before the next page', async () => {
+    await expandCt1()
+    expect(fakeState.events.value).toHaveLength(100)
+    /* The 11th programme ended. Every later one moves up a place
+     * on the server, the 101st into the 100th. */
+    server.splice(10, 1)
+    mocks.clusterSentinelSeen('CT 1')
+    await flushPromises()
+    const ids = new Set(fakeState.events.value.map((e) => e.eventId))
+    expect(server.filter((e) => !ids.has(e.eventId))).toEqual([])
+    expect(ids.has(1100)).toBe(true)
+  })
+
+  it('asks for the next page from the start of the last row it has', async () => {
+    await expandCt1()
+    mocks.apiCall.mockClear()
+    mocks.clusterSentinelSeen('CT 1')
+    await flushPromises()
+    const calls = epgGridCalls()
+    expect(calls).toHaveLength(1)
+    expect(calls[0].start).toBe(0)
+    expect(calls[0].limit).toBe(101)
+    const filter = JSON.parse(calls[0].filter as string) as FilterDef[]
+    expect(filter).toContainEqual({
+      field: 'start',
+      type: 'numeric',
+      value: String(server[99].start),
+      comparison: 'gt',
+    })
   })
 })
 
