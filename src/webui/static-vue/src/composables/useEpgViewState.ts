@@ -1627,14 +1627,65 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
    * lazy table mode re-fetches the loaded page window in place
    * (it never populates `loadedDays`, so the per-day path would
    * silently no-op there and stale dvrState / channelName columns
-   * would stick until a sort or filter change). Every callsite
-   * (Comet refetch, reconnect-resilience, visibility wake) uses
-   * this so they stay in sync with the strategy. */
+   * would stick until a sort or filter change). The grouped
+   * Table loads no days either and asks for its loaded rows
+   * again by id. Every callsite (Comet refetch, reconnect-
+   * resilience, visibility wake) uses this so they stay in sync
+   * with the strategy. */
   function refreshAllEvents(): Promise<void> {
     eventsNews.value += 1
     if (opts.eagerLoadAll) return loadAllEvents()
     if (isLazyTableMode()) return refreshLoadedPageWindow()
+    if (opts.tableLazyPaging) return refreshLoadedRows()
     return loadAllLoadedDays()
+  }
+
+  /* The grouped Table's full-refresh shape. The view fetches its
+   * rows per group, which the composable cannot repeat, so ask for
+   * the loaded rows again by id. This cannot add programmes.
+   *
+   * The answer counts only for a row that is still the object it was
+   * when the request went out, a row written meanwhile has later
+   * news. A row the server sent unchanged keeps its object, so an
+   * open drawer is left alone. */
+  const REFRESH_BY_ID_CHUNK = 500
+  let refreshRowsGeneration = 0
+
+  async function refreshLoadedRows(): Promise<void> {
+    const generation = ++refreshRowsGeneration
+    const asked = new Map<number, EpgRow>()
+    for (const e of events.value) {
+      const id = Number(e.eventId)
+      if (Number.isFinite(id)) asked.set(id, e)
+    }
+    if (asked.size === 0) return
+    const ids = [...asked.keys()]
+    const chunks: number[][] = []
+    for (let i = 0; i < ids.length; i += REFRESH_BY_ID_CHUNK) {
+      chunks.push(ids.slice(i, i + REFRESH_BY_ID_CHUNK))
+    }
+    let fresh: EpgRow[]
+    try {
+      fresh = (await Promise.all(chunks.map((part) => fetchEventsById(part)))).flat()
+    } catch {
+      /* The rows stay as they are. The next refresh tries again. */
+      return
+    }
+    if (generation !== refreshRowsGeneration) return
+    const have = new Map(events.value.map((e) => [e.eventId, e] as const))
+    const untouched = (id: number): boolean => have.get(id) === asked.get(id)
+    const got = new Set(fresh.map((e) => e.eventId))
+    const gone = ids.filter((id) => !got.has(id) && untouched(id))
+    const changed = fresh.filter((e) => {
+      const was = have.get(e.eventId)
+      return (
+        was !== undefined &&
+        untouched(e.eventId) &&
+        JSON.stringify(was) !== JSON.stringify(e)
+      )
+    })
+    const merged = mergeFreshEvents(dropDeletedEvents(events.value, gone), changed)
+    if (merged !== events.value) events.value = merged
   }
 
   /* Lazy table mode's full-refresh shape: one replace fetch at
