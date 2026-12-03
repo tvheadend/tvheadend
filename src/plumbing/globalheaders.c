@@ -188,7 +188,7 @@ gh_queue_delay(globalheaders_t *gh, int index)
   if (l->pr_pkt->pkt_dts != PTS_UNSET && f->pr_pkt->pkt_dts != PTS_UNSET) {
     diff = (l->pr_pkt->pkt_dts & PTS_MASK) - (f->pr_pkt->pkt_dts & PTS_MASK);
     if (diff < 0)
-      diff += PTS_MASK;
+      diff += (int64_t)PTS_MASK + 1;
   } else {
     diff = 0;
   }
