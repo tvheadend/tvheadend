@@ -460,6 +460,14 @@ export interface UseEpgViewState {
    * (event was deleted server-side); the drawer's `visible`
    * computed flips to false and the drawer closes naturally. */
   selectedEvent: ComputedRef<EpgEventDetail | null>
+  /* The id the drawer is open on, null while it is closed. A view
+   * that shows rows `events` does not hold (the Table's title
+   * search) looks the open event up among those rows with it. */
+  selectedEventId: Readonly<Ref<number | null>>
+  /* Moves whenever the server may have news of any event, also of
+   * one that `events` does not hold. A view with rows of its own
+   * fetches them again then. */
+  eventsNews: Readonly<Ref<number>>
   openDrawer: (ev: { eventId: number }) => void
   /* Click-to-toggle: clicking the same event whose drawer is
    * already open closes it; clicking any other event opens /
@@ -1610,6 +1618,7 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
   let eventsRefetchTimer: ReturnType<typeof setTimeout> | undefined
   let eventsIncrementalTimer: ReturnType<typeof setTimeout> | undefined
   let channelsRefetchTimer: ReturnType<typeof setTimeout> | undefined
+  const eventsNews = ref(0)
 
   /* "Refresh every event we currently have loaded" — picks the
    * right call for the active load strategy. Per-day mode does
@@ -1622,6 +1631,7 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
    * (Comet refetch, reconnect-resilience, visibility wake) uses
    * this so they stay in sync with the strategy. */
   function refreshAllEvents(): Promise<void> {
+    eventsNews.value += 1
     if (opts.eagerLoadAll) return loadAllEvents()
     if (isLazyTableMode()) return refreshLoadedPageWindow()
     return loadAllLoadedDays()
@@ -1741,6 +1751,8 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
   }
 
   async function applyPendingEpgChanges() {
+    /* Before the tiers, which drop notices of events not loaded. */
+    eventsNews.value += 1
     const lazyMode = isLazyTableMode()
     const loadedEventIds = new Set<number>()
     for (const ev of events.value) {
@@ -2098,6 +2110,8 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
     isPhone,
     noHover,
     selectedEvent,
+    selectedEventId,
+    eventsNews,
     openDrawer,
     toggleDrawer,
     closeDrawer,
