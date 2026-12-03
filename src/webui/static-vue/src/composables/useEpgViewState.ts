@@ -1872,7 +1872,12 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
       return
     }
 
-    const merged = mergeFreshEvents(afterDeletes, fresh)
+    /* Merge into the list as it is now, it may have changed during
+     * the fetch. A row that was loaded then and is gone stays gone. */
+    const current = dropDeletedEvents(events.value, decision.deletes)
+    const present = new Set(current.map((e) => e.eventId))
+    const news = fresh.filter((e) => present.has(e.eventId) || !loadedEventIds.has(e.eventId))
+    const merged = mergeFreshEvents(current, news)
     if (merged !== events.value) {
       /* `mergeFreshEvents` appends additions at the tail without
        * re-sorting (it's a pure merge helper and doesn't know
