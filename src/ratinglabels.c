@@ -534,7 +534,7 @@ ratinglabel_class_save(idnode_t *self, char *filename, size_t fsize)
             }
 
             //If this RL has a country, save that, else, ensure that the recording's RL country is empty.
-            if(rl->rl_icon){
+            if(rl->rl_country){
                 de->de_rating_country_saved = tvh_strdup(rl->rl_country);
             }
             else {
@@ -542,7 +542,7 @@ ratinglabel_class_save(idnode_t *self, char *filename, size_t fsize)
             }
 
             //If this RL has an authority, save that, else, ensure that the recording's RL authority is empty.
-            if(rl->rl_icon){
+            if(rl->rl_authority){
                 de->de_rating_authority_saved = tvh_strdup(rl->rl_authority);
             }
             else {
