@@ -20,181 +20,8 @@ jobs:
     uses: ./.github/workflows/webui-vue-build.yml
     secrets: inherit
 
-  build-raspberry:
-    needs: vue
-    runs-on: ubuntu-26.04-arm
-    continue-on-error: true
-    name: Build on Raspberry Pi ${{ matrix.arch }}
-    strategy:
-      matrix:
-        arch: [armv6l, armv7l, aarch64]
-        include:
-        - arch: armv6l
-          cpu: arm1176
-          base_image: raspios_lite:latest
-          cpu_info: cpuinfo/raspberrypi_zero_w
-        - arch: armv7l
-          cpu: cortex-a7
-          base_image: raspios_lite:latest
-          cpu_info: cpuinfo/raspberrypi_3b
-        - arch: aarch64
-          cpu: cortex-a53
-          base_image: raspios_lite_arm64:latest
-          cpu_info: cpuinfo/raspberrypi_zero2_w_arm64
-    steps:
-    - uses: actions/checkout@v3
-      with:
-        fetch-depth: 0
-    - name: Download Vue UI artifact
-      uses: actions/download-artifact@v4
-      with:
-        name: ${{ needs.vue.outputs.artifact_name }}
-        path: .vuecache
-    - uses: pguyot/arm-runner-action@45f370abd7eed1b20397277e5ec0cb0a31adb026
-      env:
-        CLOUDSMITH_ORG: ${{ vars.CLOUDSMITH_ORG }}
-        CLOUDSMITH_REPO: ${{ vars.CLOUDSMITH_REPO }}
-        CLOUDSMITH_OWNER: ${{ secrets.CLOUDSMITH_OWNER }}
-        CLOUDSMITH_API_KEY: ${{ secrets.CLOUDSMITH_KEY }}
-        PCLOUD_TOKEN: ${{ secrets.PCLOUD_TOKEN }}
-        NODIRTY: ${{ secrets.NODIRTY }}
-      with:
-        base_image: ${{ matrix.base_image }}
-        cpu: ${{ matrix.cpu }}
-        cpu_info: ${{ matrix.cpu_info }}
-        image_additional_mb: 10000
-        copy_artifact_path: ../tvheadend*.deb
-        import_github_env: true
-        commands: |
-          # sudo-rs on ubuntu-26.04 ignores the action's "sudo -E", and arm-runner-action's environment.sh only sets variables, not exports them.
-          export CLOUDSMITH_ORG CLOUDSMITH_REPO CLOUDSMITH_OWNER CLOUDSMITH_API_KEY PCLOUD_TOKEN NODIRTY
-          sudo apt-get update -y
-          sudo apt-get install --force-yes -y cmake git build-essential pkg-config gettext libavahi-client-dev libssl-dev zlib1g-dev wget bzip2 git-core liburiparser-dev libdvbcsa-dev python3 python3-requests debhelper ccache lsb-release libc6-dev-armel-cross libpcre2-dev
-          VUE_FILE_CACHE="$PWD/.vuecache" AUTOBUILD_CONFIGURE_EXTRA="--enable-ccache --enable-ffmpeg_static --enable-hdhomerun_static --python=python3 --enable-vue_cache --disable-vue_build" ./Autobuild.sh -p raspios -a '${{ matrix.arch }}'
-          support/cloudsmith.sh -p raspios -f '../tvheadend*.deb'
-    - uses: actions/upload-artifact@v4
-      with:
-        name: Tvheadend-RPiOS-${{ matrix.arch }}
-        path: tvheadend*.deb
-        if-no-files-found: error
-
-  build-crosscompile:
-    # The host should always be linux
-    runs-on: ubuntu-26.04-arm
-    # run-on-arch-action caches its build containers in ghcr.io
-    permissions:
-      contents: read
-      packages: write
-    needs: vue
-    continue-on-error: true
-    name: Build on ${{ matrix.distro }} ${{ matrix.arch }}
-    # Run steps on a matrix
-    strategy:
-      matrix:
-       # used for armv6l only, armv7l and aarch64 build natively on arm64
-       # runners in build-deb-native below.
-       arch: [ armv6 ]
-       distro: [ stretch, buster, bullseye, bookworm, trixie ]
-
-    steps:
-      - uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
-      - name: Download Vue UI artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: ${{ needs.vue.outputs.artifact_name }}
-          path: artifacts/.vuecache
-      - uses: uraimo/run-on-arch-action@515b24c29a476b81c58c5062470385aabef32b51
-        name: Build artifact
-        id: build
-        with:
-          arch: ${{ matrix.arch }}
-          distro: ${{ matrix.distro }}
-
-          # Not required, but speeds up builds
-          githubToken: ${{ github.token }}
-
-          # Create an artifacts directory
-          setup: |
-            mkdir -p "${PWD}/artifacts"
-
-          # Mount the artifacts directory as /artifacts in the container.
-          # The Vue dist tarball is downloaded into artifacts/.vuecache so
-          # it rides in on this same mount — a second --volume would make
-          # dockerRunArgs multi-line, which run-on-arch mis-parses.
-          dockerRunArgs: |
-            --volume "${PWD}/artifacts:/artifacts"
-
-          # Pass some environment variables to the container. Quote the
-          # templated values: an unset secret/var parses as YAML null,
-          # which run-on-arch rejects as a non-flat env value. Quoting
-          # makes it an empty string instead.
-          env: | # YAML, but pipe character is necessary
-            artifact_name: git-${{ matrix.distro }}_${{ matrix.arch }}
-            CLOUDSMITH_ORG: "${{ vars.CLOUDSMITH_ORG }}"
-            CLOUDSMITH_REPO: "${{ vars.CLOUDSMITH_REPO }}"
-            CLOUDSMITH_OWNER: "${{ secrets.CLOUDSMITH_OWNER }}"
-            CLOUDSMITH_API_KEY: "${{ secrets.CLOUDSMITH_KEY }}"
-            PCLOUD_TOKEN: "${{ secrets.PCLOUD_TOKEN }}"
-            NODIRTY: "${{ secrets.NODIRTY }}"
-            GITHUB_ACTIONS: "true"
-
-
-          # The shell to run commands with in the container
-          shell: /bin/sh
-
-          # Install some dependencies in the container. This speeds up builds if
-          # you are also using githubToken. Any dependencies installed here will
-          # be part of the container image that gets cached, so subsequent
-          # builds don't have to re-install them. The image layer is cached
-          # publicly in your project's package repository, so it is vital that
-          # no secrets are present in the container state or logs.
-          install: |
-            case "${{ matrix.distro }}" in
-              stretch|buster)
-                sed -i 's/archive.raspbian.org/legacy.raspbian.org/g' /etc/apt/sources.list
-                sed -i 's/deb.debian.org/archive.debian.org/g' /etc/apt/sources.list
-                sed -i 's/security.debian.org/archive.debian.org/g' /etc/apt/sources.list
-                sed -i '/${{ matrix.distro }}-updates/d' /etc/apt/sources.list
-                ;;
-              bullseye)
-                sed -i 's|//deb.debian.org/debian-security|//snapshot.debian.org/archive/debian-security/20260901T000000Z|g' /etc/apt/sources.list
-                sed -i 's|//security.debian.org/debian-security|//snapshot.debian.org/archive/debian-security/20260901T000000Z|g' /etc/apt/sources.list
-                sed -i 's/deb.debian.org/archive.debian.org/g' /etc/apt/sources.list
-                echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99no-check-valid-until
-                ;;
-            esac
-            case "${{ matrix.distro }}" in
-              ubuntu*|stretch|buster|bullseye|bookworm|trixie)
-                apt-get update -y
-                DEBIAN_FRONTEND=noninteractive apt-get install --force-yes -y cmake git build-essential pkg-config gettext libavahi-client-dev libssl-dev zlib1g-dev wget bzip2 git-core liburiparser-dev libdvbcsa-dev python3 python3-requests debhelper lsb-release libc6-dev-armel-cross libpcre2-dev
-                ;;
-              fedora*)
-                dnf -y update
-                dnf -y install git which
-                ;;
-              alpine*)
-                apk update
-                apk add git
-                ;;
-            esac
-
-          # Produce a binary artifact
-          run: |
-            git config --global --add safe.directory /home/runner/work/tvheadend/tvheadend || true
-            export VUE_FILE_CACHE=/artifacts/.vuecache
-            AUTOBUILD_CONFIGURE_EXTRA="--disable-ccache --enable-ffmpeg_static --enable-hdhomerun_static --python=python3 --enable-vue_cache --disable-vue_build" ./Autobuild.sh -a '${{ matrix.arch }}l'
-            cp ../tvheadend*.deb /artifacts/
-            support/cloudsmith.sh -f '../tvheadend*.deb'
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Tvheadend-${{ matrix.distro }}-${{ matrix.arch }}
-          path: artifacts/tvheadend*.deb
-          if-no-files-found: error
-
   build-deb-native:
-    runs-on: ${{ startsWith(matrix.container[0], 'arm') && 'ubuntu-26.04-arm' || 'ubuntu-26.04' }}
+    runs-on: ${{ (startsWith(matrix.container[0], 'arm') || startsWith(matrix.container[0], 'tianon/raspbian')) && 'ubuntu-26.04-arm' || 'ubuntu-26.04' }}
     needs: vue
     continue-on-error: true
     name: Build on ${{ matrix.container[2] || format('native {0}', matrix.container[1]) }}
@@ -252,6 +79,10 @@ jobs:
           - ["arm32v7/ubuntu:jammy", "armv7-ubuntu-jammy", "ubuntu22.04 armv7"]
           - ["arm32v7/ubuntu:noble", "armv7-ubuntu-noble", "ubuntu24.04 armv7"]
           - ["arm32v7/ubuntu:resolute", "armv7-ubuntu-resolute"]
+          # Raspbian is ARMv6 hard-float, for Raspberry Pi 1 and Zero, which do not support Debian armhf
+          - ["tianon/raspbian:bullseye", "armv6-raspbian-bullseye", "bullseye armv6"]
+          - ["tianon/raspbian:bookworm", "armv6-raspbian-bookworm", "bookworm armv6"]
+          - ["tianon/raspbian:trixie", "armv6-raspbian-trixie", "trixie armv6"]
     steps:
       - name: Workaround for Docker CVE-2026-31431 mitigation breaking i386
         if: startsWith(matrix.container[0], 'i386')
@@ -313,7 +144,7 @@ jobs:
             mkdir -p .staticlib
             export STATICLIB_CACHE=/workspace/.staticlib
             export VUE_FILE_CACHE=/workspace/.vuecache
-            AUTOBUILD_CONFIGURE_EXTRA="--enable-ccache --enable-ffmpeg_static --enable-hdhomerun_static --python=python3 --enable-vue_cache --disable-vue_build" ./Autobuild.sh ${{ (startsWith(matrix.container[0], 'i386') && '-a i386') || (startsWith(matrix.container[0], 'arm32v7') && '-a armv7l') || '' }}
+            AUTOBUILD_CONFIGURE_EXTRA="--enable-ccache --enable-ffmpeg_static --enable-hdhomerun_static --python=python3 --enable-vue_cache --disable-vue_build" ./Autobuild.sh ${{ (startsWith(matrix.container[0], 'i386') && '-a i386') || (startsWith(matrix.container[0], 'arm32v7') && '-a armv7l') || (startsWith(matrix.container[0], 'tianon/raspbian') && '-a armv6l') || '' }}
         run: docker exec -e PCLOUD_TOKEN build-container bash -c "$SCRIPT"
       - name: copy-result
         env:
@@ -334,6 +165,19 @@ jobs:
           SCRIPT: |
             cd /workspace
             support/cloudsmith.sh -f 'tvheadend*.deb'
+        run: docker exec -e CLOUDSMITH_ORG -e CLOUDSMITH_REPO -e CLOUDSMITH_OWNER -e CLOUDSMITH_API_KEY build-container bash -c "$SCRIPT"
+      - name: upload-cloudsmith-raspbian
+        # Raspberry Pi OS 64-bit users of the "raspbian" repo section get the Debian arm64 packages.
+        # This is done for Trixie only: they need to switch to the "debian" section before Forky.
+        if: matrix.container[0] == 'arm64v8/debian:trixie'
+        env:
+          CLOUDSMITH_ORG: ${{ vars.CLOUDSMITH_ORG }}
+          CLOUDSMITH_REPO: ${{ vars.CLOUDSMITH_REPO }}
+          CLOUDSMITH_OWNER: ${{ secrets.CLOUDSMITH_OWNER }}
+          CLOUDSMITH_API_KEY: ${{ secrets.CLOUDSMITH_KEY }}
+          SCRIPT: |
+            cd /workspace
+            support/cloudsmith.sh -d raspbian -f 'tvheadend*.deb'
         run: docker exec -e CLOUDSMITH_ORG -e CLOUDSMITH_REPO -e CLOUDSMITH_OWNER -e CLOUDSMITH_API_KEY build-container bash -c "$SCRIPT"
 
   build-rpm-native:
