@@ -567,9 +567,9 @@ recover_pts(tsfix_t *tf, tfstream_t *tfs, th_pkt_t *pkt)
 	     try to find it */
           total = 0;
           PKTREF_FOREACH(srch, &tf->tf_ptsq) {
-            if (pkt->pkt_componentindex != tfs->tfs_index)
-              continue;
             total++;
+            if (srch->pr_pkt->pkt_componentindex != tfs->tfs_index)
+              continue;
             if (srch->pr_pkt->v.pkt_frametype <= PKT_P_FRAME &&
                 pts_is_greater_or_equal(pkt->pkt_dts, srch->pr_pkt->pkt_dts) > 0 &&
                 pts_diff(pkt->pkt_dts, srch->pr_pkt->pkt_dts) < 10 * 90000) {
