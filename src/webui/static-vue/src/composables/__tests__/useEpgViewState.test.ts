@@ -761,6 +761,80 @@ describe('useEpgViewState — grouped table full refresh', () => {
     expect(state.events.value.map((e) => e.start)).toEqual([42, row(2).start])
   })
 
+  /* An EPG notice for row 1. The fetch of its fresh row waits until
+   * the test answers it. Every other `epg/events/load`, the full
+   * refresh by id, is answered from `loadable` at once. */
+  async function heldUpdateOfRow1(): Promise<(v: unknown) => void> {
+    let answerUpdate: (v: unknown) => void = () => {}
+    apiMock.mockImplementation((endpoint: string, params: Record<string, unknown>) => {
+      if (endpoint !== 'epg/events/load') {
+        return Promise.resolve({ entries: [], total: 0, totalCount: 0 })
+      }
+      const ids = params.eventId as number[]
+      if (ids.length === 1 && ids[0] === 1) {
+        return new Promise((resolve) => (answerUpdate = resolve))
+      }
+      return Promise.resolve({ entries: loadable.filter((e) => ids.includes(e.eventId)) })
+    })
+    vi.useFakeTimers()
+    try {
+      cometHandlers.get('epg')?.({ update: ['1'] })
+      await vi.advanceTimersByTimeAsync(600)
+    } finally {
+      vi.useRealTimers()
+    }
+    return answerUpdate
+  }
+
+  it('keeps what a refresh did while an EPG update was fetching its rows', async () => {
+    const state = mountGrouped()
+    await flushPromises()
+    state.events.value = [row(1), row(2)]
+    const answerUpdate = await heldUpdateOfRow1()
+    /* A reconnect meanwhile: row 2 is gone on the server. */
+    loadable = [row(1)]
+    reconnect()
+    await flushPromises()
+    expect(state.events.value.map((e) => e.eventId)).toEqual([1])
+
+    answerUpdate({ entries: [row(1, { dvrState: 'scheduled' })] })
+    await flushPromises()
+
+    expect(state.events.value.map((e) => e.eventId)).toEqual([1])
+    expect(state.events.value[0].dvrState).toBe('scheduled')
+  })
+
+  it('keeps the rows of a group loaded while an EPG update was fetching its rows', async () => {
+    const state = mountGrouped()
+    await flushPromises()
+    state.events.value = [row(1), row(2)]
+    const answerUpdate = await heldUpdateOfRow1()
+    /* The view expands a group meanwhile and adds its rows. */
+    state.events.value = [...state.events.value, row(7)]
+
+    answerUpdate({ entries: [row(1, { dvrState: 'scheduled' })] })
+    await flushPromises()
+
+    expect(state.events.value.map((e) => e.eventId)).toEqual([1, 2, 7])
+    expect(state.events.value[0].dvrState).toBe('scheduled')
+  })
+
+  it('does not bring a row back into a list that was replaced while an EPG update was fetching it', async () => {
+    const state = mountGrouped()
+    await flushPromises()
+    state.events.value = [row(1), row(2)]
+    const answerUpdate = await heldUpdateOfRow1()
+    /* A filter changed meanwhile: the view wiped the list and loaded
+     * the open group again under the new filter. */
+    state.events.value = []
+    state.events.value = [row(7)]
+
+    answerUpdate({ entries: [row(1, { dvrState: 'scheduled' })] })
+    await flushPromises()
+
+    expect(state.events.value.map((e) => e.eventId)).toEqual([7])
+  })
+
   it('does the same when a recording changes, not only on a reconnect', async () => {
     hasDvrAccess = true
     const state = mountGrouped()
