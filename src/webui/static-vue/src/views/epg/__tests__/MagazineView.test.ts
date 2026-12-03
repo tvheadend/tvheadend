@@ -109,6 +109,8 @@ function makeFakeState(): ReturnType<typeof useEpgViewState> {
     isPhone: ref(false),
     noHover: ref(false),
     selectedEvent: computed(() => null),
+    selectedEventId: ref(null),
+    eventsNews: ref(0),
     openDrawer: vi.fn(),
     toggleDrawer: vi.fn(),
     closeDrawer: vi.fn(),
