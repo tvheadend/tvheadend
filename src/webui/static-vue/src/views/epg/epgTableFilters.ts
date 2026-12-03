@@ -344,6 +344,28 @@ export function buildClusterFilterByDate(
 }
 
 /*
+ * The filter of a cluster's next page: its own filter with the
+ * lower bound of `start` raised to `floor`, the start of the last
+ * row the earlier pages brought. The server keeps one bound of each
+ * kind per field (`api_epg_filter_set_num` turns a `gt` and an `lt`
+ * into a range), so the floor goes into the `gt` bound that is
+ * there and is added only when there is none. A higher bound that
+ * is there already stays. The `lt` bound, the day of a date cluster
+ * or the end of a time window, is kept as it is.
+ */
+export function withStartFloor(filter: readonly FilterDef[], floor: number): FilterDef[] {
+  let merged = false
+  const out = filter.map((f) => {
+    if (f.field !== 'start' || f.comparison !== 'gt') return f
+    merged = true
+    const bound = Number(f.value)
+    return Number.isFinite(bound) && bound >= floor ? f : { ...f, value: String(floor) }
+  })
+  if (!merged) out.push({ field: 'start', type: 'numeric', value: String(floor), comparison: 'gt' })
+  return out
+}
+
+/*
  * Dispatch helper used by per-cluster lazy paging. Selects the
  * right cluster-filter builder for the active groupField AND
  * parses date-mode keys into epoch bounds. Returns a tagged
