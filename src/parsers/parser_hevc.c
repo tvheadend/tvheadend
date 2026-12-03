@@ -1164,11 +1164,14 @@ int isom_write_hvcc(sbuf_t *pb, const uint8_t *data, int size)
         case HEVC_NAL_VPS:
         case HEVC_NAL_SPS:
         case HEVC_NAL_PPS:
-        case HEVC_NAL_SEI_PREFIX:
-        case HEVC_NAL_SEI_SUFFIX:
             ret = hvcc_add_nal_unit(buf, len, &hvcc);
             if (ret < 0)
                 goto end;
+            break;
+        case HEVC_NAL_SEI_PREFIX:
+        case HEVC_NAL_SEI_SUFFIX:
+            /* optional in the hvcC: one it cannot parse is left out */
+            hvcc_add_nal_unit(buf, len, &hvcc);
             break;
         default:
             break;
