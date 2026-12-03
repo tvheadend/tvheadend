@@ -26,6 +26,7 @@ endif
 
 unexport CFLAGS
 unexport LDFLAGS
+unexport CXXFLAGS
 
 
 # ##############################################################################
