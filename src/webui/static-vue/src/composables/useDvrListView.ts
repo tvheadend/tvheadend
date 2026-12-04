@@ -10,7 +10,8 @@
  * Each consumer view differs only in column set + action handles
  * + endpoint + editList. The setup work everyone shares — kodi
  * text formatter wired to the access flag, editor-drawer state
- * via useEditorMode — collapses to one call.
+ * via useEditorMode, the recording details drawer state via
+ * useDvrDetails — collapses to one call.
  *
  * Returns the editor state spread directly so consumers reach
  * `editingUuid`, `openEditor`, etc. without an extra `.editor`
@@ -23,6 +24,7 @@
  */
 import type { ComputedRef, Ref } from 'vue'
 import { useAccessStore } from '@/stores/access'
+import { useDvrDetails } from './useDvrDetails'
 import { useEditorMode } from './useEditorMode'
 import { makeKodiPlainFmt } from '@/views/epg/kodiText'
 
@@ -36,8 +38,19 @@ export function useDvrListView(opts: {
     editList: opts.editList,
     urlSync: opts.urlSync ?? false,
   })
+  const details = useDvrDetails(
+    () => editor.gridRef.value,
+    () => editor.editingUuid.value !== null || editor.editingUuids.value !== null,
+  )
+  /* Edit from the details drawer. The details close as the editor
+   * opens, see useDvrDetails. */
+  function editFromDetails(uuid: string) {
+    editor.openEditor([{ uuid }])
+  }
   return {
     kodiFmt,
     ...editor,
+    ...details,
+    editFromDetails,
   }
 }

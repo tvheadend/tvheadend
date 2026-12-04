@@ -30,7 +30,7 @@ vi.mock('@/composables/useIsPhone', () => ({
   isPhoneNow: () => phoneFlag.isPhone,
 }))
 
-import { fmtDate, fmtDateOnly, fmtGroupDate } from '../formatTime'
+import { fmtDate, fmtDateFull, fmtDateOnly, fmtGroupDate } from '../formatTime'
 import { useAccessStore } from '@/stores/access'
 
 function setViewport(width: number) {
@@ -249,6 +249,37 @@ const DATE_ONLY_OPTS: Intl.DateTimeFormatOptions = {
   month: '2-digit',
   year: 'numeric',
 }
+
+describe('fmtDateFull — the full timestamp at every width', () => {
+  /* A recording from an earlier year: the phone form of fmtDate
+   * shows the date without the time. */
+  const epoch = Math.floor(new Date(2024, 4, 12, 13, 7, 9).getTime() / 1000)
+  const full = new Date(epoch * 1000).toLocaleString(undefined, NICE_DATE_OPTS)
+
+  it('is the desktop form of fmtDate on a desktop', () => {
+    setViewport(DESKTOP)
+    expect(fmtDateFull(epoch)).toBe(full)
+    expect(fmtDateFull(epoch)).toBe(fmtDate(epoch))
+  })
+
+  it('stays the same on a phone, where fmtDate shortens', () => {
+    setViewport(PHONE)
+    expect(fmtDateFull(epoch)).toBe(full)
+    expect(fmtDate(epoch)).not.toBe(full)
+  })
+
+  it('honours the date mask, also on a phone', () => {
+    setViewport(PHONE)
+    setMask('%yyyy-%MM-%dd %HH:%mm')
+    expect(fmtDateFull(epoch)).toBe('2024-05-12 13:07')
+  })
+
+  it('returns "" for the not-set and non-number values', () => {
+    for (const v of [0, -1, Number.NaN, null, undefined, '1700000000']) {
+      expect(fmtDateFull(v)).toBe('')
+    }
+  })
+})
 
 describe('fmtDateOnly — sentinel handling', () => {
   beforeEach(() => setViewport(DESKTOP))

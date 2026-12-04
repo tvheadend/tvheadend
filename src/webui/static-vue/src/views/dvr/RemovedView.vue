@@ -40,11 +40,13 @@
 import IdnodeGrid from '@/components/IdnodeGrid.vue'
 import ActionMenu from '@/components/ActionMenu.vue'
 import IdnodeEditor from '@/components/IdnodeEditor.vue'
+import DvrEntryDrawer from './DvrEntryDrawer.vue'
 import { useAccessStore } from '@/stores/access'
 import { useBulkAction } from '@/composables/useBulkAction'
 import { useDvrListView } from '@/composables/useDvrListView'
 import { computed } from 'vue'
 import { buildRemovedActions } from './removedActions'
+import { dvrDetailsAction } from './dvrToolbarHelpers'
 import { dvrEntryColumns } from './dvrEntryColumns'
 import { DVR_GROUPABLE_FIELDS } from './dvrFieldDefs'
 import { useI18n } from '@/composables/useI18n'
@@ -63,7 +65,23 @@ const editList = computed(() =>
 /* Edit-only (no createBase / createList) — Removed has no Add button
  * (you can't manually re-add a removed recording; rerecord is the
  * closest alternative). */
-const { kodiFmt, editingUuid, editingUuids, gridRef, editorLevel, openEditor, closeEditor } = useDvrListView({
+const {
+  kodiFmt,
+  editingUuid,
+  editingUuids,
+  gridRef,
+  editorLevel,
+  openEditor,
+  closeEditor,
+  detailUuid,
+  canPrevious,
+  canNext,
+  openDetails,
+  closeDetails,
+  previousDetails,
+  nextDetails,
+  editFromDetails,
+} = useDvrListView({
   editList,
 })
 
@@ -71,7 +89,7 @@ const { kodiFmt, editingUuid, editingUuids, gridRef, editorLevel, openEditor, cl
  * no filesize (file gone), no playcount (can't play), no filename
  * (not relevant). Includes `status` (failure-reason text — visible
  * if the entry failed and was later removed). */
-const cols = dvrEntryColumns(kodiFmt, { status: true })
+const cols = dvrEntryColumns(kodiFmt, { details: openDetails, status: true })
 
 /* Bulk-action handles — see useBulkAction.ts. Standard idnode delete
  * confirm copy (no file-removal warning — file is already gone on
@@ -117,7 +135,7 @@ const rerecord = useBulkAction({
             onEdit: openEditor,
             onDelete: remove.run,
             onRerecord: rerecord.run,
-          })
+          }).concat(dvrDetailsAction(selection, openDetails))
         "
       />
     </template>
@@ -129,6 +147,16 @@ const rerecord = useBulkAction({
     :list="editList"
     :title="t('Edit Recording')"
     @close="closeEditor"
+  />
+  <DvrEntryDrawer
+    :uuid="detailUuid"
+    :level="editorLevel"
+    :can-previous="canPrevious"
+    :can-next="canNext"
+    @close="closeDetails"
+    @edit="editFromDetails"
+    @previous="previousDetails"
+    @next="nextDetails"
   />
 </template>
 
