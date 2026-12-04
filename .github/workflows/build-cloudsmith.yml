@@ -261,12 +261,22 @@ jobs:
       - name: Setup container
         run: |
           docker pull ${{ matrix.container[0] }}
-          docker run $SECCOMP --name build-container -d -e GITHUB_ACTIONS=true -v ${{ github.workspace }}:/workspace ${{ matrix.container[0] }} tail -f /dev/null
-          sleep 2
-          if [ "$(docker inspect -f '{{.State.Running}}' build-container)" != true ]; then
+          start() {
+            docker rm -f build-container >/dev/null 2>&1 || true
+            docker run $SECCOMP --name build-container -d -e GITHUB_ACTIONS=true -v ${{ github.workspace }}:/workspace ${{ matrix.container[0] }} tail -f /dev/null
+            sleep 2
+            [ "$(docker inspect -f '{{.State.Running}}' build-container)" = true ]
+          }
+          stopped() {
             docker logs build-container
             docker inspect -f 'Container exited with code {{.State.ExitCode}} {{.State.Error}}' build-container
-            exit 1
+          }
+          if ! start; then
+            stopped
+            # some arm64 runner hosts cannot run 32-bit ARM code
+            echo "::warning::The container did not start natively, retrying with QEMU"
+            docker run --privileged --rm tonistiigi/binfmt --install arm
+            start || { stopped; exit 1; }
           fi
       - name: Fix old debian apt
         if: endsWith(matrix.container[0], 'debian:stretch') || endsWith(matrix.container[0], 'debian:buster') || endsWith(matrix.container[0], 'debian:bullseye')
