@@ -82,6 +82,55 @@ lav_muxer_write(void *opaque, uint8_t *buf, int buf_size)
 }
 
 
+/* The containers whose H.264 and HEVC configuration is an avcC or hvcC */
+static int
+lav_muxer_uses_avcc(int type)
+{
+  return type == MC_AVMP4 || type == MC_AVWEBM || type == MC_WEBM;
+}
+
+/* The containers carrying H.264 and HEVC as Annex B */
+static int
+lav_muxer_uses_annexb(int type)
+{
+  return type == MC_MPEGTS || type == MC_AVMATROSKA || type == MC_MATROSKA;
+}
+
+/* The bitstream filter of a video stream in an Annex B container, for the
+ * codecs that have one */
+static int
+lav_muxer_setup_bsf(lav_muxer_t *lm, const streaming_start_component_t *ssc,
+                    const AVStream *st)
+{
+  const AVBitStreamFilter *filter;
+
+  if (!lav_muxer_uses_annexb(lm->m_config.m_type))
+    return 0;
+  if (ssc->es_type == SCT_H264)
+    filter = lm->bsf_h264_filter;
+  else if (ssc->es_type == SCT_HEVC)
+    filter = lm->bsf_hevc_filter;
+  else if (ssc->es_type == SCT_VP9)
+    filter = lm->bsf_vp9_filter;
+  else
+    return 0;
+
+  if (av_bsf_alloc(filter, &lm->ctx)) {
+    tvherror(LS_LIBAV,  "Failed to alloc AVBitStreamFilter for %s", filter->name);
+    return -1;
+  }
+  if (avcodec_parameters_copy(lm->ctx->par_in, st->codecpar)) {
+    tvherror(LS_LIBAV,  "Failed to copy paramters to AVBSFContext");
+    return -1;
+  }
+  lm->ctx->time_base_in = st->time_base;
+  if (av_bsf_init(lm->ctx)) {
+    tvherror(LS_LIBAV,  "Failed to init AVBSFContext");
+    return -1;
+  }
+  return 0;
+}
+
 /**
  * Add a stream to the muxer
  */
@@ -124,7 +173,8 @@ lav_muxer_add_stream(lav_muxer_t *lm,
   }
 
   if(ssc->ssc_gh) {
-    if (ssc->es_type == SCT_H264 || ssc->es_type == SCT_HEVC) {
+    if (lav_muxer_uses_avcc(lm->m_config.m_type) &&
+        (ssc->es_type == SCT_H264 || ssc->es_type == SCT_HEVC)) {
       sbuf_t hdr;
       sbuf_init(&hdr);
       if (ssc->es_type == SCT_H264) {
@@ -188,39 +238,8 @@ lav_muxer_add_stream(lav_muxer_t *lm,
     st->sample_aspect_ratio.num = c->sample_aspect_ratio.num;
     st->sample_aspect_ratio.den = c->sample_aspect_ratio.den;
 
-    if (ssc->es_type == SCT_H264) {
-      if (av_bsf_alloc(lm->bsf_h264_filter, &lm->ctx)) {
-        tvherror(LS_LIBAV,  "Failed to alloc AVBitStreamFilter for h264_mp4toannexb");
-        goto fail;
-      }
-    }
-    else if (ssc->es_type == SCT_HEVC) {
-      if (av_bsf_alloc(lm->bsf_hevc_filter, &lm->ctx)) {
-        tvherror(LS_LIBAV,  "Failed to alloc AVBitStreamFilter for hevc_mp4toannexb");
-        goto fail;
-      }
-    }
-    else if (ssc->es_type == SCT_VP9) {
-      if (av_bsf_alloc(lm->bsf_vp9_filter, &lm->ctx)) {
-        tvherror(LS_LIBAV,  "Failed to alloc AVBitStreamFilter for vp9_superframe ");
-        goto fail;
-      }
-    }
-    else {
-      if (av_bsf_alloc(lm->bsf_h264_filter, &lm->ctx)) {
-        tvherror(LS_LIBAV,  "Failed to alloc AVBitStreamFilter for h264_mp4toannexb");
-        goto fail;
-      }
-    }
-    if(avcodec_parameters_copy(lm->ctx->par_in, st->codecpar)) {
-      tvherror(LS_LIBAV,  "Failed to copy paramters to AVBSFContext");
+    if (lav_muxer_setup_bsf(lm, ssc, st))
       goto fail;
-    }
-    lm->ctx->time_base_in = st->time_base;
-    if (av_bsf_init(lm->ctx)) {
-      tvherror(LS_LIBAV,  "Failed to init AVBSFContext");
-      goto fail;
-    }
   } else if(SCT_ISSUBTITLE(ssc->es_type)) {
     c->codec_type = AVMEDIA_TYPE_SUBTITLE;
     avcodec_parameters_from_context(st->codecpar, c);
