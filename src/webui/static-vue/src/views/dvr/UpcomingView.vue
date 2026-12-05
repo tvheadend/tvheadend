@@ -84,6 +84,7 @@ import { recordAiring, switchToAiring } from './dvrAiringActions'
 const { t } = useI18n()
 import { makeKodiPlainFmt } from '@/views/epg/kodiText'
 import { useAccessStore } from '@/stores/access'
+import { createFocusReturn } from '@/utils/focusReturn'
 
 const access = useAccessStore()
 const kodiFmt = makeKodiPlainFmt(() => !!access.data?.label_formatting)
@@ -439,12 +440,19 @@ function openEpgDialog(selection: BaseRow[], mode: EpgRelatedMode): void {
   epgDialogVisible.value = true
 }
 
+/* The dialog row the drawer was opened from gets the keyboard focus
+ * back when the drawer closes. */
+const epgDrawerFocus = createFocusReturn('.epg-event-drawer')
+
 function onEpgEventSelected(event: EpgEventDetail): void {
+  epgDrawerFocus.remember()
   epgDrawerEvent.value = event
 }
 
 function onEpgDrawerClose(): void {
+  const wasOpen = epgDrawerEvent.value !== null
   epgDrawerEvent.value = null
+  if (wasOpen) epgDrawerFocus.restore()
 }
 
 /* Drop the captured DVR uuid once the dialog closes. */

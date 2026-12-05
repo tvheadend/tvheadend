@@ -27,6 +27,7 @@ interface OverlayEntry {
   start_real: number
   stop_real: number
   sched_status: string
+  disp_title?: string
   enabled?: boolean
 }
 
@@ -111,5 +112,21 @@ describe('DvrOverlayBar render state', () => {
     const cls = w.get('.epg-overlay-bar').classes()
     expect(cls).toContain('epg-overlay-bar--error')
     expect(cls).toContain('epg-overlay-bar--disabled')
+  })
+})
+
+describe('DvrOverlayBar accessible name', () => {
+  const hhmm = (t: number) =>
+    new Date(t * 1000).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })
+  const range = `${hhmm(1000)} – ${hhmm(1000 + 60 * 60)}`
+
+  it.each([
+    ['the state, the programme and its time', { disp_title: 'News' }, `Scheduled for recording: News, ${range}`],
+    ['no title', {}, `Scheduled for recording: ${range}`],
+    ['a disabled entry says so', { disp_title: 'News', enabled: false }, `Scheduled for recording (Disabled): News, ${range}`],
+  ])('%s', (_label, overrides, expected) => {
+    const bar = mountBar(buildEntry(overrides)).get('.epg-overlay-bar')
+    expect(bar.attributes('aria-label')).toBe(expected)
+    expect(bar.attributes('title')).toBe('Scheduled for recording')
   })
 })
