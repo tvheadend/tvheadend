@@ -47,7 +47,10 @@ typedef struct lav_muxer {
   int lm_init;
 } lav_muxer_t;
 
-#define MUX_BUF_SIZE 4096
+/* libavformat writes a box with a placeholder size and seeks back to patch it,
+   which on this non-seekable output only works while the box is still in the
+   buffer: an MP4 header larger than the buffer kept a size of 0. */
+#define MUX_BUF_SIZE 32768
 
 static const AVRational mpeg_tc = {1, 90000};
 
