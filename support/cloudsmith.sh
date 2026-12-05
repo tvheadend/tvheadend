@@ -55,7 +55,7 @@ fi
 case $DISTRO in
     debian|raspbian*)
         case $CODENAME in
-            bookworm|bullseye|buster|sid|stretch|jessie|trixie|forky)
+            bookworm|sid|trixie|forky)
                 OS="debian"
                 TARGET=$CODENAME;;
             *)
@@ -64,7 +64,7 @@ case $DISTRO in
         esac;;
     ubuntu)
         case $CODENAME in
-            trusty|xenial|bionic|focal|impish|jammy|kinetic|lunar|mantic|noble|plucky|questing|resolute|stonking)
+            jammy|noble|resolute|stonking)
                 OS="ubuntu"
                 TARGET=$CODENAME;;
             *)
@@ -80,7 +80,7 @@ case $DISTRO in
         TARGET="${VERSION%%.*}";;
     fedora)
         case $VERSION in
-            37|38|39|40|41|42|43|44|45)
+            44|45)
                 PKGMGR="dnf"
                 OS="fedora"
                 TARGET=$VERSION;;
