@@ -55,6 +55,7 @@ static void *htsp_server, *htsp_server_2;
 #define HTSP_PROTO_VERSION 46
 
 #define HTSP_FILE_READ_MAX (128 * 1024 * 1024)
+#define HTSP_FILE_READ_WAIT_MS 2000
 
 #define HTSP_ASYNC_OFF  0x00
 #define HTSP_ASYNC_ON   0x01
@@ -3026,9 +3027,12 @@ htsp_method_file_read(htsp_connection_t *htsp, htsmsg_t *in)
   htsp_file_t *hf = htsp_file_find(htsp, in);
   htsmsg_t *rep = NULL;
   const char *e = NULL;
+  const dvr_entry_t *de;
   int64_t off;
   int64_t size;
   int fd;
+  int growing = 0;
+  int waited = 0;
 
   if(hf == NULL)
     return htsp_error(htsp, N_("Invalid file"));
@@ -3043,6 +3047,10 @@ htsp_method_file_read(htsp_connection_t *htsp, htsmsg_t *in)
   }
 
   fd = hf->hf_fd;
+  if (hf->hf_de_id > 0) {
+    de = dvr_entry_find_by_id(hf->hf_de_id);
+    growing = de != NULL && de->de_sched_state == DVR_RECORDING;
+  }
 
   tvh_mutex_unlock(&global_lock);
 
@@ -3061,6 +3069,14 @@ htsp_method_file_read(htsp_connection_t *htsp, htsmsg_t *in)
   }
 
   int r = read(fd, m, size);
+  /* A recording in progress does not grow steadily: its end can stand still
+     for half a second.  Wait for it rather than return no data, which a
+     client takes as the end of the recording. */
+  while (r == 0 && size > 0 && growing && waited < HTSP_FILE_READ_WAIT_MS) {
+    tvh_safe_usleep(50000);
+    waited += 50;
+    r = read(fd, m, size);
+  }
   if(r < 0) {
     free(m);
     e = N_("Read error");
