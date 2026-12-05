@@ -59,8 +59,6 @@ body:
         - ARMv7 (arm)
         - ARMv8 (arm)
         - ARMv8 (aarch64)
-        - Intel i386
-        - Intel i686
         - Intel x86_64
         - Other..
       multiple: false
