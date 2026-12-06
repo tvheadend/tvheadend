@@ -421,28 +421,27 @@ htsmsg_add_str_exclusive(htsmsg_t *msg, const char *str)
 int
 htsmsg_field_set_str(htsmsg_field_t *f, const char *str)
 {
+  const char *s;
+
   if (f->hmf_type != HMF_STR)
+    return 1;
+  if ((f->hmf_flags & HMF_INALLOCED) && strlen(f->hmf_str) >= strlen(str)) {
+    strcpy((char *)f->hmf_str, str);
+    return 0;
+  }
+  s = strdup(str);
+  if (s == NULL)
     return 1;
   if (f->hmf_flags & HMF_ALLOCED) {
 #if ENABLE_SLOW_MEMORYINFO
     memoryinfo_remove(&htsmsg_field_memoryinfo, strlen(f->hmf_str) + 1);
 #endif
     free((void *)f->hmf_str);
-    f->hmf_flags &= ~HMF_ALLOCED;
   }
-  else if (f->hmf_flags & HMF_INALLOCED) {
-    if (strlen(f->hmf_str) >= strlen(str)) {
-      strcpy((char *)f->hmf_str, str);
-      return 0;
-    }
-    f->hmf_flags &= ~HMF_INALLOCED;
-  }
-  f->hmf_str = strdup(str);
-  if (f->hmf_str == NULL)
-    return 1;
-  f->hmf_flags |= HMF_ALLOCED;
+  f->hmf_str = s;
+  f->hmf_flags = (f->hmf_flags & ~HMF_INALLOCED) | HMF_ALLOCED;
 #if ENABLE_SLOW_MEMORYINFO
-  memoryinfo_alloc(&htsmsg_field_memoryinfo, strlen(str) + 1);
+  memoryinfo_alloc(&htsmsg_field_memoryinfo, strlen(s) + 1);
 #endif
   return 0;
 }
