@@ -1,0 +1,59 @@
+WEBGUI:
+- changed-files:
+  - any-glob-to-any-file: src/webui/**
+
+CODE:
+- changed-files:
+  - all-globs-to-any-file:
+    - src/**
+    - '!src/webui/**'
+
+CI:
+- changed-files:
+  - any-glob-to-any-file:
+    - .github/**
+    - support/ci-*
+    - support/cloudsmith.sh
+
+BUILDSYSTEM:
+- changed-files:
+  - any-glob-to-any-file:
+    - configure
+    - Makefile
+    - Makefile.common
+    - Makefile.static
+    - Makefile.webui
+    - Makefile.webui-vue
+    - Autobuild.sh
+    - Autobuild/**
+    - rpm/**
+    - debian/**
+    - Containerfile*
+    - Dockerfile
+    - support/changelog
+    - support/configure.inc
+    - support/getmuxlist
+    - support/lib.sh
+    - support/patches/**
+    - support/posix.mk
+    - support/version
+
+DEPENDENCIES:
+- changed-files:
+  - any-glob-to-any-file:
+    - '**/package.json'
+    - '**/package-lock.json'
+    - vendor/**
+    - Makefile.ffmpeg
+    - Makefile.hdhomerun
+
+DOCUMENTATION:
+- changed-files:
+  - any-glob-to-any-file:
+    - docs/**
+    - man/**
+    - '**/*.md'
+
+TRANSLATION:
+- changed-files:
+  - any-glob-to-any-file: intl/**/*.po
