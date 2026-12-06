@@ -1,3 +1,6 @@
+# A tree-wide change matches most labels, so it gets none from the files
+changed-files-labels-limit: 6
+
 WEBGUI:
 - changed-files:
   - any-glob-to-any-file: src/webui/**
@@ -7,6 +10,66 @@ CODE:
   - all-globs-to-any-file:
     - src/**
     - '!src/webui/**'
+
+DVB:
+- changed-files:
+  - any-glob-to-any-file:
+    - data/conf/fastscan
+    - data/conf/satellites
+    - data/satellites.xml
+  - all-globs-to-any-file:
+    - src/input/**
+    - '!src/input/mpegts/iptv.*'
+    - '!src/input/mpegts/iptv/**'
+
+IPTV:
+- changed-files:
+  - any-glob-to-any-file:
+    - src/input/mpegts/iptv.*
+    - src/input/mpegts/iptv/**
+
+EPG:
+- changed-files:
+  - any-glob-to-any-file:
+    - src/epg*
+    - src/epggrab/**
+    - data/conf/epggrab/**
+    - support/eitscrape_test.py
+    - support/testdata/eitscrape/**
+
+DVR:
+- changed-files:
+  - any-glob-to-any-file:
+    - src/dvr/**
+    - src/timeshift*
+    - src/timeshift/**
+
+TRANSCODING:
+- changed-files:
+  - any-glob-to-any-file:
+    - src/transcoding/**
+    - src/muxer*
+    - src/muxer/**
+    - src/libav.*
+    - data/conf/transcoder/**
+
+STREAMING:
+- changed-files:
+  - any-glob-to-any-file:
+    - src/htsp_server.*
+    - src/profile.*
+    - src/satip/**
+    - src/udp_stream.*
+    - data/conf/profiles
+
+DESCRAMBLING:
+- changed-files:
+  - any-glob-to-any-file:
+    - src/descrambler/**
+    - src/input/mpegts/en50221/**
+    - src/input/mpegts/linuxdvb/linuxdvb_ca.c
+    - src/input/mpegts/linuxdvb/linuxdvb_ddci.c
+    - data/conf/descrambler
 
 CI:
 - changed-files:
