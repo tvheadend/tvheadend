@@ -1,7 +1,7 @@
 name: "Feature Proposal"
 description: "Propose new capabilities you are developing so the team can provide guidance on requirements and help get them merged"
 title: "[FEATURE]: "
-labels: ["NEW"]
+type: Feature
 body:
   - type: textarea
     id: description
