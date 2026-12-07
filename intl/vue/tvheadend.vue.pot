@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 02:09+0000\n"
+"POT-Creation-Date: 2026-12-07 02:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -54,7 +54,7 @@ msgid "+1d"
 msgstr ""
 
 #: src/webui/static-vue/src/components/DataGrid.vue:1752
-#: src/webui/static-vue/src/views/epg/TableView.vue:2436
+#: src/webui/static-vue/src/views/epg/TableView.vue:2437
 msgid ", grouped by {0}"
 msgstr ""
 
@@ -83,7 +83,7 @@ msgstr ""
 msgid "Aborting…"
 msgstr ""
 
-#: src/webui/static-vue/src/components/NavRail.vue:138
+#: src/webui/static-vue/src/components/NavRail.vue:139
 #: src/webui/static-vue/src/router/index.ts:646
 #: src/webui/static-vue/src/views/AboutView.vue:177
 msgid "About"
@@ -98,6 +98,10 @@ msgstr ""
 msgid "Access Entries"
 msgstr ""
 
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:254
+msgid "Access control is off (--noacl), so everyone has full access."
+msgstr ""
+
 #: src/webui/static-vue/src/components/CommandPalette.vue:305
 msgid "Actions"
 msgstr ""
@@ -106,20 +110,20 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2230
+#: src/webui/static-vue/src/views/epg/TableView.vue:2231
 msgid ""
 "Active filter can't be saved (multi-genre rules not supported by server)"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2222
+#: src/webui/static-vue/src/views/epg/TableView.vue:2223
 msgid "Active filter can't be saved (multi-tag rules not supported by server)"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2233
+#: src/webui/static-vue/src/views/epg/TableView.vue:2234
 msgid "Active filter can't be saved (not an exact channel name)"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:142
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:143
 msgid "Actual transport stream only"
 msgstr ""
 
@@ -127,11 +131,11 @@ msgstr ""
 msgid "Adapter / Frontend"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:145
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:146
 msgid "Adaptive"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:146
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:150
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:190
 #: src/webui/static-vue/src/views/configuration/ConfigRecordingDvrProfilesView.vue:143
 #: src/webui/static-vue/src/views/configuration/ConfigStreamProfilesView.vue:122
@@ -139,7 +143,7 @@ msgstr ""
 msgid "Add"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:385
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:409
 msgid "Add Access Entry"
 msgstr ""
 
@@ -159,8 +163,8 @@ msgstr ""
 msgid "Add Channel Tag"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:198
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:240
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:211
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:254
 msgid "Add Codec Profile"
 msgstr ""
 
@@ -172,8 +176,8 @@ msgstr ""
 msgid "Add IP Blocking Entry"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:348
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:360
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:361
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:373
 msgid "Add Mux"
 msgstr ""
 
@@ -210,7 +214,7 @@ msgstr ""
 msgid "Add a new IP blocking entry"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:333
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:350
 msgid "Add a new access entry"
 msgstr ""
 
@@ -230,7 +234,7 @@ msgstr ""
 msgid "Add a new channel tag"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:312
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:325
 msgid "Add a new mux"
 msgstr ""
 
@@ -292,10 +296,14 @@ msgstr ""
 msgid "Adding…"
 msgstr ""
 
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:205
+msgid "Admin"
+msgstr ""
+
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:212
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:852
 #: src/webui/static-vue/src/components/LevelMenu.vue:52
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:178
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:179
 msgid "Advanced"
 msgstr ""
 
@@ -312,7 +320,7 @@ msgstr ""
 msgid "After filtering and reordering (without PCR and PMT)"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:405
+#: src/webui/static-vue/src/views/epg/TableView.vue:406
 msgid "Age"
 msgstr ""
 
@@ -327,7 +335,7 @@ msgstr ""
 
 #: src/webui/static-vue/src/components/OnlyMultiSelect.vue:150
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:86
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:92
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:93
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:147
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:123
 msgid "All"
@@ -352,18 +360,23 @@ msgstr ""
 msgid "An unexpected error occurred."
 msgstr ""
 
-#: src/webui/static-vue/src/components/RailInfoArea.vue:91
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:216
+msgid "Anonymize HTSP access"
+msgstr ""
+
+#: src/webui/static-vue/src/components/RailInfoArea.vue:99
 msgid "Anonymous (admin)"
 msgstr ""
 
 #: src/webui/static-vue/src/components/EnumFilterControl.vue:190
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3304
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:201
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:218
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:522
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:548
 #: src/webui/static-vue/src/views/epg/EpgTagFilterSection.vue:62
 #: src/webui/static-vue/src/views/epg/EpgTagFilterSection.vue:81
-#: src/webui/static-vue/src/views/epg/TableView.vue:2521
+#: src/webui/static-vue/src/views/epg/TableView.vue:2522
 msgid "Any"
 msgstr ""
 
@@ -371,7 +384,7 @@ msgstr ""
 msgid "Any time"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:136
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:137
 msgid "Append to Description"
 msgstr ""
 
@@ -391,7 +404,7 @@ msgstr ""
 msgid "Arabic"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2256
+#: src/webui/static-vue/src/views/epg/TableView.vue:2257
 msgid "Are you sure?"
 msgstr ""
 
@@ -418,7 +431,7 @@ msgstr ""
 msgid "Audio described"
 msgstr ""
 
-#: src/webui/static-vue/src/components/RailInfoArea.vue:89
+#: src/webui/static-vue/src/components/RailInfoArea.vue:97
 msgid "Authentication disabled"
 msgstr ""
 
@@ -426,16 +439,16 @@ msgstr ""
 msgid "Authentication required. Sign in and try again."
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:121
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:122
 msgid "Auto check disabled"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:120
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:121
 msgid "Auto check enabled"
 msgstr ""
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:461
-#: src/webui/static-vue/src/views/epg/TableView.vue:2344
+#: src/webui/static-vue/src/views/epg/TableView.vue:2345
 msgid "AutoRec rule created"
 msgstr ""
 
@@ -458,6 +471,10 @@ msgstr ""
 msgid "Available {0} options"
 msgstr ""
 
+#: src/webui/static-vue/src/views/status/StreamView.vue:145
+msgid "BER"
+msgstr ""
+
 #: src/webui/static-vue/src/components/HelpPanelInner.vue:98
 #: src/webui/static-vue/src/components/MasterDetailLayout.vue:181
 msgid "Back"
@@ -467,7 +484,7 @@ msgstr ""
 msgid "Back to list"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:97
+#: src/webui/static-vue/src/views/status/StreamView.vue:118
 msgid "Bandwidth (kb/s)"
 msgstr ""
 
@@ -488,7 +505,7 @@ msgstr ""
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:211
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:851
 #: src/webui/static-vue/src/components/LevelMenu.vue:51
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:177
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:178
 msgid "Basic"
 msgstr ""
 
@@ -564,11 +581,11 @@ msgstr ""
 #: src/webui/static-vue/src/commands/recordingSource.ts:196
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:1841
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2004
-#: src/webui/static-vue/src/components/IdnodePickClassDialog.vue:179
+#: src/webui/static-vue/src/components/IdnodePickClassDialog.vue:190
 #: src/webui/static-vue/src/components/IdnodePickEntityDialog.vue:172
 #: src/webui/static-vue/src/components/PlayProfileDialog.vue:127
 #: src/webui/static-vue/src/components/RecordLengthDialog.vue:184
-#: src/webui/static-vue/src/views/epg/TableView.vue:2336
+#: src/webui/static-vue/src/views/epg/TableView.vue:2337
 #: src/webui/static-vue/src/views/wizard/WizardFooter.vue:157
 msgid "Cancel"
 msgstr ""
@@ -616,17 +633,17 @@ msgid "Changes will be lost when the application next restarts."
 msgstr ""
 
 #: src/webui/static-vue/src/components/EpgRelatedDialog.vue:232
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:353
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:358
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:361
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:366
 #: src/webui/static-vue/src/views/dvr/dvrFieldDefs.ts:425
 #: src/webui/static-vue/src/views/epg/EpgTimeline.vue:586
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:372
 #: src/webui/static-vue/src/views/epg/TableView.vue:277
-#: src/webui/static-vue/src/views/epg/TableView.vue:480
-#: src/webui/static-vue/src/views/epg/TableView.vue:495
-#: src/webui/static-vue/src/views/epg/TableView.vue:1346
+#: src/webui/static-vue/src/views/epg/TableView.vue:481
+#: src/webui/static-vue/src/views/epg/TableView.vue:496
 #: src/webui/static-vue/src/views/epg/TableView.vue:1347
-#: src/webui/static-vue/src/views/epg/TableView.vue:2249
+#: src/webui/static-vue/src/views/epg/TableView.vue:1348
+#: src/webui/static-vue/src/views/epg/TableView.vue:2250
 #: src/webui/static-vue/src/views/home/ThisWeekStrip.vue:92
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:91
 msgid "Channel"
@@ -643,21 +660,35 @@ msgstr ""
 msgid "Channel Tags"
 msgstr ""
 
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:228
+msgid "Channel numbers"
+msgstr ""
+
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:549
-#: src/webui/static-vue/src/views/epg/TableView.vue:2253
+#: src/webui/static-vue/src/views/epg/TableView.vue:2254
 msgid "Channel tag"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:253
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:229
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:254
 msgid "Channel tags"
 msgstr ""
 
 #: src/webui/static-vue/src/components/CommandPalette.vue:306
 #: src/webui/static-vue/src/router/index.ts:543
 #: src/webui/static-vue/src/views/configuration/ConfigChannelEpgLayout.vue:43
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:254
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:133
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:255
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:134
 msgid "Channels"
+msgstr ""
+
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:357
+msgid "Check"
+msgstr ""
+
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:278
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:354
+msgid "Check access"
 msgstr ""
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:71
@@ -668,11 +699,11 @@ msgstr ""
 msgid "Choose a stream profile, then open in your external media player"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2563
+#: src/webui/static-vue/src/views/epg/TableView.vue:2564
 msgid "Choose where to look when searching by title"
 msgstr ""
 
-#: src/webui/static-vue/src/components/NavRail.vue:139
+#: src/webui/static-vue/src/components/NavRail.vue:140
 msgid "Classic UI"
 msgstr ""
 
@@ -713,20 +744,20 @@ msgstr ""
 msgid "Clear duration range"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2479
+#: src/webui/static-vue/src/views/epg/TableView.vue:2480
 #: src/webui/static-vue/src/views/status/LogView.vue:377
 msgid "Clear filters"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:188
+#: src/webui/static-vue/src/views/status/StreamView.vue:225
 msgid "Clear statistics"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:134
+#: src/webui/static-vue/src/views/status/StreamView.vue:171
 msgid "Clear statistics for selected input?"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:189
+#: src/webui/static-vue/src/views/status/StreamView.vue:226
 msgid "Clear statistics for selected inputs"
 msgstr ""
 
@@ -743,8 +774,12 @@ msgstr ""
 msgid "Clear {0} filter"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:188
+#: src/webui/static-vue/src/views/status/StreamView.vue:225
 msgid "Clearing…"
+msgstr ""
+
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:341
+msgid "Clears the rights above"
 msgstr ""
 
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2853
@@ -777,20 +812,24 @@ msgstr ""
 msgid "Client Data Ports"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:151
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:304
+msgid "Client address"
+msgstr ""
+
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:155
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:195
 #: src/webui/static-vue/src/views/configuration/ConfigRecordingDvrProfilesView.vue:149
 #: src/webui/static-vue/src/views/configuration/ConfigStreamProfilesView.vue:127
 msgid "Clone"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:197
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:210
 msgid "Clone Codec Profile"
 msgstr ""
 
 #: src/webui/static-vue/src/composables/useMasterDetailActions.ts:48
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:105
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:119
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:109
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:123
 msgid "Clone failed"
 msgstr ""
 
@@ -798,7 +837,7 @@ msgstr ""
 msgid "Cloned as \"{0}\"."
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:151
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:155
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:195
 #: src/webui/static-vue/src/views/configuration/ConfigRecordingDvrProfilesView.vue:149
 #: src/webui/static-vue/src/views/configuration/ConfigStreamProfilesView.vue:127
@@ -807,6 +846,7 @@ msgstr ""
 
 #: src/webui/static-vue/src/components/BandwidthChartView.vue:512
 #: src/webui/static-vue/src/components/BandwidthChartView.vue:515
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:349
 msgid "Close"
 msgstr ""
 
@@ -818,7 +858,7 @@ msgstr ""
 msgid "Close table of contents"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:241
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:255
 msgid "Codec"
 msgstr ""
 
@@ -827,13 +867,13 @@ msgstr ""
 msgid "Codec Profiles"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:140
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:144
 msgid "Codec profile saved."
 msgstr ""
 
 #: src/webui/static-vue/src/components/L2Sidebar.vue:206
 #: src/webui/static-vue/src/components/L2Sidebar.vue:214
-#: src/webui/static-vue/src/components/NavRail.vue:74
+#: src/webui/static-vue/src/components/NavRail.vue:75
 msgid "Collapse"
 msgstr ""
 
@@ -887,7 +927,7 @@ msgstr ""
 msgid "Config"
 msgstr ""
 
-#: src/webui/static-vue/src/components/NavRail.vue:127
+#: src/webui/static-vue/src/components/NavRail.vue:128
 #: src/webui/static-vue/src/router/index.ts:449
 #: src/webui/static-vue/src/router/index.ts:623
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingLayout.vue:44
@@ -914,7 +954,7 @@ msgstr ""
 msgid "Connected"
 msgstr ""
 
-#: src/webui/static-vue/src/components/RailInfoArea.vue:87
+#: src/webui/static-vue/src/components/RailInfoArea.vue:95
 msgid "Connecting…"
 msgstr ""
 
@@ -923,16 +963,16 @@ msgstr ""
 msgid "Connections"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:220
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:223
 msgid "Constellation"
 msgstr ""
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:1060
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:518
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:523
-#: src/webui/static-vue/src/views/epg/TableView.vue:345
-#: src/webui/static-vue/src/views/epg/TableView.vue:2250
-#: src/webui/static-vue/src/views/epg/TableView.vue:2522
+#: src/webui/static-vue/src/views/epg/TableView.vue:347
+#: src/webui/static-vue/src/views/epg/TableView.vue:2251
+#: src/webui/static-vue/src/views/epg/TableView.vue:2523
 msgid "Content type"
 msgstr ""
 
@@ -940,7 +980,7 @@ msgstr ""
 msgid "Contents"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodePickClassDialog.vue:186
+#: src/webui/static-vue/src/components/IdnodePickClassDialog.vue:197
 #: src/webui/static-vue/src/components/IdnodePickEntityDialog.vue:179
 msgid "Continue"
 msgstr ""
@@ -949,7 +989,7 @@ msgstr ""
 msgid "Continue setup"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:124
+#: src/webui/static-vue/src/views/status/StreamView.vue:161
 msgid "Continuity Errors"
 msgstr ""
 
@@ -1044,23 +1084,23 @@ msgstr ""
 msgid "Count of objects"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2335
+#: src/webui/static-vue/src/views/epg/TableView.vue:2336
 msgid "Create"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2628
-#: src/webui/static-vue/src/views/epg/TableView.vue:2636
+#: src/webui/static-vue/src/views/epg/TableView.vue:2629
+#: src/webui/static-vue/src/views/epg/TableView.vue:2637
 msgid "Create AutoRec"
 msgstr ""
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:720
-#: src/webui/static-vue/src/views/epg/TableView.vue:2616
+#: src/webui/static-vue/src/views/epg/TableView.vue:2617
 msgid ""
 "Create an automatic recording rule to record all future programs that match "
 "the current query."
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2120
+#: src/webui/static-vue/src/views/epg/TableView.vue:2121
 msgid "Created from EPG query"
 msgstr ""
 
@@ -1078,7 +1118,7 @@ msgstr ""
 msgid "Ctrl"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2239
+#: src/webui/static-vue/src/views/epg/TableView.vue:2240
 msgid "Currently this will match (and record) {0} event."
 msgid_plural "Currently this will match (and record) {0} events."
 msgstr[0] ""
@@ -1097,6 +1137,10 @@ msgstr ""
 msgid "DVR Profiles"
 msgstr ""
 
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:225
+msgid "DVR configuration profiles"
+msgstr ""
+
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:466
 msgid "DVR overlay"
 msgstr ""
@@ -1105,7 +1149,7 @@ msgstr ""
 msgid "DVR profile"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:236
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:237
 msgid "DVR profiles"
 msgstr ""
 
@@ -1121,7 +1165,7 @@ msgstr ""
 msgid "Dark channels"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:483
+#: src/webui/static-vue/src/views/epg/TableView.vue:484
 msgid "Date"
 msgstr ""
 
@@ -1135,25 +1179,25 @@ msgstr ""
 msgid "Debugging"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:176
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:195
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:177
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:196
 #: src/webui/static-vue/src/views/dvr/dvrFieldDefs.ts:123
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:130
 msgid "Default"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:140
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:141
 msgid "Default (use global setting)"
 msgstr ""
 
 #: src/webui/static-vue/src/commands/autorecSource.ts:216
 #: src/webui/static-vue/src/commands/recordingSource.ts:195
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:157
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:161
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:201
 #: src/webui/static-vue/src/views/configuration/ConfigRecordingDvrProfilesView.vue:155
 #: src/webui/static-vue/src/views/configuration/ConfigStreamProfilesView.vue:133
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:503
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:198
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:504
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:199
 #: src/webui/static-vue/src/views/dvr/dvrToolbarHelpers.ts:150
 #: src/webui/static-vue/src/views/dvr/dvrToolbarHelpers.ts:209
 msgid "Delete"
@@ -1192,7 +1236,7 @@ msgstr ""
 msgid "Delete scheduled recording of this program"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:199
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:200
 msgid "Delete the selected EPG grabber channels"
 msgstr ""
 
@@ -1201,7 +1245,7 @@ msgstr ""
 msgid "Delete the selected entries"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:504
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:505
 msgid "Delete the selected services"
 msgstr ""
 
@@ -1210,12 +1254,12 @@ msgstr ""
 msgid "Deleted: {0}"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:157
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:161
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:201
 #: src/webui/static-vue/src/views/configuration/ConfigRecordingDvrProfilesView.vue:155
 #: src/webui/static-vue/src/views/configuration/ConfigStreamProfilesView.vue:133
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:503
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:198
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:504
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:199
 #: src/webui/static-vue/src/views/dvr/dvrToolbarHelpers.ts:150
 #: src/webui/static-vue/src/views/dvr/dvrToolbarHelpers.ts:209
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:666
@@ -1352,7 +1396,7 @@ msgstr ""
 msgid "Do you really want to abort/unschedule the selection?"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:173
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:174
 msgid "Do you really want to delete the selected EPG grabber channels?"
 msgstr ""
 
@@ -1372,7 +1416,7 @@ msgstr ""
 msgid "Do you really want to delete the selected channels?"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:293
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:294
 #: src/webui/static-vue/src/views/configuration/ConfigUsersIpBlockingView.vue:99
 #: src/webui/static-vue/src/views/configuration/ConfigUsersPasswordsView.vue:115
 #: src/webui/static-vue/src/views/configuration/EsfilterGridView.vue:127
@@ -1383,7 +1427,7 @@ msgstr ""
 msgid "Do you really want to delete the selected mux schedulers?"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:282
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:295
 msgid "Do you really want to delete the selected muxes?"
 msgstr ""
 
@@ -1407,7 +1451,7 @@ msgid ""
 "The associated file will be removed from storage."
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:395
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:396
 msgid "Do you really want to delete the selected services?"
 msgstr ""
 
@@ -1454,8 +1498,8 @@ msgid ""
 "recordings?"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2172
-#: src/webui/static-vue/src/views/epg/TableView.vue:2212
+#: src/webui/static-vue/src/views/epg/TableView.vue:2173
+#: src/webui/static-vue/src/views/epg/TableView.vue:2213
 msgid "Don't care"
 msgstr ""
 
@@ -1495,7 +1539,7 @@ msgstr ""
 msgid "Drop Connections"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:538
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:539
 msgid "Drop every service not seen for at least 7 days"
 msgstr ""
 
@@ -1503,7 +1547,7 @@ msgstr ""
 msgid "Drop every service not seen for at least 7 days."
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:532
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:533
 msgid "Drop services not seen in PAT/SDT scans for at least 7 days"
 msgstr ""
 
@@ -1526,9 +1570,9 @@ msgstr ""
 #: src/webui/static-vue/src/components/RecordLengthDialog.vue:150
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:994
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:557
-#: src/webui/static-vue/src/views/epg/TableView.vue:375
-#: src/webui/static-vue/src/views/epg/TableView.vue:497
-#: src/webui/static-vue/src/views/epg/TableView.vue:2251
+#: src/webui/static-vue/src/views/epg/TableView.vue:376
+#: src/webui/static-vue/src/views/epg/TableView.vue:498
+#: src/webui/static-vue/src/views/epg/TableView.vue:2252
 msgid "Duration"
 msgstr ""
 
@@ -1574,15 +1618,15 @@ msgstr ""
 
 #: src/webui/static-vue/src/commands/autorecSource.ts:138
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:464
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:482
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:188
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:483
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:189
 #: src/webui/static-vue/src/views/dvr/dvrToolbarHelpers.ts:143
 #: src/webui/static-vue/src/views/dvr/dvrToolbarHelpers.ts:202
 #: src/webui/static-vue/src/views/dvr/finishedActions.ts:49
 msgid "Edit"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:385
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:409
 msgid "Edit Access Entry"
 msgstr ""
 
@@ -1602,7 +1646,7 @@ msgstr ""
 msgid "Edit Channel Tag"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:237
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:238
 msgid "Edit EPG Grabber Channel"
 msgstr ""
 
@@ -1610,7 +1654,7 @@ msgstr ""
 msgid "Edit IP Blocking Entry"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:360
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:373
 msgid "Edit Mux"
 msgstr ""
 
@@ -1630,7 +1674,7 @@ msgstr ""
 msgid "Edit Rating Label"
 msgstr ""
 
-#: src/webui/static-vue/src/layouts/AppShell.vue:281
+#: src/webui/static-vue/src/layouts/AppShell.vue:280
 #: src/webui/static-vue/src/views/dvr/FailedView.vue:167
 #: src/webui/static-vue/src/views/dvr/FinishedView.vue:174
 #: src/webui/static-vue/src/views/dvr/RemovedView.vue:130
@@ -1638,7 +1682,7 @@ msgstr ""
 msgid "Edit Recording"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:579
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:580
 msgid "Edit Service"
 msgstr ""
 
@@ -1663,11 +1707,11 @@ msgstr ""
 msgid "Edit save failed"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:192
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:193
 msgid "Edit the selected EPG grabber channel"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:191
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:192
 msgid "Edit the selected EPG grabber channels"
 msgstr ""
 
@@ -1680,11 +1724,11 @@ msgstr ""
 msgid "Edit the selected entry"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:484
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:485
 msgid "Edit the selected service"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:484
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:485
 msgid "Edit the selected services"
 msgstr ""
 
@@ -1703,7 +1747,7 @@ msgid_plural "Editing {0} entries."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:144
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:145
 msgid "Either"
 msgstr ""
 
@@ -1736,7 +1780,7 @@ msgid "Enabled: {0}"
 msgstr ""
 
 #: src/webui/static-vue/src/components/EpgRelatedDialog.vue:227
-#: src/webui/static-vue/src/views/epg/TableView.vue:366
+#: src/webui/static-vue/src/views/epg/TableView.vue:367
 msgid "End"
 msgstr ""
 
@@ -1752,13 +1796,21 @@ msgstr ""
 msgid "English"
 msgstr ""
 
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:142
+msgid "Enter an IPv4 or IPv6 address."
+msgstr ""
+
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:335
+msgid "Entries that apply, in order"
+msgstr ""
+
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:1090
 msgid "Entry not found"
 msgstr ""
 
 #: src/webui/static-vue/src/components/EpgRelatedDialog.vue:219
-#: src/webui/static-vue/src/views/epg/TableView.vue:331
-#: src/webui/static-vue/src/views/epg/TableView.vue:1348
+#: src/webui/static-vue/src/views/epg/TableView.vue:333
+#: src/webui/static-vue/src/views/epg/TableView.vue:1349
 msgid "Episode"
 msgstr ""
 
@@ -1797,13 +1849,17 @@ msgstr ""
 msgid "Everything's running smoothly"
 msgstr ""
 
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:232
+msgid "Excluded channel tags"
+msgstr ""
+
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldPerm.vue:148
 msgid "Execute — traverse directory / run as program"
 msgstr ""
 
 #: src/webui/static-vue/src/components/L2Sidebar.vue:206
 #: src/webui/static-vue/src/components/L2Sidebar.vue:214
-#: src/webui/static-vue/src/components/NavRail.vue:74
+#: src/webui/static-vue/src/components/NavRail.vue:75
 msgid "Expand"
 msgstr ""
 
@@ -1819,7 +1875,7 @@ msgstr ""
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:213
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:853
 #: src/webui/static-vue/src/components/LevelMenu.vue:53
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:179
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:180
 msgid "Expert"
 msgstr ""
 
@@ -1839,7 +1895,7 @@ msgstr ""
 msgid "Extra text"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:130
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:131
 msgid "FHD TV"
 msgstr ""
 
@@ -1858,12 +1914,12 @@ msgstr ""
 msgid "Failed to abort"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:141
+#: src/webui/static-vue/src/views/status/StreamView.vue:178
 msgid "Failed to clear statistics: {0}"
 msgstr ""
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:457
-#: src/webui/static-vue/src/views/epg/TableView.vue:2347
+#: src/webui/static-vue/src/views/epg/TableView.vue:2348
 msgid "Failed to create AutoRec rule"
 msgstr ""
 
@@ -1871,14 +1927,14 @@ msgstr ""
 #: src/webui/static-vue/src/views/configuration/BouquetsView.vue:163
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:128
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:289
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:295
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:296
 #: src/webui/static-vue/src/views/configuration/ConfigUsersIpBlockingView.vue:101
 #: src/webui/static-vue/src/views/configuration/ConfigUsersPasswordsView.vue:117
 #: src/webui/static-vue/src/views/configuration/DvbMuxSchedView.vue:160
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:284
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:297
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:139
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:397
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:175
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:398
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:176
 #: src/webui/static-vue/src/views/configuration/EsfilterGridView.vue:129
 #: src/webui/static-vue/src/views/configuration/RatingLabelsView.vue:121
 #: src/webui/static-vue/src/views/dvr/FailedView.vue:101
@@ -1907,7 +1963,7 @@ msgstr ""
 msgid "Failed to load contents."
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:877
+#: src/webui/static-vue/src/views/epg/TableView.vue:878
 msgid "Failed to load events for {0}"
 msgstr ""
 
@@ -1945,7 +2001,7 @@ msgstr ""
 msgid "Failed to move {0}"
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:181
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:189
 msgid "Failed to play this channel earlier this session"
 msgstr ""
 
@@ -1954,7 +2010,7 @@ msgstr ""
 msgid "Failed to remove"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:460
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:461
 msgid "Failed to remove unseen services: {0}"
 msgstr ""
 
@@ -2031,8 +2087,8 @@ msgstr ""
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3263
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3278
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3287
-#: src/webui/static-vue/src/views/epg/TableView.vue:2503
 #: src/webui/static-vue/src/views/epg/TableView.vue:2504
+#: src/webui/static-vue/src/views/epg/TableView.vue:2505
 msgid "Filter {0}"
 msgstr ""
 
@@ -2114,7 +2170,7 @@ msgstr ""
 msgid "Force-refresh every cached logo / picon URL."
 msgstr ""
 
-#: src/webui/static-vue/src/components/RailInfoArea.vue:150
+#: src/webui/static-vue/src/components/RailInfoArea.vue:158
 msgid "Free"
 msgstr ""
 
@@ -2122,7 +2178,7 @@ msgstr ""
 msgid "French"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:203
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:206
 msgid "Frequency"
 msgstr ""
 
@@ -2134,7 +2190,7 @@ msgstr ""
 msgid "From"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:1521
+#: src/webui/static-vue/src/views/epg/TableView.vue:1522
 msgid "Full text"
 msgstr ""
 
@@ -2184,7 +2240,7 @@ msgstr ""
 msgid "Group write"
 msgstr ""
 
-#: src/webui/static-vue/src/components/NavRail.vue:119
+#: src/webui/static-vue/src/components/NavRail.vue:120
 msgid "Guide"
 msgstr ""
 
@@ -2192,7 +2248,7 @@ msgstr ""
 msgid "HD"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:129
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:130
 msgid "HD TV"
 msgstr ""
 
@@ -2205,10 +2261,10 @@ msgstr ""
 #: src/webui/static-vue/src/components/IdnodeConfigForm.vue:1102
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3099
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3102
-#: src/webui/static-vue/src/components/StatusGrid.vue:331
-#: src/webui/static-vue/src/components/StatusGrid.vue:334
-#: src/webui/static-vue/src/views/epg/TableView.vue:2660
-#: src/webui/static-vue/src/views/epg/TableView.vue:2663
+#: src/webui/static-vue/src/components/StatusGrid.vue:345
+#: src/webui/static-vue/src/components/StatusGrid.vue:348
+#: src/webui/static-vue/src/views/epg/TableView.vue:2661
+#: src/webui/static-vue/src/views/epg/TableView.vue:2664
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:115
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:118
 #: src/webui/static-vue/src/views/wizard/WizardFooter.vue:166
@@ -2226,12 +2282,12 @@ msgid "Hidden"
 msgstr ""
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:83
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:89
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:90
 msgid "Hide"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:225
-#: src/webui/static-vue/src/views/status/StreamView.vue:233
+#: src/webui/static-vue/src/views/status/StreamView.vue:262
+#: src/webui/static-vue/src/views/status/StreamView.vue:270
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:181
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:189
 msgid "Hide bandwidth chart"
@@ -2250,7 +2306,7 @@ msgstr ""
 msgid "High"
 msgstr ""
 
-#: src/webui/static-vue/src/components/NavRail.vue:111
+#: src/webui/static-vue/src/components/NavRail.vue:112
 #: src/webui/static-vue/src/router/index.ts:390
 #: src/webui/static-vue/src/views/home/HomeView.vue:209
 msgid "Home"
@@ -2280,7 +2336,7 @@ msgstr ""
 msgid "IP blocks"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:46
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:47
 msgid "Icon"
 msgstr ""
 
@@ -2341,7 +2397,7 @@ msgstr ""
 msgid "Inactive"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:91
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:92
 msgid "Inactive services"
 msgstr ""
 
@@ -2358,12 +2414,12 @@ msgid "Index"
 msgstr ""
 
 #: src/webui/static-vue/src/composables/useToastNotify.ts:68
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:214
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:496
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:215
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:497
 msgid "Info"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:73
+#: src/webui/static-vue/src/views/status/StreamView.vue:94
 msgid "Input"
 msgstr ""
 
@@ -2448,11 +2504,15 @@ msgstr ""
 msgid "Legend"
 msgstr ""
 
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:239
+msgid "Limit connections"
+msgstr ""
+
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:323
 msgid "Link"
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:167
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:175
 #: src/webui/static-vue/src/views/epg/LiveTvButton.vue:31
 #: src/webui/static-vue/src/views/epg/LiveTvButton.vue:32
 #: src/webui/static-vue/src/views/epg/LiveTvButton.vue:35
@@ -2475,7 +2535,7 @@ msgstr ""
 msgid "Loading entries…"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2470
+#: src/webui/static-vue/src/views/epg/TableView.vue:2471
 msgid "Loading events…"
 msgstr ""
 
@@ -2487,11 +2547,11 @@ msgstr ""
 msgid "Loading more events…"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodePickClassDialog.vue:161
+#: src/webui/static-vue/src/components/IdnodePickClassDialog.vue:172
 msgid "Loading types…"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2414
+#: src/webui/static-vue/src/views/epg/TableView.vue:2415
 msgid "Loading {0}…"
 msgstr ""
 
@@ -2501,7 +2561,7 @@ msgstr ""
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3327
 #: src/webui/static-vue/src/components/ServiceMapperDialog.vue:165
 #: src/webui/static-vue/src/views/AboutView.vue:207
-#: src/webui/static-vue/src/views/epg/TableView.vue:2415
+#: src/webui/static-vue/src/views/epg/TableView.vue:2416
 #: src/webui/static-vue/src/views/home/HomeView.vue:226
 msgid "Loading…"
 msgstr ""
@@ -2515,14 +2575,14 @@ msgstr ""
 msgid "Log is empty — nothing to copy."
 msgstr ""
 
-#: src/webui/static-vue/src/components/RailInfoArea.vue:102
-#: src/webui/static-vue/src/components/RailInfoArea.vue:194
+#: src/webui/static-vue/src/components/RailInfoArea.vue:110
+#: src/webui/static-vue/src/components/RailInfoArea.vue:202
 msgid "Logged in as"
 msgstr ""
 
-#: src/webui/static-vue/src/components/NavRail.vue:502
 #: src/webui/static-vue/src/components/NavRail.vue:503
-#: src/webui/static-vue/src/components/NavRail.vue:507
+#: src/webui/static-vue/src/components/NavRail.vue:504
+#: src/webui/static-vue/src/components/NavRail.vue:508
 msgid "Login"
 msgstr ""
 
@@ -2532,9 +2592,9 @@ msgid "Logo"
 msgstr ""
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:467
-#: src/webui/static-vue/src/components/NavRail.vue:490
 #: src/webui/static-vue/src/components/NavRail.vue:491
-#: src/webui/static-vue/src/components/NavRail.vue:495
+#: src/webui/static-vue/src/components/NavRail.vue:492
+#: src/webui/static-vue/src/components/NavRail.vue:496
 msgid "Logout"
 msgstr ""
 
@@ -2551,19 +2611,19 @@ msgstr ""
 msgid "Magazine"
 msgstr ""
 
-#: src/webui/static-vue/src/components/NavRail.vue:349
+#: src/webui/static-vue/src/components/NavRail.vue:350
 msgid "Main navigation"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:526
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:527
 msgid "Maintenance"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:527
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:528
 msgid "Maintenance operations"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:466
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:467
 msgid "Map 1 service"
 msgstr ""
 
@@ -2573,7 +2633,7 @@ msgstr ""
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:425
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:428
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:465
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:466
 msgid "Map all services"
 msgstr ""
 
@@ -2594,7 +2654,7 @@ msgstr ""
 msgid "Map services…"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:466
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:467
 msgid "Map {0} services"
 msgstr ""
 
@@ -2607,7 +2667,7 @@ msgid "Mapping in progress — currently checking"
 msgstr ""
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:387
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:435
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:436
 msgid "Mapping started. Open Status → Service Mapper to monitor progress."
 msgstr ""
 
@@ -2647,7 +2707,7 @@ msgstr ""
 msgid "Memory Information Entries"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:1522
+#: src/webui/static-vue/src/views/epg/TableView.vue:1523
 msgid "Merged text"
 msgstr ""
 
@@ -2663,7 +2723,7 @@ msgstr ""
 msgid "Minuscule"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:122
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:123
 msgid "Missing In PAT/SDT"
 msgstr ""
 
@@ -2671,7 +2731,7 @@ msgstr ""
 msgid "Mode"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:228
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:231
 msgid "Modulation"
 msgstr ""
 
@@ -2694,7 +2754,7 @@ msgstr ""
 msgid "Move Up"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:345
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:369
 #: src/webui/static-vue/src/views/configuration/EsfilterGridView.vue:161
 msgid "Move down"
 msgstr ""
@@ -2707,12 +2767,12 @@ msgstr ""
 msgid "Move selected client up"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:346
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:370
 #: src/webui/static-vue/src/views/configuration/EsfilterGridView.vue:162
 msgid "Move selected entries down"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:338
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:362
 #: src/webui/static-vue/src/views/configuration/EsfilterGridView.vue:153
 msgid "Move selected entries up"
 msgstr ""
@@ -2725,7 +2785,7 @@ msgstr ""
 msgid "Move to finished"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:337
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:361
 #: src/webui/static-vue/src/views/configuration/EsfilterGridView.vue:152
 msgid "Move up"
 msgstr ""
@@ -2808,11 +2868,11 @@ msgstr ""
 #: src/webui/static-vue/src/components/EnumNameCell.vue:258
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:322
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:103
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:166
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:170
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:141
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingMemoryInfoView.vue:49
 #: src/webui/static-vue/src/views/configuration/ConfigStreamProfilesView.vue:163
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:48
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:49
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:117
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:234
 msgid "Name"
@@ -2822,7 +2882,7 @@ msgstr ""
 msgid "Navigation"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:349
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:362
 msgid "Network"
 msgstr ""
 
@@ -2841,7 +2901,7 @@ msgstr ""
 
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:601
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:606
-#: src/webui/static-vue/src/views/epg/TableView.vue:2252
+#: src/webui/static-vue/src/views/epg/TableView.vue:2253
 msgid "New only"
 msgstr ""
 
@@ -2853,8 +2913,9 @@ msgstr ""
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:960
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3306
 #: src/webui/static-vue/src/composables/useConfirmDialog.ts:73
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:196
-#: src/webui/static-vue/src/views/epg/TableView.vue:2252
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:200
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:197
+#: src/webui/static-vue/src/views/epg/TableView.vue:2253
 msgid "No"
 msgstr ""
 
@@ -2862,13 +2923,13 @@ msgstr ""
 msgid "No DVB adapters detected on this server."
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2485
+#: src/webui/static-vue/src/views/epg/TableView.vue:2486
 msgid ""
 "No EPG events available. Make sure your network's EPG grabbers are "
 "configured and have run at least once."
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:225
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:226
 msgid ""
 "No EPG grabber channels yet. Run an EPG grabber scan from Configuration → "
 "Channel / EPG → EPG Grabber to populate them."
@@ -2878,7 +2939,7 @@ msgstr ""
 msgid "No IP blocking entries."
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:372
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:396
 msgid ""
 "No access entries. Add one to grant a user (or unauthenticated client "
 "matching a network prefix) access to the server."
@@ -2923,8 +2984,14 @@ msgstr ""
 msgid "No channels yet"
 msgstr ""
 
-#: src/webui/static-vue/src/components/RailInfoArea.vue:108
+#: src/webui/static-vue/src/components/RailInfoArea.vue:116
 msgid "No credentials presented — anonymous wildcard grants admin"
+msgstr ""
+
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:260
+msgid ""
+"No enabled entry for this username matches this address, so the login gets "
+"no access."
 msgstr ""
 
 #: src/webui/static-vue/src/commands/actionHandlers.ts:59
@@ -2941,7 +3008,7 @@ msgstr ""
 msgid "No entries."
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2473
+#: src/webui/static-vue/src/views/epg/TableView.vue:2474
 msgid "No events match the current filter."
 msgstr ""
 
@@ -2955,6 +3022,10 @@ msgstr ""
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:210
 msgid "No guide data yet — choose where it comes from."
+msgstr ""
+
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:239
+msgid "No limit"
 msgstr ""
 
 #: src/webui/static-vue/src/views/status/LogView.vue:426
@@ -2975,7 +3046,7 @@ msgid ""
 "expression."
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:337
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:350
 msgid ""
 "No muxes defined. Add one against an existing network — or trigger a network "
 "scan from the Networks page to populate them automatically."
@@ -3017,7 +3088,7 @@ msgstr ""
 msgid "No rows to edit"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:567
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:568
 msgid ""
 "No services discovered yet. Trigger a network scan from the Networks page or "
 "wait for the scheduled scan to populate them."
@@ -3037,7 +3108,7 @@ msgid ""
 "No timer entries. Click Add to schedule a recurring time-based recording."
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodePickClassDialog.vue:163
+#: src/webui/static-vue/src/components/IdnodePickClassDialog.vue:174
 msgid "No types available."
 msgstr ""
 
@@ -3056,11 +3127,12 @@ msgstr ""
 
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:301
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:195
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:202
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:87
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:93
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:126
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:134
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:141
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:94
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:127
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:135
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:142
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:418
 msgid "None"
 msgstr ""
@@ -3073,7 +3145,7 @@ msgstr ""
 msgid "Norwegian"
 msgstr ""
 
-#: src/webui/static-vue/src/components/RailInfoArea.vue:93
+#: src/webui/static-vue/src/components/RailInfoArea.vue:101
 msgid "Not logged in"
 msgstr ""
 
@@ -3087,7 +3159,7 @@ msgid "Now"
 msgstr ""
 
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:111
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:47
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:48
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:118
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:235
 msgid "Number"
@@ -3107,7 +3179,7 @@ msgstr ""
 
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:468
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:656
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:148
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:149
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:139
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:317
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:350
@@ -3122,7 +3194,7 @@ msgid ""
 "Off → single brand colour. On → green → amber → red as the event progresses."
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:149
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:150
 msgid "On"
 msgstr ""
 
@@ -3134,7 +3206,7 @@ msgstr ""
 msgid "Only owner can delete their files in this directory"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:150
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:151
 msgid "Only preferred CA PID"
 msgstr ""
 
@@ -3148,7 +3220,7 @@ msgid ""
 "Services to start mapping."
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:190
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:198
 msgid "Open Status → Log to see whether the server logged a reason."
 msgstr ""
 
@@ -3177,11 +3249,11 @@ msgstr ""
 msgid "Open setting"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:514
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:515
 msgid "Open the Service Mapper preselected with every service"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:513
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:514
 msgid "Open the Service Mapper preselected with the chosen services"
 msgstr ""
 
@@ -3249,7 +3321,7 @@ msgstr ""
 msgid "Other showings"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:143
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:144
 msgid "Other transport stream only"
 msgstr ""
 
@@ -3269,7 +3341,7 @@ msgstr ""
 msgid "Output (kb/s)"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:125
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:126
 msgid "Override disabled"
 msgstr ""
 
@@ -3289,11 +3361,15 @@ msgstr ""
 msgid "Owner write"
 msgstr ""
 
+#: src/webui/static-vue/src/views/status/StreamView.vue:153
+msgid "PER"
+msgstr ""
+
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:282
 msgid "PID"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:89
+#: src/webui/static-vue/src/views/status/StreamView.vue:110
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:106
 msgid "PID list"
 msgstr ""
@@ -3328,7 +3404,7 @@ msgstr ""
 msgid "Per column"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2612
+#: src/webui/static-vue/src/views/epg/TableView.vue:2613
 msgid ""
 "Pick a single genre and a single tag to create an AutoRec rule — multi-"
 "select filters can’t be saved as a rule."
@@ -3345,7 +3421,7 @@ msgstr ""
 #: src/webui/static-vue/src/components/PlayProfileDialog.vue:135
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:90
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:147
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:195
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:196
 #: src/webui/static-vue/src/views/dvr/dvrEntryColumns.ts:59
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:575
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:611
@@ -3385,13 +3461,13 @@ msgstr ""
 msgid "Play {0}"
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:461
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:469
 msgid ""
 "Playback failed. The stream could not be played in the browser using profile "
 "\"{0}\" — try another profile, or use the external player instead."
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:236
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:239
 msgid "Polarization"
 msgstr ""
 
@@ -3407,7 +3483,7 @@ msgstr ""
 msgid "Predefined Muxes"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:137
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:138
 msgid "Prepend to Description"
 msgstr ""
 
@@ -3450,7 +3526,7 @@ msgstr ""
 msgid "Programme poster"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:302
+#: src/webui/static-vue/src/views/epg/TableView.vue:304
 msgid "Progress"
 msgstr ""
 
@@ -3467,11 +3543,11 @@ msgstr ""
 msgid "Pull fresh listings from internal and over-the-air EPG grabbers."
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:127
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:128
 msgid "Radio"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:397
+#: src/webui/static-vue/src/views/epg/TableView.vue:398
 msgid "Rating"
 msgstr ""
 
@@ -3618,7 +3694,7 @@ msgid "Recording with errors"
 msgstr ""
 
 #: src/webui/static-vue/src/components/CommandPalette.vue:307
-#: src/webui/static-vue/src/components/NavRail.vue:120
+#: src/webui/static-vue/src/components/NavRail.vue:121
 #: src/webui/static-vue/src/views/dvr/RemovedView.vue:101
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:559
 #: src/webui/static-vue/src/views/home/homeCards.ts:199
@@ -3635,7 +3711,7 @@ msgid "Refresh TV guide"
 msgstr ""
 
 #: src/webui/static-vue/src/commands/actionHandlers.ts:224
-#: src/webui/static-vue/src/components/StatusGrid.vue:345
+#: src/webui/static-vue/src/components/StatusGrid.vue:359
 msgid "Refresh failed"
 msgstr ""
 
@@ -3670,7 +3746,7 @@ msgid "Remove"
 msgstr ""
 
 #: src/webui/static-vue/src/commands/actionHandlers.ts:306
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:444
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:445
 msgid "Remove ALL services not seen for at least 7 days?"
 msgstr ""
 
@@ -3679,7 +3755,7 @@ msgid "Remove a tag from every selected channel"
 msgstr ""
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:448
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:537
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:538
 msgid "Remove all unseen services (7+ days)"
 msgstr ""
 
@@ -3689,7 +3765,7 @@ msgid "Remove from Selected"
 msgstr ""
 
 #: src/webui/static-vue/src/commands/actionHandlers.ts:305
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:443
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:444
 msgid "Remove services not seen in PAT/SDT for at least 7 days?"
 msgstr ""
 
@@ -3720,7 +3796,7 @@ msgid "Remove this recording"
 msgstr ""
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:438
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:531
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:532
 msgid "Remove unseen services (PAT/SDT, 7+ days)"
 msgstr ""
 
@@ -3848,11 +3924,11 @@ msgstr ""
 msgid "SAT>IP Server"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:128
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:129
 msgid "SD TV"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:115
+#: src/webui/static-vue/src/views/status/StreamView.vue:136
 msgid "SNR"
 msgstr ""
 
@@ -3891,7 +3967,7 @@ msgstr ""
 msgid "Save failed: {0}"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:135
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:136
 msgid "Save in Description"
 msgstr ""
 
@@ -3963,8 +4039,8 @@ msgid "Scroll to current time"
 msgstr ""
 
 #: src/webui/static-vue/src/components/CommandPalette.vue:538
-#: src/webui/static-vue/src/views/epg/TableView.vue:2576
-#: src/webui/static-vue/src/views/epg/TableView.vue:2579
+#: src/webui/static-vue/src/views/epg/TableView.vue:2577
+#: src/webui/static-vue/src/views/epg/TableView.vue:2580
 msgid "Search"
 msgstr ""
 
@@ -3977,7 +4053,7 @@ msgstr ""
 msgid "Search anywhere — {0}K"
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:363
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:371
 msgid "Search channels…"
 msgstr ""
 
@@ -3994,12 +4070,12 @@ msgid "Search the TV guide…"
 msgstr ""
 
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3010
-#: src/webui/static-vue/src/views/epg/TableView.vue:2551
-#: src/webui/static-vue/src/views/epg/TableView.vue:2588
+#: src/webui/static-vue/src/views/epg/TableView.vue:2552
+#: src/webui/static-vue/src/views/epg/TableView.vue:2589
 msgid "Search {0}"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2467
+#: src/webui/static-vue/src/views/epg/TableView.vue:2468
 msgid "Searching the EPG…"
 msgstr ""
 
@@ -4022,19 +4098,23 @@ msgstr ""
 msgid "Section navigation"
 msgstr ""
 
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:355
+msgid "See what a user gets from all the entries together"
+msgstr ""
+
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:256
 msgid "Select a CA client on the left to view and edit its configuration."
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:364
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:372
 msgid "Select a channel"
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:439
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:447
 msgid "Select a channel to watch."
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:232
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:245
 msgid "Select a codec profile on the left to view and edit its configuration."
 msgstr ""
 
@@ -4084,7 +4164,7 @@ msgstr ""
 msgid "Series recording set: {0}"
 msgstr ""
 
-#: src/webui/static-vue/src/components/NavRail.vue:125
+#: src/webui/static-vue/src/components/NavRail.vue:126
 #: src/webui/static-vue/src/views/home/HomeView.vue:270
 #: src/webui/static-vue/src/views/status/ConnectionsView.vue:120
 msgid "Server"
@@ -4108,7 +4188,7 @@ msgstr ""
 msgid "Server returned no uuid."
 msgstr ""
 
-#: src/webui/static-vue/src/components/RailInfoArea.vue:105
+#: src/webui/static-vue/src/components/RailInfoArea.vue:113
 msgid ""
 "Server started with --noacl — all access-control checks are bypassed and "
 "every request is treated as admin"
@@ -4154,7 +4234,7 @@ msgstr ""
 msgid "Services were found — map them to channels to start watching."
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2623
+#: src/webui/static-vue/src/views/epg/TableView.vue:2624
 msgid ""
 "Set at least one filter (title, channel, genre, duration, tag, or “New "
 "only”) to create an AutoRec rule."
@@ -4230,8 +4310,8 @@ msgstr ""
 msgid "Show alternative airings of this programme"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:226
-#: src/webui/static-vue/src/views/status/StreamView.vue:234
+#: src/webui/static-vue/src/views/status/StreamView.vue:263
+#: src/webui/static-vue/src/views/status/StreamView.vue:271
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:182
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:190
 msgid "Show bandwidth chart"
@@ -4255,7 +4335,7 @@ msgstr ""
 msgid "Show stream details"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:497
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:498
 msgid "Show stream details for the selected service"
 msgstr ""
 
@@ -4281,7 +4361,7 @@ msgstr ""
 msgid "Sign out of Tvheadend."
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:106
+#: src/webui/static-vue/src/views/status/StreamView.vue:127
 msgid "Signal Strength"
 msgstr ""
 
@@ -4294,7 +4374,7 @@ msgstr ""
 msgid "Skip"
 msgstr ""
 
-#: src/webui/static-vue/src/layouts/AppShell.vue:208
+#: src/webui/static-vue/src/layouts/AppShell.vue:207
 msgid "Skip to main content"
 msgstr ""
 
@@ -4327,7 +4407,7 @@ msgstr ""
 msgid "Sort direction: descending. Click to change."
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:104
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:108
 msgid "Source codec profile has no codec_name."
 msgstr ""
 
@@ -4347,13 +4427,13 @@ msgstr ""
 msgid "Starring"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:388
+#: src/webui/static-vue/src/views/epg/TableView.vue:389
 msgid "Stars"
 msgstr ""
 
 #: src/webui/static-vue/src/components/EpgRelatedDialog.vue:222
-#: src/webui/static-vue/src/views/epg/TableView.vue:357
-#: src/webui/static-vue/src/views/epg/TableView.vue:494
+#: src/webui/static-vue/src/views/epg/TableView.vue:359
+#: src/webui/static-vue/src/views/epg/TableView.vue:495
 #: src/webui/static-vue/src/views/home/ThisWeekStrip.vue:93
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:98
 msgid "Start"
@@ -4399,7 +4479,7 @@ msgstr ""
 msgid "State"
 msgstr ""
 
-#: src/webui/static-vue/src/components/NavRail.vue:128
+#: src/webui/static-vue/src/components/NavRail.vue:129
 #: src/webui/static-vue/src/router/index.ts:639
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:123
 msgid "Status"
@@ -4454,7 +4534,7 @@ msgstr ""
 #: src/webui/static-vue/src/router/index.ts:566
 #: src/webui/static-vue/src/views/ConfigurationLayout.vue:81
 #: src/webui/static-vue/src/views/StatusLayout.vue:24
-#: src/webui/static-vue/src/views/status/StreamView.vue:80
+#: src/webui/static-vue/src/views/status/StreamView.vue:101
 msgid "Stream"
 msgstr ""
 
@@ -4469,16 +4549,21 @@ msgstr ""
 
 #: src/webui/static-vue/src/components/PlayProfileDialog.vue:115
 #: src/webui/static-vue/src/components/PlayProfileDialog.vue:119
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:369
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:374
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:377
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:382
 msgid "Stream profile"
 msgstr ""
 
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:207
 #: src/webui/static-vue/src/views/status/ConnectionsView.vue:115
 msgid "Streaming"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:85
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:223
+msgid "Streaming profiles"
+msgstr ""
+
+#: src/webui/static-vue/src/views/status/StreamView.vue:106
 msgid "Subs No."
 msgstr ""
 
@@ -4530,12 +4615,12 @@ msgid "Switch this recording to this airing"
 msgstr ""
 
 #: src/webui/static-vue/src/components/DataGrid.vue:1758
-#: src/webui/static-vue/src/views/epg/TableView.vue:2441
+#: src/webui/static-vue/src/views/epg/TableView.vue:2442
 msgid "Switch to ascending cluster order"
 msgstr ""
 
 #: src/webui/static-vue/src/components/DataGrid.vue:1759
-#: src/webui/static-vue/src/views/epg/TableView.vue:2442
+#: src/webui/static-vue/src/views/epg/TableView.vue:2443
 msgid "Switch to descending cluster order"
 msgstr ""
 
@@ -4544,11 +4629,11 @@ msgstr ""
 msgid "Switched to the selected airing"
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:468
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:476
 msgid "Switching…"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:212
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:215
 msgid "Symbol rate (Sym/s)"
 msgstr ""
 
@@ -4556,7 +4641,7 @@ msgstr ""
 msgid "TCP"
 msgstr ""
 
-#: src/webui/static-vue/src/components/NavRail.vue:117
+#: src/webui/static-vue/src/components/NavRail.vue:118
 #: src/webui/static-vue/src/views/home/HomeView.vue:246
 msgid "TV"
 msgstr ""
@@ -4628,7 +4713,7 @@ msgstr ""
 msgid "Teletext Stream Filters"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2620
+#: src/webui/static-vue/src/views/epg/TableView.vue:2621
 msgid ""
 "The Channel filter is not an exact channel name, so it can’t be saved as a "
 "rule. Enter the full channel name or set another filter to create an AutoRec "
@@ -4643,7 +4728,7 @@ msgstr ""
 msgid "The item no longer exists. The page may need a refresh."
 msgstr ""
 
-#: src/webui/static-vue/src/components/StatusGrid.vue:346
+#: src/webui/static-vue/src/components/StatusGrid.vue:360
 msgid "The rows below are from the last successful update."
 msgstr ""
 
@@ -4659,7 +4744,7 @@ msgid ""
 "cause is a value that failed validation."
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:185
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:193
 msgid ""
 "The stream did not start. Either the server could not start it (for example "
 "no free tuner, no access to an encrypted channel or no signal), or this "
@@ -4679,8 +4764,18 @@ msgid ""
 "to reconnect..."
 msgstr ""
 
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:250
+msgid "This address is blocked by an IP blocking record, so it gets no access."
+msgstr ""
+
 #: src/webui/static-vue/src/components/idnode-fields/validationRules.ts:113
 msgid "This field is required"
+msgstr ""
+
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:252
+msgid ""
+"This is the superuser. It has full access and the access entries do not "
+"apply."
 msgstr ""
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:407
@@ -4691,11 +4786,17 @@ msgstr ""
 msgid "This server isn't set up for TV yet — that needs administrator access."
 msgstr ""
 
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:265
+msgid ""
+"This user has no enabled password, so the login fails. Below is what a login "
+"would get."
+msgstr ""
+
 #: src/webui/static-vue/src/views/home/ThisWeekStrip.vue:123
 msgid "This week's recordings"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2245
+#: src/webui/static-vue/src/views/epg/TableView.vue:2246
 msgid ""
 "This will create an automatic rule that continuously scans the EPG for "
 "programs to record that match this query:"
@@ -4747,23 +4848,23 @@ msgstr ""
 
 #: src/webui/static-vue/src/components/EpgRelatedDialog.vue:211
 #: src/webui/static-vue/src/views/dvr/dvrFieldDefs.ts:420
-#: src/webui/static-vue/src/views/epg/TableView.vue:310
-#: src/webui/static-vue/src/views/epg/TableView.vue:496
-#: src/webui/static-vue/src/views/epg/TableView.vue:1345
-#: src/webui/static-vue/src/views/epg/TableView.vue:2248
-#: src/webui/static-vue/src/views/epg/TableView.vue:2551
-#: src/webui/static-vue/src/views/epg/TableView.vue:2588
+#: src/webui/static-vue/src/views/epg/TableView.vue:312
+#: src/webui/static-vue/src/views/epg/TableView.vue:497
+#: src/webui/static-vue/src/views/epg/TableView.vue:1346
+#: src/webui/static-vue/src/views/epg/TableView.vue:2249
+#: src/webui/static-vue/src/views/epg/TableView.vue:2552
+#: src/webui/static-vue/src/views/epg/TableView.vue:2589
 #: src/webui/static-vue/src/views/home/ThisWeekStrip.vue:91
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:77
 msgid "Title"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:1520
+#: src/webui/static-vue/src/views/epg/TableView.vue:1521
 msgid "Title only"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2568
-#: src/webui/static-vue/src/views/epg/TableView.vue:2596
+#: src/webui/static-vue/src/views/epg/TableView.vue:2569
+#: src/webui/static-vue/src/views/epg/TableView.vue:2597
 msgid "Title search scope"
 msgstr ""
 
@@ -4816,7 +4917,7 @@ msgstr ""
 msgid "Tomorrow"
 msgstr ""
 
-#: src/webui/static-vue/src/components/RailInfoArea.vue:152
+#: src/webui/static-vue/src/components/RailInfoArea.vue:160
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:161
 msgid "Total"
 msgstr ""
@@ -4825,7 +4926,7 @@ msgstr ""
 msgid "Trace"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:123
+#: src/webui/static-vue/src/views/status/StreamView.vue:160
 msgid "Transport Errors"
 msgstr ""
 
@@ -4880,7 +4981,7 @@ msgstr ""
 msgid "UDP"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:131
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:132
 msgid "UHD TV"
 msgstr ""
 
@@ -4888,7 +4989,7 @@ msgstr ""
 msgid "Uncheck every subsystem (commits on Save)"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:122
+#: src/webui/static-vue/src/views/status/StreamView.vue:159
 msgid "Uncorrected Blocks"
 msgstr ""
 
@@ -4902,7 +5003,7 @@ msgstr ""
 
 #: src/webui/static-vue/src/components/ColumnHeaderMenu.vue:439
 #: src/webui/static-vue/src/components/DataGrid.vue:1773
-#: src/webui/static-vue/src/views/epg/TableView.vue:2457
+#: src/webui/static-vue/src/views/epg/TableView.vue:2458
 msgid "Ungroup"
 msgstr ""
 
@@ -4914,7 +5015,7 @@ msgstr ""
 msgid "Unsaved changes"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:449
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:450
 msgid "Unseen services removed."
 msgstr ""
 
@@ -4944,10 +5045,15 @@ msgstr ""
 msgid "Used"
 msgstr ""
 
-#: src/webui/static-vue/src/components/RailInfoArea.vue:151
+#: src/webui/static-vue/src/components/RailInfoArea.vue:159
 msgid "Used by tvheadend"
 msgstr ""
 
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:219
+msgid "User interface level"
+msgstr ""
+
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:291
 #: src/webui/static-vue/src/views/status/ConnectionsView.vue:100
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:74
 msgid "Username"
@@ -4977,6 +5083,10 @@ msgstr ""
 #: src/webui/static-vue/src/router/index.ts:572
 #: src/webui/static-vue/src/views/configuration/ConfigStreamLayout.vue:60
 msgid "Video Stream Filters"
+msgstr ""
+
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:211
+msgid "Video recorder"
 msgstr ""
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:733
@@ -5021,16 +5131,27 @@ msgstr ""
 msgid "Web UI built with"
 msgstr ""
 
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:204
+msgid "Web interface"
+msgstr ""
+
 #: src/webui/static-vue/src/views/dvr/dvrFieldDefs.ts:180
 msgid "Wed"
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:86
+#: src/webui/static-vue/src/views/status/StreamView.vue:107
 msgid "Weight"
 msgstr ""
 
 #: src/webui/static-vue/src/views/wizard/WizardProgress.vue:64
 msgid "Welcome"
+msgstr ""
+
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:288
+msgid ""
+"What a login with this username from this address gets from all the entries "
+"together, as if the password was right. Leave the username empty for a "
+"client that does not log in."
 msgstr ""
 
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:157
@@ -5054,8 +5175,9 @@ msgstr ""
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:959
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3305
 #: src/webui/static-vue/src/composables/useConfirmDialog.ts:72
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:197
-#: src/webui/static-vue/src/views/epg/TableView.vue:2252
+#: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:199
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:198
+#: src/webui/static-vue/src/views/epg/TableView.vue:2253
 msgid "Yes"
 msgstr ""
 
@@ -5073,7 +5195,7 @@ msgstr[1] ""
 msgid "Your scheduled and finished recordings."
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:51
+#: src/webui/static-vue/src/views/status/StreamView.vue:72
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:50
 msgid "all"
 msgstr ""
@@ -5097,7 +5219,7 @@ msgstr ""
 
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:521
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:544
-#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:218
+#: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:219
 msgid "channels"
 msgstr ""
 
@@ -5105,7 +5227,7 @@ msgstr ""
 msgid "clients"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:218
+#: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:231
 msgid "codec profiles"
 msgstr ""
 
@@ -5121,7 +5243,7 @@ msgstr ""
 
 #: src/webui/static-vue/src/utils/gridSummary.ts:62
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingMemoryInfoView.vue:107
-#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:365
+#: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:389
 msgid "entries"
 msgstr ""
 
@@ -5134,7 +5256,7 @@ msgstr ""
 msgid "filters"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2155
+#: src/webui/static-vue/src/views/epg/TableView.vue:2156
 msgid "full text"
 msgstr ""
 
@@ -5142,7 +5264,7 @@ msgstr ""
 msgid "icons."
 msgstr ""
 
-#: src/webui/static-vue/src/views/status/StreamView.vue:250
+#: src/webui/static-vue/src/views/status/StreamView.vue:287
 msgid "input"
 msgstr ""
 
@@ -5150,7 +5272,7 @@ msgstr ""
 msgid "max"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2156
+#: src/webui/static-vue/src/views/epg/TableView.vue:2157
 msgid "merged text"
 msgstr ""
 
@@ -5173,7 +5295,7 @@ msgstr ""
 msgid "modules"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:329
+#: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:342
 msgid "muxes"
 msgstr ""
 
@@ -5212,7 +5334,7 @@ msgstr ""
 msgid "schedulers"
 msgstr ""
 
-#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:559
+#: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:560
 msgid "services"
 msgstr ""
 
@@ -5269,11 +5391,11 @@ msgid_plural "{0} failed · last 7 days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/webui/static-vue/src/components/RailInfoArea.vue:159
+#: src/webui/static-vue/src/components/RailInfoArea.vue:167
 msgid "{0} free"
 msgstr ""
 
-#: src/webui/static-vue/src/components/RailInfoArea.vue:131
+#: src/webui/static-vue/src/components/RailInfoArea.vue:139
 #: src/webui/static-vue/src/views/home/HealthLine.vue:133
 msgid "{0} free of {1}"
 msgstr ""
@@ -5327,7 +5449,7 @@ msgstr ""
 msgid "{0} · crosses midnight"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2168
+#: src/webui/static-vue/src/views/epg/TableView.vue:2169
 msgid "{0} – {1} min"
 msgstr ""
 
@@ -5374,10 +5496,10 @@ msgstr ""
 msgid "Σ Total ({0} {1})"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2171
+#: src/webui/static-vue/src/views/epg/TableView.vue:2172
 msgid "≤ {0} min"
 msgstr ""
 
-#: src/webui/static-vue/src/views/epg/TableView.vue:2170
+#: src/webui/static-vue/src/views/epg/TableView.vue:2171
 msgid "≥ {0} min"
 msgstr ""
