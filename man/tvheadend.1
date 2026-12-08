@@ -34,7 +34,7 @@ Specify an alternative config path; the default is \fI${HOME}/.hts/tvheadend\fR
 \fB\-B\fR, \fB\-\-nobackup\fR
 Don't backup configuration tree at upgrade.
 .TP
-\fB\-f
+\fB\-f\fR, \fB\-\-fork\fR
 Fork and become a background process (daemon). Default is no.
 .TP
 \fB\-u\fR \fIusername\fR, \fB\-\-user\fR \fIusername\fR
@@ -61,6 +61,9 @@ DBus - use the session message bus instead of the system one.
 .TP
 \fB\-a\fR, \fB\-\-adapters\fR
 Only use specified DVB adapters (comma separated, -1 == none).
+.TP
+\fB\-\-satip_bindaddr\fR
+Specify bind address for SAT>IP server.
 .TP
 \fB\-\-satip_rtsp\fR
 SAT>IP RTSP port number for server (default: -1 = disable, 0 = 
@@ -122,6 +125,9 @@ Enable debug subsystems.
 \fB\-\-trace\fR
 Enable trace subsystems.
 .TP
+\fB\-\-subsystems\fR
+List subsystems.
+.TP
 \fB\-\-fileline\fR
 Add file and line numbers to debug.
 .TP
@@ -156,6 +162,9 @@ Specify number of tsfile tuners.
 .TP
 \fB\-\-tsfile\fR
 Use ts file (mux file) as input.
+.TP
+\fB\-\-tprofile\fR
+Gather timing statistics for the code.
 .TP
 .SH "LOGGING"
 All activity inside Tvheadend is logged to syslog using log facility
