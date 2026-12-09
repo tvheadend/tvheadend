@@ -11,6 +11,9 @@
  *     hasMore / getLoadedCount / getTotalCount
  *   - Multi-cluster independence (cluster A's state doesn't
  *     bleed into B's)
+ *   - Paging by start time: the next page asks for the rows from
+ *     the start of the last row, also when rows went away on the
+ *     server meanwhile or many rows share one start
  */
 
 import { describe, expect, it } from 'vitest'
@@ -27,10 +30,17 @@ import {
   isEmpty,
   isLoaded,
   isLoading,
+  nextPage,
   startFetch,
   type ClusterPagingState,
   type SentinelFactories,
 } from '../clusterPaging'
+
+/* Start times of `n` rows of a channel cluster, one row per start,
+ * from `first` on. */
+function starts(n: number, first = 0): number[] {
+  return Array.from({ length: n }, (_, i) => first + i)
+}
 
 describe('startFetch', () => {
   it('seeds a fresh entry on first fetch for a key', () => {
@@ -41,6 +51,8 @@ describe('startFetch', () => {
     expect(e).toEqual({
       loadedCount: 0,
       totalCount: 0,
+      floor: null,
+      atFloor: 0,
       loading: true,
       error: null,
     })
@@ -66,14 +78,17 @@ describe('startFetch', () => {
   it('preserves loadedCount + totalCount when paging within a partially-loaded cluster', () => {
     const s0 = emptyClusterPagingState()
     const r1 = startFetch(s0, 'A')!
-    const s1 = applyResponse(r1.state, 'A', r1.generation, 100, 543)
+    const s1 = applyResponse(r1.state, 'A', r1.generation, starts(100), 543, 100)
     /* Second fetch (load-more page) — startFetch should keep the
-     * existing 100 / 543 and just flip loading back to true. */
+     * existing 100 / 543 and the floor, and just flip loading back
+     * to true. */
     const r2 = startFetch(s1, 'A')!
     const e = r2.state.entries.get('A')!
     expect(e).toEqual({
       loadedCount: 100,
       totalCount: 543,
+      floor: 99,
+      atFloor: 1,
       loading: true,
       error: null,
     })
@@ -92,10 +107,12 @@ describe('applyResponse', () => {
   it('records loadedCount + totalCount on first response', () => {
     const s0 = emptyClusterPagingState()
     const r = startFetch(s0, 'A')!
-    const s1 = applyResponse(r.state, 'A', r.generation, 100, 543)
+    const s1 = applyResponse(r.state, 'A', r.generation, starts(100), 543, 100)
     expect(s1.entries.get('A')).toEqual({
       loadedCount: 100,
       totalCount: 543,
+      floor: 99,
+      atFloor: 1,
       loading: false,
       error: null,
     })
@@ -104,24 +121,23 @@ describe('applyResponse', () => {
   it('accumulates loadedCount on subsequent pages', () => {
     const s0 = emptyClusterPagingState()
     const r1 = startFetch(s0, 'A')!
-    const s1 = applyResponse(r1.state, 'A', r1.generation, 100, 543)
+    const s1 = applyResponse(r1.state, 'A', r1.generation, starts(100), 543, 100)
     const r2 = startFetch(s1, 'A')!
-    const s2 = applyResponse(r2.state, 'A', r2.generation, 100, 543)
+    /* Page 2 is the rows from start 99 on, the row at 99 again
+     * first. The server counts 444 rows from there. */
+    const s2 = applyResponse(r2.state, 'A', r2.generation, starts(101, 99), 444, 101)
     expect(s2.entries.get('A')!.loadedCount).toBe(200)
     expect(s2.entries.get('A')!.totalCount).toBe(543)
+    expect(s2.entries.get('A')!.floor).toBe(199)
   })
 
-  it('uses the SERVER-reported entry count, not dedup-reduced', () => {
-    /* If the cluster's first 100 events overlap with the initial
-     * flat-mode 100, mergeFreshEvents dedupes — but the cursor
-     * still advances by the server-reported response length so
-     * the next fetch hits offset=100, not offset=(100 - overlap). */
+  it('counts the rows of the reply, whatever state.events held already', () => {
+    /* The cluster's first page may overlap the initial flat-mode
+     * 100, which mergeFreshEvents dedupes. The reducer does not
+     * see that, it counts what the server returned. */
     const s0 = emptyClusterPagingState()
     const r = startFetch(s0, 'A')!
-    /* Server returned 100 rows. Some may have dedup'd in
-     * mergeFreshEvents; the reducer doesn't see that — it sees
-     * only the server-reported length. */
-    const s1 = applyResponse(r.state, 'A', r.generation, 100, 543)
+    const s1 = applyResponse(r.state, 'A', r.generation, starts(100), 543, 100)
     expect(s1.entries.get('A')!.loadedCount).toBe(100)
   })
 
@@ -133,7 +149,7 @@ describe('applyResponse', () => {
     expect(s1.generation).toBe(r.generation + 1)
     /* Old fetch's response lands with the OLD generation. Should
      * be discarded — state returns unchanged. */
-    const s2 = applyResponse(s1, 'A', r.generation, 100, 543)
+    const s2 = applyResponse(s1, 'A', r.generation, starts(100), 543, 100)
     expect(s2).toBe(s1)
   })
 
@@ -145,17 +161,19 @@ describe('applyResponse', () => {
       entries: new Map(),
       generation: 5,
     }
-    const result = applyResponse(s, 'A', 5, 100, 543)
+    const result = applyResponse(s, 'A', 5, starts(100), 543, 100)
     expect(result).toBe(s)
   })
 
   it('empty response → totalCount = 0, loading = false', () => {
     const s0 = emptyClusterPagingState()
     const r = startFetch(s0, 'A')!
-    const s1 = applyResponse(r.state, 'A', r.generation, 0, 0)
+    const s1 = applyResponse(r.state, 'A', r.generation, [], 0, 100)
     expect(s1.entries.get('A')).toEqual({
       loadedCount: 0,
       totalCount: 0,
+      floor: null,
+      atFloor: 0,
       loading: false,
       error: null,
     })
@@ -176,13 +194,14 @@ describe('applyError', () => {
   it('preserves loadedCount + totalCount across an error mid-paging', () => {
     const s0 = emptyClusterPagingState()
     const r1 = startFetch(s0, 'A')!
-    const s1 = applyResponse(r1.state, 'A', r1.generation, 100, 543)
+    const s1 = applyResponse(r1.state, 'A', r1.generation, starts(100), 543, 100)
     const r2 = startFetch(s1, 'A')!
     const s2 = applyError(r2.state, 'A', r2.generation, new Error('500'))
-    /* Page 2 failed; user can collapse + re-expand to retry from
-     * offset=100. The cursor must NOT have advanced. */
+    /* Page 2 failed. The next try asks from the same floor, the
+     * cursor must NOT have advanced. */
     expect(s2.entries.get('A')!.loadedCount).toBe(100)
     expect(s2.entries.get('A')!.totalCount).toBe(543)
+    expect(nextPage(s2, 'A', 100)).toEqual({ floor: 99, limit: 101 })
   })
 
   it('discards when fetchGeneration is stale', () => {
@@ -198,7 +217,7 @@ describe('invalidate', () => {
   it('clears all entries', () => {
     const s0 = emptyClusterPagingState()
     const r = startFetch(s0, 'A')!
-    const s1 = applyResponse(r.state, 'A', r.generation, 100, 543)
+    const s1 = applyResponse(r.state, 'A', r.generation, starts(100), 543, 100)
     expect(s1.entries.size).toBe(1)
     const s2 = invalidate(s1)
     expect(s2.entries.size).toBe(0)
@@ -233,15 +252,16 @@ describe('predicates', () => {
     expect(hasMore(r.state, 'A')).toBe(false)
 
     /* First page landed, more available. */
-    const s1 = applyResponse(r.state, 'A', r.generation, 100, 543)
+    const s1 = applyResponse(r.state, 'A', r.generation, starts(100), 543, 100)
     expect(isLoaded(s1, 'A')).toBe(true)
     expect(isLoading(s1, 'A')).toBe(false)
     expect(isEmpty(s1, 'A')).toBe(false)
     expect(hasMore(s1, 'A')).toBe(true)
 
-    /* Fully loaded. */
+    /* Fully loaded: the rest from start 99 on, shorter than the
+     * limit asked for. */
     const r2 = startFetch(s1, 'A')!
-    const s2 = applyResponse(r2.state, 'A', r2.generation, 443, 543)
+    const s2 = applyResponse(r2.state, 'A', r2.generation, starts(444, 99), 444, 500)
     expect(isLoaded(s2, 'A')).toBe(true)
     expect(hasMore(s2, 'A')).toBe(false)
   })
@@ -249,7 +269,7 @@ describe('predicates', () => {
   it('isEmpty: true only after a fetch returns totalCount = 0', () => {
     const s0 = emptyClusterPagingState()
     const r = startFetch(s0, 'A')!
-    const s1 = applyResponse(r.state, 'A', r.generation, 0, 0)
+    const s1 = applyResponse(r.state, 'A', r.generation, [], 0, 100)
     expect(isEmpty(s1, 'A')).toBe(true)
     expect(hasMore(s1, 'A')).toBe(false)
   })
@@ -263,9 +283,9 @@ describe('predicates', () => {
   it('multi-cluster independence: A and B advance separately', () => {
     const s0 = emptyClusterPagingState()
     const rA = startFetch(s0, 'A')!
-    const sA = applyResponse(rA.state, 'A', rA.generation, 100, 200)
+    const sA = applyResponse(rA.state, 'A', rA.generation, starts(100), 200, 100)
     const rB = startFetch(sA, 'B')!
-    const sAB = applyResponse(rB.state, 'B', rB.generation, 50, 50)
+    const sAB = applyResponse(rB.state, 'B', rB.generation, starts(50), 50, 100)
     /* Both clusters present with their own counts; B fully
      * loaded, A has more. */
     expect(getLoadedCount(sAB, 'A')).toBe(100)
@@ -279,30 +299,35 @@ describe('predicates', () => {
 
 describe('end-to-end paging scenario', () => {
   it('three-page cluster loads in order with sentinel transitions', () => {
-    /* User expands cluster A. Server says totalCount = 543.
-     * Three pages of 100 + a final 143 cover it. Asserts the
-     * predicates flip at the right moments — these are the
-     * exact signals the sentinel + UI render conditions on. */
+    /* User expands cluster A, 250 rows on the server, one per
+     * start. Each page after the first asks from the start of the
+     * last row. Asserts the predicates flip at the right moments —
+     * these are the exact signals the sentinel + UI render
+     * conditions on. */
     let s = emptyClusterPagingState()
 
     /* Page 1 */
+    expect(nextPage(s, 'A', 100)).toEqual({ floor: null, limit: 100 })
     let r = startFetch(s, 'A')!
     expect(isLoading(r.state, 'A')).toBe(true)
-    s = applyResponse(r.state, 'A', r.generation, 100, 543)
+    s = applyResponse(r.state, 'A', r.generation, starts(100), 250, 100)
     expect(hasMore(s, 'A')).toBe(true)
     expect(getLoadedCount(s, 'A')).toBe(100)
 
     /* Page 2 */
+    expect(nextPage(s, 'A', 100)).toEqual({ floor: 99, limit: 101 })
     r = startFetch(s, 'A')!
-    s = applyResponse(r.state, 'A', r.generation, 100, 543)
+    s = applyResponse(r.state, 'A', r.generation, starts(101, 99), 151, 101)
     expect(hasMore(s, 'A')).toBe(true)
     expect(getLoadedCount(s, 'A')).toBe(200)
 
-    /* Page 3 — partial final page, last 343 rows. */
+    /* Page 3 — the rest, shorter than the limit. */
+    expect(nextPage(s, 'A', 100)).toEqual({ floor: 199, limit: 101 })
     r = startFetch(s, 'A')!
-    s = applyResponse(r.state, 'A', r.generation, 343, 543)
+    s = applyResponse(r.state, 'A', r.generation, starts(51, 199), 51, 101)
     expect(hasMore(s, 'A')).toBe(false)
-    expect(getLoadedCount(s, 'A')).toBe(543)
+    expect(getLoadedCount(s, 'A')).toBe(250)
+    expect(getTotalCount(s, 'A')).toBe(250)
     expect(isLoaded(s, 'A')).toBe(true)
     expect(isEmpty(s, 'A')).toBe(false)
   })
@@ -316,22 +341,121 @@ describe('end-to-end paging scenario', () => {
      * fetch for A. */
     let s = emptyClusterPagingState()
     let r = startFetch(s, 'A')!
-    s = applyResponse(r.state, 'A', r.generation, 100, 543)
+    s = applyResponse(r.state, 'A', r.generation, starts(100), 543, 100)
     /* Page 2 in flight. */
     const r2 = startFetch(s, 'A')!
     /* Filter change → invalidate. */
     s = invalidate(r2.state)
     expect(s.entries.size).toBe(0)
     /* Page 2's response lands with the OLD generation. */
-    const sStale = applyResponse(s, 'A', r2.generation, 100, 543)
+    const sStale = applyResponse(s, 'A', r2.generation, starts(101, 99), 444, 101)
     /* Discarded — state unchanged. */
     expect(sStale).toBe(s)
     /* User re-expands A under the new filter; fresh fetch. */
     r = startFetch(s, 'A')!
-    s = applyResponse(r.state, 'A', r.generation, 80, 80)
+    s = applyResponse(r.state, 'A', r.generation, starts(80), 80, 100)
     /* New cluster under the new filter — 80 events, all loaded. */
     expect(getLoadedCount(s, 'A')).toBe(80)
     expect(getTotalCount(s, 'A')).toBe(80)
+    expect(hasMore(s, 'A')).toBe(false)
+  })
+})
+
+describe('paging by start time', () => {
+  /* A server as the EPG endpoint answers a cluster page: the rows
+   * from `floor` on, start ascending, at row offset 0, and the
+   * count of all rows from `floor` on. */
+  interface Row {
+    id: number
+    start: number
+  }
+  function serve(rows: Row[], floor: number | null, limit: number) {
+    const from = rows.filter((r) => floor === null || r.start >= floor)
+    return { page: from.slice(0, limit), total: from.length }
+  }
+
+  /* Loads cluster A page by page until the sentinel would go away,
+   * with `between` run after each page. Returns the ids seen. */
+  function loadAll(server: Row[], between: (page: number) => void = () => {}): Set<number> {
+    let s = emptyClusterPagingState()
+    const seen = new Set<number>()
+    for (let n = 1; n <= 50; n++) {
+      const want = nextPage(s, 'A', 100)
+      const r = startFetch(s, 'A')!
+      const { page, total } = serve(server, want.floor, want.limit)
+      page.forEach((row) => seen.add(row.id))
+      s = applyResponse(r.state, 'A', r.generation, page.map((row) => row.start), total, want.limit)
+      between(n)
+      if (!hasMore(s, 'A')) return seen
+    }
+    throw new Error('the cluster never ended')
+  }
+
+  it('asks for the rows from the start of the last row', () => {
+    let s = emptyClusterPagingState()
+    const r = startFetch(s, 'A')!
+    s = applyResponse(r.state, 'A', r.generation, starts(100, 1000), 300, 100)
+    expect(nextPage(s, 'A', 100)).toEqual({ floor: 1099, limit: 101 })
+  })
+
+  it('reaches every row when one of the first page went away before the next', () => {
+    /* A programme of page 1 ended or was deleted on the server.
+     * By offset the next page started one row late, and the row
+     * that moved up into the last loaded place was never fetched. */
+    const server = starts(250).map((t) => ({ id: t, start: t * 60 }))
+    const seen = loadAll(server, (page) => {
+      if (page === 1) server.splice(10, 1)
+    })
+    expect(server.every((row) => seen.has(row.id))).toBe(true)
+  })
+
+  it('reaches every row when the row at the floor itself went away', () => {
+    /* The next page then brings no repeat. The count of the rows
+     * left must not lean on one coming back. */
+    const server = starts(202).map((t) => ({ id: t, start: t * 60 }))
+    const seen = loadAll(server, (page) => {
+      if (page === 1) server.splice(99, 1)
+    })
+    expect(server.every((row) => seen.has(row.id))).toBe(true)
+  })
+
+  it('reaches every row when a row was added before the floor meanwhile', () => {
+    const server = starts(250).map((t) => ({ id: t, start: t * 60 }))
+    const seen = loadAll(server, (page) => {
+      if (page === 1) server.splice(5, 0, { id: 9999, start: 5 * 60 - 1 })
+    })
+    expect(starts(250).every((id) => seen.has(id))).toBe(true)
+  })
+
+  it('gets past more rows of one start than a page holds', () => {
+    /* A date cluster: 250 channels with a programme at 06:00, then
+     * one more programme. The next page cannot start inside the
+     * 250, so it asks for more rows until it is past them. */
+    const server: Row[] = starts(250).map((i) => ({ id: i, start: 21600 }))
+    server.push({ id: 1000, start: 23400 })
+    const seen = loadAll(server)
+    expect(seen.size).toBe(251)
+  })
+
+  it('counts the rows at the floor once', () => {
+    /* Ten channels start at 20:00, the page ends inside them. */
+    const server: Row[] = [
+      ...starts(95).map((i) => ({ id: i, start: i })),
+      ...starts(10).map((i) => ({ id: 100 + i, start: 72000 })),
+      ...starts(20).map((i) => ({ id: 200 + i, start: 73800 + i })),
+    ]
+    let s = emptyClusterPagingState()
+    let want = nextPage(s, 'A', 100)
+    let r = startFetch(s, 'A')!
+    let reply = serve(server, want.floor, want.limit)
+    s = applyResponse(r.state, 'A', r.generation, reply.page.map((x) => x.start), reply.total, want.limit)
+    expect(nextPage(s, 'A', 100)).toEqual({ floor: 72000, limit: 105 })
+    want = nextPage(s, 'A', 100)
+    r = startFetch(s, 'A')!
+    reply = serve(server, want.floor, want.limit)
+    s = applyResponse(r.state, 'A', r.generation, reply.page.map((x) => x.start), reply.total, want.limit)
+    expect(getLoadedCount(s, 'A')).toBe(server.length)
+    expect(getTotalCount(s, 'A')).toBe(server.length)
     expect(hasMore(s, 'A')).toBe(false)
   })
 })
@@ -378,7 +502,8 @@ function pagedState(
   let s = emptyClusterPagingState()
   for (const [key, loaded, total] of pairs) {
     const r = startFetch(s, key)!
-    s = applyResponse(r.state, key, r.generation, loaded, total)
+    /* A reply as long as its limit, so the total stands. */
+    s = applyResponse(r.state, key, r.generation, starts(loaded), total, loaded)
   }
   return s
 }
@@ -671,8 +796,8 @@ describe('buildGroupedVisibleRows — start (date) mode', () => {
      * everything else still renders. */
     const state: ClusterPagingState = {
       entries: new Map([
-        ['not-a-date', { loadedCount: 1, totalCount: 543, loading: false, error: null }],
-        ['2026-01-15', { loadedCount: 1, totalCount: 543, loading: false, error: null }],
+        ['not-a-date', { loadedCount: 1, totalCount: 543, floor: 0, atFloor: 1, loading: false, error: null }],
+        ['2026-01-15', { loadedCount: 1, totalCount: 543, floor: 0, atFloor: 1, loading: false, error: null }],
       ]),
       generation: 0,
     }

@@ -17,17 +17,27 @@
  *
  * Design notes:
  *
- *   - `loadedCount` is the SERVER's cursor (response.entries.length
- *     summed across pages, NOT the dedup-reduced length in
- *     `state.events`). The cursor must match the server's view so
- *     the next `?start=<offset>` request hits the next page,
- *     regardless of how mergeFreshEvents handled duplicates from
- *     the initial flat-mode 100.
+ *   - A cluster pages by start time, not by row offset. The next
+ *     page asks for the rows from `floor`, the start of the last
+ *     row the earlier pages brought, at row offset 0. An offset
+ *     counts rows of a set that moves: when a programme of the
+ *     loaded pages ended or went away on the server, every later
+ *     row moved up one place, and the page at the old offset
+ *     skipped the row that moved into the last loaded place.
  *
- *   - `totalCount` is the server's filtered total for THIS
- *     cluster under the active filter. Drives the cluster-header
- *     count chip (renders server-total, not loaded-count, so the
- *     chip doesn't tick up as the user scrolls).
+ *   - The rows at `floor` come again on the next page, the server
+ *     cannot start between rows of the same start (its sort has
+ *     no tiebreak). `atFloor` counts them in the last reply. The
+ *     next page asks for that many rows more, so a page always
+ *     gets past them, also when more rows share one start than a
+ *     page holds. `mergeFreshEvents` drops the repeats.
+ *
+ *   - `loadedCount` is the number of rows the replies brought,
+ *     repeats left out. `totalCount` is that plus the rows the
+ *     server has beyond the last reply, its total from the floor
+ *     less the rows it sent. On the first page that is the
+ *     server's total of the cluster. It does not count on the rows
+ *     at the old floor coming back, one of them may have gone away.
  *
  *   - `loading` gates re-entry. Sentinel-driven scroll events can
  *     fire in rapid succession; the flag prevents stacking
@@ -49,13 +59,17 @@
 import { clusterKeyOf, type EpgGroupField } from './epgTableFilters'
 
 export interface ClusterPagingEntry {
-  /* Server-side cursor: total rows the server has handed us so
-   * far across pages. Used as `start=<loadedCount>` for the next
-   * fetch. */
+  /* Rows the replies brought so far, repeats left out. */
   loadedCount: number
-  /* Server's filtered total for this cluster. Drives the cluster
-   * header's count chip and the `hasMore` predicate. */
+  /* The rows loaded plus the rows the server has beyond the last
+   * reply. Drives the `hasMore` predicate. */
   totalCount: number
+  /* Start of the last row the replies brought, null before the
+   * first page. The next page asks for the rows from here. */
+  floor: number | null
+  /* Rows at `floor` in the last reply. They come again on the next
+   * page, which asks for that many rows more. */
+  atFloor: number
   /* True between `startFetch` and the matching `applyResponse` /
    * `applyError` for this cluster. Re-entry guard. */
   loading: boolean
@@ -98,7 +112,7 @@ export function startFetch(
   if (existing?.loading) return null
   const next: ClusterPagingEntry = existing
     ? { ...existing, loading: true, error: null }
-    : { loadedCount: 0, totalCount: 0, loading: true, error: null }
+    : { loadedCount: 0, totalCount: 0, floor: null, atFloor: 0, loading: true, error: null }
   const entries = new Map(state.entries)
   entries.set(key, next)
   return {
@@ -113,9 +127,11 @@ export function startFetch(
  * current generation (filter / sort / groupField changed
  * mid-fetch — the response is stale).
  *
- * `responseEntriesLength` is the count of rows the server
- * returned (NOT the dedup-reduced length). `totalCount` is the
- * server's filtered total for this cluster.
+ * `starts` are the start times of the rows the server returned,
+ * in its order (start ascending). `totalCount` is the server's
+ * total for the request, which counts from the floor. `limit` is
+ * the limit the request asked for: a shorter reply is the end of
+ * the cluster, whatever the total says.
  *
  * Returns the new state. Returns the input state unchanged when
  * the response is discarded.
@@ -124,8 +140,9 @@ export function applyResponse(
   state: ClusterPagingState,
   key: string,
   fetchGeneration: number,
-  responseEntriesLength: number,
+  starts: readonly number[],
   totalCount: number,
+  limit: number,
 ): ClusterPagingState {
   if (fetchGeneration !== state.generation) return state
   const existing = state.entries.get(key)
@@ -134,15 +151,46 @@ export function applyResponse(
    * bumps generation — so this branch is mostly defensive),
    * treat as discarded. */
   if (!existing) return state
+  const before = existing.floor
+  /* The rows at the old floor that the last reply brought already. */
+  const repeats =
+    before === null
+      ? 0
+      : Math.min(existing.atFloor, starts.filter((t) => t === before).length)
+  const loadedCount = existing.loadedCount + starts.length - repeats
+  let floor = before
+  let atFloor = existing.atFloor
+  if (starts.length > 0) {
+    floor = starts.reduce((a, b) => Math.max(a, b))
+    const top = floor
+    atFloor = starts.filter((t) => t === top).length
+  }
+  const left = Math.max(0, totalCount - starts.length)
+  const total = starts.length < limit ? loadedCount : loadedCount + left
   const next: ClusterPagingEntry = {
-    loadedCount: existing.loadedCount + responseEntriesLength,
-    totalCount,
+    loadedCount,
+    totalCount: total,
+    floor,
+    atFloor,
     loading: false,
     error: null,
   }
   const entries = new Map(state.entries)
   entries.set(key, next)
   return { entries, generation: state.generation }
+}
+
+/* What the next page of `key` asks for: the rows from the floor,
+ * as many as a page holds plus the rows at the floor that come
+ * again. The first page has no floor. */
+export function nextPage(
+  state: ClusterPagingState,
+  key: string,
+  pageSize: number,
+): { floor: number | null; limit: number } {
+  const e = state.entries.get(key)
+  if (!e || e.floor === null) return { floor: null, limit: pageSize }
+  return { floor: e.floor, limit: pageSize + e.atFloor }
 }
 
 /*
