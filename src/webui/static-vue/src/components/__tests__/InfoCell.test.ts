@@ -43,6 +43,27 @@ describe('InfoCell', () => {
     expect(onInfo).toHaveBeenCalledWith(row)
   })
 
+  it('names the button "Show stream details" by default', () => {
+    const wrapper = mount(InfoCell, {
+      props: { row: { uuid: 'svc-1' } as BaseRow, col: makeCol({ onInfo: vi.fn() }) },
+    })
+    const button = wrapper.find('button')
+    expect(button.attributes('aria-label')).toBe('Show stream details')
+    expect(button.attributes('title')).toBe('Show stream details')
+  })
+
+  it('takes its name from col.infoLabel when set', () => {
+    const wrapper = mount(InfoCell, {
+      props: {
+        row: { uuid: 'dvr-1' } as BaseRow,
+        col: makeCol({ onInfo: vi.fn(), infoLabel: 'Recording details' }),
+      },
+    })
+    const button = wrapper.find('button')
+    expect(button.attributes('aria-label')).toBe('Recording details')
+    expect(button.attributes('title')).toBe('Recording details')
+  })
+
   it('renders disabled when col.onInfo is missing; click does nothing', async () => {
     const wrapper = mount(InfoCell, {
       props: {
@@ -80,6 +101,21 @@ describe('InfoCell', () => {
     expect(onParentClick).not.toHaveBeenCalled()
     wrapper.unmount()
     parent.removeEventListener('click', onParentClick)
+    parent.remove()
+  })
+
+  it('keeps a double click from the row, which would open its editor', async () => {
+    const parent = document.createElement('div')
+    const onParentDblclick = vi.fn()
+    parent.addEventListener('dblclick', onParentDblclick)
+    document.body.appendChild(parent)
+    const wrapper = mount(InfoCell, {
+      props: { row: { uuid: 'dvr-1' } as BaseRow, col: makeCol({ onInfo: vi.fn() }) },
+      attachTo: parent,
+    })
+    await wrapper.find('button').trigger('dblclick')
+    expect(onParentDblclick).not.toHaveBeenCalled()
+    wrapper.unmount()
     parent.remove()
   })
 })

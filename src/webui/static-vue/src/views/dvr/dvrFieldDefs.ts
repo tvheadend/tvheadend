@@ -148,7 +148,7 @@ export function withServerPriEnum(
 
 /* ---- Formatters ---- */
 
-const fmtDuration = (v: unknown) => {
+export const fmtDuration = (v: unknown) => {
   if (typeof v !== 'number' || v <= 0) return ''
   const totalMin = Math.round(v / 60)
   const h = Math.floor(totalMin / 60)
@@ -156,7 +156,7 @@ const fmtDuration = (v: unknown) => {
   return h > 0 ? `${h}h ${m.toString().padStart(2, '0')}m` : `${m}m`
 }
 
-const fmtSize = (v: unknown) => {
+export const fmtSize = (v: unknown) => {
   if (typeof v !== 'number' || v <= 0) return ''
   const mb = v / 1024 / 1024
   return mb >= 1024 ? `${(mb / 1024).toFixed(2)} GB` : `${mb.toFixed(0)} MB`

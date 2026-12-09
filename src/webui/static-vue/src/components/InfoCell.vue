@@ -15,9 +15,13 @@
  *
  * Click is locally handled with `event.stopPropagation()` so
  * the underlying row's selection state doesn't toggle — same
- * pattern PlayCell uses. First consumer: the Services grid
- * Info icon at column position 1, opening
- * `ServiceStreamsDialog`.
+ * pattern PlayCell uses. A double click stops here too, or a
+ * fast second click would also open the row's editor.
+ *
+ * First consumer: the Services grid Info icon at column
+ * position 1, opening `ServiceStreamsDialog`. The DVR entry
+ * grids use it for the recording details drawer and name it
+ * through `col.infoLabel`.
  */
 import { computed } from 'vue'
 import { Info } from 'lucide-vue-next'
@@ -38,6 +42,8 @@ const { t } = useI18n()
 
 const enabled = computed(() => typeof props.col.onInfo === 'function')
 
+const label = computed(() => props.col.infoLabel ?? t('Show stream details'))
+
 function open(event: MouseEvent): void {
   event.stopPropagation()
   if (!enabled.value) return
@@ -51,9 +57,10 @@ function open(event: MouseEvent): void {
     class="info-cell"
     :class="{ 'info-cell--disabled': !enabled }"
     :disabled="!enabled"
-    :title="t('Show stream details')"
-    :aria-label="t('Show stream details')"
+    :title="label"
+    :aria-label="label"
     @click="open"
+    @dblclick.stop
   >
     <Info :size="16" class="info-cell__icon" aria-hidden="true" />
   </button>
