@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 02:09+0000\n"
+"POT-Creation-Date: 2026-12-07 02:09+0000\n"
 "PO-Revision-Date: 2023-12-11 10:56+0000\n"
 "Last-Translator: Thomas Becker, 2026\n"
 "Language-Team: German (https://app.transifex.com/tvheadend/teams/43381/de/)\n"
@@ -4549,7 +4549,7 @@ msgstr "Sprache"
 
 #: src/docs_inc.c:4113
 msgid "Languages for Local Use"
-msgstr ""
+msgstr "Sprachen für den lokalen Gebrauch"
 
 #: src/docs_inc.c:5384
 msgid "Languages to use for searching for episode."
@@ -7881,6 +7881,12 @@ msgid ""
 "Each of them is a language of its own in the _Language_ list, and a rule "
 "matches the one code it names."
 msgstr ""
+"Die Sprachcodes _qaa_ bis _qtz_ sind für den lokalen Gebrauch reserviert: "
+"Ein Sender kennzeichnet damit Streams, die keinen eigenen Code haben, "
+"beispielsweise die Originalsprache einer Sendung (_qaa_) oder eine "
+"Audiodeskription (_qad_). Jeder dieser Codes stellt in der Liste _Language_ "
+"eine eigene Sprache dar, und eine Regel gilt jeweils nur für den einen Code,"
+" den sie benennt."
 
 #: src/docs_inc.c:3111
 msgid ""
@@ -8896,6 +8902,9 @@ msgid ""
 "To match all of them with one rule, select the entry _Any code for local "
 "use_ , which the list shows with the code _q??_ ."
 msgstr ""
+"Um alle mit einer einzigen Regel abzugleichen, wählen Sie den Eintrag "
+"_Beliebiger Code für den lokalen Gebrauch_ aus, der in der Liste mit dem "
+"Code _q??_ angezeigt wird."
 
 #: src/docs_inc.c:1506
 msgid "To open the log click the bar at the very bottom of the interface.."
