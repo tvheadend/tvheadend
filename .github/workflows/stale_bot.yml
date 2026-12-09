@@ -11,7 +11,22 @@ jobs:
       issues: write
       pull-requests: write
     steps:
-      - uses: actions/stale@v9
+      - uses: actions/stale@v11
         with:
           any-of-labels: 'needs-more-info,SQUASH'
-          days-before-stale: 21
+          days-before-stale: 7
+          days-before-close: 7
+          days-before-pr-stale: 3
+          days-before-pr-close: 4
+          stale-issue-message: >
+            This issue is still waiting for the information asked for above.
+            It will be closed in 7 days unless it is updated.
+          close-issue-message: >
+            Closing because the information asked for above did not arrive.
+            Once you have it, add it and a maintainer can reopen the issue.
+          stale-pr-message: >
+            This pull request is still waiting for the changes asked for
+            above. It will be closed in 4 days unless it is updated.
+          close-pr-message: >
+            Closing because the changes asked for above did not arrive.
+            Comment once they are done and it can be reopened.
