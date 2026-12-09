@@ -84,7 +84,11 @@ udp_rtp_packet_destroy_all( satip_frontend_t *lfe )
 static void
 udp_rtp_packet_append( satip_frontend_t *lfe, uint8_t *p, int len, uint16_t seq )
 {
-  struct satip_udppkt *up = tvh_malloc(sizeof(*up));
+  struct satip_udppkt *up;
+  TAILQ_FOREACH(up, &lfe->sf_udp_packets, up_link)
+    if (up->up_data_seq == seq)
+      return;
+  up = tvh_malloc(sizeof(*up));
   if (len > 0) {
     up->up_data = tvh_malloc(len);
     memcpy(up->up_data, p, len);
@@ -1491,6 +1495,12 @@ satip_frontend_rtp_decode
   if (seq == -1)
     seq = nseq;
   else if (((seq + 1) & 0xffff) != nseq) {
+    int16_t diff = (int16_t)(uint16_t)(nseq - (seq + 1));
+    if (diff < 0 && diff > -1024) {
+      tvhtrace(LS_SATIP, "RTP discontinuity (%i != %i), dropping late packet",
+               (seq + 1) & 0xffff, nseq);
+      return 0;
+    }
     if (lfe->sf_udp_packets_count > 5) {
       up = TAILQ_FIRST(&lfe->sf_udp_packets);
       tvhtrace(LS_SATIP, "RTP discontinuity, reset sequence to %d from %d", up->up_data_seq, (seq + 1) & 0xffff);
