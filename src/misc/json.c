@@ -187,6 +187,14 @@ json_parse_map(const char *s, const char **endp, const json_deserializer_t *jd,
         return NULL;
       }
 
+      if(strlen(name) > 255) { /* htsmsg field name limit */
+	jd->jd_destroy_obj(opaque, r);
+	free(name);
+	*failmsg = "Object name too long";
+	*failp = s;
+	return NULL;
+      }
+
       s = s2;
 
       while(*s > 0 && *s < 33)
