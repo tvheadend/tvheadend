@@ -1840,6 +1840,7 @@ config_boot
   config.ticket_expires = 5 * 60;
   config.dscp = -1;
   config.descrambler_buffer = 9000;
+  config.tsfix_correct_discontinuities = 1;
   config.epg_compress = 1;
   config.epg_cut_window = 5*60;
   config.epg_update_window = 24*3600;
@@ -2856,6 +2857,21 @@ const idclass_t config_class = {
                    "(before frame start is signalled in the stream). "
                    "It may cause issues with some clients / players."),
       .off    = offsetof(config_t, parser_backlog),
+      .opts   = PO_EXPERT,
+      .group  = 8,
+    },
+    {
+      .type   = PT_BOOL,
+      .id     = "tsfix_correct_discontinuities",
+      .name   = N_("Correct timestamp discontinuities"),
+      .desc   = N_("Remove jumps of the DTS/PTS/PCR clock of a service "
+                   "(splice points, ad breaks: a step back of more than "
+                   "1 s or a step forward of more than 2 s beyond the "
+                   "elapsed time) so that the timeline of the clients "
+                   "continues smoothly. Switch it off to pass the "
+                   "timestamps of the source on unchanged."),
+      .off    = offsetof(config_t, tsfix_correct_discontinuities),
+      .def.i  = 1,
       .opts   = PO_EXPERT,
       .group  = 8,
     },
