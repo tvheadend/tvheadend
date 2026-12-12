@@ -691,6 +691,11 @@ profile_input(void *opaque, streaming_message_t *sm)
         }
       if (prsh->prsh_master)
         goto direct;
+      /* the last chain: what the transcoder flushes on SMT_STOP still goes to it */
+      prsh->prsh_master = prch;
+      streaming_target_deliver(prch->prch_share, sm);
+      prsh->prsh_master = NULL;
+      return;
     }
     streaming_target_deliver(prch->prch_share, sm);
     return;
@@ -824,6 +829,8 @@ profile_sharer_input(void *opaque, streaming_message_t *sm)
       run = prch;
       continue;
     } else if (sm->sm_type == SMT_STOP) {
+      if (prch->prch_stop)    /* it had its stop already (the flush of the last chain) */
+        continue;
       run = prch;
       continue;
     }
@@ -2647,6 +2654,8 @@ profile_transcode_can_share(profile_chain_t *prch,
 {
   profile_transcode_t *pro1 = (profile_transcode_t *)prch->prch_pro;
   profile_transcode_t *pro2 = (profile_transcode_t *)joiner->prch_pro;
+  if (prch->prch_exclusive || joiner->prch_exclusive)
+    return 0;
   if (pro1 == pro2)
     return 1;
   if (!idnode_is_instance(&pro2->pro_id, &profile_transcode_class))
