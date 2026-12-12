@@ -352,6 +352,7 @@ whep_bwe_probe_sent(whep_bwe_t *b, int64_t now_us, uint16_t first_seq, int n, in
   p->bytes = bytes;
   p->sent_us = now_us;
   p->first_arr = INT64_MAX;
+  p->first_send = INT64_MAX;
   b->probes++;
   b->next_probe_us = now_us + b->probe_interval_us;
 }
@@ -404,20 +405,27 @@ bwe_probe_eval(whep_bwe_t *b, int64_t now_us)
     b->lp_lost = p->lost;
     b->lp_n = p->n;
     b->lp_span = span;
-    if (p->got >= 4 && span >= 500 && p->lost * 5 <= p->n) {
+    if (p->got >= 4 && p->lost * 5 <= p->n) {
       /* the bytes between the first and the last arrival */
       int64_t bytes = (int64_t)p->bytes * (p->got - 1) / p->n;
+      int64_t sspan = i64max(p->last_send - p->first_send, 1000), srate;
 
       rate = bytes * 8 * 1000000 / span;
+      /* the rate the cluster left at (the send times are those of the packets leaving the
+       * pacer): only a cluster which arrived slower than it was sent shows the capacity of the
+       * path; one which arrived as fast says the path carries at least that rate, but nothing
+       * above it (e.g. when the pacer was the bottleneck) */
+      srate = bytes * 8 * 1000000 / sspan;
       b->last_probe_bps = rate;
-      if (rate * 95 / 100 < b->delay_bps * 7 / 10 && b->hyp <= 0 && p->lost == 0 && p->got >= p->n * 8 / 10) {
-        /* the cluster was sent back to back: the receiver got it at the capacity of the path */
+      if (rate < srate * 8 / 10 && rate * 95 / 100 < b->delay_bps * 7 / 10 && b->hyp <= 0 &&
+          p->lost == 0 && p->got >= p->n * 8 / 10) {
         b->delay_bps = i64max(rate * 95 / 100, b->min_bps);
         b->link_bps = rate;
         b->probe_interval_us = 2000000;
         applied = 1;
         continue;
       }
+      rate = i64min(rate, srate);
       if (rate * 95 / 100 > b->delay_bps && b->hyp <= 0) {
         b->delay_bps = i64min(rate * 95 / 100, b->max_bps);
         if (b->link_bps > 0 && b->delay_bps > b->link_bps * 12 / 10)
@@ -535,6 +543,10 @@ whep_bwe_twcc(whep_bwe_t *b, int64_t now_us, const uint8_t *rtcp, size_t len,
           pr->first_arr = pk[i].arr_us;
         if (pk[i].arr_us > pr->last_arr)
           pr->last_arr = pk[i].arr_us;
+        if (pk[i].send_us < pr->first_send)
+          pr->first_send = pk[i].send_us;
+        if (pk[i].send_us > pr->last_send)
+          pr->last_send = pk[i].send_us;
       }
     }
     if (pk[i].arr_us >= 0) {

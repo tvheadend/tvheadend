@@ -7,7 +7,8 @@
  *  control feedback of draft-holmer-rmcat-transport-wide-cc-extensions-01.
  *  REMB (draft-alvestrand-rmcat-remb-03) is the fallback when the receiver
  *  sends no transport-wide feedback. Bandwidth probing sends clusters of
- *  padding only RTP packets (RFC 3550 5.1) and measures their arrival rate.
+ *  padding only RTP packets (RFC 3550 5.1) and compares their arrival rate
+ *  with their send rate.
  *
  *  This file has no dependencies besides the C library.
  *
@@ -56,6 +57,7 @@ typedef struct whep_bwe_probe {
   int      bytes;
   int      got;
   int64_t  first_arr, last_arr;
+  int64_t  first_send, last_send;     /* of the packets received */
   int      lost;
   int64_t  sent_us;
 } whep_bwe_probe_t;

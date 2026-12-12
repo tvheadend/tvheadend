@@ -1842,6 +1842,7 @@ config_boot
   config.webrtc_bwe_mode = 2;
   config.webrtc_max_sessions = 32;
   config.webrtc_max_sessions_per_user = 8;
+  config.webrtc_pacing_kbps = 45000;
   config.webrtc_turn_ttl = 3600;
   config.descrambler_buffer = 9000;
   config.epg_compress = 1;
@@ -3005,6 +3006,21 @@ const idclass_t config_class = {
       .off    = offsetof(config_t, webrtc_max_sessions_per_user),
       .opts   = PO_EXPERT,
       .def.u32 = 8,
+      .group  = 5
+    },
+    {
+      .type   = PT_U32,
+      .id     = "webrtc_pacing_kbps",
+      .name   = N_("WebRTC: send pacing rate (kbit/s)"),
+      .desc   = N_("WHEP sessions send the RTP packets of a video frame at "
+                   "this rate instead of back to back at the speed of the "
+                   "server's network link, so that a slower link of the "
+                   "client (e.g. 100 Mbit/s) does not drop the tail of large "
+                   "keyframes. The rate is at least 3 x the stream bitrate. "
+                   "0 = off."),
+      .off    = offsetof(config_t, webrtc_pacing_kbps),
+      .opts   = PO_EXPERT,
+      .def.u32 = 45000,
       .group  = 5
     },
     {

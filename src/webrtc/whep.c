@@ -6467,7 +6467,8 @@ whep_bwe_tier_up(int kbps, int nom)
 }
 #endif /* ENABLE_LIBAV */
 
-/* ws_mutex held: a cluster of padding only RTP packets sent back to back, measured by the receiver */
+/* ws_mutex held: a cluster of padding only RTP packets, measured by the receiver; the pacer
+ * sends it at least at the target rate (without one it leaves back to back) */
 static void
 whep_bwe_probe_send(whep_session_t *ws, int64_t target, int64_t now)
 {
@@ -6476,6 +6477,7 @@ whep_bwe_probe_send(whep_session_t *ws, int64_t target, int64_t now)
 
   if (tr < 0 || !rtcIsOpen(tr) || rtcGetTrackTwccNext(tr, &first) < 0)
     return;
+  rtcSetPacingHandlerBurst(tr, (double)target, n);
   rtcSetTrackRtpMarker(tr, 0);
   rtcSetTrackRtpPadding(tr, 255);
   for (i = 0; i < n; i++)
@@ -6483,6 +6485,7 @@ whep_bwe_probe_send(whep_session_t *ws, int64_t target, int64_t now)
       sent++;
   rtcSetTrackRtpPadding(tr, 0);
   rtcSetTrackRtpMarker(tr, -1);
+  rtcSetPacingHandlerBurst(tr, (double)target, 0);   /* the floor ends with the cluster */
   tvh_mutex_lock(&ws->ws_bwe_mutex);
   whep_bwe_probe_sent(&ws->ws_bwe, now, first, sent, sent * 275);
   tvh_mutex_unlock(&ws->ws_bwe_mutex);
@@ -6965,6 +6968,21 @@ whep_random32(void)
 static void whep_cb_rtcp(int tr, const char *msg, int size, void *ptr);
 
 /*
+ * Paced sending of a track (after the NACK responder: its retransmissions are sent first):
+ * a frame leaves at the configured rate, at least 3 x the bitrate of the stream, each packet
+ * within 100 ms (at most 2 x that rate), instead of back to back at the speed of the server's
+ * link (a slower link of the client drops the tail of the burst, e.g. of a keyframe). The
+ * transport-wide sequence numbers (set before) get the send times of the paced packets.
+ */
+static int
+whep_chain_pacer(int tr)
+{
+  if (config.webrtc_pacing_kbps == 0)
+    return 0;
+  return rtcChainAdaptivePacingHandler(tr, (double)config.webrtc_pacing_kbps * 1000, 1, 3.0, 100);
+}
+
+/*
  * (Re)creates the packetizer and its chain for the video codec: the track
  * and its SSRC stay, the payload type is the one of the codec in the answer
  * (RFC 3264: the sender may use any payload type of the m-line at any time).
@@ -6974,7 +6992,7 @@ static int
 whep_video_handlers(whep_session_t *ws, whep_track_t *t, int vcodec, int seq)
 {
   rtcPacketizerInit pi;
-  int r, pt = vcodec == SCT_HEVC ? ws->ws_vpt265 : ws->ws_vpt264;
+  int r, twcc, pt = vcodec == SCT_HEVC ? ws->ws_vpt265 : ws->ws_vpt264;
 
   if (pt <= 0)
     return -1;
@@ -6995,10 +7013,14 @@ whep_video_handlers(whep_session_t *ws, whep_track_t *t, int vcodec, int seq)
     pi.playoutDelayMax = (uint16_t)MINMAX(ws->ws_playout_max / 10, 0, 4095);
   }
   r = vcodec == SCT_HEVC ? rtcSetH265Packetizer(t->tr, &pi) : rtcSetH264Packetizer(t->tr, &pi);
+  /* before the pacer is chained, which takes the transport-wide sequence number state */
+  twcc = r == 0 && t->twcc_id > 0 && rtcSetTrackTwcc(t->tr, t->twcc_id) == 0;
   if (r == 0)
     r = rtcChainRtcpSrReporter(t->tr);
   if (r == 0)
     r = rtcChainRtcpNackResponder(t->tr, RTC_DEFAULT_MAX_STORED_PACKET_COUNT);
+  if (r == 0)
+    r = whep_chain_pacer(t->tr);
   if (r == 0) {
     rtcSetUserPointer(t->tr, ws);
     /* RTCP feedback of the receiver (PLI/FIR, transport-wide feedback, REMB) is parsed in
@@ -7006,7 +7028,7 @@ whep_video_handlers(whep_session_t *ws, whep_track_t *t, int vcodec, int seq)
        media handler such as the PLI handler */
     r = rtcSetMessageCallback(t->tr, whep_cb_rtcp);
     if (r == 0) {
-      if (t->twcc_id > 0 && rtcSetTrackTwcc(t->tr, t->twcc_id) == 0) {
+      if (twcc) {
         ws->ws_twcc_tr = t->tr;
         ws->ws_bwe_on = config.webrtc_bwe_mode > 0;
       } else if (ws->ws_vremb) {
@@ -7027,7 +7049,9 @@ whep_video_handlers(whep_session_t *ws, whep_track_t *t, int vcodec, int seq)
 /*
  * The video of the next epoch is in this codec: payload type and packetizer
  * follow (a no-op when it is the one in use). Packets of the old codec which
- * are still queued are dropped. ws_mutex held.
+ * are still queued are dropped, here and in the pacer (it goes with the old
+ * chain); the packets dropped there have transport-wide send records already,
+ * the BWE counts them as lost (rare, acceptable). ws_mutex held.
  */
 static void
 whep_video_codec(whep_session_t *ws, int vcodec)
@@ -7211,6 +7235,8 @@ whep_setup_raw(whep_session_t *ws, whep_track_t *t, const whep_choice_t *ch,
     r = rtcChainRtcpSrReporter(t->tr);
   if (r == 0)
     r = rtcChainRtcpNackResponder(t->tr, RTC_DEFAULT_MAX_STORED_PACKET_COUNT);
+  if (r == 0)
+    r = whep_chain_pacer(t->tr);
   if (r < 0) {
     tvherror(LS_WEBRTC, "whep: setting up media handlers for %s failed: %d", trackid, r);
     return -1;

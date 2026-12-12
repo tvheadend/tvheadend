@@ -92,13 +92,16 @@ $(LIB_ROOT)/.tvh_download:
 LIBDC_PATCH     = $(ROOTDIR)/support/patches/libdatachannel-rtp-extension.patch
 # the sequence number of a track's packetizer (continued over a change of the video codec)
 LIBDC_PATCH2    = $(ROOTDIR)/support/patches/libdatachannel-rtp-seq.patch
+# paced sending (rate floor, TWCC send times, paced retransmissions)
+LIBDC_PATCH3    = $(ROOTDIR)/support/patches/libdatachannel-pacing.patch
 
-$(LIB_ROOT)/.tvh_patched: $(LIB_ROOT)/.tvh_download $(LIBDC_PATCH) $(LIBDC_PATCH2)
+$(LIB_ROOT)/.tvh_patched: $(LIB_ROOT)/.tvh_download $(LIBDC_PATCH) $(LIBDC_PATCH2) $(LIBDC_PATCH3)
 	@# a restored cache has the stamps, but not the source
 	@test -d $(LIBDC_SRC) || $(LIBDC_CLONE)
 	cd $(LIBDC_SRC) && git checkout -- src include
 	cd $(LIBDC_SRC) && git apply $(LIBDC_PATCH)
 	cd $(LIBDC_SRC) && git apply $(LIBDC_PATCH2)
+	cd $(LIBDC_SRC) && git apply $(LIBDC_PATCH3)
 	@touch $@
 
 $(LIB_ROOT)/.tvh_build: $(LIB_ROOT)/.tvh_patched

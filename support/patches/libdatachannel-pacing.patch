@@ -1,0 +1,508 @@
+diff --git a/include/rtc/pacinghandler.hpp b/include/rtc/pacinghandler.hpp
+--- a/include/rtc/pacinghandler.hpp
++++ b/include/rtc/pacinghandler.hpp
+@@ -12,10 +12,12 @@
+ #if RTC_ENABLE_MEDIA
+ 
+ #include "mediahandler.hpp"
++#include "rtppacketizationconfig.hpp"
+ #include "utils.hpp"
+ 
+ #include <atomic>
+-#include <queue>
++#include <deque>
++#include <functional>
+ 
+ namespace rtc {
+ 
+@@ -31,6 +33,30 @@ public:
+ 
+ 	void onOverflow(std::function<void()> callback);
+ 
++	// Adaptive rate: at least inputFactor (0: off) times the bitrate of the incoming packets
++	// (measured over 1 s), and fast enough that every packet leaves within maxDelay (0: off) of
++	// the time it was queued (at most twice the configured or input based rate)
++	void setAdaptive(double inputFactor, std::chrono::microseconds maxDelay);
++
++	// Queue limits in packets and bytes (0: none); on overflow the oldest packets are dropped
++	// (unlike setMaxQueueAmount(), which drops the new ones)
++	void setQueueLimits(size_t maxPackets, size_t maxBytes);
++
++	// Transport-wide sequence numbers (extension id twccId): the send time of a packet in twcc
++	// is updated when it leaves the queue. Call before the handler is chained.
++	void setTwcc(shared_ptr<TwccState> twcc, uint8_t twccId);
++
++	// Tells a closed track (the queue is dropped when sending throws) from a packet which cannot
++	// be sent (only that one is dropped). Call before the handler is chained.
++	void setClosedCheck(std::function<bool()> isClosed);
++
++	// The next count packets are sent at least at bitsPerSecond (a floor, e.g. for a bandwidth
++	// probe cluster)
++	void setBurst(double bitsPerSecond, unsigned int count);
++
++	// A retransmission: sent before the queued packets, its transport-wide send time is kept
++	void retransmit(message_ptr message, const message_callback &send);
++
+ 	void outgoing(message_vector &messages, const message_callback &send) override;
+ 
+ private:
+@@ -40,17 +66,49 @@ private:
+ 	double mBudget;
+ 
+ 	std::chrono::milliseconds mSendInterval;
+-	std::chrono::time_point<std::chrono::high_resolution_clock> mLastRun;
++	std::chrono::time_point<std::chrono::steady_clock> mLastRun;
+ 
+ 	size_t mMaxQueueAmount;
+ 
+ 	std::mutex mParamsMutex;
+ 	std::mutex mMutex;
+-	std::queue<message_ptr> mRtpBuffer;
+ 
+ 	synchronized_callback<> mOverflowCallback;
+ 
+-	void schedule(const message_callback &send, std::chrono::milliseconds scheduleInterval);
++	struct Entry {
++		message_ptr message;
++		std::chrono::steady_clock::time_point queued;
++		double minBytesPerSecond;
++	};
++
++	// under mParamsMutex
++	double mInputFactor = 0.;
++	std::chrono::microseconds mMaxDelay{0};
++	size_t mMaxPackets = 0;
++	size_t mMaxBytes = 0;
++	double mBurstBytesPerSecond = 0.;
++	unsigned int mBurstCount = 0;
++	// set before the handler is chained
++	shared_ptr<TwccState> mTwcc;
++	uint8_t mTwccId = 0;
++	std::function<bool()> mIsClosed;
++	// under mMutex: retransmissions (mRtxQueue) are sent first
++	std::deque<Entry> mQueue;
++	std::deque<Entry> mRtxQueue;
++	size_t mQueuedBytes = 0;
++	bool mDropWarned = false;
++	size_t mWindowBytes = 0;
++	double mInputBytesPerSecond = 0.;
++	std::chrono::steady_clock::time_point mWindowStart;
++	std::chrono::steady_clock::time_point mLastWarning;
++	unsigned int mSendErrors = 0;
++
++	double inputRate(std::chrono::steady_clock::time_point now);
++	void enqueued();
++	double deadlineRate(std::chrono::steady_clock::time_point now, std::chrono::microseconds maxDelay);
++	void stampTwcc(const message_ptr &message);
++
++	void schedule(const message_callback &send, std::chrono::steady_clock::duration scheduleInterval);
+ 	void run(const message_callback &send);
+ };
+ 
+diff --git a/include/rtc/rtc.h b/include/rtc/rtc.h
+--- a/include/rtc/rtc.h
++++ b/include/rtc/rtc.h
+@@ -474,6 +474,19 @@ RTC_C_EXPORT int rtcChainRembHandler(int tr, rtcRembHandlerCallbackFunc cb);
+ // Chain PacingHandler on track
+ RTC_C_EXPORT int rtcChainPacingHandler(int tr, double bitsPerSecond, int sendIntervalMs);
+ 
++// Chain an adaptive PacingHandler on track: it sends at least bitsPerSecond and inputFactor
++// (0: off) times the bitrate of the incoming packets, and fast enough that a packet leaves within
++// maxDelayMs (0: off) of being queued, up to twice the other rate. The queue holds at most 4096
++// packets or 8 MiB (the oldest are dropped). The transport-wide send times (rtcSetTrackTwcc(), to
++// be called before) are those of the paced packets. Retransmissions of an RtcpNackResponder
++// chained before it are sent first.
++RTC_C_EXPORT int rtcChainAdaptivePacingHandler(int tr, double bitsPerSecond, int sendIntervalMs,
++                                               double inputFactor, int maxDelayMs);
++
++// The next count packets sent on track leave its PacingHandler at least at bitsPerSecond (a floor,
++// e.g. for a bandwidth probe cluster); RTC_ERR_NOT_AVAIL if the track has none
++RTC_C_EXPORT int rtcSetPacingHandlerBurst(int tr, double bitsPerSecond, int count);
++
+ // Transform seconds to timestamp using track's clock rate, result is written to timestamp
+ RTC_C_EXPORT int rtcTransformSecondsToTimestamp(int id, double seconds, uint32_t *timestamp);
+ 
+diff --git a/src/capi.cpp b/src/capi.cpp
+--- a/src/capi.cpp
++++ b/src/capi.cpp
+@@ -1653,6 +1653,44 @@ int rtcChainPacingHandler(int tr, double bitsPerSecond, int sendIntervalMs) {
+ 	});
+ }
+ 
++int rtcChainAdaptivePacingHandler(int tr, double bitsPerSecond, int sendIntervalMs,
++                                  double inputFactor, int maxDelayMs) {
++	return wrap([&] {
++		auto track = getTrack(tr);
++		if (bitsPerSecond <= 0 || sendIntervalMs <= 0 || inputFactor < 0 || maxDelayMs < 0)
++			return RTC_ERR_INVALID;
++		auto handler = std::make_shared<PacingHandler>(bitsPerSecond, milliseconds(sendIntervalMs));
++		handler->setAdaptive(inputFactor, milliseconds(maxDelayMs));
++		handler->setQueueLimits(4096, 8 << 20);
++		{
++			std::lock_guard lock(mutex);
++			if (auto it = rtpConfigMap.find(tr); it != rtpConfigMap.end())
++				handler->setTwcc(it->second->twcc, it->second->twccId);
++		}
++		handler->setClosedCheck([weak = std::weak_ptr<Track>(track)] {
++			auto locked = weak.lock();
++			return !locked || locked->isClosed();
++		});
++		track->chainMediaHandler(handler);
++		return RTC_ERR_SUCCESS;
++	});
++}
++
++int rtcSetPacingHandlerBurst(int tr, double bitsPerSecond, int count) {
++	return wrap([&] {
++		auto track = getTrack(tr);
++		if (bitsPerSecond <= 0 || count < 0)
++			return RTC_ERR_INVALID;
++		for (auto handler = track->getMediaHandler(); handler; handler = handler->next()) {
++			if (auto pacer = std::dynamic_pointer_cast<PacingHandler>(handler)) {
++				pacer->setBurst(bitsPerSecond, unsigned(count));
++				return RTC_ERR_SUCCESS;
++			}
++		}
++		return RTC_ERR_NOT_AVAIL;
++	});
++}
++
+ int rtcTransformSecondsToTimestamp(int id, double seconds, uint32_t *timestamp) {
+ 	return wrap([&] {
+ 		auto config = getRtpConfig(id);
+diff --git a/src/pacinghandler.cpp b/src/pacinghandler.cpp
+--- a/src/pacinghandler.cpp
++++ b/src/pacinghandler.cpp
+@@ -34,42 +34,230 @@ void PacingHandler::onOverflow(std::function<void()> callback) {
+ 	mOverflowCallback = std::move(callback);
+ }
+ 
+-void PacingHandler::schedule(const message_callback &send, std::chrono::milliseconds scheduleInterval) {
++void PacingHandler::setAdaptive(double inputFactor, std::chrono::microseconds maxDelay) {
++	std::lock_guard<std::mutex> lock(mParamsMutex);
++	mInputFactor = inputFactor;
++	mMaxDelay = maxDelay;
++}
++
++void PacingHandler::setQueueLimits(size_t maxPackets, size_t maxBytes) {
++	std::lock_guard<std::mutex> lock(mParamsMutex);
++	mMaxPackets = maxPackets;
++	mMaxBytes = maxBytes;
++}
++
++void PacingHandler::setTwcc(shared_ptr<TwccState> twcc, uint8_t twccId) {
++	mTwcc = std::move(twcc);
++	mTwccId = twccId;
++}
++
++void PacingHandler::setClosedCheck(std::function<bool()> isClosed) {
++	mIsClosed = std::move(isClosed);
++}
++
++void PacingHandler::setBurst(double bitsPerSecond, unsigned int count) {
++	std::lock_guard<std::mutex> lock(mParamsMutex);
++	mBurstBytesPerSecond = bitsPerSecond / 8;
++	mBurstCount = count;
++}
++
++void PacingHandler::schedule(const message_callback &send, std::chrono::steady_clock::duration scheduleInterval) {
+ 	if (!mHaveScheduled.exchange(true))
+ 		impl::ThreadPool::Instance().schedule(scheduleInterval,
+ 		                                      weak_bind(&PacingHandler::run, this, send));
+ }
+ 
++// Bytes per second that came in over the last full second (or over the current one after
++// 200 ms if that is higher)
++double PacingHandler::inputRate(std::chrono::steady_clock::time_point now) {
++	auto elapsed = std::chrono::duration<double>(now - mWindowStart).count();
++	if (elapsed >= 1.) {
++		mInputBytesPerSecond = elapsed < 2. ? double(mWindowBytes) / elapsed : 0.;
++		mWindowBytes = 0;
++		mWindowStart = now;
++		return mInputBytesPerSecond;
++	}
++	if (elapsed >= 0.2)
++		return std::max(mInputBytesPerSecond, double(mWindowBytes) / elapsed);
++	return mInputBytesPerSecond;
++}
++
++// Packets were queued: enforce the limits
++void PacingHandler::enqueued() {
++	size_t maxPackets, maxBytes;
++	{
++		std::lock_guard<std::mutex> lockParams(mParamsMutex);
++		maxPackets = mMaxPackets;
++		maxBytes = mMaxBytes;
++	}
++
++	size_t dropped = 0;
++	while ((maxPackets != 0 && mQueue.size() + mRtxQueue.size() > maxPackets) ||
++	       (maxBytes != 0 && mQueuedBytes > maxBytes)) {
++		auto &queue = !mQueue.empty() ? mQueue : mRtxQueue;
++		if (queue.empty())
++			break;
++		mQueuedBytes -= std::min(mQueuedBytes, queue.front().message->size());
++		queue.pop_front();
++		dropped++;
++	}
++	if (dropped && !mDropWarned) {
++		PLOG_WARNING << "Pacing: queue full, dropped the " << dropped << " oldest packets";
++		mDropWarned = true;
++	}
++}
++
++// The rate which sends every packet by its deadline (queued + maxDelay): the maximum over the
++// queue, in send order, of the bytes up to a packet over the time left to its deadline (at
++// least 10 ms, so an overdue head does not flush the queue at once)
++double PacingHandler::deadlineRate(std::chrono::steady_clock::time_point now,
++                                   std::chrono::microseconds maxDelay) {
++	const double minLeft = 0.01;
++	double rate = 0., bytes = 0.;
++	for (const auto *queue : {&mRtxQueue, &mQueue}) {
++		for (const auto &entry : *queue) {
++			bytes += double(entry.message->size());
++			auto left = std::chrono::duration<double>(entry.queued + maxDelay - now).count();
++			rate = std::max(rate, bytes / std::max(left, minLeft));
++		}
++	}
++	return rate;
++}
++
++// The send time of the transport-wide sequence number of an RTP packet
++void PacingHandler::stampTwcc(const message_ptr &message) {
++	if (!mTwcc || mTwccId == 0 || message->type == Message::Control)
++		return;
++	const auto *p = reinterpret_cast<const uint8_t *>(message->data());
++	size_t len = message->size();
++	if (len < 12 || (p[0] >> 6) != 2 || !(p[0] & 0x10))
++		return;
++	size_t off = 12 + 4 * size_t(p[0] & 0x0f);
++	if (off + 4 > len)
++		return;
++	uint16_t profile = uint16_t((p[off] << 8) | p[off + 1]);
++	size_t end = off + 4 + 4 * size_t((p[off + 2] << 8) | p[off + 3]);
++	bool twoByte = (profile & 0xfff0) == 0x1000;
++	if (end > len || (profile != 0xbede && !twoByte))
++		return;
++	off += 4;
++	while (off < end) {
++		size_t id, elen;
++		if (p[off] == 0) { // padding
++			off++;
++			continue;
++		}
++		if (twoByte) {
++			if (off + 2 > end)
++				return;
++			id = p[off];
++			elen = p[off + 1];
++			off += 2;
++		} else {
++			id = p[off] >> 4;
++			elen = size_t(p[off] & 0x0f) + 1;
++			if (id == 15)
++				return;
++			off++;
++		}
++		if (off + elen > end)
++			return;
++		if (id == mTwccId && elen == 2) {
++			uint16_t seq = uint16_t((p[off] << 8) | p[off + 1]);
++			auto us = std::chrono::duration_cast<std::chrono::microseconds>(
++			              std::chrono::steady_clock::now().time_since_epoch())
++			              .count();
++			std::lock_guard<std::mutex> lock(mTwcc->mutex);
++			auto &rec = mTwcc->ring[seq & 4095];
++			if (rec.valid && rec.seq == seq)
++				rec.us = us;
++			return;
++		}
++		off += elen;
++	}
++}
++
+ void PacingHandler::run(const message_callback &send) {
+ 	const std::lock_guard<std::mutex> lock(mMutex);
+ 	mHaveScheduled.store(false);
+ 
+-	double bytesPerSecond;
++	double bytesPerSecond, inputFactor;
++	std::chrono::microseconds maxDelay;
+ 	{
+ 		std::lock_guard<std::mutex> lockParams(mParamsMutex);
+ 		bytesPerSecond = mBytesPerSecond;
++		inputFactor = mInputFactor;
++		maxDelay = mMaxDelay;
+ 	}
+ 
+-	// Update the budget and cap it
+-	auto now = std::chrono::high_resolution_clock::now();
++	// The rate: not slower than the stream needs, than the deadlines of the queued packets (up
++	// to twice that) and than a burst set with setBurst() at the head of the queue
++	auto now = std::chrono::steady_clock::now();
++	if (inputFactor > 0.)
++		bytesPerSecond = std::max(bytesPerSecond, inputFactor * inputRate(now));
++	if (maxDelay.count() > 0)
++		bytesPerSecond = std::max(bytesPerSecond,
++		                          std::min(deadlineRate(now, maxDelay), 2 * bytesPerSecond));
++	if (!mQueue.empty())
++		bytesPerSecond = std::max(bytesPerSecond, mQueue.front().minBytesPerSecond);
++	bytesPerSecond = std::max(bytesPerSecond, 1000.);
++
++	// Update the budget and cap it at a few intervals: a late wake-up does not lose budget
++	auto interval = std::chrono::duration<double>(mSendInterval).count();
+ 	auto newBudget = std::chrono::duration<double>(now - mLastRun).count() * bytesPerSecond;
+-	auto maxBudget = std::chrono::duration<double>(mSendInterval).count() * bytesPerSecond;
+-	mBudget = std::min(mBudget + newBudget, maxBudget);
+-	mLastRun = std::chrono::high_resolution_clock::now();
+-
+-	// Send packets while there is budget, allow a single partial packet over budget
+-	while (!mRtpBuffer.empty() && mBudget > 0) {
+-		auto size = int(mRtpBuffer.front()->size());
+-		send(mRtpBuffer.front());
+-		mRtpBuffer.pop();
+-		mBudget -= size;
+-	}
++	mBudget = std::min(mBudget + newBudget, 3 * interval * bytesPerSecond);
++	mLastRun = now;
+ 
+-	auto scheduleInterval = std::chrono::duration_cast<std::chrono::milliseconds>(mSendInterval - (std::chrono::high_resolution_clock::now() - mLastRun));
++	// Send packets while there is budget, allow a single partial packet over budget;
++	// retransmissions first
++	while (mBudget > 0 && (!mRtxQueue.empty() || !mQueue.empty())) {
++		bool rtx = !mRtxQueue.empty();
++		auto &queue = rtx ? mRtxQueue : mQueue;
++		auto message = std::move(queue.front().message);
++		queue.pop_front();
++		auto size = message->size();
++		mQueuedBytes -= std::min(mQueuedBytes, size);
++		mBudget -= double(size);
++		if (!rtx)
++			stampTwcc(message);
++		try {
++			send(message);
++		} catch (const std::exception &e) {
++			if (mIsClosed && mIsClosed()) {
++				PLOG_DEBUG << "Pacing: track closed, dropping the queue";
++				mQueue.clear();
++				mRtxQueue.clear();
++				mQueuedBytes = 0;
++				break;
++			}
++			mSendErrors++;
++			if (now - mLastWarning >= std::chrono::seconds(1)) {
++				PLOG_WARNING << "Pacing: dropped a packet: " << e.what() << " (" << mSendErrors
++				             << " dropped since the last warning)";
++				mSendErrors = 0;
++				mLastWarning = now;
++			}
++		}
++	}
+ 
+-	if (!mRtpBuffer.empty()) {
+-		schedule(send, std::max(scheduleInterval, std::chrono::milliseconds(0)));
++	if (mQueue.empty() && mRtxQueue.empty()) {
++		mDropWarned = false;
++		return;
+ 	}
++
++	// The next run when the budget of one interval is back
++	auto wait = std::chrono::duration<double>((interval * bytesPerSecond - mBudget) / bytesPerSecond);
++	auto next = std::chrono::duration_cast<std::chrono::steady_clock::duration>(wait);
++	schedule(send, std::max(next, std::chrono::steady_clock::duration(std::chrono::microseconds(100))));
++}
++
++void PacingHandler::retransmit(message_ptr message, const message_callback &send) {
++	std::lock_guard<std::mutex> lock(mMutex);
++	auto now = std::chrono::steady_clock::now();
++	mQueuedBytes += message->size();
++	mRtxQueue.push_back(Entry{std::move(message), now, 0.});
++	enqueued();
++	schedule(send, std::chrono::milliseconds(0));
+ }
+ 
+ void PacingHandler::outgoing(message_vector &messages, const message_callback &send) {
+@@ -77,19 +265,33 @@ void PacingHandler::outgoing(message_vector &messages, const message_callback &s
+ 	std::lock_guard<std::mutex> lock(mMutex);
+ 
+ 	size_t maxQueueAmount;
+-    {
+-        std::lock_guard<std::mutex> lockParams(mParamsMutex);
+-        maxQueueAmount = mMaxQueueAmount;
+-    }
++	double burstBytesPerSecond;
++	unsigned int burstCount;
++	{
++		std::lock_guard<std::mutex> lockParams(mParamsMutex);
++		maxQueueAmount = mMaxQueueAmount;
++		burstBytesPerSecond = mBurstBytesPerSecond;
++		burstCount = mBurstCount;
++		mBurstCount -= std::min(mBurstCount, unsigned(messages.size()));
++	}
+ 
+-	for (auto& m : messages) {
+-		if (maxQueueAmount != 0 && mRtpBuffer.size() >= maxQueueAmount) {
++	auto now = std::chrono::steady_clock::now();
++	for (auto &m : messages) {
++		if (maxQueueAmount != 0 && mQueue.size() >= maxQueueAmount) {
+ 			mOverflowCallback();
+ 			break;
+ 		}
+-		mRtpBuffer.push(std::move(m));
++		double minBytesPerSecond = 0.;
++		if (burstCount > 0) {
++			minBytesPerSecond = burstBytesPerSecond;
++			burstCount--;
++		}
++		mQueuedBytes += m->size();
++		mWindowBytes += m->size();
++		mQueue.push_back(Entry{std::move(m), now, minBytesPerSecond});
+ 	}
+ 	messages.clear();
++	enqueued();
+ 
+ 	schedule(send, std::chrono::milliseconds(0));
+ }
+diff --git a/src/rtcpnackresponder.cpp b/src/rtcpnackresponder.cpp
+--- a/src/rtcpnackresponder.cpp
++++ b/src/rtcpnackresponder.cpp
+@@ -9,6 +9,7 @@
+ #if RTC_ENABLE_MEDIA
+ 
+ #include "rtcpnackresponder.hpp"
++#include "pacinghandler.hpp"
+ #include "rtp.hpp"
+ 
+ #include "impl/internals.hpp"
+@@ -72,6 +73,18 @@ void RtcpNackResponder::media(const Description::Media &desc) {
+ }
+ 
+ void RtcpNackResponder::incoming(message_vector &messages, const message_callback &send) {
++	// A retransmission is sent directly, or by a pacing handler after this one (first, with the
++	// original transport-wide send time)
++	auto resend = [this, &send](message_ptr packet) {
++		for (auto handler = next(); handler; handler = handler->next()) {
++			if (auto pacer = std::dynamic_pointer_cast<PacingHandler>(handler)) {
++				pacer->retransmit(std::move(packet), send);
++				return;
++			}
++		}
++		send(packet);
++	};
++
+ 	bool rtxEnabled;
+ 	{
+ 		std::lock_guard lock(mMutex);
+@@ -135,10 +148,10 @@ void RtcpNackResponder::incoming(message_vector &messages, const message_callbac
+ 						// RTX sender mode: wrap in RTX before sending
+ 						auto rtxPacket = wrapInRtx(packet);
+ 						if (rtxPacket)
+-							send(rtxPacket);
++							resend(rtxPacket);
+ 					} else {
+ 						// Plain retransmission
+-						send(packet);
++						resend(packet);
+ 					}
+ 				}
+ 			}

@@ -59,6 +59,12 @@ too low and back when it recovers. VAAPI encoders use the rate control mode
 the device supports. A switch which needs a new subscription is not made
 while the timeshift buffer holds history: the new one would start empty.
 
+*WebRTC: send pacing rate* spreads the packets of a video frame (and their
+retransmissions) over time instead of sending them back to back at the speed
+of the server's link, which a slower link of the client (e.g. a 100 Mbit/s
+adapter) would drop from large keyframes. The rate is at least 3 x the stream
+bitrate; 0 switches pacing off.
+
 ### Network
 
 STUN and TURN servers, with a static password or a TURN shared secret
