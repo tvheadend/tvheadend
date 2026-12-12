@@ -82,6 +82,7 @@ typedef struct config {
   uint32_t hdhomerun_server_tuner_count;
   char *hdhomerun_server_model_name;
   int hdhomerun_server_enable;
+  uint16_t https_port;
   int htsp_tls_enabled;
   int htsp_tls_required;
   char *htsp_tls_cert;

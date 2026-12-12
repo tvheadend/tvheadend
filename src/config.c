@@ -2338,7 +2338,7 @@ const idclass_t config_class = {
          .number = 8,
       },
       {
-         .name   = N_("HTSP Encryption Settings"),
+         .name   = N_("Encryption Settings"),
          .number = 9,
       },
       {}
@@ -2833,6 +2833,18 @@ const idclass_t config_class = {
       .group  = 7,
     },
     {
+      .type   = PT_U16,
+      .id     = "https_port",
+      .name   = N_("HTTPS port"),
+      .desc   = N_("TCP port for the web interface, API and streaming "
+                   "over TLS, using the certificate below. 0 disables "
+                   "HTTPS. A change takes effect after a restart. The "
+                   "--https_port command line option overrides it."),
+      .off    = offsetof(config_t, https_port),
+      .opts   = PO_EXPERT,
+      .group  = 9,
+    },
+    {
       .type   = PT_BOOL,
       .id     = "htsp_tls_enabled",
       .name   = N_("Enable encryption (STARTTLS)"),
@@ -2870,7 +2882,7 @@ const idclass_t config_class = {
       .id     = "htsp_tls_fingerprint",
       .name   = N_("Certificate fingerprint (SHA-256)"),
       .desc   = N_("Fingerprint of the certificate used for HTSP "
-                   "encryption. Compare it with the fingerprint a client "
+                   "encryption and HTTPS. Compare it with the fingerprint a client "
                    "shows on the first connection. Empty while the "
                    "encryption is disabled."),
       .get    = config_class_htsp_tls_fingerprint_get,
@@ -2883,7 +2895,8 @@ const idclass_t config_class = {
       .id     = "htsp_tls_cert",
       .name   = N_("Certificate file"),
       .desc   = N_("Path to the PEM certificate (with the intermediate "
-                   "certificates, if any) for HTSP encryption. "
+                   "certificates, if any) for HTSP encryption and "
+                   "HTTPS. "
                    "Leave empty to use a self-signed certificate that "
                    "Tvheadend generates in the configuration directory. "
                    "A changed file is loaded for the next connection, "
