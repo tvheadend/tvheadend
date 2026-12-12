@@ -458,6 +458,12 @@ SRCS-SATIP-CLIENT = \
 SRCS-${CONFIG_SATIP_CLIENT} += $(SRCS-SATIP-CLIENT)
 I18N-C += $(SRCS-SATIP-CLIENT)
 
+# WEBRTC
+SRCS-WEBRTC = \
+	src/webrtc/h264_idr.c
+SRCS-${CONFIG_WEBRTC} += $(SRCS-WEBRTC)
+I18N-C += $(SRCS-WEBRTC)
+
 # HDHOMERUN
 SRCS-HDHOMERUN = \
 	src/input/mpegts/tvhdhomerun/tvhdhomerun.c \
@@ -929,6 +935,10 @@ else
 	$(MAKE) -f Makefile.libdatachannel build
 endif
 	@touch $@
+
+ifeq ($(CONFIG_LIBDATACHANNEL_STATIC),yes)
+${SRCS-WEBRTC}: ${BUILDDIR}/liblibdatachannel_stamp
+endif
 
 # Static HDHOMERUN library
 
