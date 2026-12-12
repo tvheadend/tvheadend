@@ -1839,6 +1839,7 @@ config_boot
   config.cookie_expires = 7;
   config.ticket_expires = 5 * 60;
   config.dscp = -1;
+  config.webrtc_turn_ttl = 3600;
   config.descrambler_buffer = 9000;
   config.epg_compress = 1;
   config.epg_cut_window = 5*60;
@@ -2001,6 +2002,11 @@ void config_done ( void )
   free(config.date_mask);
   free(config.hdhomerun_ip);
   free(config.local_ip);
+  free(config.webrtc_stun_servers);
+  free(config.webrtc_turn_server);
+  free(config.webrtc_turn_user);
+  free(config.webrtc_turn_pass);
+  free(config.webrtc_turn_secret);
   file_unlock(config_lock, config_lock_fd);
 }
 
@@ -2019,6 +2025,34 @@ config_class_save(idnode_t *self, char *filename, size_t fsize)
   if (filename)
     snprintf(filename, fsize, "config");
   return c;
+}
+
+/* the TURN credentials are kept in the 160 byte fields of whep_ice_server_t */
+static int
+config_class_turn_cred_set ( char **dst, const char *what, const char *v )
+{
+  if (strlen(v) > 159) {
+    tvherror(LS_CONFIG, "WebRTC: TURN %s longer than 159 characters, not changed", what);
+    return 0;
+  }
+  if (strcmp(v, *dst ?: "")) {
+    free(*dst);
+    *dst = tvh_strdup(v);
+    return 1;
+  }
+  return 0;
+}
+
+static int
+config_class_turn_user_set ( void *o, const void *v )
+{
+  return config_class_turn_cred_set(&config.webrtc_turn_user, "user name", v);
+}
+
+static int
+config_class_turn_pass_set ( void *o, const void *v )
+{
+  return config_class_turn_cred_set(&config.webrtc_turn_pass, "password", v);
 }
 
 static int
@@ -2837,6 +2871,79 @@ const idclass_t config_class = {
       .list   = config_class_dscp_list,
       .opts   = PO_EXPERT | PO_DOC_NLIST,
       .group  = 8,
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_stun_servers",
+      .name   = N_("WebRTC: STUN servers"),
+      .desc   = N_("STUN servers for WebRTC/WHEP, one URL per line: "
+                   "'stun:host[:port]'. They are used by the server and sent "
+                   "to the clients in 'Link: <...>; rel=\"ice-server\"' headers "
+                   "of the WHEP responses (draft-ietf-wish-whep)."),
+      .off    = offsetof(config_t, webrtc_stun_servers),
+      .opts   = PO_MULTILINE,
+      .group  = 5
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_turn_server",
+      .name   = N_("WebRTC: TURN servers"),
+      .desc   = N_("TURN server URLs, one per line, e.g. "
+                   "'turn:host:3478?transport=udp' or 'turns:host:5349'. All "
+                   "servers share the user name and password below (or the "
+                   "credentials generated from the shared secret). All are "
+                   "sent to the clients in the 'Link' headers of the WHEP "
+                   "responses; the server itself uses only the UDP ones "
+                   "(TCP and TLS servers such as 'turns:' are for the "
+                   "clients only). The credentials go to the clients too: a "
+                   "static password is visible to every user who may stream; "
+                   "prefer the shared secret."),
+      .off    = offsetof(config_t, webrtc_turn_server),
+      .opts   = PO_MULTILINE,
+      .group  = 5
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_turn_user",
+      .name   = N_("WebRTC: TURN user name"),
+      .desc   = N_("User name of the TURN server (not used with a shared secret)."),
+      .set    = config_class_turn_user_set,
+      .off    = offsetof(config_t, webrtc_turn_user),
+      .group  = 5
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_turn_pass",
+      .name   = N_("WebRTC: TURN password"),
+      .desc   = N_("Password of the TURN server (not used with a shared secret, "
+                   "at most 159 characters)."),
+      .set    = config_class_turn_pass_set,
+      .off    = offsetof(config_t, webrtc_turn_pass),
+      .opts   = PO_PASSWORD,
+      .group  = 5
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_turn_secret",
+      .name   = N_("WebRTC: TURN shared secret"),
+      .desc   = N_("Shared secret of a TURN server with time limited credentials "
+                   "(draft-uberti-behave-turn-rest, coturn use-auth-secret). When "
+                   "set, every TURN server of the list gets a generated user name "
+                   "'<expiry time>:<user>' and credential base64(HMAC-SHA1(secret, "
+                   "user name)) for each session; the TURN user name and "
+                   "password are not used then."),
+      .off    = offsetof(config_t, webrtc_turn_secret),
+      .opts   = PO_PASSWORD,
+      .group  = 5
+    },
+    {
+      .type   = PT_U32,
+      .id     = "webrtc_turn_ttl",
+      .name   = N_("WebRTC: TURN credential lifetime (s)"),
+      .desc   = N_("Lifetime of the generated TURN credentials in seconds."),
+      .off    = offsetof(config_t, webrtc_turn_ttl),
+      .def.u32 = 3600,
+      .group  = 5
     },
     {
       .type   = PT_U32,
