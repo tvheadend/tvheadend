@@ -35,6 +35,7 @@
 #include <libavutil/audio_fifo.h>
 #include <libavutil/channel_layout.h>
 #include <libavutil/opt.h>
+#include <libavutil/samplefmt.h>
 #include <libswresample/swresample.h>
 
 #if LIBAVCODEC_VERSION_MAJOR >= 59
@@ -64,6 +65,8 @@ typedef struct {
   AVFrame         *dframe, *rframe, *eframe;
   int64_t          a_pts;           /* 90 kHz, first sample of the fifo */
   int              a_valid;
+  int              a_fill;          /* samples of silence for lost packets, ... */
+  int64_t          a_fill_tl;       /* ... inserted at this time (90 kHz) */
   int              arate;
   int              acodec_alaw;
   whip_stream_info_t info;          /* of the running muxer */
@@ -194,7 +197,7 @@ iptv_whip_audio_init(iptv_whip_priv_t *w, const whip_stream_info_t *info)
     tvherror(LS_IPTV, "whip: audio resampler");
     goto fail;
   }
-  w->fifo = av_audio_fifo_alloc(AV_SAMPLE_FMT_FLTP, info->achannels, 4096);
+  w->fifo = av_audio_fifo_alloc(w->aenc->sample_fmt, w->aenc->ch_layout.nb_channels, 4096);
   w->dframe = av_frame_alloc();
   w->rframe = av_frame_alloc();
   w->eframe = av_frame_alloc();
@@ -368,12 +371,28 @@ iptv_whip_g711(iptv_whip_priv_t *w, const uint8_t *d, size_t len, int alaw)
   return 0;
 }
 
+/* silence for lost audio packets, in the format of the fifo (that of the encoder) */
+static void
+iptv_whip_silence(iptv_whip_priv_t *w, int n)
+{
+  enum AVSampleFormat fmt = w->aenc->sample_fmt;
+  int ch = w->aenc->ch_layout.nb_channels;
+  uint8_t **buf = NULL;
+
+  if (n <= 0 || av_samples_alloc_array_and_samples(&buf, NULL, ch, n, fmt, 0) < 0)
+    return;
+  av_samples_set_silence(buf, 0, n, ch, fmt);
+  av_audio_fifo_write(w->fifo, (void **)buf, n);
+  av_freep(&buf[0]);
+  av_freep(&buf);
+}
+
 static void
 iptv_whip_audio(void *opaque, const uint8_t *data, size_t len, int64_t pts)
 {
   iptv_whip_priv_t *w = opaque;
   AVPacket *in;
-  int ret, fs;
+  int ret, fs, first = 1;
 
   if (w->octx == NULL || w->ast == NULL)
     return;
@@ -392,21 +411,36 @@ iptv_whip_audio(void *opaque, const uint8_t *data, size_t len, int64_t pts)
     return;
   }
   while (w->adec ? avcodec_receive_frame(w->adec, w->dframe) >= 0 : w->dframe->nb_samples > 0) {
-    int64_t implied;
+    int64_t implied, gap, tl = iptv_whip_tl(w, pts);
     int n = w->dframe->nb_samples;
 
     /*
      * The timeline of the audio is counted in samples from the first frame; the
      * publisher timestamps are only used to jump forward over a gap (never back:
      * the muxer needs increasing timestamps, a burst of packets has equal ones).
+     * Lost packets (above 10 ms) are filled with silence, which keeps A/V in sync;
+     * a packet which comes late (reordered) into such silence is dropped.
      */
-    implied = iptv_whip_tl(w, pts) - (int64_t)av_audio_fifo_size(w->fifo) * 90000 / w->arate;
+    implied = tl - (int64_t)av_audio_fifo_size(w->fifo) * 90000 / w->arate;
+    gap = implied - w->a_pts;
+    if (w->a_fill && tl - w->a_fill_tl > 18000)
+      w->a_fill = 0;
     if (!w->a_valid) {
       w->a_pts = implied;
       w->a_valid = 1;
-    } else if (implied - w->a_pts > 90000) {
+      w->a_fill = 0;
+    } else if (gap > 90000) {
       av_audio_fifo_reset(w->fifo);
-      w->a_pts = iptv_whip_tl(w, pts);
+      w->a_pts = tl;
+      w->a_fill = 0;
+    } else if (gap > 900) {
+      int k = gap * w->arate / 90000;
+      iptv_whip_silence(w, k);
+      w->a_fill = MIN(w->a_fill + k, w->arate / 10);   /* reordering needs a few frames */
+      w->a_fill_tl = tl;
+    } else if (first && gap < -900 && w->a_fill >= n) {
+      w->a_fill -= n;
+      goto next;
     }
     av_frame_unref(w->rframe);
     w->rframe->format = AV_SAMPLE_FMT_FLTP;
@@ -415,6 +449,8 @@ iptv_whip_audio(void *opaque, const uint8_t *data, size_t len, int64_t pts)
     w->rframe->nb_samples = n;
     if (av_frame_get_buffer(w->rframe, 0) >= 0 && swr_convert_frame(w->swr, w->rframe, w->dframe) >= 0)
       av_audio_fifo_write(w->fifo, (void **)w->rframe->extended_data, w->rframe->nb_samples);
+next:
+    first = 0;
     av_frame_unref(w->dframe);
     if (!w->adec)
       break;
