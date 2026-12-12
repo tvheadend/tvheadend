@@ -147,6 +147,7 @@ _context_filters_apply_sink_options(TVHContext *self, va_list ap)
                     break;
             }
             tvh_context_log(self, LOG_ERR, "filters: failed to set option: '%s' with error: '%s'", opt_name, err_desciption);
+            break;
         }
 #else
         opt_val = va_arg(ap, const uint8_t *);
@@ -599,19 +600,24 @@ tvh_context_open_filters(TVHContext *self,
         ret = AVERROR_FILTER_NOT_FOUND;
         goto finish;
     }
-    ret = avfilter_graph_create_filter(&self->oavfltctx, oavflt, "out",
-                                       NULL, NULL, self->avfltgraph);
-    if (ret < 0) {
+    if (!(self->oavfltctx = avfilter_graph_alloc_filter(self->avfltgraph,
+                                                        oavflt, "out"))) {
         tvh_context_log(self, LOG_ERR, "filters: failed to create 'out' filter");
+        ret = AVERROR(ENOMEM);
         goto finish;
     }
 
-    // sink options
+    // sink options (must be set before the filter is initialized)
     va_list ap;
     va_start(ap, sink_name);
     ret = _context_filters_apply_sink_options(self, ap);
     va_end(ap);
     if (ret) {
+        goto finish;
+    }
+    ret = avfilter_init_str(self->oavfltctx, NULL);
+    if (ret < 0) {
+        tvh_context_log(self, LOG_ERR, "filters: failed to init 'out' filter");
         goto finish;
     }
 
