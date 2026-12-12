@@ -41,6 +41,20 @@ Clients without TLS support keep working unencrypted.
 * TLS 1.2 or newer is required.
 * Access rights, users and passwords are the same as without TLS.
 
+### HTTPS
+
+Set the *HTTPS port* (or start Tvheadend with `--https_port`) to serve
+the web interface, the API, streams and recording downloads over TLS in
+addition to the plain HTTP port. It uses the certificate and the key
+described above, so a missing *Certificate file* gives the self-signed
+certificate. The port is opened at startup; a change needs a restart,
+while a renewed certificate is used for new connections at once. Start
+with `--http_port 0` to close the plain HTTP port; SAT>IP needs it.
+
+Recording downloads use kernel TLS (`sendfile()`) when OpenSSL 3.0 or
+newer and the kernel `tls` module support it, and otherwise encrypt in
+user space.
+
 ---
 
 ## Buttons
