@@ -32,5 +32,6 @@ Appendices
   - [Appendix 4 - Updating this documentation](doc_update)
   - [Appendix 5 - Markdown Cribsheet](markdown_cribsheet)
   - [Appendix 6 - WebRTC (WHEP)](whep)
+  - [Appendix 7 - WHIP ingest](whip)
 
 [About](doc_about)
