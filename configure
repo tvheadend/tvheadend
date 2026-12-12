@@ -681,20 +681,9 @@ if enabled ffmpeg_static; then
     disable nvenc
   fi
 
-  # omx
+  # omx (removed from ffmpeg 9)
   if enabled omx; then
-    OLDCFLAGS=$CFLAGS
-    if [ -d "/opt/vc/include" ]; then
-      CFLAGS="-I/opt/vc/include $CFLAGS"
-    fi
-    check_cc_header "bcm_host" omx_rpi
-    if enabled omx_rpi; then
-      CFLAGS="-I/opt/vc/include/IL $OLDCFLAGS"
-      enable mmal
-    else
-      CFLAGS=$OLDCFLAGS
-    fi
-    check_cc_header OMX_Core omx || die "OpenMAX IL not found"
+    die "OpenMAX IL is not supported by the bundled ffmpeg (use --disable-omx)"
   fi
 
 else

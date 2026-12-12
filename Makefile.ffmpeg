@@ -35,7 +35,7 @@ unexport CXXFLAGS
 
 EXTLIBS        =
 COMPONENTS     = avutil avcodec avformat swscale swresample avfilter
-PROTOCOLS      = file http https hls mmsh mmst rtmp rtmpe rtmps rtmpt rtmpte rtmpts \
+PROTOCOLS      = file http https mmsh mmst rtmp rtmpe rtmps rtmpt rtmpte rtmpts \
                  ffrtmpcrypt ffrtmphttp rtp srtp tcp udp udplite unix crypto
 DECODERS       = mpeg2video mp2 aac vorbis ac3 eac3 aac_latm opus h264 hevc theora flac
 ENCODERS       = mpeg2video mp2 aac vorbis flac
@@ -108,10 +108,10 @@ FFNVCODEC_TB   = $(FFNVCODEC).tar.gz
 FFNVCODEC_URL  = https://github.com/FFmpeg/nv-codec-headers/releases/download/n$(FFNVCODEC_VER)/nv-codec-headers-$(FFNVCODEC_VER).tar.gz
 FFNVCODEC_SHA1 = 74231bb5572ebde98652a26ce98ede7895b4c730
 
-FFMPEG         = ffmpeg-6.1.1
+FFMPEG         = ffmpeg-9.1
 FFMPEG_TB      = $(FFMPEG).tar.bz2
 FFMPEG_URL     = https://ffmpeg.org/releases/$(FFMPEG_TB)
-FFMPEG_SHA1    = 157e7b0f6521142e1ebd786175e363e9f1b59312
+FFMPEG_SHA1    = 41bb2d1c42453bb735ca2a8f8745bd3a84e0f91d
 
 
 # ##############################################################################
@@ -575,16 +575,10 @@ endif
 
 ifeq (yes,$(CONFIG_NVENC))
 
-## YOU MUST INSTALL CUDA from NVIDIA for "libnpp" 
-## https://developer.nvidia.com/blog/nvidia-ffmpeg-transcoding-guide/
-EXTLIBS   += cuda cuvid nvdec nvenc libnpp
+EXTLIBS   += cuda cuvid nvdec nvenc
 ENCODERS  += h264_nvenc hevc_nvenc
 DECODERS  += h264_cuvid hevc_cuvid vp8_cuvid vp9_cuvid mpeg2_cuvid
 HWACCELS  += h264_nvdec hevc_nvdec vp8_nvdec vp9_nvdec mjpeg_nvdec mpeg1_nvdec mpeg2_nvdec mpeg4_nvdec
-ECFLAGS   += -I/usr/local/cuda/include
-
-## NVIDIA LIB for "libnpp" 
-CONFIGURE_FFMPEG += --extra-ldflags=-L/usr/local/cuda/lib64
 
 $(LIB_ROOT)/$(FFNVCODEC)/.tvh_download:
 	$(call DOWNLOAD,$(FFNVCODEC_URL),$(LIB_ROOT)/$(FFNVCODEC_TB),$(FFNVCODEC_SHA1))
@@ -637,24 +631,6 @@ ifeq (yes,$(CONFIG_MMAL))
 EXTLIBS  += mmal
 HWACCELS += h264_mmal mpeg2_mmal
 DECODERS += h264_mmal
-
-endif
-
-
-# ##############################################################################
-# OMX
-#
-
-ifeq (yes,$(CONFIG_OMX))
-
-EXTLIBS  += omx
-ENCODERS += h264_omx
-
-endif
-
-ifeq (yes,$(CONFIG_OMX_RPI))
-
-EXTLIBS  += omx_rpi
 
 endif
 
