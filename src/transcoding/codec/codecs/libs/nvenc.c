@@ -134,7 +134,7 @@ tvh_codec_profile_nvenc_open(tvh_codec_profile_nvenc_t *self,
 
     AV_DICT_SET_INT(LST_NVENC, opts, "gpu", MINMAX(self->devicenum, 0, 15), 0);
     if (self->preset != PRESET_DEFAULT &&
-        (s = val2str(self->profile, presettab)) != NULL) {
+        (s = val2str(self->preset, presettab)) != NULL) {
         AV_DICT_SET(LST_NVENC, opts, "preset", s, 0);
     }
     if (self->rc != NV_ENC_PARAMS_RC_AUTO &&
