@@ -71,6 +71,11 @@ else
 LIBDC_CXX       = $(CXX)
 endif
 
+# the full CFLAGS/LDFLAGS carry tvheadend's own flags (pkg-config, -Werror,
+# libraries), so hand over only the target flags (e.g. --cflags=-m32)
+LIBDC_TFLAGS   := $(filter -m% --sysroot=%,$(CFLAGS))
+LIBDC_LFLAGS   := $(filter -m% --sysroot=%,$(LDFLAGS))
+
 .PHONY: build
 build: $(LIB_ROOT)/.tvh_build
 	$(call LIBCACHEGET_TIMESTAMP)
@@ -108,6 +113,9 @@ $(LIB_ROOT)/.tvh_build: $(LIB_ROOT)/.tvh_patched
 	rm -rf $(LIBDC_BLD) $(LIBDC_PREFIX)
 	CC="$(LIBDC_CC)" CXX="$(LIBDC_CXX)" cmake -S $(LIBDC_SRC) -B $(LIBDC_BLD) \
 		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_C_FLAGS="$(LIBDC_TFLAGS)" -DCMAKE_CXX_FLAGS="$(LIBDC_TFLAGS)" \
+		-DCMAKE_EXE_LINKER_FLAGS="$(LIBDC_LFLAGS)" \
+		-DCMAKE_SHARED_LINKER_FLAGS="$(LIBDC_LFLAGS)" \
 		-DCMAKE_POSITION_INDEPENDENT_CODE=ON \
 		-DNO_EXAMPLES=ON -DNO_TESTS=ON -DNO_WEBSOCKET=ON \
 		-DUSE_GNUTLS=OFF -DUSE_NICE=OFF \
