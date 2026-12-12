@@ -62,6 +62,9 @@ typedef struct config {
   char *cors_origin;
   uint32_t cookie_expires;
   int dscp;
+  int webrtc_bwe_mode;
+  uint32_t webrtc_max_sessions;           /* WHEP, all users; 0 = unlimited */
+  uint32_t webrtc_max_sessions_per_user;  /* WHEP; 0 = unlimited */
   char *webrtc_stun_servers;
   char *webrtc_turn_server;
   char *webrtc_turn_user;
