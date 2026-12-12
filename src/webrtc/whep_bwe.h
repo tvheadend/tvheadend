@@ -68,7 +68,7 @@ typedef struct whep_bwe_probe {
 typedef struct whep_bwe_dec {
   double   mt, thr;                   /* modified trend (ms) and adaptive threshold */
   double   loss;                      /* loss fraction */
-  int64_t  acked, other;              /* bits per second */
+  int64_t  acked, other, sent;        /* bits per second */
   int64_t  bps;                       /* the new delay based estimate */
 } whep_bwe_dec_t;
 
@@ -94,16 +94,22 @@ typedef struct whep_bwe {
   int     hyp;                        /* -1 under, 0 normal, 1 over */
   /* acked bitrate */
   int64_t ack_arr[1024];
+  int64_t ack_send[1024];
   int     ack_size[1024];
   int     ack_n, ack_pos;
   int64_t acked_bps;
+  int64_t ack_last;                   /* arrival of the newest packet acked */
+  int64_t slow_us;                    /* since when (arrival) the packets of the window arrive slower than
+                                         they were sent, 0 not */
   int64_t other_bps;                  /* sent without transport-wide sequence numbers (audio), set by the caller */
+  int64_t sent_bps;                   /* sent in all (video and audio), set by the caller (for the log) */
   /* rate control */
   int     state;                      /* 0 hold, 1 increase, 2 decrease */
   int64_t delay_bps;
-  int64_t link_bps;                   /* capacity seen at the last overuse, 0 unknown */
+  int64_t link_bps;                   /* capacity seen at the last overuse with congestion, 0 unknown */
   int64_t over_bps;                   /* the same, kept for WHEP_BWE_OVER_WIN from over_us; an overuse */
   int64_t over_us;                    /* at 0.9 x that or more in the window does not restart it */
+  int64_t cong_us;                    /* the last overuse with congestion (slow for 300 ms, or loss) */
   int64_t rc_us;
   int64_t dec_us;
   int64_t quiet_us;                   /* a burst of the sender's own: no decrease by the delay until then (set by the caller) */

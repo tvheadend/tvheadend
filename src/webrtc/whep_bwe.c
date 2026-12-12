@@ -211,9 +211,10 @@ bwe_arrival(whep_bwe_t *b, const bwe_pkt_t *p)
 /* ---- acknowledged bitrate ------------------------------------------------- */
 
 static void
-bwe_ack_add(whep_bwe_t *b, int64_t arr_us, int size)
+bwe_ack_add(whep_bwe_t *b, int64_t arr_us, int64_t send_us, int size)
 {
   b->ack_arr[b->ack_pos] = arr_us;
+  b->ack_send[b->ack_pos] = send_us;
   b->ack_size[b->ack_pos] = size;
   b->ack_pos = (b->ack_pos + 1) & 1023;
   if (b->ack_n < 1024)
@@ -223,7 +224,7 @@ bwe_ack_add(whep_bwe_t *b, int64_t arr_us, int size)
 static void
 bwe_ack_update(whep_bwe_t *b, int64_t last_arr)
 {
-  int64_t bytes = 0, first = last_arr;
+  int64_t bytes = 0, first = last_arr, s0 = INT64_MAX, s1 = INT64_MIN;
   int i, n = 0;
 
   for (i = 0; i < b->ack_n; i++) {
@@ -233,10 +234,21 @@ bwe_ack_update(whep_bwe_t *b, int64_t last_arr)
       break;
     bytes += b->ack_size[k];
     first = b->ack_arr[k];
+    s0 = i64min(s0, b->ack_send[k]);
+    s1 = i64max(s1, b->ack_send[k]);
     n++;
   }
-  if (n < 5)
+  b->ack_last = last_arr;
+  if (n < 5) {
+    b->slow_us = 0;
     return;
+  }
+  /* a queue grows on the path: the packets arrive over a longer time than they were sent in
+     (5 ms for the resolution of the feedback) */
+  if (last_arr - first <= (s1 - s0) * 11 / 10 + 5000)
+    b->slow_us = 0;
+  else if (!b->slow_us)
+    b->slow_us = last_arr;
   {
     int64_t span = last_arr - first;
     /* the window is not full yet: the span of the packets, at least 150 ms */
@@ -269,11 +281,16 @@ bwe_rate_update(whep_bwe_t *b, int64_t now_us)
   if (b->hyp > 0) {
     if (now_us - b->dec_us > 200000 && now_us >= b->quiet_us) {
       int64_t nb = acked > 0 ? (int64_t)(BWE_BETA * acked) : (int64_t)(BWE_BETA * b->delay_bps);
+      /* an overuse while the path carried what was sent (no queue over the acked window for
+         300 ms, a single burst is not one; no loss), e.g. from jitter, says nothing about its
+         capacity: only the estimate goes down */
+      int cong = acked > 0 && ((b->slow_us && b->ack_last - b->slow_us >= 300000) || b->loss_frac > 0.02);
 
       if (nb < b->delay_bps)
         b->delay_bps = nb;
-      if (acked > 0) {
+      if (cong) {
         b->link_bps = acked;
+        b->cong_us = now_us;
         if (!b->over_us || now_us - b->over_us >= WHEP_BWE_OVER_WIN || acked < b->over_bps * 9 / 10) {
           b->over_bps = acked;
           b->over_us = now_us;
@@ -286,6 +303,7 @@ bwe_rate_update(whep_bwe_t *b, int64_t now_us)
       b->last_dec.loss = b->loss_frac;
       b->last_dec.acked = b->acked_bps;
       b->last_dec.other = b->other_bps;
+      b->last_dec.sent = b->sent_bps;
       b->last_dec.bps = b->delay_bps;
     }
     b->state = 0;
@@ -597,7 +615,7 @@ whep_bwe_twcc(whep_bwe_t *b, int64_t now_us, const uint8_t *rtcp, size_t len,
     if (ord[i]->probe)
       continue;
     bwe_arrival(b, ord[i]);
-    bwe_ack_add(b, ord[i]->arr_us, ord[i]->size);
+    bwe_ack_add(b, ord[i]->arr_us, ord[i]->send_us, ord[i]->size);
   }
   if (nrecv) {
     last_arr = ord[nrecv - 1]->arr_us;

@@ -1426,12 +1426,11 @@ typedef struct whep_session {
   int                  ws_bwe_over;       /* windows over the target at the highest QP */
   int64_t              ws_bwe_lowqp;      /* since when the QP is low at a reduced size */
   int64_t              ws_bwe_low, ws_bwe_high, ws_bwe_alow, ws_bwe_ahigh;
+  int64_t              ws_bwe_dlow;       /* since when the transcoded video wants a step down */
   int64_t              ws_bwe_reinit, ws_bwe_up, ws_bwe_uok, ws_bwe_evt;
   int64_t              ws_bwe_uhold;      /* the estimate carries a step up for that long before it is made */
   int64_t              ws_bwe_upt, ws_bwe_downt;  /* the last step up / down */
-  int64_t              ws_bwe_ous;        /* whep_bwe_t.over_us seen */
-  int                  ws_bwe_otier;      /* the video bitrate (kbit/s) then, 0 passthrough */
-  int64_t              ws_bwe_osent;      /* the bitrate sent then (video and audio) */
+  int64_t              ws_bwe_cong;       /* whep_bwe_t.cong_us: the last overuse with congestion */
   int                  ws_bwe_ologged;    /* overuses logged */
   int64_t              ws_bwe_olog;
   int64_t              ws_bwe_est_min, ws_bwe_est_max, ws_bwe_est;
@@ -6585,14 +6584,15 @@ whep_bwe_akbps(const whep_session_t *ws, int one)
   return (int)MAX((one ? (pt ? pt->bwe_bps : 0) : ws->ws_bwe_abps) / 1000, ws->ws_bwe_atc ? 64 : 128);
 }
 
-/* ws_mutex held: a step of the video up or down; a step down soon after a step up doubles the hold */
+/* ws_mutex held: a step of the video up or down; a step down soon after a step up doubles the hold
+ * when an overuse with congestion made it (not one from jitter) */
 static void
 whep_bwe_step(whep_session_t *ws, int64_t now, int up)
 {
   if (up) {
     ws->ws_bwe_upt = now;
   } else {
-    if (ws->ws_bwe_upt && now - ws->ws_bwe_upt < 30000000) {
+    if (ws->ws_bwe_upt && now - ws->ws_bwe_upt < 30000000 && ws->ws_bwe_cong && now - ws->ws_bwe_cong < 10000000) {
       ws->ws_bwe_uhold = MIN(ws->ws_bwe_uhold * 2, 120000000);
       ws->ws_bwe_upt = 0;
     }
@@ -6655,6 +6655,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
   }
   tvh_mutex_lock(&ws->ws_bwe_mutex);
   ws->ws_bwe.other_bps = ws->ws_bwe_abps;
+  ws->ws_bwe.sent_bps = ws->ws_bwe_vbps + ws->ws_bwe_abps;
   have = ws->ws_bwe.have_twcc || ws->ws_bwe.have_remb;
   est = whep_bwe_estimate(&ws->ws_bwe, now);
   age_ok = ws->ws_bwe.have_twcc ? now - ws->ws_bwe.start_us > 6000000 :
@@ -6663,6 +6664,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
     probe = whep_bwe_probe_due(&ws->ws_bwe, now);
   over = ws->ws_bwe.over_bps;
   ous = ws->ws_bwe.over_us;
+  ws->ws_bwe_cong = ws->ws_bwe.cong_us;
   ov = ws->ws_bwe.overuses;
   ld = ws->ws_bwe.last_dec;
   tvh_mutex_unlock(&ws->ws_bwe_mutex);
@@ -6670,8 +6672,8 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
     return;
   if (ov != ws->ws_bwe_ologged && now - ws->ws_bwe_olog >= 1000000) {
     tvhinfo(LS_WEBRTC, "whep: session %s: overuse (%d): trend %.1f threshold %.1f, loss %.1f %%, acked %"PRId64
-            " + %"PRId64" kbit/s: delay based %"PRId64" kbit/s", ws->ws_id, ov - ws->ws_bwe_ologged, ld.mt, ld.thr,
-            ld.loss * 100, ld.acked / 1000, ld.other / 1000, ld.bps / 1000);
+            " + %"PRId64" of %"PRId64" kbit/s sent: delay based %"PRId64" kbit/s", ws->ws_id, ov - ws->ws_bwe_ologged,
+            ld.mt, ld.thr, ld.loss * 100, ld.acked / 1000, ld.other / 1000, ld.sent / 1000, ld.bps / 1000);
     ws->ws_bwe_ologged = ov;
     ws->ws_bwe_olog = now;
   }
@@ -6722,26 +6724,12 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
 #if ENABLE_LIBAV
   /*
    * Steps up: a path which takes short bursts (the probes) can carry much less for long. For 60 s
-   * after an overuse (whep_bwe_t.over_us) they go by at most 1.5 x what the path carried then, or
-   * what one step above the video of then needs if the path carried what was sent; the estimate carries a step for 10 s, twice as
-   * long whenever a step down followed a step up within 30 s (up to 120 s, 10 s again when a step
-   * up held for 2 min).
+   * after an overuse with congestion (whep_bwe_t.over_us: the path carried less than was sent) they
+   * go by at most 1.5 x what the path carried then; the estimate carries a step for 10 s, twice as
+   * long whenever a step down after such an overuse followed a step up within 30 s (up to 120 s,
+   * 10 s again when a step up held for 2 min).
    */
-  if (ous != ws->ws_bwe_ous) {
-    ws->ws_bwe_ous = ous;
-    ws->ws_bwe_otier = ws->ws_vtc ? (ws->ws_bwe_vkbps ?: ws->ws_bwe_nom) : 0;
-    ws->ws_bwe_osent = ws->ws_bwe_vbps + ws->ws_bwe_abps;
-  }
-  uest = est;
-  if (over > 0 && now - ous < WHEP_BWE_OVER_WIN) {
-    int64_t need = 0;
-
-    /* only when the path carried what was sent (else the overuse came from sending too much) */
-    if (ws->ws_bwe_otier > 0 && ws->ws_bwe_nom > 0 && over >= ws->ws_bwe_osent * 9 / 10)
-      need = ws->ws_bwe_otier >= ws->ws_bwe_nom ? vref * 3 / 2 + 1 :
-             ((int64_t)whep_bwe_tier_up(ws->ws_bwe_otier, ws->ws_bwe_nom) + whep_bwe_akbps(ws, 0)) * 100000 / 75 + 1000;
-    uest = MIN(est, MAX(over * 3 / 2, need));
-  }
+  uest = over > 0 && now - ous < WHEP_BWE_OVER_WIN ? MIN(est, over * 3 / 2) : est;
   if (!ws->ws_bwe_uhold || (ws->ws_bwe_upt && ws->ws_bwe_upt > ws->ws_bwe_downt && now - ws->ws_bwe_upt >= 120000000))
     ws->ws_bwe_uhold = 10000000;
 
@@ -6815,7 +6803,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
     int nom = ws->ws_bwe_nom, cur = ws->ws_bwe_vkbps ? ws->ws_bwe_vkbps : nom;
     int desired = (int)MINMAX(est * 75 / 100000 - whep_bwe_akbps(ws, 0), MIN(250, nom), nom), nk = cur;
     int dup = (int)MINMAX(uest * 75 / 100000 - whep_bwe_akbps(ws, 0), MIN(250, nom), nom);
-    int ut = whep_bwe_tier_up(cur, nom), up;
+    int ut = whep_bwe_tier_up(cur, nom), up, down;
 
     if (desired < cur * 9 / 10) {
       nk = desired;
@@ -6829,13 +6817,24 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
     else if (!ws->ws_bwe_uok)
       ws->ws_bwe_uok = now;
     up = ws->ws_bwe_uok && now - ws->ws_bwe_uok >= ws->ws_bwe_uhold;
+    /* down at once after an overuse with congestion, else when it is wanted for 3 s (an overuse
+       from jitter alone makes no step) */
+    if (desired >= cur * 9 / 10)
+      ws->ws_bwe_dlow = 0;
+    else if (!ws->ws_bwe_dlow)
+      ws->ws_bwe_dlow = now;
+    down = ws->ws_bwe_dlow && ((ws->ws_bwe_cong && now - ws->ws_bwe_cong < 10000000) ||
+                               now - ws->ws_bwe_dlow >= 3000000);
     if (ws->ws_bwe_cqp) {
       /* constant QP device: our own rate control. Every second the encoded bitrate is measured and
        * the QP moves by at most 3 towards the target; at the highest QP the size steps down (720 /
        * 540 / 360), back up with hysteresis. The QP follows by a ROI QP offset when the driver has
        * it, else by a new encoder (at an IDR frame, dwell 2.5 s down / 10 s up). */
       if (desired < cur * 9 / 10) {
-        whep_bwe_step(ws, now, 0);
+        if (down)
+          whep_bwe_step(ws, now, 0);
+        else
+          desired = cur;
       } else if (desired > cur) {
         desired = up ? ut : cur;
         if (up) {
@@ -6921,7 +6920,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
        * no software transcoding): the encoder takes the bitrate when it is opened */
       int t = whep_bwe_tier(nk, nom), ct = whep_bwe_tier(cur, nom);
 
-      if (!away && t < ct && now - ws->ws_bwe_reinit >= 2500000) {
+      if (!away && t < ct && down && now - ws->ws_bwe_reinit >= 2500000) {
         whep_bwe_step(ws, now, 0);
         ws->ws_bwe_vkbps = t;
         ws->ws_bwe_reinits++;
