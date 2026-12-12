@@ -226,6 +226,20 @@ caclient_service_counts(service_t *t)
 }
 
 /*
+ * An idle cclient descrambler (another one has the key) sends no more
+ * requests, so it does not count against a limit. Other clients keep an
+ * idle service registered at their server. td_keystate is read without
+ * the service lock on purpose: the decision is advisory anyway.
+ */
+static int
+caclient_td_counts(th_descrambler_t *td)
+{
+  if (td->td_keystate == DS_IDLE && td->td_ecm_idle)
+    return 0;
+  return caclient_service_counts(td->td_service);
+}
+
+/*
  * Number of different services descrambled by the client (server = 0) or
  * by all clients of its server (server = 1). Called with caclients_mutex
  * and caclients_td_mutex held. *found is set when t is among them.
@@ -241,10 +255,14 @@ caclient_services_count(caclient_t *cac, service_t *t, int server, int *found)
     if (c != cac && !(server && caclient_same_server(cac, c)))
       continue;
     LIST_FOREACH(td, &c->cac_descramblers, td_caclient_link) {
+      if (!caclient_td_counts(td)) {
+        /* an idle one stands only for itself, not for t via another mux */
+        if (td->td_service == t)
+          *found = 1;
+        continue;
+      }
       if (caclient_service_same(td->td_service, t))
         *found = 1;
-      if (!caclient_service_counts(td->td_service))
-        continue;
       /* a service counts only at its first counting descrambler */
       first = 1;
       TAILQ_FOREACH(p, &caclients, cac_link) {
@@ -254,7 +272,7 @@ caclient_services_count(caclient_t *cac, service_t *t, int server, int *found)
           if (td2 == td)
             break;
           if (caclient_service_same(td2->td_service, td->td_service) &&
-              caclient_service_counts(td2->td_service)) {
+              caclient_td_counts(td2)) {
             first = 0;
             break;
           }
