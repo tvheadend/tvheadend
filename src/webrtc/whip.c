@@ -413,6 +413,7 @@ whip_session_destroy(whip_session_t *ws)
 {
   whip_entry_t *e = ws->ws_entry;
   char name[WHIP_NAME_MAX] = "";
+  int closed = 1;
 
   if (e)
     strlcpy(name, e->we_name, sizeof(name));
@@ -430,8 +431,7 @@ whip_session_destroy(whip_session_t *ws)
     tvh_mutex_lock(&ws->ws_mutex);
     while (ws->ws_state != RTC_CLOSED && getmonoclock() < until)
       tvh_cond_timedwait(&ws->ws_cond, &ws->ws_mutex, until);
-    if (ws->ws_state != RTC_CLOSED)
-      tvhwarn(LS_WEBRTC, "whip: session %s: not closed in time", ws->ws_id);
+    closed = ws->ws_state == RTC_CLOSED;
     tvh_mutex_unlock(&ws->ws_mutex);
     rtcSetTrackCallback(ws->ws_pc, NULL);
     rtcSetStateChangeCallback(ws->ws_pc, NULL);
@@ -452,10 +452,15 @@ whip_session_destroy(whip_session_t *ws)
   tvhinfo(LS_WEBRTC, "whip: session %s '%s' ended: video %"PRIu64" frames/%"PRIu64" bytes, "
           "audio %"PRIu64" frames/%"PRIu64" bytes", ws->ws_id, name,
           ws->ws_vframes, ws->ws_vbytes, ws->ws_aframes, ws->ws_abytes);
-  tvh_mutex_destroy(&ws->ws_mutex);
-  tvh_cond_destroy(&ws->ws_cond);
-  free(ws->ws_user);
-  free(ws);
+  if (closed) {
+    tvh_mutex_destroy(&ws->ws_mutex);
+    tvh_cond_destroy(&ws->ws_cond);
+    free(ws->ws_user);
+    free(ws);
+  } else {
+    /* the state callback with the closed state may still come: it keeps its memory */
+    tvhwarn(LS_WEBRTC, "whip: session %s: not closed in time, its memory is not freed", ws->ws_id);
+  }
   if (e) {                  /* the name is free again when nobody uses it */
     tvh_mutex_lock(&whip_mutex);
     e->we_refs--;
