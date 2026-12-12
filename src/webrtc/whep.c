@@ -1413,6 +1413,7 @@ typedef struct whep_session {
   int64_t              ws_bwe_aoff;       /* since when the adaptation is off again (ws_bwe_aone still set) */
   int                  ws_bwe_tc;         /* video transcoded because of the bandwidth */
   int                  ws_bwe_atc;        /* audio converted to Opus 64k because of the bandwidth */
+  int                  ws_bwe_askbps;     /* ... the source audio then (kbit/s, the stream which stays) */
   int                  ws_bwe_vkbps;      /* video encoder target (kbit/s), 0 profile's own */
   int                  ws_bwe_mem;        /* the modes are those of the client's last session (whep_bwe_mem_load()) */
   int                  ws_bwe_req;        /* resubscribe: the profile or its bitrate changed */
@@ -1437,6 +1438,9 @@ typedef struct whep_session {
   int64_t              ws_bwe_uhold;      /* the estimate carries a step up for that long before it is made */
   int64_t              ws_bwe_upt, ws_bwe_downt;  /* the last step up / down */
   int64_t              ws_bwe_cong;       /* whep_bwe_t.cong_us: the last overuse with congestion */
+  int64_t              ws_bwe_lossy;      /* the last tick with a loss over 2 % */
+  int                  ws_bwe_ovh[13];    /* whep_bwe_t.overuses of the last 13 ticks (3 s) */
+  unsigned             ws_bwe_ovi;
   int64_t              ws_bwe_seek;       /* the last seek of the client (recording or timeshift) */
   int                  ws_bwe_ologged;    /* overuses logged */
   int64_t              ws_bwe_olog;
@@ -5432,6 +5436,22 @@ whep_mbb_feed(whep_session_t *ws, whep_sub_t *su)
   return 1;
 }
 
+#if ENABLE_LIBAV
+/* the typical bitrate of a source audio codec (kbit/s) */
+static int
+whep_bwe_akbps_src(int sct)
+{
+  switch (sct) {
+  case SCT_AC3:         return 448;
+  case SCT_EAC3:
+  case SCT_MPEG2AUDIO:  return 256;
+  case SCT_AAC:
+  case SCT_MP4A:        return 128;
+  default:              return 192;
+  }
+}
+#endif
+
 /*
  * The subscription feeds the tracks from now on (a new epoch). With a
  * prepared subscription the start message and the cached GOP are processed
@@ -5477,6 +5497,10 @@ whep_activate_locked(whep_session_t *ws, whep_sub_t *su)
   ws->ws_bdet_aus = ws->ws_bdet_i = 0;
   strlcpy(ws->ws_profile, su->su_profile, sizeof(ws->ws_profile));
   if (strcmp(ws->ws_chuuid, su->su_chuuid)) {
+#if ENABLE_LIBAV
+    if (ws->ws_bwe_atc)         /* the source audio of another channel, measured again after the return */
+      ws->ws_bwe_askbps = whep_bwe_akbps_src(su->su_src_audio);
+#endif
     ws->ws_aindex = -1;           /* a new bitrate or profile of the same source keeps the chosen audio */
     ws->ws_idr_off = 0;
     ws->ws_idr_conv0 = h264_idr_converted(ws->ws_idr);
@@ -6839,8 +6863,10 @@ whep_bwe_vref(const whep_session_t *ws)
  *    conversion the client needs): the encoder gets it when it is opened (steps, a new subscription
  *    at most every 2.5 s down / 10 s up),
  *  - passthrough -> transcoding when the estimate is below 1.1 x the bitrate of the stream for more
- *    than 3 s, back when it is above 1.5 x for more than 10 s,
- *  - the audio -> Opus 64 kbit/s below 300 kbit/s (back above 600 kbit/s for 10 s),
+ *    than 3 s after loss or an overuse with congestion, back when it is above 1.5 x for more than 10 s,
+ *  - the audio -> Opus 64 kbit/s as the last step, when the video cannot go lower and the estimate
+ *    is below 1.1 x that and the audio for more than 3 s (back when the source audio leaves the
+ *    video in use a quarter more of its share, held as a step up of the video),
  *  - while one of both is active (and 30 s after), only one audio stream is offered (clients which
  *    renegotiate): the one fed on the first m-line the client takes (whep_audio_primary()).
  * Only the video carries the transport-wide sequence numbers: the audio sent is measured here and
@@ -6852,9 +6878,10 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
   int mode = config.webrtc_bwe_mode;
   int64_t est, uest, probe = 0, vref, dt, over, ous;
   uint64_t sb;
+  double loss;
   whep_bwe_dec_t ld;
   whep_track_t *at;
-  int have, age_ok, away, uaway, i, ov;
+  int have, age_ok, away, uaway, vad, cong, i, ov;
 
   if (!ws->ws_bwe_on || ws->ws_closing || !ws->ws_connected || now - ws->ws_bwe_tick < 250000)
     return;
@@ -6886,11 +6913,21 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
   over = ws->ws_bwe.over_bps;
   ous = ws->ws_bwe.over_us;
   ws->ws_bwe_cong = ws->ws_bwe.cong_us;
+  loss = ws->ws_bwe.loss_frac;
   ov = ws->ws_bwe.overuses;
   ld = ws->ws_bwe.last_dec;
   tvh_mutex_unlock(&ws->ws_bwe_mutex);
   if (!have)
     return;
+  /* loss and a sustained overuse (the delay keeps growing, e.g. a deep buffer of a mobile link
+     which drops late) are congestion as well as one the estimator finds (ws_bwe_cong) */
+  if (loss > 0.02)
+    ws->ws_bwe_lossy = now;
+  ws->ws_bwe_ovh[ws->ws_bwe_ovi++ % ARRAY_SIZE(ws->ws_bwe_ovh)] = ov;
+  cong = (ws->ws_bwe_cong && now - ws->ws_bwe_cong < 10000000) ||
+         (ws->ws_bwe_lossy && now - ws->ws_bwe_lossy < 10000000) ||
+         (ws->ws_bwe_ovi > ARRAY_SIZE(ws->ws_bwe_ovh) &&
+          ov - ws->ws_bwe_ovh[ws->ws_bwe_ovi % ARRAY_SIZE(ws->ws_bwe_ovh)] >= 6);
   if (ov != ws->ws_bwe_ologged && now - ws->ws_bwe_olog >= 1000000) {
     tvhinfo(LS_WEBRTC, "whep: session %s: overuse (%d): trend %.1f threshold %.1f, loss %.1f %%, acked %"PRId64
             " + %"PRId64" of %"PRId64" kbit/s sent: delay based %"PRId64" kbit/s", ws->ws_id, ov - ws->ws_bwe_ologged,
@@ -6979,30 +7016,45 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
   if (!ws->ws_bwe_uhold || (ws->ws_bwe_upt && ws->ws_bwe_upt > ws->ws_bwe_downt && now - ws->ws_bwe_upt >= 120000000))
     ws->ws_bwe_uhold = 10000000;
 
-  /* audio (the conversion needs libav); a profile chosen by the client without an audio encoder
-     keeps its audio */
+  /*
+   * Audio (the conversion needs libav); a profile chosen by the client without an audio encoder
+   * keeps its audio. To Opus 64 kbit/s as the last step: the video cannot go lower (transcoded at
+   * its lowest tier, or no adaptation of it) and the estimate is below 1.1 x that and the audio
+   * (e.g. AC-3 at 640 kbit/s on a path of 800); back when the source audio would leave the video
+   * in use a quarter more of the share it gets, held as a step up of the video.
+   */
+  vad = mode == 2 && !ws->ws_cur->su_explicit && ws->ws_have_video_pt && ws->ws_vcodec == SCT_H264 &&
+        whep_encoder_ok(ws, 1) && ws->ws_video.es_index >= 0;
   if (!away && ws->ws_xkind == WA_OPUS && ws->ws_have_audio_pt && ws->ws_cur->su_atc_ok) {
+    int vmin = ws->ws_video.es_index >= 0 ? whep_bwe_tiers[0] : 0, ak = whep_bwe_akbps(ws, ws->ws_cap_reneg);
+    int vk = ws->ws_vtc ? (ws->ws_bwe_vkbps ? ws->ws_bwe_vkbps : ws->ws_bwe_nom) : (int)(ws->ws_bwe_vbps / 1000);
+    int vlow = ws->ws_video.es_index < 0 ||
+               (ws->ws_vtc ? !ws->ws_cur->su_vtc || ws->ws_bwe_nom <= 0 || vk <= vmin : !vad);
+
     if (!ws->ws_bwe_atc) {
-      if (est >= 300000)
+      if (!vlow || est * 10 >= (int64_t)(vmin + ak) * 11000)
         ws->ws_bwe_alow = 0;
       else if (!ws->ws_bwe_alow)
         ws->ws_bwe_alow = now;
       else if (now - ws->ws_bwe_alow > 3000000) {
         ws->ws_bwe_atc = 1;
+        ws->ws_bwe_askbps = ak;
         ws->ws_bwe_aswitches++;
         ws->ws_bwe_alow = ws->ws_bwe_ahigh = 0;
+        whep_bwe_step(ws, now, 0);
         whep_bwe_resub(ws, now, "audio to Opus 64 kbit/s");
         return;
       }
     } else {
-      if (uest <= 600000 || uaway)
+      if (uaway || uest * 75 / 100000 - MAX(ws->ws_bwe_askbps, ak) < MAX(vk, vmin) * 5 / 4)
         ws->ws_bwe_ahigh = 0;
       else if (!ws->ws_bwe_ahigh)
         ws->ws_bwe_ahigh = now;
-      else if (now - ws->ws_bwe_ahigh > 10000000) {
+      else if (now - ws->ws_bwe_ahigh > ws->ws_bwe_uhold) {
         ws->ws_bwe_atc = 0;
         ws->ws_bwe_aswitches++;
         ws->ws_bwe_alow = ws->ws_bwe_ahigh = 0;
+        whep_bwe_step(ws, now, 1);
         whep_bwe_resub(ws, now, "audio back to the source codec");
         return;
       }
@@ -7010,10 +7062,11 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
   }
 
   /* video: passthrough <-> transcoding; a profile chosen by the client decides that itself */
-  if (!away && mode == 2 && !ws->ws_cur->su_explicit && ws->ws_have_video_pt && vref > 0 && ws->ws_vcodec == SCT_H264 &&
-      whep_encoder_ok(ws, 1) && ws->ws_video.es_index >= 0) {
+  if (!away && vad && vref > 0) {
     if (!ws->ws_vtc && !ws->ws_bwe_tc) {
-      if (est >= vref * 11 / 10)
+      /* only on congestion: an overuse from jitter alone (the estimate drops to about what is
+         sent) is no reason to transcode */
+      if (est >= vref * 11 / 10 || !cong)
         ws->ws_bwe_low = 0;
       else if (!ws->ws_bwe_low)
         ws->ws_bwe_low = now;
@@ -7049,7 +7102,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
     int nom = ws->ws_bwe_nom, cur = ws->ws_bwe_vkbps ? ws->ws_bwe_vkbps : nom;
     int desired = (int)MINMAX(est * 75 / 100000 - whep_bwe_akbps(ws, 0), MIN(250, nom), nom), nk = cur;
     int dup = (int)MINMAX(uest * 75 / 100000 - whep_bwe_akbps(ws, 0), MIN(250, nom), nom);
-    int ut = whep_bwe_tier_up(cur, nom), up, down;
+    int ut = whep_bwe_tier_up(cur, nom), up, down, uhold;
 
     if (desired < cur * 9 / 10) {
       nk = desired;
@@ -7063,9 +7116,11 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
     else if (!ws->ws_bwe_uok)
       ws->ws_bwe_uok = now;
     up = ws->ws_bwe_uok && now - ws->ws_bwe_uok >= ws->ws_bwe_uhold;
-    /* no step up while the return to passthrough is held: its new subscription would measure
-       the source again and start the hold anew */
-    if (ws->ws_bwe_tc && ws->ws_bwe_high)
+    /* no step up while the return to passthrough is held (its new subscription would measure
+       the source again and start the hold anew), nor while the audio is Opus 64: its return to
+       the source audio comes first */
+    uhold = (ws->ws_bwe_tc && ws->ws_bwe_high) || (ws->ws_bwe_atc && ws->ws_cur->su_atc_ok);
+    if (uhold)
       up = 0;
     /* down at once after an overuse with congestion, else when it is wanted for 3 s (an overuse
        from jitter alone makes no step) */
@@ -7136,7 +7191,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
             ws->ws_bwe_over = 0;
             ws->ws_bwe_reinits++;
             whep_bwe_resub(ws, now, "VAAPI encoder size down");
-          } else if (!uaway && !(ws->ws_bwe_tc && ws->ws_bwe_high) && ws->ws_bwe_h && ws->ws_bwe_lowqp &&
+          } else if (!uaway && !uhold && ws->ws_bwe_h && ws->ws_bwe_lowqp &&
                      now - ws->ws_bwe_lowqp >= 8000000 && now - ws->ws_bwe_reinit >= 10000000) {
             /* QP low for 8 s at a reduced size: back up one step */
             int uh = whep_bwe_h_up(ws, h), eh = uh ? uh : ws->ws_bwe_fullh;
@@ -7157,7 +7212,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
                        ws->ws_id, est / 1000, desired, m, ws->ws_bwe_qp, qp);
               ws->ws_bwe_qp = qp;
               ws->ws_cur->su_bwe_qp = qp;      /* changed in place */
-            } else if (!away && (qp < ws->ws_bwe_qp ? !uaway && !(ws->ws_bwe_tc && ws->ws_bwe_high) &&
+            } else if (!away && (qp < ws->ws_bwe_qp ? !uaway && !uhold &&
                                  now - ws->ws_bwe_reinit >= 10000000 :
                                  now - ws->ws_bwe_reinit >= 2500000)) {
               ws->ws_bwe_qp = qp;
@@ -7193,6 +7248,8 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
   (void)uest;
   (void)over;
   (void)ous;
+  (void)vad;
+  (void)cong;
 #endif
 }
 
