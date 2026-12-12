@@ -48,6 +48,33 @@ ssc_get_media_type(tvh_ssc_t *ssc)
 }
 
 
+/* teletext goes through (raw, with its page data) as a subtitle stream when subtitles are copied */
+static enum AVMediaType
+ssc_get_copy_media_type(TVHTranscoder *self, tvh_ssc_t *ssc)
+{
+    if (!ssc->ssc_disabled && ssc->es_type == SCT_TELETEXT &&
+        self->profiles[AVMEDIA_TYPE_SUBTITLE] == tvh_codec_profile_copy) {
+        return AVMEDIA_TYPE_SUBTITLE;
+    }
+    return ssc_get_media_type(ssc);
+}
+
+
+/* append index i to indexes (room for max entries) unless it is there already */
+static int
+_index_add(int *indexes, int count, int max, int i)
+{
+    int j;
+
+    for (j = 0; j < count; j++)
+        if (indexes[j] == i)
+            return count;
+    if (count < max)
+        indexes[count++] = i;
+    return count;
+}
+
+
 static TVHCodecProfile *
 _find_profile(const char *name)
 {
@@ -176,10 +203,10 @@ tvh_transcoder_start(TVHTranscoder *self, tvh_ss_t *ss_src)
 
     count = j = 0;
     if (video_index >= 0) {
-        indexes[count++] = video_index;
+        count = _index_add(indexes, count, ss_src->ss_num_components, video_index);
     }
     if (audio_sel >= 0) {
-        indexes[count++] = audio_sel;
+        count = _index_add(indexes, count, ss_src->ss_num_components, audio_sel);
         j++;
     }
     if (audio_index >= 0 && (audio_sel < 0 || audio_pindex[0] >= 0 ||
@@ -188,7 +215,7 @@ tvh_transcoder_start(TVHTranscoder *self, tvh_ss_t *ss_src)
             if (j && aprofile && j >= aprofile->tracks)
                 break;
             if (audio_pindex[i] >= 0 && audio_pindex[i] != audio_sel) {
-                indexes[count++] = audio_pindex[i];
+                count = _index_add(indexes, count, ss_src->ss_num_components, audio_pindex[i]);
                 if ((ssc = &ss_src->ss_components[audio_pindex[i]]) == NULL)
                     continue;
                 media_type = ssc_get_media_type(ssc);
@@ -209,14 +236,18 @@ tvh_transcoder_start(TVHTranscoder *self, tvh_ss_t *ss_src)
             media_type = ssc_get_media_type(ssc);
             if (media_type != AVMEDIA_TYPE_AUDIO)
                 continue;
-            indexes[count++] = i;
+            count = _index_add(indexes, count, ss_src->ss_num_components, i);
             j++;
             if (aprofile && j >= aprofile->tracks)
                 break;
         }
     }
-    if (subtitle_index >= 0) {
-        indexes[count++] = subtitle_index;
+    /* the first subtitle stream, all when they are copied */
+    for (i = 0; i < ss_src->ss_num_components; i++) {
+        if (i == subtitle_index ||
+            (self->profiles[AVMEDIA_TYPE_SUBTITLE] == tvh_codec_profile_copy &&
+             ssc_get_copy_media_type(self, &ss_src->ss_components[i]) == AVMEDIA_TYPE_SUBTITLE))
+            count = _index_add(indexes, count, ss_src->ss_num_components, i);
     }
 
     ss = calloc(1, (sizeof(tvh_ss_t) + (sizeof(tvh_ssc_t) * count)));
@@ -231,7 +262,7 @@ tvh_transcoder_start(TVHTranscoder *self, tvh_ss_t *ss_src)
             ssc_src = &ss_src->ss_components[i];
             ssc = &ss->ss_components[k];
             assert(ssc);
-            media_type = ssc_get_media_type(ssc_src);
+            media_type = ssc_get_copy_media_type(self, ssc_src);
             assert(media_type != AVMEDIA_TYPE_UNKNOWN);
             profile = self->profiles[media_type];
             codecs = self->src_codecs[media_type];
