@@ -875,6 +875,10 @@ main(int argc, char **argv)
              *opt_satip_bindaddr = NULL;
   static char *__opt_satip_xml[10];
   str_list_t  opt_satip_xml    = { .max = 10, .num = 0, .str = __opt_satip_xml };
+#if ENABLE_UPNP
+  static char *__opt_upnp_iface[8];
+  str_list_t  opt_upnp_iface   = { .max = 8, .num = 0, .str = __opt_upnp_iface };
+#endif
 #if ENABLE_TSFILE || ENABLE_TSDEBUG
   static char *__opt_tsfile[10];
   str_list_t  opt_tsfile       = { .max = 10, .num = 0, .str = __opt_tsfile };
@@ -925,6 +929,12 @@ main(int argc, char **argv)
     {   0, NULL,         N_("Server connectivity"),    OPT_BOOL, NULL         },
     { '6', "ipv6",       N_("Listen on IPv6"),         OPT_BOOL, &opt_ipv6    },
     { 'b', "bindaddr",   N_("Specify bind address"),   OPT_STR,  &opt_bindaddr},
+#if ENABLE_UPNP
+    {   0, "upnp_iface", N_("Network interface for UPnP/SSDP discovery\n"
+                            "(repeat or comma-separate for several,\n"
+                            "default: interface of the default route)"),
+      OPT_STR_LIST, &opt_upnp_iface },
+#endif
     {   0, "http_port",  N_("Specify alternative http port"),
       OPT_INT, &tvheadend_webui_port },
     {   0, "http_root",  N_("Specify alternative http webroot"),
@@ -1335,7 +1345,7 @@ main(int argc, char **argv)
   tvhftrace(LS_MAIN, tcp_server_init);
   tvhftrace(LS_MAIN, webui_init, opt_xspf);
 #if ENABLE_UPNP
-  tvhftrace(LS_MAIN, upnp_server_init, opt_bindaddr);
+  tvhftrace(LS_MAIN, upnp_server_init, opt_bindaddr, &opt_upnp_iface);
 #endif
   tvhftrace(LS_MAIN, service_mapper_init);
   tvhftrace(LS_MAIN, epggrab_init);
