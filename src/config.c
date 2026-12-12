@@ -1839,6 +1839,7 @@ config_boot
   config.cookie_expires = 7;
   config.ticket_expires = 5 * 60;
   config.dscp = -1;
+  config.webrtc_whip_max_publishers = 16;
   config.webrtc_bwe_mode = 2;
   config.webrtc_max_sessions = 32;
   config.webrtc_max_sessions_per_user = 8;
@@ -3021,6 +3022,20 @@ const idclass_t config_class = {
       .off    = offsetof(config_t, webrtc_pacing_kbps),
       .opts   = PO_EXPERT,
       .def.u32 = 45000,
+      .group  = 5
+    },
+    {
+      .type   = PT_U32,
+      .intextra = INTEXTRA_RANGE(0, 1000, 1),
+      .id     = "webrtc_whip_max_publishers",
+      .name   = N_("WebRTC: maximum WHIP publishers"),
+      .desc   = N_("Maximum number of simultaneous WHIP publishers (sessions "
+                   "being negotiated or live, one per stream name). Further "
+                   "requests get '503 Service Unavailable' with a Retry-After "
+                   "header. 0 = unlimited."),
+      .off    = offsetof(config_t, webrtc_whip_max_publishers),
+      .opts   = PO_EXPERT,
+      .def.u32 = 16,
       .group  = 5
     },
     {
