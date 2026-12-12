@@ -126,6 +126,7 @@ tvh_transcoder_start(TVHTranscoder *self, tvh_ss_t *ss_src)
     int video_index = -1;
     int audio_index = -1;
     int audio_pindex[3] = { -1, -1, -1 };
+    int audio_sel = -1;
     int subtitle_index = -1;
     enum AVMediaType media_type;
 
@@ -158,21 +159,35 @@ tvh_transcoder_start(TVHTranscoder *self, tvh_ss_t *ss_src)
         }
     }
 
-    /* select the preferred audio stream */
-    for (i = 0; i < ARRAY_SIZE(audio_pindex); i++) {
-        if (audio_pindex[i] >= 0) {
-            audio_index = audio_pindex[i];
-            break;
-        }
+    /* the owner of the transcoder knows better (language, codec quality): its choice goes first */
+    if (self->audio_select && (i = self->audio_select(self->audio_select_opaque, ss_src)) >= 0) {
+        for (j = 0; j < ss_src->ss_num_components; j++)
+            if (j != video_index && ss_src->ss_components[j].es_index == i &&
+                ssc_get_media_type(&ss_src->ss_components[j]) == AVMEDIA_TYPE_AUDIO) {
+                audio_sel = j;
+                break;
+            }
     }
 
-    count = 0;
+    /* select the preferred audio stream */
+    audio_index = audio_sel;
+    for (i = 0; audio_index < 0 && i < ARRAY_SIZE(audio_pindex); i++)
+        audio_index = audio_pindex[i];
+
+    count = j = 0;
     if (video_index >= 0) {
         indexes[count++] = video_index;
     }
-    if (audio_index >= 0) {
-        for (i = j = 0; i < ARRAY_SIZE(audio_pindex); i++) {
-            if (audio_pindex[i] >= 0) {
+    if (audio_sel >= 0) {
+        indexes[count++] = audio_sel;
+        j++;
+    }
+    if (audio_index >= 0 && (audio_sel < 0 || audio_pindex[0] >= 0 ||
+                             audio_pindex[1] >= 0 || audio_pindex[2] >= 0)) {
+        for (i = 0; i < ARRAY_SIZE(audio_pindex); i++) {
+            if (j && aprofile && j >= aprofile->tracks)
+                break;
+            if (audio_pindex[i] >= 0 && audio_pindex[i] != audio_sel) {
                 indexes[count++] = audio_pindex[i];
                 if ((ssc = &ss_src->ss_components[audio_pindex[i]]) == NULL)
                     continue;
@@ -186,8 +201,10 @@ tvh_transcoder_start(TVHTranscoder *self, tvh_ss_t *ss_src)
         }
     } else {
         /* nothing is preferred, use all audio tracks */
-        for (i = j = 0; i < ss_src->ss_num_components; i++) {
-            if ((ssc = &ss_src->ss_components[i]) == NULL)
+        for (i = 0; i < ss_src->ss_num_components; i++) {
+            if (j && aprofile && j >= aprofile->tracks)
+                break;
+            if (i == audio_sel || (ssc = &ss_src->ss_components[i]) == NULL)
                 continue;
             media_type = ssc_get_media_type(ssc);
             if (media_type != AVMEDIA_TYPE_AUDIO)
@@ -218,6 +235,9 @@ tvh_transcoder_start(TVHTranscoder *self, tvh_ss_t *ss_src)
             assert(media_type != AVMEDIA_TYPE_UNKNOWN);
             profile = self->profiles[media_type];
             codecs = self->src_codecs[media_type];
+            if (media_type == AVMEDIA_TYPE_AUDIO &&
+                __atomic_load_n(&self->audio_reencode, __ATOMIC_RELAXED))
+                codecs = NULL;      /* transcoder_set_audio_reencode() */
             if (profile == NULL) {
                 indexes[j] = -1;
                 continue;
