@@ -24,9 +24,13 @@
 /* aac ====================================================================== */
 // see aacenc_profiles[] ffmpeg-7.0/libavcodec/aacenctab.h + AV_PROFILE_UNKNOWN
 static const AVProfile aac_profiles[] = {
+#if LIBAVCODEC_VERSION_MAJOR < 62
     { FF_AV_PROFILE_AAC_MAIN,      "Main" },
+#endif
     { FF_AV_PROFILE_AAC_LOW,       "LC" },
+#if LIBAVCODEC_VERSION_MAJOR < 62
     { FF_AV_PROFILE_AAC_LTP,       "LTP" },
+#endif
     { FF_AV_PROFILE_MPEG2_AAC_LOW, "MPEG2_LC" },
     { FF_AV_PROFILE_UNKNOWN },
 };
@@ -74,6 +78,10 @@ tvh_codec_profile_aac_open(tvh_codec_profile_aac_t *self, AVDictionary **opts)
     else {
         AV_DICT_SET_GLOBAL_QUALITY(LST_AAC, opts, self->qscale, 1);
     }
+#if LIBAVCODEC_VERSION_MAJOR >= 62
+    // anmr was removed in ffmpeg 8, use the default coder
+    if (!self->coder || strcmp(self->coder, "anmr"))
+#endif
     AV_DICT_SET(LST_AAC, opts, "aac_coder", self->coder, 0);
     return 0;
 }
@@ -83,7 +91,9 @@ static htsmsg_t *
 codec_profile_aac_class_coder_list(void *obj, const char *lang)
 {
     static const struct strtab_str tab[] = {
+#if LIBAVCODEC_VERSION_MAJOR < 62
         {N_("anmr: ANMR method (Not currently recommended)"), "anmr"},
+#endif
         {N_("twoloop: Two loop searching method"),            "twoloop"},
         {N_("fast: Constant quantizer (Not recommended)"),    "fast"}
     };
