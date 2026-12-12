@@ -25,6 +25,9 @@
 #include "config.h"
 #include "htsmsg_json.h"
 #include "compat.h"
+#if ENABLE_WEBRTC
+#include "webrtc/whep.h"
+#endif
 
 #include "openssl/opensslv.h"
 
@@ -1336,6 +1339,17 @@ dump_request(http_connection_t *hc)
 static int
 http_cmd_options(http_connection_t *hc)
 {
+#if ENABLE_WEBRTC
+  {
+    const char *u = hc->hc_url;
+    size_t wl = tvheadend_webroot ? strlen(tvheadend_webroot) : 0;
+
+    if (u && wl && strncmp(u, tvheadend_webroot, wl) == 0)
+      u += wl;
+    if (u && strncmp(u, "/whep/", 6) == 0)
+      return whep_http_options(hc);
+  }
+#endif
   http_send_begin(hc);
   http_send_header(hc, HTTP_STATUS_OK, NULL, INT64_MIN,
 		   NULL, NULL, -1, 0, NULL, NULL);

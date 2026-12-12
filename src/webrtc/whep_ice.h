@@ -56,4 +56,23 @@ char *whep_ice_link(const whep_ice_server_t *l, int n);
  */
 void whep_ice_rtc(const whep_ice_server_t *l, char *buf, size_t size);
 
+struct ifaddrs;
+struct sockaddr_storage;
+
+/*
+ * Whether addr (an IP literal) is on a subnet of one of the interfaces in ifa0:
+ * 1 yes, 0 no, -1 not an IP literal (mDNS name).
+ */
+int  whep_ice_addr_onlink(const char *addr, struct ifaddrs *ifa0);
+
+/*
+ * A client in one of the server's subnets (peer: the source of the offer, which has to be
+ * in the subnet of one of the client's host candidates): the answer without the server's
+ * host candidates outside of the subnets of the client's host candidates (malloc'd), the
+ * default destination on a remaining one; NULL to use the answer as it is.
+ * *dropped: the number of candidates removed.
+ */
+char *whep_ice_answer_onlink(const char *offer, const char *answer,
+                             const struct sockaddr_storage *peer, int *dropped);
+
 #endif

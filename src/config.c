@@ -1839,6 +1839,9 @@ config_boot
   config.cookie_expires = 7;
   config.ticket_expires = 5 * 60;
   config.dscp = -1;
+  config.webrtc_bwe_mode = 2;
+  config.webrtc_max_sessions = 32;
+  config.webrtc_max_sessions_per_user = 8;
   config.webrtc_turn_ttl = 3600;
   config.descrambler_buffer = 9000;
   config.epg_compress = 1;
@@ -2225,6 +2228,17 @@ config_class_http_auth_list ( void *o, const char *lang )
     { N_("Plain (insecure)"),      HTTP_AUTH_PLAIN },
     { N_("Digest"),                HTTP_AUTH_DIGEST },
     { N_("Both plain and digest"), HTTP_AUTH_PLAIN_DIGEST },
+  };
+  return strtab2htsmsg(tab, 1, lang);
+}
+
+static htsmsg_t *
+config_class_webrtc_bwe_mode_list ( void *o, const char *lang )
+{
+  static const struct strtab tab[] = {
+    { N_("Off"),                                       0 },
+    { N_("Transcode only (follow the estimate when transcoding)"), 1 },
+    { N_("Full (also switch passthrough to transcoding)"),         2 },
   };
   return strtab2htsmsg(tab, 1, lang);
 }
@@ -2943,6 +2957,54 @@ const idclass_t config_class = {
       .desc   = N_("Lifetime of the generated TURN credentials in seconds."),
       .off    = offsetof(config_t, webrtc_turn_ttl),
       .def.u32 = 3600,
+      .group  = 5
+    },
+    {
+      .type   = PT_INT,
+      .id     = "webrtc_bwe_mode",
+      .name   = N_("WebRTC: bandwidth adaptation"),
+      .desc   = N_("Adapt WebRTC/WHEP sessions to the bandwidth the client can "
+                   "receive (Google congestion control: transport-wide "
+                   "congestion control feedback, REMB as fallback). 'Transcode "
+                   "only' lets the bitrate of transcoded video follow the "
+                   "estimate. 'Full' also switches a passed through video to a "
+                   "transcode profile (H.264 clients) when the estimate stays "
+                   "below the stream bitrate x 1.1 for 3 s, and back when it "
+                   "exceeds the stream bitrate x 1.5 for 10 s. The audio is "
+                   "converted to Opus 64 kbit/s below 300 kbit/s. 'Off' "
+                   "disables all of it."),
+      .list   = config_class_webrtc_bwe_mode_list,
+      .off    = offsetof(config_t, webrtc_bwe_mode),
+      .opts   = PO_EXPERT,
+      .def.i  = 2,
+      .group  = 5
+    },
+    {
+      .type   = PT_U32,
+      .intextra = INTEXTRA_RANGE(0, 1000, 1),
+      .id     = "webrtc_max_sessions",
+      .name   = N_("WebRTC: maximum WHEP sessions"),
+      .desc   = N_("Maximum number of simultaneous WebRTC/WHEP viewing "
+                   "sessions of all users (each one holds a subscription, "
+                   "possibly a transcoder, and a peer connection). Further "
+                   "requests get '503 Service Unavailable' with a Retry-After "
+                   "header. 0 = unlimited."),
+      .off    = offsetof(config_t, webrtc_max_sessions),
+      .opts   = PO_EXPERT,
+      .def.u32 = 32,
+      .group  = 5
+    },
+    {
+      .type   = PT_U32,
+      .intextra = INTEXTRA_RANGE(0, 1000, 1),
+      .id     = "webrtc_max_sessions_per_user",
+      .name   = N_("WebRTC: maximum WHEP sessions per user"),
+      .desc   = N_("Maximum number of simultaneous WebRTC/WHEP viewing "
+                   "sessions of one user (anonymous access counts as one "
+                   "user). 0 = unlimited."),
+      .off    = offsetof(config_t, webrtc_max_sessions_per_user),
+      .opts   = PO_EXPERT,
+      .def.u32 = 8,
       .group  = 5
     },
     {
