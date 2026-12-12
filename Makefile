@@ -470,6 +470,9 @@ SRCS-WEBRTC = \
 	src/webrtc/whep_rtpfmt.c \
 	src/webrtc/whip.c \
 	src/webrtc/whip_sdp.c
+ifeq ($(CONFIG_IPTV),yes)
+SRCS-WEBRTC += src/input/mpegts/iptv/iptv_whip.c
+endif
 SRCS-${CONFIG_WEBRTC} += $(SRCS-WEBRTC)
 I18N-C += $(SRCS-WEBRTC)
 
