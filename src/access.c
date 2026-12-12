@@ -1103,17 +1103,39 @@ access_get_by_auth_verify(void *aux, const char *passwd)
 /**
  *
  */
-access_t *
-access_get_by_auth(struct sockaddr_storage *src, const char *id)
+static access_t *
+access_get_by_auth_mask(struct sockaddr_storage *src, const char *id, int mask)
 {
   access_t *a;
   passwd_entry_t *pw = passwd_auth_find(id);
   if (!pw)
     return NULL;
   a = access_get(src, pw->pw_username, access_get_by_auth_verify, NULL);
-  a->aa_rights &= ACCESS_ADVANCED_STREAMING|ACCESS_STREAMING;
+  if (a == NULL)
+    return NULL;
+  a->aa_rights &= mask;
   tvh_str_set(&a->aa_auth, id);
   return a;
+}
+
+/*
+ * Persistent auth codes (?auth=... in playlists and stream URLs, which end
+ * up in logs and proxies) only stream.
+ */
+access_t *
+access_get_by_auth(struct sockaddr_storage *src, const char *id)
+{
+  return access_get_by_auth_mask(src, id, ACCESS_ADVANCED_STREAMING|ACCESS_STREAMING);
+}
+
+/*
+ * The same code presented as 'Authorization: Bearer' (never part of a URL).
+ * Streaming rights only, like access_get_by_auth().
+ */
+access_t *
+access_get_by_bearer(struct sockaddr_storage *src, const char *id)
+{
+  return access_get_by_auth_mask(src, id, ACCESS_ADVANCED_STREAMING|ACCESS_STREAMING);
 }
 
 /**

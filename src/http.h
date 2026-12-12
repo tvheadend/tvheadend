@@ -121,6 +121,8 @@ typedef enum http_cmd {
   RTSP_CMD_PLAY,
   RTSP_CMD_PAUSE,
   RTSP_CMD_GET_PARAMETER,
+  HTTP_CMD_DELETE,
+  HTTP_CMD_PATCH,
 } http_cmd_t;
 
 #define HTTP_CMD_OPTIONS RTSP_CMD_OPTIONS
@@ -173,6 +175,8 @@ typedef struct http_connection {
   char *hc_username;
   char *hc_password;
   char *hc_authhdr;
+  char *hc_bearer;        /* Authorization: Bearer token (request scope) */
+  int   hc_bearer_challenge; /* add WWW-Authenticate: Bearer to a 401 */
   char *hc_nonce;
   int   hc_nonce_stale;   /* the request carried a nonce we no longer know */
   access_t *hc_access;
@@ -305,6 +309,8 @@ typedef char * (http_path_modify_t)(http_connection_t *hc,
                                  
 #define HTTP_PATH_NO_VERIFICATION    (1 << 0)
 #define HTTP_PATH_WEBSOCKET          (1 << 1)
+#define HTTP_PATH_QUERY_ARGS         (1 << 2) /* parse URL query also for POST/DELETE/PATCH */
+#define HTTP_PATH_BEARER             (1 << 3) /* 401 carries a Bearer challenge */
 
 typedef struct http_path {
   LIST_ENTRY(http_path) hp_link;

@@ -330,6 +330,9 @@ access_get_by_addr(struct sockaddr_storage *src);
 access_t *
 access_get_by_auth(struct sockaddr_storage *src, const char *id);
 
+access_t *
+access_get_by_bearer(struct sockaddr_storage *src, const char *id);
+
 /**
  *
  */
