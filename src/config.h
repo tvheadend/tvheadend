@@ -62,6 +62,12 @@ typedef struct config {
   char *cors_origin;
   uint32_t cookie_expires;
   int dscp;
+  char *webrtc_stun_servers;
+  char *webrtc_turn_server;
+  char *webrtc_turn_user;
+  char *webrtc_turn_pass;
+  char *webrtc_turn_secret;
+  uint32_t webrtc_turn_ttl;
   uint32_t descrambler_buffer;
   int caclient_ui;
   int parser_backlog;
