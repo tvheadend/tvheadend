@@ -28,7 +28,7 @@
  *
  * Locks: whip_mutex (session and name lists) -> entry em (consumer calls).
  * ws_mutex only protects the state fields and is a leaf. Neither is held
- * while calling rtcDelete*(), which waits for running callbacks.
+ * while a session is torn down, because that waits for running callbacks.
  */
 
 #include "tvheadend.h"
@@ -45,6 +45,7 @@
 #define WHIP_ID_SIZE          33
 #define WHIP_GATHER_TIMEOUT   sec2mono(3)
 #define WHIP_CONNECT_TIMEOUT  sec2mono(30)
+#define WHIP_CLOSE_TIMEOUT    sec2mono(2)
 #define WHIP_DISCONNECT_TO    sec2mono(10)
 #define WHIP_STALE_TO         sec2mono(15)    /* connected, but no media */
 #define WHIP_REPLACE_TO       sec2mono(5)     /* connected, no media: a new POST replaces it */
@@ -244,7 +245,9 @@ whip_cb_state(int pc, rtcState state, void *ptr)
     ws->ws_closing = 1;
   }
   tvhtrace(LS_WEBRTC, "whip: session %s: state %d", ws->ws_id, state);
-  tvh_mutex_unlock(&ws->ws_mutex);
+  if (state == RTC_CLOSED)      /* whip_session_destroy() waits for it */
+    tvh_cond_signal(&ws->ws_cond, 1);
+  tvh_mutex_unlock(&ws->ws_mutex);  /* ws is not used after this */
   if (state == RTC_FAILED || state == RTC_CLOSED) {
     tvh_mutex_lock(&whip_mutex);
     tvh_cond_signal(&whip_cond, 1);
@@ -415,10 +418,33 @@ whip_session_destroy(whip_session_t *ws)
     strlcpy(name, e->we_name, sizeof(name));
   if (e)
     whip_session_unpublish(ws);
-  if (ws->ws_vtr > 0)
+  /*
+   * Clearing a callback waits for a call that is running, deleting does
+   * not. The closed state is reported through a copy of the callback,
+   * so it is awaited instead. No lock is held here, so a running
+   * callback can finish.
+   */
+  if (ws->ws_pc > 0) {
+    int64_t until = getmonoclock() + WHIP_CLOSE_TIMEOUT;
+    rtcClosePeerConnection(ws->ws_pc);
+    tvh_mutex_lock(&ws->ws_mutex);
+    while (ws->ws_state != RTC_CLOSED && getmonoclock() < until)
+      tvh_cond_timedwait(&ws->ws_cond, &ws->ws_mutex, until);
+    if (ws->ws_state != RTC_CLOSED)
+      tvhwarn(LS_WEBRTC, "whip: session %s: not closed in time", ws->ws_id);
+    tvh_mutex_unlock(&ws->ws_mutex);
+    rtcSetTrackCallback(ws->ws_pc, NULL);
+    rtcSetStateChangeCallback(ws->ws_pc, NULL);
+    rtcSetGatheringStateChangeCallback(ws->ws_pc, NULL);
+  }
+  if (ws->ws_vtr > 0) {
+    rtcSetFrameCallback(ws->ws_vtr, NULL);
     rtcDeleteTrack(ws->ws_vtr);
-  if (ws->ws_atr > 0)
+  }
+  if (ws->ws_atr > 0) {
+    rtcSetFrameCallback(ws->ws_atr, NULL);
     rtcDeleteTrack(ws->ws_atr);
+  }
   while (ws->ws_notr > 0)
     rtcDeleteTrack(ws->ws_otr[--ws->ws_notr]);
   if (ws->ws_pc > 0)
