@@ -217,6 +217,7 @@ typedef struct access_ticket {
 
   mtimer_t at_timer;
   char *at_resource;
+  int at_prefix;           /* resource is a path prefix (e.g. "/whep/") */
   access_t *at_access;
 } access_ticket_t;
 
@@ -250,6 +251,12 @@ typedef struct access_ticket {
  * Create a new ticket for the requested resource and generate a id for it
  */
 const char* access_ticket_create(const char *resource, access_t *a);
+
+/**
+ * The same, the ticket is valid for all paths which start with the
+ * resource when prefix is set
+ */
+const char* access_ticket_create2(const char *resource, access_t *a, int prefix);
 
 /**
  * Verifies that a given ticket id matches a resource

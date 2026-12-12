@@ -111,6 +111,12 @@ access_ticket_timeout(void *aux)
 const char *
 access_ticket_create(const char *resource, access_t *a)
 {
+  return access_ticket_create2(resource, a, 0);
+}
+
+const char *
+access_ticket_create2(const char *resource, access_t *a, int prefix)
+{
   const int64_t lifetime = sec2mono(MINMAX(config.ticket_expires, 30, 3600));
   uint8_t buf[20];
   char id[41];
@@ -123,7 +129,7 @@ access_ticket_create(const char *resource, access_t *a)
   TAILQ_FOREACH_REVERSE(at, &access_tickets, access_ticket_queue, at_link) {
     if (at->at_timer.mti_expire - lifetime + sec2mono(60) < mclk())
       break;
-    if (strcmp(resource, at->at_resource))
+    if (strcmp(resource, at->at_resource) || at->at_prefix != prefix)
       continue;
     if (!access_compare(at->at_access, a))
       return at->at_id;
@@ -136,6 +142,7 @@ access_ticket_create(const char *resource, access_t *a)
 
   at->at_id = tvh_strdup(id);
   at->at_resource = tvh_strdup(resource);
+  at->at_prefix = prefix;
 
   at->at_access = access_copy(a);
   at->at_timer.mti_expire = mclk() + lifetime;
@@ -186,10 +193,30 @@ access_ticket_verify2(const char *id, const char *resource)
     r = at->at_resource;
   }
 
-  if(strcmp(r, resource))
+  if (at->at_prefix) {
+    if (strncmp(r, resource, strlen(r)))
+      return NULL;
+  } else if (strcmp(r, resource)) {
     return NULL;
+  }
 
-  return access_copy(at->at_access);
+  {
+    access_t *a = access_copy(at->at_access);
+
+    /*
+     * A prefix ticket is valid for every path below the prefix (and for
+     * paths added later), so it only carries the rights to watch streams
+     * and play recordings, not what the HTSP user may do otherwise
+     * (administration, WHIP publishing, changing recordings). Tickets for
+     * one exact resource keep the rights as before (upstream behaviour).
+     */
+    if (at->at_prefix && a)
+      a->aa_rights &= ACCESS_STREAMING | ACCESS_ADVANCED_STREAMING |
+                      ACCESS_HTSP_STREAMING | ACCESS_RECORDER |
+                      ACCESS_HTSP_RECORDER | ACCESS_ALL_RECORDER |
+                      ACCESS_FAILED_RECORDER;
+    return a;
+  }
 }
 
 /**
