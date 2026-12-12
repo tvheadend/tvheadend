@@ -467,7 +467,9 @@ SRCS-WEBRTC = \
 	src/webrtc/whep_ice.c \
 	src/webrtc/whep_player.c \
 	src/webrtc/whep_rec.c \
-	src/webrtc/whep_rtpfmt.c
+	src/webrtc/whep_rtpfmt.c \
+	src/webrtc/whip.c \
+	src/webrtc/whip_sdp.c
 SRCS-${CONFIG_WEBRTC} += $(SRCS-WEBRTC)
 I18N-C += $(SRCS-WEBRTC)
 
@@ -1016,3 +1018,10 @@ perf-graph:
 .PHONY: perf-report
 perf-report:
 	perf report --stdio -g none -i $(PERF_DATA)
+
+# unit test of the WHIP offer filter (AddressSanitizer)
+.PHONY: whip-sdp-test
+whip-sdp-test:
+	$(CC) -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -I src \
+	  -o $(BUILDDIR)/whip_sdp_test support/test/whip_sdp_test.c src/webrtc/whip_sdp.c
+	$(BUILDDIR)/whip_sdp_test
