@@ -159,6 +159,9 @@ struct whep_rec {
   int                   r_ncp_ok;     /* probes before the first suspicious step */
   int                   r_coarse_done, r_coarse_use;
   int64_t               r_cp_rate;    /* typical rate of the probes (PTS ticks per MB) */
+  volatile uint64_t     r_fed;        /* bytes fed to the parser */
+  uint64_t              r_fed0;       /* ... when the segment released its first frame, */
+  int64_t               r_fed_t0;     /* at this position (ms) */
   int64_t               r_fsize;
   pthread_t             r_coarse_tid;
   int                   r_coarse_started;
@@ -887,12 +890,29 @@ whep_rec_duration(whep_rec_t *r)
 int64_t
 whep_rec_bitrate(whep_rec_t *r)
 {
-  int64_t rate;
+  int64_t rate, d, fed = 0;
 
   tvh_mutex_lock(&r->r_mutex);
   rate = r->r_ncp_ok ? r->r_cp_rate : 0;    /* PTS ticks per MB */
+  d = r->r_played ? r->r_pos_ms - r->r_fed_t0 : 0;
+  if (d > 0)
+    fed = atomic_get_u64(&r->r_fed) - r->r_fed0;
   tvh_mutex_unlock(&r->r_mutex);
-  return rate > 0 ? 8 * 90000 * 1000000LL / rate : 0;
+  if (rate > 0)
+    return 8 * 90000 * 1000000LL / rate;
+  /* else what the reader read per media time played (the read ahead makes it a bit more) */
+  return d >= 4000 ? fed * 8 * 1000 / d : 0;
+}
+
+int64_t
+whep_rec_start_pos(whep_rec_t *r)
+{
+  int64_t pos;
+
+  tvh_mutex_lock(&r->r_mutex);
+  pos = r->r_start_ms;
+  tvh_mutex_unlock(&r->r_mutex);
+  return pos;
 }
 
 int64_t
@@ -1813,6 +1833,7 @@ rec_feed(whep_rec_t *r, const uint8_t *data, size_t len)
 {
   if (len == 0)
     return;
+  atomic_add_u64(&r->r_fed, len);
   streaming_target_deliver(r->r_parser,
                            streaming_msg_create_data(SMT_MPEGTS, pktbuf_alloc(data, len)));
   if (atomic_get(&r->r_svc->s_pending_restart) == 1) {
@@ -1895,6 +1916,10 @@ rec_release(whep_rec_t *r, int64_t now)
       int64_t t = (n->pkt_pts != PTS_UNSET ? n->pkt_pts : n->pkt_dts) / 90;
       tvh_mutex_lock(&r->r_mutex);
       r->r_pos_ms = t;
+      if (!r->r_played) {
+        r->r_fed0 = atomic_get_u64(&r->r_fed);
+        r->r_fed_t0 = t;
+      }
       r->r_played = r->r_ever_played = 1;
       tvh_mutex_unlock(&r->r_mutex);
     }

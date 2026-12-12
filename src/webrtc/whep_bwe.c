@@ -284,7 +284,8 @@ bwe_rate_update(whep_bwe_t *b, int64_t now_us)
       /* an overuse while the path carried what was sent (no queue over the acked window for
          300 ms, a single burst is not one; no loss), e.g. from jitter, says nothing about its
          capacity: only the estimate goes down */
-      int cong = acked > 0 && ((b->slow_us && b->ack_last - b->slow_us >= 300000) || b->loss_frac > 0.02);
+      int cong = acked > 0 && now_us >= b->nocong_us &&
+                 ((b->slow_us && b->ack_last - b->slow_us >= 300000) || b->loss_frac > 0.02);
 
       if (nb < b->delay_bps)
         b->delay_bps = nb;

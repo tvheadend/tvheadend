@@ -93,8 +93,11 @@ int whep_rec_cmd_busy(whep_rec_t *r, int seek, int speed);
 /* position (ms) of the last frame delivered, duration (ms) known so far */
 int64_t whep_rec_pos(whep_rec_t *r);
 int64_t whep_rec_duration(whep_rec_t *r);
-/* typical bitrate of the files (bits per second, all streams), 0 not known yet */
+/* typical bitrate of the files (bits per second, all streams): from the index, else what the
+   reader read per media time played (after 4 s); 0 not known yet */
 int64_t whep_rec_bitrate(whep_rec_t *r);
+/* position (ms) the reader started at */
+int64_t whep_rec_start_pos(whep_rec_t *r);
 
 /* stops the threads; no stream message after this. The chain is not touched. */
 void whep_rec_stop(whep_rec_t *r);

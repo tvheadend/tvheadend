@@ -1313,6 +1313,7 @@ typedef struct whep_session {
   int                  ws_mpv_pt;
   int                  ws_pick_mpv;       /* whep_pick_profile: the video is passed through as MPV */
   int                  ws_pick_explicit;  /* whep_pick_profile: the profile is the client's choice */
+  int                  ws_pick_bwtc;      /* ... the video is transcoded for the bandwidth */
   int                  ws_pick_vneed;     /* whep_pick_profile: the client cannot take the source video as it is */
   int                  ws_pick_src_video; /* whep_pick_profile: the source video type */
   int                  ws_pick_novideo;   /* whep_pick_profile: the source is known to have no video (recording) */
@@ -1413,6 +1414,7 @@ typedef struct whep_session {
   int                  ws_bwe_tc;         /* video transcoded because of the bandwidth */
   int                  ws_bwe_atc;        /* audio converted to Opus 64k because of the bandwidth */
   int                  ws_bwe_vkbps;      /* video encoder target (kbit/s), 0 profile's own */
+  int                  ws_bwe_mem;        /* the modes are those of the client's last session (whep_bwe_mem_load()) */
   int                  ws_bwe_req;        /* resubscribe: the profile or its bitrate changed */
   int                  ws_force_new;      /* the next whep_do_tune() makes a new subscription */
   int                  ws_bwe_nom;        /* nominal (maximum) video bitrate of the encoder profile (kbit/s) */
@@ -1435,6 +1437,7 @@ typedef struct whep_session {
   int64_t              ws_bwe_uhold;      /* the estimate carries a step up for that long before it is made */
   int64_t              ws_bwe_upt, ws_bwe_downt;  /* the last step up / down */
   int64_t              ws_bwe_cong;       /* whep_bwe_t.cong_us: the last overuse with congestion */
+  int64_t              ws_bwe_seek;       /* the last seek of the client (recording or timeshift) */
   int                  ws_bwe_ologged;    /* overuses logged */
   int64_t              ws_bwe_olog;
   int64_t              ws_bwe_est_min, ws_bwe_est_max, ws_bwe_est;
@@ -2755,18 +2758,29 @@ whep_ts_away(whep_session_t *ws)
   return ws->ws_trick || (ws->ws_ts && (ws->ws_speed != 100 || whep_ts_shift(ws) > 4000));
 }
 
-/* ws_mutex held: no bandwidth replacement either while a timeshift request waits for its answer
-   (a pause on its way would be lost with the old subscription) or while the timeshift buffer
-   holds history (the replacement starts a buffer of its own: the viewer could not rewind) */
+#define WHEP_BWE_SEEK_HOLD 5000000      /* us: no bandwidth switch after a seek */
+
+/*
+ * ws_mutex held: no bandwidth switch now, for live TV, timeshift and recordings alike: a request
+ * of the client waits for its answer (it would be lost with the old subscription), paused or in
+ * trick play, or seeks come (e.g. fast forward by seeks; each restarts the stream). Where the
+ * mechanics differ: a recording restarts at its position once its reader has taken the commands;
+ * a live subscription is replaced at live only, and a step up (up) not while its timeshift buffer
+ * holds history (the replacement starts a buffer of its own: the viewer could not rewind past it).
+ */
 static int
-whep_bwe_away(whep_session_t *ws)
+whep_bwe_away(whep_session_t *ws, int up)
 {
-  if (ws->ws_cur && ws->ws_cur->su_rec)   /* a recording: paused, trick play or a seek on its way */
-    return ws->ws_npend > 0 || ws->ws_trick || ws->ws_speed != 100 ||
-           whep_rec_cmd_busy(ws->ws_cur->su_rec, 1, 0) || whep_rec_cmd_busy(ws->ws_cur->su_rec, 0, 100);
-  return ws->ws_npend > 0 || whep_ts_away(ws) ||
-         (ws->ws_ts && ws->ws_ts_start != PTS_UNSET && ws->ws_ts_end != PTS_UNSET &&
-          ws->ws_ts_end - ws->ws_ts_start > 4000);
+  const whep_sub_t *su = ws->ws_cur;
+
+  if (ws->ws_npend > 0 || ws->ws_trick || (ws->ws_ts && ws->ws_speed != 100) ||
+      (ws->ws_bwe_seek && getmonoclock() - ws->ws_bwe_seek < WHEP_BWE_SEEK_HOLD))
+    return 1;
+  if (su && su->su_rec)
+    return whep_rec_cmd_busy(su->su_rec, 1, 0) || whep_rec_cmd_busy(su->su_rec, 0, 100);
+  return ws->ws_ts && (whep_ts_shift(ws) > 4000 ||
+                       (up && ws->ws_ts_start != PTS_UNSET && ws->ws_ts_end != PTS_UNSET &&
+                        ws->ws_ts_end - ws->ws_ts_start > 4000));
 }
 
 static void
@@ -4088,6 +4102,15 @@ whep_start(whep_session_t *ws, streaming_start_t *ss)
              ws->ws_ts ? "true" : "false", recb);
     free(proj);
     whep_dc_send_start(ws, out, 1);
+    /* a recording: its range at once, the client has no position of this epoch before it (the
+       status of the reader may have come before the start or be held back by the interval) */
+    if (ws->ws_cur && ws->ws_cur->su_rec) {
+      ws->ws_ts_start = 0;
+      ws->ws_ts_end = whep_rec_duration(ws->ws_cur->su_rec);
+      if (ws->ws_pos == PTS_UNSET)
+        ws->ws_pos = whep_rec_start_pos(ws->ws_cur->su_rec);
+      whep_ts_event(ws, 1);
+    }
     /* the other fed audio m-lines (negotiated by renegotiation) */
     WHEP_FOREACH_ATR(ws, at, ai) {
       const streaming_start_component_t *as;
@@ -5026,6 +5049,7 @@ whep_pick_profile(whep_session_t *ws, const char *chuuid, int src_audio, int src
   ws->ws_pick_mpv = 0;
   ws->ws_pick_explicit = explicit_pro != NULL;
   ws->ws_pick_atc_ok = 1;
+  ws->ws_pick_bwtc = 0;
   ws->ws_pick_vneed = 0;
   ws->ws_pick_src_video = src_video;
   ws->ws_pick_novideo = 0;
@@ -5059,6 +5083,7 @@ whep_pick_profile(whep_session_t *ws, const char *chuuid, int src_audio, int src
 #if ENABLE_LIBAV
     *vtc = 1;
     *vmode = "video transcode (bandwidth estimate)";
+    ws->ws_pick_bwtc = 1;
     /* only for the bandwidth: the client could take the source video as it is */
     bw = !switch_tc && (src_video == SCT_NONE || src_video == pv) &&
          (ws->ws_bframes_ok || whep_bcache_get(chuuid) != 1);
@@ -5446,6 +5471,7 @@ whep_activate_locked(whep_session_t *ws, whep_sub_t *su)
     ws->ws_bwe_roi = su->su_bwe_roi;
     ws->ws_bwe_vkbps = su->su_bwe_vkbps;
     ws->ws_bwe_qp = su->su_bwe_qp;
+    ws->ws_bwe_h = su->su_bwe_h;
   }
   ws->ws_bdet = su->su_bdet;
   ws->ws_bdet_aus = ws->ws_bdet_i = 0;
@@ -5656,6 +5682,29 @@ whep_sub_background(th_subscription_t *s, int weight)
   subscription_change_weight_raw(s, weight);
 }
 
+/*
+ * global_lock held, after whep_pick_profile(): the bandwidth modes of the session for a new
+ * subscription. The state of the client's last session (whep_bwe_mem_load()) meets its first
+ * one here: what its pick cannot use is dropped (and so not kept for the next session).
+ */
+static void
+whep_sub_bwe_init(whep_session_t *ws, whep_sub_t *su)
+{
+  if (ws->ws_bwe_mem) {
+    ws->ws_bwe_mem = 0;
+    if (ws->ws_bwe_tc && (su->su_explicit || !ws->ws_pick_bwtc))
+      ws->ws_bwe_tc = ws->ws_bwe_vkbps = ws->ws_bwe_qp = ws->ws_bwe_h = 0;
+    if (ws->ws_bwe_atc && !su->su_atc_ok)
+      ws->ws_bwe_atc = 0;
+    ws->ws_bwe_aone = ws->ws_bwe_tc || ws->ws_bwe_atc;
+  }
+  su->su_bwe_tc = ws->ws_bwe_tc;
+  su->su_bwe_atc = ws->ws_bwe_atc;
+  su->su_bwe_vkbps = ws->ws_bwe_vkbps;
+  su->su_bwe_qp = ws->ws_bwe_qp;
+  su->su_bwe_h = ws->ws_bwe_h;
+}
+
 #if ENABLE_LIBAV
 /*
  * global_lock held: the bitrates the bandwidth estimate asks for (see whep_bwe_tick()) on the
@@ -5673,6 +5722,8 @@ whep_sub_bwe_rc(whep_session_t *ws, whep_sub_t *su, profile_t *pro, int areenc)
     su->su_bwe_nom = whep_bwe_nominal(pro, &su->su_bwe_vaapi, &su->su_bwe_cqp, &su->su_bwe_roi);
     if (su->su_bwe_vkbps > su->su_bwe_nom)
       su->su_bwe_vkbps = su->su_bwe_nom;
+    if (!su->su_bwe_cqp)
+      su->su_bwe_qp = su->su_bwe_h = 0;   /* only the QP control steps the size back up */
   }
   if (vtc && su->su_bwe_cqp && su->su_bwe_qp <= 0) {
     su->su_bwe_qp = whep_bwe_qp_start(ws, su->su_bwe_vkbps ? su->su_bwe_vkbps : su->su_bwe_nom);
@@ -5687,7 +5738,7 @@ whep_sub_bwe_rc(whep_session_t *ws, whep_sub_t *su, profile_t *pro, int areenc)
   /* without adaptation the rate control of a profile chosen by the client stays as it is */
   if (config.webrtc_bwe_mode > 0 || !ws->ws_pick_explicit) {
     transcoder_set_rc(tc, vtc ? su->su_bwe_vkbps : 0, ws->ws_bwe_atc ? 64 : 0,
-                      vtc && su->su_bwe_cqp ? su->su_bwe_qp : 0, vtc ? ws->ws_bwe_h : 0);
+                      vtc && su->su_bwe_cqp ? su->su_bwe_qp : 0, vtc ? su->su_bwe_h : 0);
     if (areenc)
       transcoder_set_audio_reencode(tc, 1);
     /* the bandwidth event tells it: the audio (the best source stream) is re-encoded to Opus */
@@ -5728,11 +5779,7 @@ whep_sub_create(whep_session_t *ws, channel_t *ch, const char *pname,
   su->su_bdet = bdet;
   su->su_explicit = ws->ws_pick_explicit;
   su->su_atc_ok = ws->ws_pick_atc_ok;
-  su->su_bwe_tc = ws->ws_bwe_tc;
-  su->su_bwe_atc = ws->ws_bwe_atc;
-  su->su_bwe_vkbps = ws->ws_bwe_vkbps;
-  su->su_bwe_qp = ws->ws_bwe_qp;
-  su->su_bwe_h = ws->ws_bwe_h;
+  whep_sub_bwe_init(ws, su);
   /*
    * Opus 64 kbit/s for the bandwidth: a profile of WHEP re-encodes every audio stream then
    * (its source codec list leaves native Opus as it is, which would keep its bitrate)
@@ -6059,11 +6106,7 @@ whep_do_rec(whep_session_t *ws, whep_rec_t *rec, const char *explicit_pro, int s
   su->su_bdet = bdet;
   su->su_explicit = ws->ws_pick_explicit;
   su->su_atc_ok = ws->ws_pick_atc_ok;
-  su->su_bwe_tc = ws->ws_bwe_tc;
-  su->su_bwe_atc = ws->ws_bwe_atc;
-  su->su_bwe_vkbps = ws->ws_bwe_vkbps;
-  su->su_bwe_qp = ws->ws_bwe_qp;
-  su->su_bwe_h = ws->ws_bwe_h;
+  whep_sub_bwe_init(ws, su);
   whep_sub_audio_conv(su, pro, 0);    /* no re-encoding of all audio: a seek rebuilds the chain with its codecs */
   su->su_rec = rec;
   streaming_target_init(&su->su_input, &whep_input_ops, su, 0);
@@ -6090,32 +6133,25 @@ whep_do_rec(whep_session_t *ws, whep_rec_t *rec, const char *explicit_pro, int s
   return 0;
 }
 
-static void whep_bwe_keep_locked(whep_session_t *ws, const whep_sub_t *su);
-
 /*
- * B pictures found in a passed through recording (sw), or a change the bandwidth asks for: play it
- * again from the same position, transcoded or with the new rate control (a new chain; the
- * timeline goes on as after a tune, the picture resumes at the keyframe before the position)
+ * global_lock held, the switch of a recording (see whep_switch()): play it again from the same
+ * position, transcoded or with the new rate control (a new chain; the timeline goes on as after a
+ * tune, the picture resumes at the keyframe before the position)
  */
 static void
-whep_rec_switch(whep_session_t *ws, int sw)
+whep_rec_restart(whep_session_t *ws, int sw)
 {
   whep_sub_t *old;
   whep_rec_t *rec;
   int64_t pos;
-  int error = 0, paused, away = 0;
+  int error = 0, paused;
   char want[48] = "";
 
-  tvh_mutex_lock(&global_lock);
   tvh_mutex_lock(&ws->ws_mutex);
   old = ws->ws_cur;
-  if (old && old->su_rec && !sw && (away = whep_bwe_away(ws)))
-    whep_bwe_keep_locked(ws, old);    /* paused, trick play or a seek: the controller asks again */
   tvh_mutex_unlock(&ws->ws_mutex);
-  if (old == NULL || old->su_rec == NULL || away) {
-    tvh_mutex_unlock(&global_lock);
+  if (old == NULL || old->su_rec == NULL)
     return;
-  }
   if (!sw && old->su_explicit)
     strlcpy(want, old->su_want, sizeof(want));   /* the bandwidth keeps the client's profile */
   rec = old->su_rec;
@@ -6146,7 +6182,6 @@ whep_rec_switch(whep_session_t *ws, int sw)
     if (stale)
       whep_unsubscribe(ws);
   }
-  tvh_mutex_unlock(&global_lock);
 }
 
 /* a prepared subscription of the channel with the profile the tune would use */
@@ -6311,6 +6346,118 @@ whep_demote_cur(whep_session_t *ws, const char *newch, int keep)
 
 /* session life cycle ------------------------------------------------- */
 
+/*
+ * The bandwidth state of a client (user and address): a client opens a new session for every
+ * playback (a recording after live TV), which starts with the state of the last one instead of
+ * passthrough at a default estimate. Only an adaptation is kept; a session in passthrough forgets
+ * it. The probes and the steps up of the new session go on from there.
+ */
+#define WHEP_BWE_MEM_N   8
+#define WHEP_BWE_MEM_AGE 600000000      /* us */
+
+typedef struct whep_bwe_mem {
+  char    wm_key[128];                  /* "user@address", "" free */
+  int64_t wm_time;
+  int64_t wm_est, wm_link;
+  int     wm_tc, wm_atc, wm_vkbps, wm_qp, wm_h;
+} whep_bwe_mem_t;
+
+static whep_bwe_mem_t whep_bwe_mem[WHEP_BWE_MEM_N];
+static tvh_mutex_t    whep_bwe_mem_lock;
+
+static void
+whep_bwe_mem_key(const whep_session_t *ws, char *key, size_t size)
+{
+  snprintf(key, size, "%s@%s", ws->ws_username, ws->ws_peer ?: "");
+}
+
+/* ws_mutex held, or the session is no longer in use; whep_bwe_mem_lock is a leaf lock */
+static void
+whep_bwe_mem_save(whep_session_t *ws)
+{
+  whep_bwe_mem_t *m = NULL, *old = NULL;
+  char key[sizeof(m->wm_key)];
+  int i, have, keep = ws->ws_bwe_tc || ws->ws_bwe_atc;
+  int64_t link;
+
+  tvh_mutex_lock(&ws->ws_bwe_mutex);
+  have = ws->ws_bwe.have_twcc || ws->ws_bwe.have_remb;
+  link = ws->ws_bwe.link_bps;
+  tvh_mutex_unlock(&ws->ws_bwe_mutex);
+  if (!ws->ws_bwe_on || ws->ws_bwe_est <= 0 || !have)
+    return;
+  whep_bwe_mem_key(ws, key, sizeof(key));
+  tvh_mutex_lock(&whep_bwe_mem_lock);
+  for (i = 0; i < WHEP_BWE_MEM_N && m == NULL; i++)
+    if (!strcmp(whep_bwe_mem[i].wm_key, key))
+      m = &whep_bwe_mem[i];
+    else if (old == NULL || whep_bwe_mem[i].wm_time < old->wm_time)
+      old = &whep_bwe_mem[i];
+  if (m == NULL && keep) {
+    m = old;                            /* a free one or the oldest */
+    strlcpy(m->wm_key, key, sizeof(m->wm_key));
+  }
+  if (m && !keep) {
+    memset(m, 0, sizeof(*m));
+  } else if (m) {
+    m->wm_time = getmonoclock();
+    m->wm_est = ws->ws_bwe_est;
+    m->wm_link = link;
+    m->wm_tc = ws->ws_bwe_tc;
+    m->wm_atc = ws->ws_bwe_atc;
+    m->wm_vkbps = ws->ws_bwe_vkbps;
+    m->wm_qp = ws->ws_bwe_qp;
+    m->wm_h = ws->ws_bwe_h;
+  }
+  tvh_mutex_unlock(&whep_bwe_mem_lock);
+}
+
+/* a new session, not published yet, before its first subscription */
+static void
+whep_bwe_mem_load(whep_session_t *ws)
+{
+  whep_bwe_mem_t m;
+  char key[sizeof(m.wm_key)];
+  int64_t now = getmonoclock();
+  int i;
+
+  if (!ws->ws_bwe_on)
+    return;
+  whep_bwe_mem_key(ws, key, sizeof(key));
+  memset(&m, 0, sizeof(m));
+  tvh_mutex_lock(&whep_bwe_mem_lock);
+  for (i = 0; i < WHEP_BWE_MEM_N; i++)
+    if (!strcmp(whep_bwe_mem[i].wm_key, key)) {
+      if (now - whep_bwe_mem[i].wm_time < WHEP_BWE_MEM_AGE)
+        m = whep_bwe_mem[i];
+      else
+        memset(&whep_bwe_mem[i], 0, sizeof(whep_bwe_mem[i]));
+      break;
+    }
+  tvh_mutex_unlock(&whep_bwe_mem_lock);
+  if (m.wm_est <= 0)
+    return;
+  whep_bwe_init(&ws->ws_bwe, m.wm_est, ws->ws_bwe.min_bps, ws->ws_bwe.max_bps);
+  ws->ws_bwe.link_bps = m.wm_link;
+  ws->ws_bwe_est = ws->ws_bwe.est_bps;
+#if ENABLE_LIBAV
+  /* the first subscription is made as after a switch within the session */
+  if (m.wm_tc && config.webrtc_bwe_mode == 2 && whep_encoder_ok(ws, 1)) {
+    ws->ws_bwe_tc = 1;
+    ws->ws_bwe_vkbps = m.wm_vkbps;
+    ws->ws_bwe_qp = m.wm_qp;
+    ws->ws_bwe_h = m.wm_h;
+  }
+  ws->ws_bwe_atc = m.wm_atc && ws->ws_xkind == WA_OPUS && ws->ws_have_audio_pt;
+  ws->ws_bwe_aone = ws->ws_bwe_tc || ws->ws_bwe_atc;   /* the first audio offer has one stream */
+  ws->ws_bwe_mem = 1;         /* checked against the pick of the first subscription */
+#endif
+  tvhinfo(LS_WEBRTC, "whep: session %s: bandwidth state of the last session (%"PRId64" s ago): "
+          "%"PRId64" kbit/s, video %s %d kbit/s, audio %s", ws->ws_id, (now - m.wm_time) / 1000000,
+          m.wm_est / 1000, ws->ws_bwe_tc ? "transcoded" : "passthrough", ws->ws_bwe_vkbps,
+          ws->ws_bwe_atc ? "Opus 64 kbit/s" : "source");
+}
+
 static void
 whep_session_destroy(whep_session_t *ws)
 {
@@ -6347,6 +6494,7 @@ whep_session_destroy(whep_session_t *ws)
   if (ws->ws_dc >= 0)             /* a handle of its own: after the connection (no new one then) */
     rtcDeleteDataChannel(ws->ws_dc);
 
+  whep_bwe_mem_save(ws);
   tvhinfo(LS_WEBRTC, "whep: session %s stopped: user '%s' last channel '%s' "
           "video %"PRIu64" frames/%"PRIu64" bytes, audio %"PRIu64" frames/%"PRIu64" bytes",
           ws->ws_id, ws->ws_username, ws->ws_channel,
@@ -6653,9 +6801,37 @@ whep_bwe_resub(whep_session_t *ws, int64_t now, const char *why)
   ws->ws_bwe_uok = 0;
   ws->ws_bwe_switches++;
   tvhinfo(LS_WEBRTC, "whep: session %s: bandwidth %"PRId64" kbit/s: %s", ws->ws_id, ws->ws_bwe_est / 1000, why);
+  whep_bwe_mem_save(ws);        /* a session opened meanwhile (the client's next playback) finds it */
   whep_wakeup();
 }
 #endif
+
+/* ws_mutex held: the bytes the current subscription took in before its profile chain, all its
+   streams; 0 for a recording (its reader knows the rate of its files, see whep_bwe_vref()) */
+static uint64_t
+whep_bwe_src_bytes(const whep_session_t *ws)
+{
+  const whep_sub_t *su = ws->ws_cur;
+
+  if (su == NULL || su->su_dead || su->su_sub == NULL)
+    return 0;
+  return atomic_get_u64(&su->su_sub->ths_total_bytes_in);
+}
+
+/* ws_mutex held: the bitrate of the stream in passthrough with all its audio, 0 not known yet.
+   While transcoded that of the source (measured before the profile chain, a recording: that of
+   its files), else what is sent. */
+static int64_t
+whep_bwe_vref(const whep_session_t *ws)
+{
+  const whep_sub_t *su = ws->ws_cur;
+
+  if (!ws->ws_vtc)
+    return ws->ws_bwe_src_bps > 0 ? ws->ws_bwe_src_bps + ws->ws_bwe_asrc_bps : 0;
+  if (su && su->su_rec)
+    return su->su_dead ? 0 : whep_rec_bitrate(su->su_rec);
+  return ws->ws_bwe_sin_n >= 16 ? ws->ws_bwe_sin_bps : 0;
+}
 
 /*
  * Housekeeping thread, ws_mutex held. The estimate drives
@@ -6678,7 +6854,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
   uint64_t sb;
   whep_bwe_dec_t ld;
   whep_track_t *at;
-  int have, age_ok, away, i, ov;
+  int have, age_ok, away, uaway, i, ov;
 
   if (!ws->ws_bwe_on || ws->ws_closing || !ws->ws_connected || now - ws->ws_bwe_tick < 250000)
     return;
@@ -6756,16 +6932,15 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
    * while transcoded, what the return to passthrough would send, also for a channel tuned since.
    * A new subscription measures anew; until then (4 s) no switch is made.
    */
-  sb = ws->ws_cur && ws->ws_cur->su_sub && !ws->ws_cur->su_dead ?
-       atomic_get_u64(&ws->ws_cur->su_sub->ths_total_bytes_in) : 0;
+  sb = whep_bwe_src_bytes(ws);
   if (ws->ws_cur != ws->ws_bwe_ssub || sb < ws->ws_bwe_sbytes) {
     ws->ws_bwe_ssub = ws->ws_cur;
     ws->ws_bwe_sin_bps = ws->ws_bwe_sin_n = 0;
     ws->ws_bwe_src_bps = 0;
     ws->ws_bwe_low = ws->ws_bwe_high = 0;   /* no timer of the channel before */
-  } else if (sb == ws->ws_bwe_sbytes) {
+  } else if (sb > 0 && sb == ws->ws_bwe_sbytes) {
     ws->ws_bwe_high = 0;        /* the source stalls: the reference is held, the hold starts again */
-  } else if (ws->ws_bwe_vprev && dt > 0) {
+  } else if (sb > ws->ws_bwe_sbytes && ws->ws_bwe_vprev && dt > 0) {
     int64_t cur = (int64_t)(sb - ws->ws_bwe_sbytes) * 8 * 1000000 / dt;
 
     ws->ws_bwe_sin_bps = ws->ws_bwe_sin_n++ ? ws->ws_bwe_sin_bps + (cur - ws->ws_bwe_sin_bps) / 8 : cur;
@@ -6777,20 +6952,20 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
     ws->ws_bwe_src_bps = ws->ws_bwe_vbps;
   if (!ws->ws_bwe_aone)
     ws->ws_bwe_asrc_bps = ws->ws_bwe_abps;
-  /* the stream in passthrough with all its audio, 0 not known yet */
-  if (ws->ws_vtc && ws->ws_cur && ws->ws_cur->su_rec && !ws->ws_cur->su_dead)
-    vref = whep_rec_bitrate(ws->ws_cur->su_rec);    /* a recording: that of its files */
-  else if (ws->ws_vtc)
-    vref = ws->ws_bwe_sin_n >= 16 ? ws->ws_bwe_sin_bps : 0;
-  else
-    vref = ws->ws_bwe_src_bps > 0 ? ws->ws_bwe_src_bps + ws->ws_bwe_asrc_bps : 0;
+  vref = whep_bwe_vref(ws);
 
   if (now - ws->ws_bwe_evt >= (est != ws->ws_bwe.est_bps ? 1000000 : 3000000))
     whep_bwe_event(ws, est, now);
   if (mode == 0 || !age_ok || ws->ws_bwe_req || ws->ws_cur == NULL ||
       ws->ws_closing || ws->ws_ctl_busy || ws->ws_standby || ws->ws_next)
     return;
-  away = whep_bwe_away(ws);         /* a replacement would drop the timeshift position or history */
+  away = whep_bwe_away(ws, 0);
+  uaway = whep_bwe_away(ws, 1);
+  if (ws->ws_bwe_seek && now - ws->ws_bwe_seek < WHEP_BWE_SEEK_HOLD) {
+    /* seeking: no timer of a switch runs (the estimate itself goes on) */
+    ws->ws_bwe_low = ws->ws_bwe_high = ws->ws_bwe_alow = ws->ws_bwe_ahigh = 0;
+    ws->ws_bwe_dlow = ws->ws_bwe_uok = 0;
+  }
 
 #if ENABLE_LIBAV
   /*
@@ -6820,7 +6995,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
         return;
       }
     } else {
-      if (uest <= 600000)
+      if (uest <= 600000 || uaway)
         ws->ws_bwe_ahigh = 0;
       else if (!ws->ws_bwe_ahigh)
         ws->ws_bwe_ahigh = now;
@@ -6852,7 +7027,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
         return;
       }
     } else if (ws->ws_bwe_tc) {
-      if (uest <= vref * 3 / 2)
+      if (uest <= vref * 3 / 2 || uaway)
         ws->ws_bwe_high = 0;
       else if (!ws->ws_bwe_high)
         ws->ws_bwe_high = now;
@@ -6888,6 +7063,10 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
     else if (!ws->ws_bwe_uok)
       ws->ws_bwe_uok = now;
     up = ws->ws_bwe_uok && now - ws->ws_bwe_uok >= ws->ws_bwe_uhold;
+    /* no step up while the return to passthrough is held: its new subscription would measure
+       the source again and start the hold anew */
+    if (ws->ws_bwe_tc && ws->ws_bwe_high)
+      up = 0;
     /* down at once after an overuse with congestion, else when it is wanted for 3 s (an overuse
        from jitter alone makes no step) */
     if (desired >= cur * 9 / 10)
@@ -6957,8 +7136,8 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
             ws->ws_bwe_over = 0;
             ws->ws_bwe_reinits++;
             whep_bwe_resub(ws, now, "VAAPI encoder size down");
-          } else if (!away && ws->ws_bwe_h && ws->ws_bwe_lowqp && now - ws->ws_bwe_lowqp >= 8000000 &&
-                     now - ws->ws_bwe_reinit >= 10000000) {
+          } else if (!uaway && !(ws->ws_bwe_tc && ws->ws_bwe_high) && ws->ws_bwe_h && ws->ws_bwe_lowqp &&
+                     now - ws->ws_bwe_lowqp >= 8000000 && now - ws->ws_bwe_reinit >= 10000000) {
             /* QP low for 8 s at a reduced size: back up one step */
             int uh = whep_bwe_h_up(ws, h), eh = uh ? uh : ws->ws_bwe_fullh;
             double pr = eh > 0 ? ((double)eh * eh) / ((double)h * h) : 1.8;
@@ -6978,7 +7157,9 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
                        ws->ws_id, est / 1000, desired, m, ws->ws_bwe_qp, qp);
               ws->ws_bwe_qp = qp;
               ws->ws_cur->su_bwe_qp = qp;      /* changed in place */
-            } else if (!away && (qp < ws->ws_bwe_qp ? now - ws->ws_bwe_reinit >= 10000000 : now - ws->ws_bwe_reinit >= 2500000)) {
+            } else if (!away && (qp < ws->ws_bwe_qp ? !uaway && !(ws->ws_bwe_tc && ws->ws_bwe_high) &&
+                                 now - ws->ws_bwe_reinit >= 10000000 :
+                                 now - ws->ws_bwe_reinit >= 2500000)) {
               ws->ws_bwe_qp = qp;
               ws->ws_bwe_reinits++;
               whep_bwe_resub(ws, now, "VAAPI encoder QP");
@@ -6996,7 +7177,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
         ws->ws_bwe_vkbps = t;
         ws->ws_bwe_reinits++;
         whep_bwe_resub(ws, now, ws->ws_bwe_vaapi ? "VAAPI encoder bitrate down" : "software encoder bitrate down");
-      } else if (!away && ut > cur && now - ws->ws_bwe_reinit >= 10000000 && up) {
+      } else if (!uaway && ut > cur && now - ws->ws_bwe_reinit >= 10000000 && up) {
         /* one tier up when the estimate carries it (nk moves by 15 % only, the tiers are further apart) */
         whep_bwe_step(ws, now, 1);
         ws->ws_bwe_vkbps = ut;
@@ -7008,6 +7189,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
 #else
   (void)vref;
   (void)away;
+  (void)uaway;
   (void)uest;
   (void)over;
   (void)ous;
@@ -8720,6 +8902,14 @@ whep_ctl_timeshift(whep_session_t *ws, htsmsg_t *m, int64_t id, const char *type
         whep_rec_seek(su->su_rec, skip.type == SMT_SKIP_REL_TIME, skip.time / 90);
       }
     }
+    if (err == NULL && !isspeed) {
+      /* no bandwidth switch while seeks come and for a while after the last one; the keyframe
+         burst of each new position is no congestion */
+      ws->ws_bwe_seek = getmonoclock();
+      tvh_mutex_lock(&ws->ws_bwe_mutex);
+      ws->ws_bwe.nocong_us = ws->ws_bwe_seek + WHEP_BWE_SEEK_HOLD;
+      tvh_mutex_unlock(&ws->ws_bwe_mutex);
+    }
     tvh_mutex_unlock(&ws->ws_mutex);
   }
   if (err == NULL && su->su_rec == NULL) {
@@ -8964,12 +9154,12 @@ whep_bwe_keep(whep_session_t *ws, int sw)
   if (sw)
     return 0;
   tvh_mutex_lock(&ws->ws_mutex);
-  away = ws->ws_cur && whep_bwe_away(ws);
+  away = ws->ws_cur && whep_bwe_away(ws, 0);
   if (away)
     whep_bwe_keep_locked(ws, ws->ws_cur);
   tvh_mutex_unlock(&ws->ws_mutex);
   if (away)
-    tvhinfo(LS_WEBRTC, "whep: session %s: bandwidth change dropped: off live or timeshift history",
+    tvhinfo(LS_WEBRTC, "whep: session %s: bandwidth change dropped: paused, seeking or off live",
             ws->ws_id);
   return away;
 }
@@ -8986,7 +9176,7 @@ whep_next_start(whep_session_t *ws, int sw)
   channel_t *ch;
 
   tvh_mutex_lock(&ws->ws_mutex);
-  rc = ws->ws_cur == NULL || ws->ws_cur->su_rec || (sw ? whep_ts_away(ws) : whep_bwe_away(ws)) ||
+  rc = ws->ws_cur == NULL || ws->ws_cur->su_rec || (sw ? whep_ts_away(ws) : whep_bwe_away(ws, 0)) ||
        ws->ws_next || ws->ws_connected == 0;
   tvh_mutex_unlock(&ws->ws_mutex);
   if (rc) {
@@ -9018,6 +9208,24 @@ whep_next_start(whep_session_t *ws, int sw)
   return 0;
 }
 
+/*
+ * Housekeeping thread, global_lock held: the one switch of the subscription, for the bandwidth
+ * (sw 0) or to video transcoding (sw 1), live TV, timeshift and recordings alike. A bandwidth
+ * change which cannot be made now (whep_bwe_away()) is dropped, the controller asks again. The
+ * mechanics: a recording restarts at its position, a live subscription is replaced make before
+ * break (at live), else the old way.
+ */
+static void
+whep_switch(whep_session_t *ws, int sw)
+{
+  if (whep_bwe_keep(ws, sw))
+    return;
+  if (ws->ws_cur && ws->ws_cur->su_rec)
+    whep_rec_restart(ws, sw);
+  else if (whep_next_start(ws, sw))
+    whep_switch_hard(ws, sw);
+}
+
 /* housekeeping thread, global_lock held, ws_next is due */
 static void
 whep_next_finish(whep_session_t *ws)
@@ -9033,13 +9241,13 @@ whep_next_finish(whep_session_t *ws)
   since = ws->ws_next_since;
   old = ws->ws_cur;
   /* bandwidth: paused or moved away from live since the start, a takeover would resume at live */
-  away = !sw && next && old && whep_bwe_away(ws);
+  away = !sw && next && old && whep_bwe_away(ws, 0);
   if (away)
     whep_bwe_keep_locked(ws, old);  /* the controller may ask again back at live */
   if (next == NULL || ws->ws_closing || old == NULL || away) {
     tvh_mutex_unlock(&ws->ws_mutex);
     if (away)
-      tvhinfo(LS_WEBRTC, "whep: session %s: make before break dropped: off live or timeshift history",
+      tvhinfo(LS_WEBRTC, "whep: session %s: make before break dropped: paused, seeking or off live",
               ws->ws_id);
     if (next)
       whep_next_drop(ws);
@@ -9072,9 +9280,7 @@ whep_next_finish(whep_session_t *ws)
   if (next->su_redo) {
     /* B frames found in the passthrough video: the profile is chosen again (now with the transcoder) */
     whep_next_drop(ws);
-    if (whep_next_start(ws, sw) == 0 || whep_bwe_keep(ws, sw))
-      return;
-    whep_switch_hard(ws, sw);
+    whep_switch(ws, sw);
     return;
   }
   tvhinfo(LS_WEBRTC, "whep: session %s: the new subscription did not start (%s): switching the old way",
@@ -9157,14 +9363,9 @@ whep_ctl_run(whep_session_t *ws)
     whep_prep_trim(ws, getmonoclock());
     tvh_mutex_unlock(&global_lock);
   }
-  if ((sw || bw) && !failed && ws->ws_cur && ws->ws_cur->su_rec) {
-    whep_rec_switch(ws, sw);
-    sw = bw = 0;
-  }
   if ((sw || bw) && !failed) {
     tvh_mutex_lock(&global_lock);
-    if (whep_next_start(ws, sw) && !whep_bwe_keep(ws, sw))
-      whep_switch_hard(ws, sw);
+    whep_switch(ws, sw);
     tvh_mutex_unlock(&global_lock);
   }
   tvh_mutex_lock(&ws->ws_mutex);
@@ -9495,6 +9696,8 @@ whep_post(http_connection_t *hc, const char *chid_in, whep_rec_t **recp)
     goto fail;
   }
 
+  whep_bwe_mem_load(ws);
+
   /* the initial subscription (not for POST /whep/session) */
   if (rec) {
     int64_t start_ms = 0;
@@ -9786,6 +9989,7 @@ whep_init(void)
   http_path_t *hp;
 
   tvh_mutex_init(&whep_mutex, NULL);
+  tvh_mutex_init(&whep_bwe_mem_lock, NULL);
   tvh_mutex_init(&whep_bcache_mutex, NULL);
   tvh_cond_init(&whep_cond, 1);
   TAILQ_INIT(&whep_sessions);
@@ -9833,4 +10037,6 @@ whep_done(void)
     tvh_mutex_lock(&whep_mutex);
   }
   tvh_mutex_unlock(&whep_mutex);
+  memset(whep_bwe_mem, 0, sizeof(whep_bwe_mem));
+  tvh_mutex_destroy(&whep_bwe_mem_lock);
 }

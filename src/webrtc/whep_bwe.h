@@ -113,6 +113,7 @@ typedef struct whep_bwe {
   int64_t rc_us;
   int64_t dec_us;
   int64_t quiet_us;                   /* a burst of the sender's own: no decrease by the delay until then (set by the caller) */
+  int64_t nocong_us;                  /* overuses until then are no congestion (set by the caller: seeks) */
   /* loss */
   int64_t loss_bps;
   int     loss_sent, loss_lost;
