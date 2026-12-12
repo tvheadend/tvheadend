@@ -3161,10 +3161,10 @@ whep_audio_pick2(const whep_session_t *ws, const streaming_start_t *ss, int *kin
                              ssc->es_channels, ssc->es_index,
                              whep_achosen(ws, ws->ws_aindex, ssc->es_pid, ssc->es_lang, ssc->es_audio_type));
     if (n < sizeof(cand) - 80)
-      n += snprintf(cand + n, sizeof(cand) - n, "%s#%d %s %s %s %dch%s", n ? ", " : "",
-                    ssc->es_index, streaming_component_type2txt(ssc->es_type),
-                    ssc->es_lang[0] ? ssc->es_lang : "-", whep_atype_txt(ssc->es_audio_type),
-                    ssc->es_channels, k < 0 ? " (not in the offer)" : "");
+      tvh_strlcatf(cand, sizeof(cand), n, "%s#%d %s %s %s %dch%s", n ? ", " : "",
+                   ssc->es_index, streaming_component_type2txt(ssc->es_type),
+                   ssc->es_lang[0] ? ssc->es_lang : "-", whep_atype_txt(ssc->es_audio_type),
+                   ssc->es_channels, k < 0 ? " (not in the offer)" : "");
     if (k < 0)
       continue;     /* transcoding happens before: only what the offer carries is left */
     if (score > bscore) {
@@ -3367,9 +3367,9 @@ whep_audio_sig(const whep_session_t *ws, const streaming_start_t *ss, char *sig,
   int i, cnt = whep_audio_list(ws, ss, l, WHEP_MAX_ATR);
 
   sig[0] = '\0';
-  for (i = 0; i < cnt && n < size; i++)
-    n += snprintf(sig + n, size - n, "%d:%d:%s:%d;", l[i]->es_index, l[i]->es_type,
-                  l[i]->es_lang, l[i]->es_audio_type);
+  for (i = 0; i < cnt && n + 1 < size; i++)
+    tvh_strlcatf(sig, size, n, "%d:%d:%s:%d;", l[i]->es_index, l[i]->es_type,
+                 l[i]->es_lang, l[i]->es_audio_type);
 }
 
 /* language names (the language itself) for the i= line */
@@ -3741,32 +3741,32 @@ whep_ts_json(const whep_session_t *ws, char *buf, size_t size)
   n = snprintf(buf, size, "{\"mid\":\"%s\",\"pt\":%d,\"ts0\":%u,\"clock\":90000,"
                "\"pmt_pid\":%d,\"pcr_pid\":%d,\"streams\":[", ws->ws_mp2t.mid, ws->ws_mp2t_pt,
                ws->ws_mp2t.rtp_off, WHEP_TS_PMT_PID, WHEP_TS_PCR_PID);
-  for (i = 0; i < m->n && n < size; i++) {
+  for (i = 0; i < m->n && n + 1 < size; i++) {
     const whep_ts_stream_t *s = &m->s[i];
 
     if (s->sct == SCT_HBBTV)
-      n += snprintf(buf + n, size - n, "%s{\"index\":%d,\"pid\":%d,\"codec\":\"AIT\","
-                    "\"application_type\":%d}", i ? "," : "", s->es_index, s->pid, s->ait_type);
+      tvh_strlcatf(buf, size, n, "%s{\"index\":%d,\"pid\":%d,\"codec\":\"AIT\","
+                   "\"application_type\":%d}", i ? "," : "", s->es_index, s->pid, s->ait_type);
     else if (s->sct == SCT_DVBSUB)
-      n += snprintf(buf + n, size - n, "%s{\"index\":%d,\"pid\":%d,\"codec\":\"DVBSUB\","
-                    "\"lang\":\"%s\",\"subtitling_type\":%d,\"composition_id\":%d,"
-                    "\"ancillary_id\":%d}", i ? "," : "", s->es_index, s->pid, s->lang,
-                    s->stype, s->comp_id, s->anc_id);
+      tvh_strlcatf(buf, size, n, "%s{\"index\":%d,\"pid\":%d,\"codec\":\"DVBSUB\","
+                   "\"lang\":\"%s\",\"subtitling_type\":%d,\"composition_id\":%d,"
+                   "\"ancillary_id\":%d}", i ? "," : "", s->es_index, s->pid, s->lang,
+                   s->stype, s->comp_id, s->anc_id);
     else {
       int k;
 
-      n += snprintf(buf + n, size - n, "%s{\"index\":%d,\"pid\":%d,\"codec\":\"TELETEXT\","
-                    "\"pages\":[", i ? "," : "", s->es_index, s->pid);
-      for (k = 0; k < s->ntt && n < size; k++)
-        n += snprintf(buf + n, size - n, "%s{\"lang\":\"%s\",\"type\":%d,\"page\":%d}",
-                      k ? "," : "", s->tt[k].lang, s->tt[k].type, s->tt[k].page);
-      if (n < size)
-        n += snprintf(buf + n, size - n, "]}");
+      tvh_strlcatf(buf, size, n, "%s{\"index\":%d,\"pid\":%d,\"codec\":\"TELETEXT\","
+                   "\"pages\":[", i ? "," : "", s->es_index, s->pid);
+      for (k = 0; k < s->ntt && n + 1 < size; k++)
+        tvh_strlcatf(buf, size, n, "%s{\"lang\":\"%s\",\"type\":%d,\"page\":%d}",
+                     k ? "," : "", s->tt[k].lang, s->tt[k].type, s->tt[k].page);
+      if (n + 1 < size)
+        tvh_strlcatf(buf, size, n, "]}");
     }
   }
-  if (n < size)
-    snprintf(buf + n, size - n, "]}");
-  else
+  if (n + 1 < size)
+    tvh_strlcatf(buf, size, n, "]}");
+  if (n + 1 >= size)   /* full: the text may be cut */
     snprintf(buf, size, "null");
 }
 
@@ -4006,16 +4006,16 @@ whep_start(whep_session_t *ws, streaming_start_t *ss)
     }
     /* the audio streams the session can send (the client may switch between them) */
     tr = alloca(osize);
-    tn += snprintf(tr + tn, osize - tn, "[");
+    tvh_strlcatf(tr, osize, tn, "[");
     for (i = 0; i < ss->ss_num_components; i++) {
       ssc = &ss->ss_components[i];
       if (ssc->ssc_disabled || !SCT_ISAUDIO(ssc->es_type) || ssc->es_receiver_mix ||
           whep_akind_for(ws, ssc->es_type) < 0)
         continue;
-      tn += snprintf(tr + tn, osize - tn, "%s{\"index\":%d,\"codec\":\"%s\",\"lang\":\"%s\","
-                     "\"type\":\"%s\",\"channels\":%d}", tn > 1 ? "," : "", ssc->es_index,
-                     streaming_component_type2txt(ssc->es_type), ssc->es_lang,
-                     whep_atype_txt(ssc->es_audio_type), ssc->es_channels);
+      tvh_strlcatf(tr, osize, tn, "%s{\"index\":%d,\"codec\":\"%s\",\"lang\":\"%s\","
+                   "\"type\":\"%s\",\"channels\":%d}", tn > 1 ? "," : "", ssc->es_index,
+                   streaming_component_type2txt(ssc->es_type), ssc->es_lang,
+                   whep_atype_txt(ssc->es_audio_type), ssc->es_channels);
     }
     snprintf(tr + tn, osize - tn, "]");
     if (ws->ws_cur && ws->ws_cur->su_rec) {
@@ -7108,16 +7108,17 @@ whep_setup_track(whep_session_t *ws, whep_track_t *t, const whep_choice_t *ch,
      */
     char sdp[3600], ext[400] = "", rtpmap[1400] = "";
     char pts[32] = "";
-    int n = 0, m = 0, k, first = ch->vcodec == SCT_HEVC;
+    size_t n = 0, m = 0;
+    int k, first = ch->vcodec == SCT_HEVC;
 
     if (ch->playout_id > 0)
-      n += snprintf(ext + n, sizeof(ext) - n,
-                    "a=extmap:%d http://www.webrtc.org/experiments/rtp-hdrext/playout-delay\r\n",
-                    ch->playout_id);
+      tvh_strlcatf(ext, sizeof(ext), n,
+                   "a=extmap:%d http://www.webrtc.org/experiments/rtp-hdrext/playout-delay\r\n",
+                   ch->playout_id);
     if (ch->pts_id > 0)
-      n += snprintf(ext + n, sizeof(ext) - n, "a=extmap:%d %s\r\n", ch->pts_id, WHEP_PTS_URN);
+      tvh_strlcatf(ext, sizeof(ext), n, "a=extmap:%d %s\r\n", ch->pts_id, WHEP_PTS_URN);
     if (ch->twcc_id > 0)
-      n += snprintf(ext + n, sizeof(ext) - n, "a=extmap:%d " WHEP_BWE_TWCC_URI "\r\n", ch->twcc_id);
+      tvh_strlcatf(ext, sizeof(ext), n, "a=extmap:%d " WHEP_BWE_TWCC_URI "\r\n", ch->twcc_id);
     for (k = 0; k < 2; k++) {
       int hevc = (k == 0) == first;
       int pt = hevc ? ch->pt265 : ch->pt264;
@@ -7125,14 +7126,14 @@ whep_setup_track(whep_session_t *ws, whep_track_t *t, const whep_choice_t *ch,
 
       if (pt <= 0)
         continue;
-      m += snprintf(rtpmap + m, sizeof(rtpmap) - m, "a=rtpmap:%d %s/90000\r\n"
-                    "a=rtcp-fb:%d nack\r\na=rtcp-fb:%d nack pli\r\na=rtcp-fb:%d ccm fir\r\n"
-                    "a=rtcp-fb:%d goog-remb\r\n",
-                    pt, hevc ? "H265" : "H264", pt, pt, pt, pt);
+      tvh_strlcatf(rtpmap, sizeof(rtpmap), m, "a=rtpmap:%d %s/90000\r\n"
+                   "a=rtcp-fb:%d nack\r\na=rtcp-fb:%d nack pli\r\na=rtcp-fb:%d ccm fir\r\n"
+                   "a=rtcp-fb:%d goog-remb\r\n",
+                   pt, hevc ? "H265" : "H264", pt, pt, pt, pt);
       if (ch->twcc_id > 0)
-        m += snprintf(rtpmap + m, sizeof(rtpmap) - m, "a=rtcp-fb:%d transport-cc\r\n", pt);
+        tvh_strlcatf(rtpmap, sizeof(rtpmap), m, "a=rtcp-fb:%d transport-cc\r\n", pt);
       if (fm && fm[0])
-        m += snprintf(rtpmap + m, sizeof(rtpmap) - m, "a=fmtp:%d %s\r\n", pt, fm);
+        tvh_strlcatf(rtpmap, sizeof(rtpmap), m, "a=fmtp:%d %s\r\n", pt, fm);
       n = strlen(pts);
       snprintf(pts + n, sizeof(pts) - n, "%s%d", n ? " " : "", pt);
     }
@@ -7256,7 +7257,8 @@ whep_audio_sdp(const whep_session_t *ws, const whep_track_t *t, int first, int i
                const char *cname, char *sdp, size_t size)
 {
   char pts[96] = "", maps[1600] = "";
-  int i, n = 0, k;
+  size_t n = 0;
+  int i, k;
 
   for (k = -1; k < WA_NUM; k++) {
     i = k < 0 ? first : k;
@@ -7267,12 +7269,12 @@ whep_audio_sdp(const whep_session_t *ws, const whep_track_t *t, int first, int i
     if (!a->offered)
       continue;
     snprintf(pts + strlen(pts), sizeof(pts) - strlen(pts), " %d", a->pt);
-    n += snprintf(maps + n, sizeof(maps) - n, "a=rtpmap:%d %s/%d", a->pt, a->name, a->clock);
+    tvh_strlcatf(maps, sizeof(maps), n, "a=rtpmap:%d %s/%d", a->pt, a->name, a->clock);
     if (a->chans > 0)
-      n += snprintf(maps + n, sizeof(maps) - n, "/%d", a->chans);
-    n += snprintf(maps + n, sizeof(maps) - n, "\r\n");
+      tvh_strlcatf(maps, sizeof(maps), n, "/%d", a->chans);
+    tvh_strlcatf(maps, sizeof(maps), n, "\r\n");
     if (a->fmtp[0])
-      n += snprintf(maps + n, sizeof(maps) - n, "a=fmtp:%d %s\r\n", a->pt, a->fmtp);
+      tvh_strlcatf(maps, sizeof(maps), n, "a=fmtp:%d %s\r\n", a->pt, a->fmtp);
   }
   snprintf(sdp, size,
            "m=audio 9 UDP/TLS/RTP/SAVPF%s\r\nc=IN IP4 0.0.0.0\r\na=mid:%s\r\n"
@@ -7458,6 +7460,7 @@ whep_sdp_annotate(whep_session_t *ws, const char *sdp)
   int ns = 0, i, j;
   whep_track_t *t;
 
+  out[0] = '\0';
   /* split into the session part and the m-line sections */
   for (line = copy; *line; ) {
     char *e = strstr(line, "\nm=");
@@ -7497,18 +7500,18 @@ whep_sdp_annotate(whep_session_t *ws, const char *sdp)
       if (eol == NULL)
         eol = beg + len - 1;
       eol++;
-      n += snprintf(out + n, size - n, "%.*si=%s\r\n", (int)(eol - beg), beg, t->p.title);
+      tvh_strlcatf(out, size, n, "%.*si=%s\r\n", (int)(eol - beg), beg, t->p.title);
       len -= eol - beg;
       beg = (char *)eol;
       if (tag) {
         /* append a=lang to the section (before the next m-line) */
         while (len > 0 && (beg[len - 1] == '\n' || beg[len - 1] == '\r'))
           len--;
-        n += snprintf(out + n, size - n, "%.*s\r\na=lang:%s\r\n", (int)len, beg, tag);
+        tvh_strlcatf(out, size, n, "%.*s\r\na=lang:%s\r\n", (int)len, beg, tag);
         continue;
       }
     }
-    n += snprintf(out + n, size - n, "%.*s", (int)len, beg);
+    tvh_strlcatf(out, size, n, "%.*s", (int)len, beg);
   }
   free(copy);
   return out;

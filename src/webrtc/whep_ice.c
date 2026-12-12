@@ -216,7 +216,7 @@ whep_ice_pct(char *dst, size_t size, const char *s)
     if (isalnum(ch) || ch == '-' || ch == '_' || ch == '.' || ch == '~')
       dst[o++] = ch;
     else
-      o += snprintf(dst + o, size - o, "%%%02X", ch);
+      tvh_strlcatf(dst, size, o, "%%%02X", ch);
   }
   dst[o] = '\0';
   return o;
