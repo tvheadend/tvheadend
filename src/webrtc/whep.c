@@ -5502,6 +5502,7 @@ whep_activate_locked(whep_session_t *ws, whep_sub_t *su)
       ws->ws_bwe_askbps = whep_bwe_akbps_src(su->su_src_audio);
 #endif
     ws->ws_aindex = -1;           /* a new bitrate or profile of the same source keeps the chosen audio */
+    ws->ws_bwe_fullh = 0;         /* whep_start() takes it again, unless the size is reduced */
     ws->ws_idr_off = 0;
     ws->ws_idr_conv0 = h264_idr_converted(ws->ws_idr);
   }
@@ -6693,7 +6694,8 @@ whep_bwe_h_down(int h)
   return 0;
 }
 
-/* one step up (0: the source size) */
+/* one step up (0: the source size); a source height not known (a reduced size restored or kept
+   on another channel) takes the next step, the transcoder does not scale up */
 static int
 whep_bwe_h_up(whep_session_t *ws, int h)
 {
@@ -6702,7 +6704,7 @@ whep_bwe_h_up(whep_session_t *ws, int h)
 
   for (i = 0; i < ARRAY_SIZE(l); i++)
     if (l[i] > h)
-      return l[i] < ws->ws_bwe_fullh ? l[i] : 0;
+      return !ws->ws_bwe_fullh || l[i] < ws->ws_bwe_fullh ? l[i] : 0;
   return 0;
 }
 
