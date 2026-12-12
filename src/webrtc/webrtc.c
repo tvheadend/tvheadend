@@ -18,6 +18,7 @@
 #include "tvheadend.h"
 #include "webrtc/webrtc.h"
 #include "webrtc/whep.h"
+#include "webrtc/whip.h"
 
 #include <rtc/rtc.h>
 
@@ -47,12 +48,14 @@ webrtc_init(void)
   rtcInitLogger(RTC_LOG_WARNING, webrtc_log_cb);
   rtcPreload();
   whep_init();
+  whip_init();
   tvhinfo(LS_WEBRTC, "libdatachannel initialized");
 }
 
 void
 webrtc_done(void)
 {
+  whip_done();
   whep_done();
   rtcCleanup();
 }
