@@ -350,6 +350,14 @@ iptv_input_start_mux ( mpegts_input_t *mi, mpegts_mux_instance_t *mmi, int weigh
   /* Parse URL */
   urlinit(&url);
 
+#if ENABLE_LIBAV && ENABLE_WEBRTC
+  /* a WHIP publisher, never an URL for the A/V library (even when the network uses it) */
+  if (raw && !strncmp(raw, "whip://", 7)) {
+
+    scheme = "whip";
+
+  } else
+#endif
 #if ENABLE_LIBAV
   if (im->mm_iptv_libav > 0 ||
       (im->mm_iptv_libav == 0 && ((iptv_network_t *)im->mm_network)->in_libav)) {
@@ -1296,6 +1304,9 @@ void iptv_init ( void )
   iptv_file_init();
 #if ENABLE_LIBAV
   iptv_libav_init();
+#if ENABLE_WEBRTC
+  iptv_whip_init();
+#endif
 #endif
 
   /* Init Network */
