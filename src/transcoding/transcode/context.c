@@ -345,6 +345,10 @@ _context_bitrate_override(TVHContext *self, AVDictionary **opts)
             kbps = e ? (int)(atoll(e->value) / 1000) : 5000;
         }
         b = (int64_t)kbps * 1000;
+        /* no timing SEI: its HRD parameters put the bitrate into the SPS, so each bitrate step
+           would change the SPS and make the client reopen its decoder */
+        if (!strcmp(name, "h264_vaapi"))
+            av_dict_set(opts, "sei", "-timing", 0);
         av_dict_set_int(opts, "low_power", rc.low_power, 0);
         av_dict_set_int(opts, "rc_mode", rc.rc_mode, 0);
         av_dict_set(opts, "b", NULL, 0);
