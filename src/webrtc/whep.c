@@ -1179,6 +1179,8 @@ typedef struct whep_track {
   uint32_t rtp_prev;      /* last RTP timestamp accepted */
   uint64_t frames;
   uint64_t bytes;
+  uint64_t bwe_bytes;     /* bytes at the last whep_bwe_tick() */
+  int64_t  bwe_bps;       /* audio: bitrate sent (smoothed, whep_bwe_tick()) */
   unsigned epoch_frames;  /* frames sent in the current epoch */
   int64_t  lag;           /* estimated arrival lag behind the timeline (us) */
   int      lag_valid;
@@ -1400,6 +1402,10 @@ typedef struct whep_session {
   int64_t              ws_bwe_vprev;
   int64_t              ws_bwe_vbps;       /* video bitrate sent in passthrough (smoothed) */
   int64_t              ws_bwe_src_bps;    /* the same, kept while transcoding */
+  int64_t              ws_bwe_abps;       /* audio bitrate sent, all m-lines (smoothed) */
+  int64_t              ws_bwe_asrc_bps;   /* the same, kept while only one audio stream is offered */
+  int                  ws_bwe_aone;       /* only one audio stream is offered (bandwidth adaptation) */
+  int64_t              ws_bwe_aoff;       /* since when the adaptation is off again (ws_bwe_aone still set) */
   int                  ws_bwe_tc;         /* video transcoded because of the bandwidth */
   int                  ws_bwe_atc;        /* audio converted to Opus 64k because of the bandwidth */
   int                  ws_bwe_vkbps;      /* video encoder target (kbit/s), 0 profile's own */
@@ -1420,7 +1426,7 @@ typedef struct whep_session {
   int                  ws_bwe_over;       /* windows over the target at the highest QP */
   int64_t              ws_bwe_lowqp;      /* since when the QP is low at a reduced size */
   int64_t              ws_bwe_low, ws_bwe_high, ws_bwe_alow, ws_bwe_ahigh;
-  int64_t              ws_bwe_reinit, ws_bwe_up, ws_bwe_evt;
+  int64_t              ws_bwe_reinit, ws_bwe_up, ws_bwe_uok, ws_bwe_evt;
   int64_t              ws_bwe_est_min, ws_bwe_est_max, ws_bwe_est;
   unsigned             ws_bwe_switches, ws_bwe_reinits, ws_bwe_aswitches;
   int64_t              ws_pli_last;       /* last forced keyframe */
@@ -1518,6 +1524,12 @@ whep_atr(whep_session_t *ws, int i)
   return i == 0 ? &ws->ws_audio : &ws->ws_aux[i - 1];
 }
 
+static inline const whep_track_t *
+whep_atr_c(const whep_session_t *ws, int i)
+{
+  return i == 0 ? &ws->ws_audio : &ws->ws_aux[i - 1];
+}
+
 #define WHEP_FOREACH_ATR(ws, t, i) \
   for (i = 0; i < (ws)->ws_naud && ((t = whep_atr(ws, i)) != NULL); i++)
 
@@ -1570,6 +1582,22 @@ whep_audio_ref(whep_session_t *ws)
     if (t->es_index >= 0 && t->tr >= 0 && t->lag_valid)
       return t;
   return &ws->ws_audio;
+}
+
+/* the first audio m-line which the client takes and which is fed (ws_audio first: the stream of the
+ * "audio" command), NULL if none */
+static const whep_track_t *
+whep_audio_primary(const whep_session_t *ws)
+{
+  const whep_track_t *t;
+  int i;
+
+  for (i = 0; i < ws->ws_naud; i++) {
+    t = whep_atr_c(ws, i);
+    if (t->want && t->es_index >= 0 && t->tr >= 0)
+      return t;
+  }
+  return NULL;
 }
 
 /* default of the per session h264_idr_rewrite flag; a client can override it
@@ -3329,16 +3357,23 @@ whep_audio_list(const whep_session_t *ws, const streaming_start_t *ss,
                 const streaming_start_component_t **out, int max)
 {
   const streaming_start_component_t *ssc;
+  const whep_track_t *pt = NULL;
   int64_t sc[WHEP_MAX_ATR];
   int i, j, n = 0;
 
+  /* bandwidth adaptation (see whep_bwe_tick()): one stream, the one fed, else the best */
+  if (ws->ws_bwe_aone) {
+    max = MIN(max, 1);
+    pt = whep_audio_primary(ws);
+  }
   for (i = 0; i < ss->ss_num_components; i++) {
     ssc = &ss->ss_components[i];
     if (ssc->ssc_disabled || !SCT_ISAUDIO(ssc->es_type) || ssc->es_receiver_mix ||
         whep_akind_for(ws, ssc->es_type) < 0)
       continue;
     {
-      int64_t score = whep_audio_score(ws, ssc->es_type, ssc->es_lang, ssc->es_audio_type,
+      int64_t score = pt && pt->es_index == ssc->es_index ? INT64_MAX :
+                      whep_audio_score(ws, ssc->es_type, ssc->es_lang, ssc->es_audio_type,
                                        ssc->es_channels, ssc->es_index,
                                        whep_achosen(ws, ws->ws_aindex, ssc->es_pid, ssc->es_lang, ssc->es_audio_type));
       for (j = n; j > 0 && sc[j - 1] < score; j--) {
@@ -5265,6 +5300,15 @@ whep_replay(whep_session_t *ws, whep_sub_t *su)
     whep_packet(ws, pr->pr_pkt);
   }
   ws->ws_replay_n = 0;
+  /* the pictures leave back to back: the queue they make on a slow path is our own and no reason
+     for a lower estimate while it drains (and its feedback arrives) */
+  if (ws->ws_bwe_on && ws->ws_bwe_est > 0) {
+    int64_t drain = (int64_t)su->su_gop_bytes * 8 * 1000000 / ws->ws_bwe_est;
+
+    tvh_mutex_lock(&ws->ws_bwe_mutex);
+    ws->ws_bwe.quiet_us = MAX(ws->ws_hold_until, getmonoclock()) + MIN(drain + 500000, 2500000);
+    tvh_mutex_unlock(&ws->ws_bwe_mutex);
+  }
   /* the last replayed picture is "now": the base of the lag estimate */
   ws->ws_video.lag = getmonoclock() - (ws->ws_mono0 + ws->ws_replay_tl * 100 / 9);
   ws->ws_video.lag_valid = 1;
@@ -6467,13 +6511,14 @@ whep_bwe_tier_up(int kbps, int nom)
 }
 #endif /* ENABLE_LIBAV */
 
-/* ws_mutex held: a cluster of padding only RTP packets, measured by the receiver; the pacer
- * sends it at least at the target rate (without one it leaves back to back) */
+/* ws_mutex held: a cluster of padding only RTP packets of 275 bytes, measured by the receiver:
+ * 15 ms at the target rate, at least 5 packets, up to the maximum estimate (100 Mbit/s); the pacer
+ * sends it at the target rate (without one it leaves back to back) */
 static void
 whep_bwe_probe_send(whep_session_t *ws, int64_t target, int64_t now)
 {
   uint16_t first;
-  int tr = ws->ws_twcc_tr, i, n = MINMAX((int)(target * 15 / 8000 / 275), 5, 200), sent = 0;
+  int tr = ws->ws_twcc_tr, i, n = MINMAX((int)(target * 15 / 8000 / 275), 5, 700), sent = 0;
 
   if (tr < 0 || !rtcIsOpen(tr) || rtcGetTrackTwccNext(tr, &first) < 0)
     return;
@@ -6485,9 +6530,9 @@ whep_bwe_probe_send(whep_session_t *ws, int64_t target, int64_t now)
       sent++;
   rtcSetTrackRtpPadding(tr, 0);
   rtcSetTrackRtpMarker(tr, -1);
-  rtcSetPacingHandlerBurst(tr, (double)target, 0);   /* the floor ends with the cluster */
+  rtcSetPacingHandlerBurst(tr, (double)target, 0);   /* the burst ends with the cluster */
   tvh_mutex_lock(&ws->ws_bwe_mutex);
-  whep_bwe_probe_sent(&ws->ws_bwe, now, first, sent, sent * 275);
+  whep_bwe_probe_sent(&ws->ws_bwe, now, first, sent, sent * 275, target);
   tvh_mutex_unlock(&ws->ws_bwe_mutex);
   tvhdebug(LS_WEBRTC, "whep: session %s: probe cluster %d packets for %"PRId64" kbit/s (first seq %u; last: %d of %d received, %d lost, span %"PRId64" us)",
            ws->ws_id, sent, target / 1000, first, ws->ws_bwe.lp_got, ws->ws_bwe.lp_n, ws->ws_bwe.lp_lost, ws->ws_bwe.lp_span);
@@ -6523,12 +6568,23 @@ whep_bwe_event(whep_session_t *ws, int64_t est, int64_t now)
 }
 
 #if ENABLE_LIBAV
+/* ws_mutex held: the audio bitrate sent (kbit/s), that of the stream which stays when one is set,
+ * at least that of the audio assumed before */
+static int
+whep_bwe_akbps(const whep_session_t *ws, int one)
+{
+  const whep_track_t *pt = one ? whep_audio_primary(ws) : NULL;
+
+  return (int)MAX((one ? (pt ? pt->bwe_bps : 0) : ws->ws_bwe_abps) / 1000, ws->ws_bwe_atc ? 64 : 128);
+}
+
 /* ws_mutex held: ask the housekeeping thread to subscribe again */
 static void
 whep_bwe_resub(whep_session_t *ws, int64_t now, const char *why)
 {
   ws->ws_bwe_req = 1;
   ws->ws_bwe_reinit = now;
+  ws->ws_bwe_uok = 0;
   ws->ws_bwe_switches++;
   tvhinfo(LS_WEBRTC, "whep: session %s: bandwidth %"PRId64" kbit/s: %s", ws->ws_id, ws->ws_bwe_est / 1000, why);
   whep_wakeup();
@@ -6542,19 +6598,40 @@ whep_bwe_resub(whep_session_t *ws, int64_t now, const char *why)
  *    at most every 2.5 s down / 10 s up),
  *  - passthrough -> transcoding when the estimate is below 1.1 x the bitrate of the stream for more
  *    than 3 s, back when it is above 1.5 x for more than 10 s,
- *  - the audio -> Opus 64 kbit/s below 300 kbit/s (back above 600 kbit/s for 10 s).
+ *  - the audio -> Opus 64 kbit/s below 300 kbit/s (back above 600 kbit/s for 10 s),
+ *  - while one of both is active (and 30 s after), only one audio stream is offered (clients which
+ *    renegotiate): the one fed on the first m-line the client takes (whep_audio_primary()).
+ * Only the video carries the transport-wide sequence numbers: the audio sent is measured here and
+ * added to what the feedback acknowledges, so that the estimate is the one of the path.
  */
 static void
 whep_bwe_tick(whep_session_t *ws, int64_t now)
 {
   int mode = config.webrtc_bwe_mode;
   int64_t est, probe = 0, vref, dt;
-  int have, age_ok, away;
+  whep_track_t *at;
+  int have, age_ok, away, i;
 
   if (!ws->ws_bwe_on || ws->ws_closing || !ws->ws_connected || now - ws->ws_bwe_tick < 250000)
     return;
   ws->ws_bwe_tick = now;
+  /* one audio stream at once, all again when the adaptation is off for 30 s (each change is an
+     offer and an answer) */
+  if (ws->ws_bwe_tc || ws->ws_bwe_atc)
+    ws->ws_bwe_aoff = 0;
+  else if (ws->ws_bwe_aone && !ws->ws_bwe_aoff)
+    ws->ws_bwe_aoff = now;
+  if (ws->ws_bwe_aone ? ws->ws_bwe_aoff && now - ws->ws_bwe_aoff >= 30000000 :
+                        ws->ws_bwe_tc || ws->ws_bwe_atc) {
+    ws->ws_bwe_aone = !ws->ws_bwe_aone;
+    ws->ws_bwe_aoff = 0;
+    if (ws->ws_cap_reneg && ws->ws_naud > 0) {
+      ws->ws_reneg_req = 1;     /* a new offer with the audio streams (whep_audio_list()) */
+      whep_wakeup();
+    }
+  }
   tvh_mutex_lock(&ws->ws_bwe_mutex);
+  ws->ws_bwe.other_bps = ws->ws_bwe_abps;
   have = ws->ws_bwe.have_twcc || ws->ws_bwe.have_remb;
   est = whep_bwe_estimate(&ws->ws_bwe, now);
   age_ok = ws->ws_bwe.have_twcc ? now - ws->ws_bwe.start_us > 6000000 :
@@ -6582,11 +6659,24 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
 
     ws->ws_bwe_vbps = ws->ws_bwe_vbps ? ws->ws_bwe_vbps + (cur - ws->ws_bwe_vbps) / 8 : cur;
   }
+  /* the same for each audio m-line */
+  ws->ws_bwe_abps = 0;
+  WHEP_FOREACH_ATR(ws, at, i) {
+    if (ws->ws_bwe_vprev && dt > 0 && at->bytes >= at->bwe_bytes) {
+      int64_t cur = (int64_t)(at->bytes - at->bwe_bytes) * 8 * 1000000 / dt;
+
+      at->bwe_bps = at->bwe_bps ? at->bwe_bps + (cur - at->bwe_bps) / 8 : cur;
+    }
+    at->bwe_bytes = at->bytes;
+    ws->ws_bwe_abps += at->bwe_bps;
+  }
   ws->ws_bwe_vprev = now;
   ws->ws_bwe_vbytes = ws->ws_video.bytes;
   if (!ws->ws_vtc && ws->ws_cur && ws->ws_video.epoch_frames > 50 && ws->ws_bwe_vbps > 0)
     ws->ws_bwe_src_bps = ws->ws_bwe_vbps;
-  vref = ws->ws_bwe_src_bps;
+  if (!ws->ws_bwe_aone)
+    ws->ws_bwe_asrc_bps = ws->ws_bwe_abps;
+  vref = ws->ws_bwe_src_bps + ws->ws_bwe_asrc_bps;   /* the stream in passthrough, all its audio */
 
   if (now - ws->ws_bwe_evt >= (est != ws->ws_bwe.est_bps ? 1000000 : 3000000))
     whep_bwe_event(ws, est, now);
@@ -6627,7 +6717,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
   }
 
   /* video: passthrough <-> transcoding; a profile chosen by the client decides that itself */
-  if (!away && mode == 2 && !ws->ws_cur->su_explicit && ws->ws_have_video_pt && vref > 0 && ws->ws_vcodec == SCT_H264 &&
+  if (!away && mode == 2 && !ws->ws_cur->su_explicit && ws->ws_have_video_pt && ws->ws_bwe_src_bps > 0 && ws->ws_vcodec == SCT_H264 &&
       whep_encoder_ok(ws, 1) && ws->ws_video.es_index >= 0) {
     if (!ws->ws_vtc && !ws->ws_bwe_tc) {
       if (est >= vref * 11 / 10)
@@ -6637,7 +6727,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
       else if (now - ws->ws_bwe_low > 3000000) {
         ws->ws_bwe_tc = 1;
         ws->ws_bwe_low = ws->ws_bwe_high = 0;
-        ws->ws_bwe_vkbps = (int)MAX(est * 75 / 100000 - (ws->ws_bwe_atc ? 64 : 128), 250);
+        ws->ws_bwe_vkbps = (int)MAX(est * 75 / 100000 - whep_bwe_akbps(ws, ws->ws_cap_reneg), 250);
         ws->ws_bwe_qp = ws->ws_bwe_h = 0;
         whep_bwe_resub(ws, now, "video passthrough -> transcoding");
         return;
@@ -6662,7 +6752,8 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
   /* the bitrate of transcoded video follows the estimate */
   if (ws->ws_vtc && ws->ws_cur->su_vtc && ws->ws_bwe_nom > 0) {
     int nom = ws->ws_bwe_nom, cur = ws->ws_bwe_vkbps ? ws->ws_bwe_vkbps : nom;
-    int desired = (int)MINMAX(est * 75 / 100000 - (ws->ws_bwe_atc ? 64 : 128), MIN(250, nom), nom), nk = cur;
+    int desired = (int)MINMAX(est * 75 / 100000 - whep_bwe_akbps(ws, 0), MIN(250, nom), nom), nk = cur;
+    int ut = ws->ws_bwe_cqp ? cur + 1 : whep_bwe_tier_up(cur, nom), up;
 
     if (desired < cur * 9 / 10) {
       nk = desired;
@@ -6670,11 +6761,19 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
       nk = MIN(desired, cur * 115 / 100 + 1);
       ws->ws_bwe_up = now;
     }
+    /* up only when the estimate carries it for 10 s (a single high probe result does not) */
+    if (ut <= cur || desired < ut)
+      ws->ws_bwe_uok = 0;
+    else if (!ws->ws_bwe_uok)
+      ws->ws_bwe_uok = now;
+    up = ws->ws_bwe_uok && now - ws->ws_bwe_uok >= 10000000;
     if (ws->ws_bwe_cqp) {
       /* constant QP device: our own rate control. Every second the encoded bitrate is measured and
        * the QP moves by at most 3 towards the target; at the highest QP the size steps down (720 /
        * 540 / 360), back up with hysteresis. The QP follows by a ROI QP offset when the driver has
        * it, else by a new encoder (at an IDR frame, dwell 2.5 s down / 10 s up). */
+      if (desired > cur && !up)
+        desired = cur;
       ws->ws_bwe_vkbps = desired;
       if (ws->ws_bwe_qp <= 0)
         ws->ws_bwe_qp = whep_bwe_qp_start(ws, desired);
@@ -6751,13 +6850,13 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
     } else {
       /* VAAPI, or the software encoder of a conversion the client needs (the bandwidth itself makes
        * no software transcoding): the encoder takes the bitrate when it is opened */
-      int t = whep_bwe_tier(nk, nom), ct = whep_bwe_tier(cur, nom), ut = whep_bwe_tier_up(cur, nom);
+      int t = whep_bwe_tier(nk, nom), ct = whep_bwe_tier(cur, nom);
 
       if (!away && t < ct && now - ws->ws_bwe_reinit >= 2500000) {
         ws->ws_bwe_vkbps = t;
         ws->ws_bwe_reinits++;
         whep_bwe_resub(ws, now, ws->ws_bwe_vaapi ? "VAAPI encoder bitrate down" : "software encoder bitrate down");
-      } else if (!away && ut > cur && now - ws->ws_bwe_reinit >= 10000000 && desired >= ut) {
+      } else if (!away && ut > cur && now - ws->ws_bwe_reinit >= 10000000 && up) {
         /* one tier up when the estimate carries it (nk moves by 15 % only, the tiers are further apart) */
         ws->ws_bwe_vkbps = ut;
         ws->ws_bwe_reinits++;
@@ -7530,22 +7629,30 @@ whep_reneg_fail(whep_session_t *ws, const char *why)
  * stream is still there (same index and type, then same type and language,
  * then same language and kind), the other streams take the free m-lines,
  * then new ones. slot[j] is the stream of m-line j (index into l) or -1
- * (inactive). Returns the number of m-lines. ws_mutex must be held.
+ * (inactive). While only one stream is offered (ws_bwe_aone) it stays on the
+ * m-line which is fed with it, else it goes to a free one the client takes
+ * (one it rejected only when there is none). Returns the number of m-lines
+ * (at most WHEP_MAX_ATR). ws_mutex must be held.
  */
 static int
 whep_reneg_slots(const whep_session_t *ws, const streaming_start_component_t **l, int nl,
                  int *slot)
 {
-  const whep_track_t *t;
+  const whep_track_t *t, *pt = ws->ws_bwe_aone ? whep_audio_primary(ws) : NULL;
   unsigned used = 0;
-  int pass, i, k, m = ws->ws_naud;
+  int pass, i, k, m = ws->ws_naud, taken = ws->ws_bwe_aone && ws->ws_reneg_done;
 
   for (i = 0; i < WHEP_MAX_ATR; i++)
     slot[i] = -1;
+  for (i = 0; pt && nl > 0 && i < ws->ws_naud; i++)
+    if (whep_atr_c(ws, i) == pt && pt->es_index == l[0]->es_index) {
+      slot[i] = 0;
+      used = 1;
+    }
   for (pass = 0; pass < 3; pass++)
     for (i = 0; i < ws->ws_naud; i++) {
       t = i == 0 ? &ws->ws_audio : &ws->ws_aux[i - 1];
-      if (slot[i] >= 0 || !t->d.valid)
+      if (slot[i] >= 0 || !t->d.valid || (taken && !t->want))
         continue;
       for (k = 0; k < nl; k++) {
         if (used & (1U << k))
@@ -7566,10 +7673,16 @@ whep_reneg_slots(const whep_session_t *ws, const streaming_start_component_t **l
   for (k = 0; k < nl; k++) {
     if (used & (1U << k))
       continue;
-    for (i = 0; i < ws->ws_naud && slot[i] >= 0; i++)
+    for (i = 0; i < ws->ws_naud && (slot[i] >= 0 || (taken && !whep_atr_c(ws, i)->want)); i++)
       ;
-    if (i >= ws->ws_naud)
+    if (i >= ws->ws_naud && taken)      /* none the client takes is free: any free one */
+      for (i = 0; i < ws->ws_naud && slot[i] >= 0; i++)
+        ;
+    if (i >= ws->ws_naud) {
+      if (m >= WHEP_MAX_ATR)
+        break;
       i = m++;
+    }
     slot[i] = k;
     used |= 1U << k;
   }

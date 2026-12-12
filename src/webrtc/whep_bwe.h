@@ -60,6 +60,7 @@ typedef struct whep_bwe_probe {
   int64_t  first_send, last_send;     /* of the packets received */
   int      lost;
   int64_t  sent_us;
+  int64_t  target;                    /* bits per second */
 } whep_bwe_probe_t;
 
 typedef struct whep_bwe {
@@ -86,12 +87,14 @@ typedef struct whep_bwe {
   int     ack_size[1024];
   int     ack_n, ack_pos;
   int64_t acked_bps;
+  int64_t other_bps;                  /* sent without transport-wide sequence numbers (audio), set by the caller */
   /* rate control */
   int     state;                      /* 0 hold, 1 increase, 2 decrease */
   int64_t delay_bps;
   int64_t link_bps;                   /* capacity seen at the last overuse, 0 unknown */
   int64_t rc_us;
   int64_t dec_us;
+  int64_t quiet_us;                   /* a burst of the sender's own: no decrease by the delay until then (set by the caller) */
   /* loss */
   int64_t loss_bps;
   int     loss_sent, loss_lost;
@@ -131,7 +134,8 @@ int64_t whep_bwe_estimate(const whep_bwe_t *b, int64_t now_us);
 /* a probe cluster is due: its target rate in bits per second, 0 if not; the caller sends the
  * padding packets and registers them with whep_bwe_probe_sent() */
 int64_t whep_bwe_probe_due(whep_bwe_t *b, int64_t now_us);
-void    whep_bwe_probe_sent(whep_bwe_t *b, int64_t now_us, uint16_t first_seq, int n, int bytes);
+void    whep_bwe_probe_sent(whep_bwe_t *b, int64_t now_us, uint16_t first_seq, int n, int bytes,
+                            int64_t target_bps);
 
 /* RTCP transport-wide feedback made by a receiver: the receiver keeps the arrival times of the
  * packets which carry the extension and writes a feedback packet for them */

@@ -248,19 +248,26 @@ bwe_ack_update(whep_bwe_t *b, int64_t last_arr)
   }
 }
 
+/* what the path carries: the acknowledged bitrate and what is sent without feedback (0 unknown) */
+static int64_t
+bwe_acked(const whep_bwe_t *b)
+{
+  return b->acked_bps > 0 ? b->acked_bps + b->other_bps : 0;
+}
+
 /* ---- AIMD rate control ---------------------------------------------------- */
 
 static void
 bwe_rate_update(whep_bwe_t *b, int64_t now_us)
 {
   double dt = b->rc_us ? (now_us - b->rc_us) / 1e6 : 0.1;
-  int64_t old = b->delay_bps, acked = b->acked_bps, lim;
+  int64_t old = b->delay_bps, acked = bwe_acked(b), lim;
 
   b->rc_us = now_us;
   if (dt > 1)
     dt = 1;
   if (b->hyp > 0) {
-    if (now_us - b->dec_us > 200000) {
+    if (now_us - b->dec_us > 200000 && now_us >= b->quiet_us) {
       int64_t nb = acked > 0 ? (int64_t)(BWE_BETA * acked) : (int64_t)(BWE_BETA * b->delay_bps);
 
       if (nb < b->delay_bps)
@@ -305,6 +312,8 @@ bwe_rate_update(whep_bwe_t *b, int64_t now_us)
 static void
 bwe_loss_update(whep_bwe_t *b, int64_t now_us)
 {
+  int64_t acked = bwe_acked(b);
+
   if (b->loss_sent < 20 || now_us - b->loss_us < 250000)
     return;
   b->loss_frac = (double)b->loss_lost / b->loss_sent;
@@ -312,8 +321,8 @@ bwe_loss_update(whep_bwe_t *b, int64_t now_us)
     int64_t up = (int64_t)(b->loss_bps * 1.05) + 1000;
 
     /* what gets through is no reason for a lower estimate: follow it quickly */
-    if (b->acked_bps * 12 / 10 > up)
-      up = b->acked_bps * 12 / 10;
+    if (acked * 12 / 10 > up)
+      up = acked * 12 / 10;
     b->loss_bps = i64min(up, b->max_bps);
   } else if (b->loss_frac > 0.10 && now_us - b->loss_dec_us > 300000) {
     int64_t base = i64min(b->loss_bps, i64min(b->delay_bps, b->est_bps));
@@ -321,8 +330,8 @@ bwe_loss_update(whep_bwe_t *b, int64_t now_us)
     int64_t nb = (int64_t)(base * (1.0 - 0.5 * b->loss_frac));
 
     /* the receiver gets that much: do not go below */
-    if (nb < b->acked_bps * 8 / 10)
-      nb = b->acked_bps * 8 / 10;
+    if (nb < acked * 8 / 10)
+      nb = acked * 8 / 10;
     b->loss_bps = i64max(nb, b->min_bps);
     b->loss_dec_us = now_us;
   }
@@ -333,7 +342,8 @@ bwe_loss_update(whep_bwe_t *b, int64_t now_us)
 /* ---- probes -------------------------------------------------------------------- */
 
 void
-whep_bwe_probe_sent(whep_bwe_t *b, int64_t now_us, uint16_t first_seq, int n, int bytes)
+whep_bwe_probe_sent(whep_bwe_t *b, int64_t now_us, uint16_t first_seq, int n, int bytes,
+                    int64_t target_bps)
 {
   whep_bwe_probe_t *p = NULL;
   int i;
@@ -351,6 +361,7 @@ whep_bwe_probe_sent(whep_bwe_t *b, int64_t now_us, uint16_t first_seq, int n, in
   p->n = n;
   p->bytes = bytes;
   p->sent_us = now_us;
+  p->target = target_bps;
   p->first_arr = INT64_MAX;
   p->first_send = INT64_MAX;
   b->probes++;
@@ -367,7 +378,7 @@ whep_bwe_probe_due(whep_bwe_t *b, int64_t now_us)
   for (i = 0; i < 4; i++)
     if (b->probe[i].active)
       return 0;
-  if (b->hyp > 0 || now_us - b->dec_us < 2000000 || b->delay_bps >= b->max_bps)
+  if (b->hyp > 0 || now_us - b->dec_us < 2000000 || now_us < b->quiet_us || b->delay_bps >= b->max_bps)
     return 0;
   return i64min(b->max_bps, i64max(2 * b->delay_bps, 1000000));
 }
@@ -391,14 +402,14 @@ bwe_probe_eval(whep_bwe_t *b, int64_t now_us)
 
   for (i = 0; i < 4; i++) {
     whep_bwe_probe_t *p = &b->probe[i];
-    int64_t span, rate;
+    int64_t span, rate, raw;
 
     if (!p->active)
       continue;
     if (p->got + p->lost < p->n && now_us - p->sent_us < 1500000)
       continue;
     p->active = 0;
-    span = p->last_arr - p->first_arr;
+    span = raw = p->last_arr - p->first_arr;
     if (span < 1000)
       span = 1000;           /* the feedback has 250 us resolution */
     b->lp_got = p->got;
@@ -411,12 +422,19 @@ bwe_probe_eval(whep_bwe_t *b, int64_t now_us)
       int64_t sspan = i64max(p->last_send - p->first_send, 1000), srate;
 
       rate = bytes * 8 * 1000000 / span;
+      /* the cluster leaves the pacer at the target rate: one which arrived in much less time
+       * than it took to leave arrived compressed (e.g. radio aggregation, power save), which says
+       * nothing about the capacity */
+      b->last_probe_bps = rate;
+      if (raw * 4 < p->last_send - p->first_send) {
+        b->probe_interval_us = i64min(b->probe_interval_us * 2, 5000000);
+        continue;
+      }
       /* the rate the cluster left at (the send times are those of the packets leaving the
        * pacer): only a cluster which arrived slower than it was sent shows the capacity of the
        * path; one which arrived as fast says the path carries at least that rate, but nothing
        * above it (e.g. when the pacer was the bottleneck) */
       srate = bytes * 8 * 1000000 / sspan;
-      b->last_probe_bps = rate;
       if (rate < srate * 8 / 10 && rate * 95 / 100 < b->delay_bps * 7 / 10 && b->hyp <= 0 &&
           p->lost == 0 && p->got >= p->n * 8 / 10) {
         b->delay_bps = i64max(rate * 95 / 100, b->min_bps);
@@ -425,7 +443,8 @@ bwe_probe_eval(whep_bwe_t *b, int64_t now_us)
         applied = 1;
         continue;
       }
-      rate = i64min(rate, srate);
+      /* at most the target: a cluster shows no more than the rate it was made for */
+      rate = i64min(i64min(rate, srate), p->target);
       if (rate * 95 / 100 > b->delay_bps && b->hyp <= 0) {
         b->delay_bps = i64min(rate * 95 / 100, b->max_bps);
         if (b->link_bps > 0 && b->delay_bps > b->link_bps * 12 / 10)

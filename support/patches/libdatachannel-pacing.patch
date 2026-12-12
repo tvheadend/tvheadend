@@ -36,8 +36,8 @@ diff --git a/include/rtc/pacinghandler.hpp b/include/rtc/pacinghandler.hpp
 +	// be sent (only that one is dropped). Call before the handler is chained.
 +	void setClosedCheck(std::function<bool()> isClosed);
 +
-+	// The next count packets are sent at least at bitsPerSecond (a floor, e.g. for a bandwidth
-+	// probe cluster)
++	// The next count packets are sent at bitsPerSecond, neither faster nor slower (e.g. a
++	// bandwidth probe cluster)
 +	void setBurst(double bitsPerSecond, unsigned int count);
 +
 +	// A retransmission: sent before the queued packets, its transport-wide send time is kept
@@ -65,7 +65,7 @@ diff --git a/include/rtc/pacinghandler.hpp b/include/rtc/pacinghandler.hpp
 +	struct Entry {
 +		message_ptr message;
 +		std::chrono::steady_clock::time_point queued;
-+		double minBytesPerSecond;
++		double burstBytesPerSecond; // 0: not part of a burst
 +	};
 +
 +	// under mParamsMutex
@@ -115,8 +115,8 @@ diff --git a/include/rtc/rtc.h b/include/rtc/rtc.h
 +RTC_C_EXPORT int rtcChainAdaptivePacingHandler(int tr, double bitsPerSecond, int sendIntervalMs,
 +                                               double inputFactor, int maxDelayMs);
 +
-+// The next count packets sent on track leave its PacingHandler at least at bitsPerSecond (a floor,
-+// e.g. for a bandwidth probe cluster); RTC_ERR_NOT_AVAIL if the track has none
++// The next count packets sent on track leave its PacingHandler at bitsPerSecond, neither faster
++// nor slower (e.g. a bandwidth probe cluster); RTC_ERR_NOT_AVAIL if the track has none
 +RTC_C_EXPORT int rtcSetPacingHandlerBurst(int tr, double bitsPerSecond, int count);
 +
  // Transform seconds to timestamp using track's clock rate, result is written to timestamp
@@ -173,7 +173,7 @@ diff --git a/src/capi.cpp b/src/capi.cpp
 diff --git a/src/pacinghandler.cpp b/src/pacinghandler.cpp
 --- a/src/pacinghandler.cpp
 +++ b/src/pacinghandler.cpp
-@@ -34,42 +34,230 @@ void PacingHandler::onOverflow(std::function<void()> callback) {
+@@ -34,42 +34,237 @@ void PacingHandler::onOverflow(std::function<void()> callback) {
  	mOverflowCallback = std::move(callback);
  }
  
@@ -337,16 +337,18 @@ diff --git a/src/pacinghandler.cpp b/src/pacinghandler.cpp
  
 -	// Update the budget and cap it
 -	auto now = std::chrono::high_resolution_clock::now();
-+	// The rate: not slower than the stream needs, than the deadlines of the queued packets (up
-+	// to twice that) and than a burst set with setBurst() at the head of the queue
++	// The rate: not slower than the stream needs and than the deadlines of the queued packets (up
++	// to twice that); a burst set with setBurst() at the head of the queue (no retransmission
++	// waiting) leaves at exactly its own rate
 +	auto now = std::chrono::steady_clock::now();
 +	if (inputFactor > 0.)
 +		bytesPerSecond = std::max(bytesPerSecond, inputFactor * inputRate(now));
 +	if (maxDelay.count() > 0)
 +		bytesPerSecond = std::max(bytesPerSecond,
 +		                          std::min(deadlineRate(now, maxDelay), 2 * bytesPerSecond));
-+	if (!mQueue.empty())
-+		bytesPerSecond = std::max(bytesPerSecond, mQueue.front().minBytesPerSecond);
++	bool burstRun = mRtxQueue.empty() && !mQueue.empty() && mQueue.front().burstBytesPerSecond > 0.;
++	if (burstRun)
++		bytesPerSecond = mQueue.front().burstBytesPerSecond;
 +	bytesPerSecond = std::max(bytesPerSecond, 1000.);
 +
 +	// Update the budget and cap it at a few intervals: a late wake-up does not lose budget
@@ -368,9 +370,14 @@ diff --git a/src/pacinghandler.cpp b/src/pacinghandler.cpp
  
 -	auto scheduleInterval = std::chrono::duration_cast<std::chrono::milliseconds>(mSendInterval - (std::chrono::high_resolution_clock::now() - mLastRun));
 +	// Send packets while there is budget, allow a single partial packet over budget;
-+	// retransmissions first
++	// retransmissions first. A burst behind other packets waits for a run of its own (its rate
++	// and budget).
 +	while (mBudget > 0 && (!mRtxQueue.empty() || !mQueue.empty())) {
 +		bool rtx = !mRtxQueue.empty();
++		if (!rtx && !burstRun && mQueue.front().burstBytesPerSecond > 0.) {
++			mBudget = 0;
++			break;
++		}
 +		auto &queue = rtx ? mRtxQueue : mQueue;
 +		auto message = std::move(queue.front().message);
 +		queue.pop_front();
@@ -422,7 +429,7 @@ diff --git a/src/pacinghandler.cpp b/src/pacinghandler.cpp
  }
  
  void PacingHandler::outgoing(message_vector &messages, const message_callback &send) {
-@@ -77,19 +265,33 @@ void PacingHandler::outgoing(message_vector &messages, const message_callback &s
+@@ -77,19 +272,33 @@ void PacingHandler::outgoing(message_vector &messages, const message_callback &s
  	std::lock_guard<std::mutex> lock(mMutex);
  
  	size_t maxQueueAmount;
@@ -449,14 +456,14 @@ diff --git a/src/pacinghandler.cpp b/src/pacinghandler.cpp
  			break;
  		}
 -		mRtpBuffer.push(std::move(m));
-+		double minBytesPerSecond = 0.;
++		double rate = 0.;
 +		if (burstCount > 0) {
-+			minBytesPerSecond = burstBytesPerSecond;
++			rate = burstBytesPerSecond;
 +			burstCount--;
 +		}
 +		mQueuedBytes += m->size();
 +		mWindowBytes += m->size();
-+		mQueue.push_back(Entry{std::move(m), now, minBytesPerSecond});
++		mQueue.push_back(Entry{std::move(m), now, rate});
  	}
  	messages.clear();
 +	enqueued();
