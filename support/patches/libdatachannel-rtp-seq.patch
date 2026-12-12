@@ -1,0 +1,66 @@
+diff --git a/include/rtc/rtc.h b/include/rtc/rtc.h
+--- a/include/rtc/rtc.h
++++ b/include/rtc/rtc.h
+@@ -495,6 +495,10 @@
+ RTC_C_EXPORT int rtcSetTrackRtpPayloadType(int id, int payloadType);
+ RTC_C_EXPORT int rtcSetTrackRtpMarker(int id, int mode);
+ 
++// tvheadend: the sequence number the next RTP packet of a packetized track gets (to continue the
++// numbering with a new packetizer, e.g. after a change of the video codec)
++RTC_C_EXPORT int rtcGetTrackRtpSequenceNumber(int id, uint16_t *sequenceNumber);
++
+ // tvheadend: RTP timestamp rtpTs of the track corresponds to the CLOCK_MONOTONIC time monoUs
+ // (microseconds); the RTCP sender reports use this mapping (clockRate in Hz) instead of the
+ // last sent packet, and a report is sent with the next packet
+diff --git a/src/capi.cpp b/src/capi.cpp
+--- a/src/capi.cpp
++++ b/src/capi.cpp
+@@ -254,7 +254,7 @@
+ 
+ void emplaceRtcpSrReporter(shared_ptr<RtcpSrReporter> ptr, int tr) {
+ 	std::lock_guard lock(mutex);
+-	rtcpSrReporterMap.emplace(std::make_pair(tr, ptr));
++	rtcpSrReporterMap[tr] = ptr; // tvheadend: replaced with the packetizer (see emplaceRtpConfig())
+ }
+ 
+ shared_ptr<RtpPacketizationConfig> getRtpConfig(int id) {
+@@ -268,7 +268,21 @@
+ 
+ void emplaceRtpConfig(shared_ptr<RtpPacketizationConfig> ptr, int tr) {
+ 	std::lock_guard lock(mutex);
+-	rtpConfigMap.emplace(std::make_pair(tr, ptr));
++	// tvheadend: a track may get another packetizer (another video codec): the new
++	// configuration replaces the old one and keeps its extension state
++	if (auto it = rtpConfigMap.find(tr); it != rtpConfigMap.end()) {
++		const auto &old = it->second;
++		ptr->twccId = old->twccId;
++		ptr->twcc = old->twcc;
++		ptr->customExtId = old->customExtId;
++		ptr->customExtLen = old->customExtLen;
++		std::copy(old->customExtData, old->customExtData + sizeof(old->customExtData), ptr->customExtData);
++		ptr->markerMode = old->markerMode;
++		ptr->padLen = old->padLen;
++		it->second = ptr;
++	} else {
++		rtpConfigMap.emplace(std::make_pair(tr, ptr));
++	}
+ }
+ 
+ shared_ptr<RtcpReceivingSession> getRtcpReceivingSession(int tr) {
+@@ -1700,6 +1714,16 @@
+ 		return RTC_ERR_SUCCESS;
+ 	});
+ }
++
++int rtcGetTrackRtpSequenceNumber(int id, uint16_t *sequenceNumber) {
++	return wrap([&] {
++		if (!sequenceNumber)
++			return RTC_ERR_INVALID;
++		auto config = getRtpConfig(id);
++		*sequenceNumber = config->sequenceNumber;
++		return RTC_ERR_SUCCESS;
++	});
++}
+ 
+ int rtcSetTrackRtpMarker(int id, int mode) {
+ 	return wrap([&] {

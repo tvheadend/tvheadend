@@ -175,6 +175,15 @@ CFLAGS  += -I$(BUILDDIR)/hdhomerun
 LDFLAGS += $(BUILDDIR)/hdhomerun/libhdhomerun/libhdhomerun.a
 endif
 
+ifeq ($(CONFIG_LIBDATACHANNEL_STATIC),yes)
+CFLAGS  += -DRTC_STATIC -I$(BUILDDIR)/libdatachannel/install/include
+LDFLAGS += $(BUILDDIR)/libdatachannel/install/lib/libdatachannel.a
+LDFLAGS += $(BUILDDIR)/libdatachannel/install/lib/libjuice.a
+LDFLAGS += $(BUILDDIR)/libdatachannel/install/lib/libusrsctp.a
+LDFLAGS += $(BUILDDIR)/libdatachannel/install/lib/libsrtp2.a
+LDFLAGS += -lstdc++ -lpthread
+endif
+
 vpath %.c $(ROOTDIR)
 vpath %.h $(ROOTDIR)
 
@@ -702,6 +711,10 @@ ifeq ($(CONFIG_HDHOMERUN_STATIC),yes)
 ALL-yes   += ${BUILDDIR}/libhdhomerun_stamp
 endif
 
+ifeq ($(CONFIG_LIBDATACHANNEL_STATIC),yes)
+ALL-yes   += ${BUILDDIR}/liblibdatachannel_stamp
+endif
+
 SRCS += build.c timestamp.c
 
 #
@@ -904,6 +917,18 @@ ifeq ($(CONFIG_PCLOUD_CACHE),yes)
 else
 	$(MAKE) -f Makefile.ffmpeg build
 endif
+
+# Static libdatachannel library
+
+${BUILDDIR}/liblibdatachannel_stamp: Makefile.libdatachannel support/patches/libdatachannel-rtp-extension.patch support/patches/libdatachannel-rtp-seq.patch
+ifeq ($(CONFIG_PCLOUD_CACHE),yes)
+	$(MAKE) -f Makefile.libdatachannel libcacheget
+	$(MAKE) -f Makefile.libdatachannel build
+	$(MAKE) -f Makefile.libdatachannel libcacheput
+else
+	$(MAKE) -f Makefile.libdatachannel build
+endif
+	@touch $@
 
 # Static HDHOMERUN library
 
