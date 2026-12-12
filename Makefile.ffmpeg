@@ -646,6 +646,15 @@ MUXERS += ogg
 endif
 
 
+# ffmpeg needs OpenSSL >= 1.1.1 for TLS; with an older one (e.g. Debian
+# stretch, Ubuntu 16.04) build it without the protocols that need it
+ifeq (yes,$(shell $(PKG_CONFIG) --atleast-version=1.1.1 openssl && echo yes))
+FFMPEG_TLS = --enable-openssl
+else
+FFMPEG_TLS =
+PROTOCOLS := $(filter-out https rtmpe rtmps rtmpte rtmpts ffrtmpcrypt,$(PROTOCOLS))
+endif
+
 ifneq (,$(filter yes,$(CONFIG_NVENC) $(CONFIG_LIBFDKAAC)))
 
 EXTLIBS += nonfree
@@ -682,7 +691,7 @@ $(LIB_ROOT)/$(FFMPEG)/.tvh_build: \
 		--extra-cflags="$(ECFLAGS)" \
 		--extra-libs="$(ELIBS)" \
 		--pkg-config="$(ROOTDIR)/support/pkg-config.ffmpeg" \
-		--enable-openssl \
+		$(FFMPEG_TLS) \
 		$(foreach component,$(COMPONENTS),--enable-$(component)) \
 		$(foreach extlib,$(EXTLIBS),--enable-$(extlib)) \
 		$(foreach protocol,$(PROTOCOLS),--enable-protocol=$(protocol)) \
