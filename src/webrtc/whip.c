@@ -539,10 +539,11 @@ whip_http_options(http_connection_t *hc)
   return 0;
 }
 
+/* the verified account: hc_username is the header's claim, also with a ?ticket= or ?auth= */
 static const char *
 whip_user(http_connection_t *hc)
 {
-  const char *u = http_username(hc);
+  const char *u = hc->hc_access ? hc->hc_access->aa_username : NULL;
   return u ?: "";
 }
 
