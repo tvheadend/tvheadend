@@ -108,6 +108,37 @@ static int
 tvh_codec_profile_nvenc_open(tvh_codec_profile_nvenc_t *self,
                              AVDictionary **opts)
 {
+#if LIBAVCODEC_VERSION_MAJOR > 62
+    /* ffmpeg 9 removed the old preset and rate control names */
+    static const struct strtab presettab[] = {
+        {"slow",        PRESET_SLOW},
+        {"medium",      PRESET_MEDIUM},
+        {"fast",        PRESET_FAST},
+        {"p1",          PRESET_HP},
+        {"p7",          PRESET_HQ},
+        {"p5",          PRESET_BD},
+        {"p4",          PRESET_LOW_LATENCY_DEFAULT},
+        {"p7",          PRESET_LOW_LATENCY_HQ},
+        {"p1",          PRESET_LOW_LATENCY_HP},
+        {"p4",          PRESET_LOSSLESS_DEFAULT},
+        {"p1",          PRESET_LOSSLESS_HP},
+    };
+    static const struct strtab tunetab[] = {
+        {"ll",          PRESET_LOW_LATENCY_DEFAULT},
+        {"ll",          PRESET_LOW_LATENCY_HQ},
+        {"ll",          PRESET_LOW_LATENCY_HP},
+        {"lossless",    PRESET_LOSSLESS_DEFAULT},
+        {"lossless",    PRESET_LOSSLESS_HP},
+    };
+    static const struct strtab rctab[] = {
+        {"constqp",     NV_ENC_PARAMS_RC_CONSTQP},
+        {"vbr",         NV_ENC_PARAMS_RC_VBR},
+        {"cbr",         NV_ENC_PARAMS_RC_CBR},
+        {"cbr",         NV_ENC_PARAMS_RC_CBR_LD_HQ},
+        {"cbr",         NV_ENC_PARAMS_RC_CBR_HQ},
+        {"vbr",         NV_ENC_PARAMS_RC_VBR_HQ},
+    };
+#else
     static const struct strtab presettab[] = {
         {"default",     PRESET_DEFAULT},
         {"slow",        PRESET_SLOW},
@@ -130,6 +161,7 @@ tvh_codec_profile_nvenc_open(tvh_codec_profile_nvenc_t *self,
         {"cbr_hq",        NV_ENC_PARAMS_RC_CBR_HQ},
         {"vbr_hq",        NV_ENC_PARAMS_RC_VBR_HQ},
     };
+#endif
     const char *s;
 
     AV_DICT_SET_INT(LST_NVENC, opts, "gpu", MINMAX(self->devicenum, 0, 15), 0);
@@ -137,6 +169,11 @@ tvh_codec_profile_nvenc_open(tvh_codec_profile_nvenc_t *self,
         (s = val2str(self->preset, presettab)) != NULL) {
         AV_DICT_SET(LST_NVENC, opts, "preset", s, 0);
     }
+#if LIBAVCODEC_VERSION_MAJOR > 62
+    if ((s = val2str(self->preset, tunetab)) != NULL) {
+        AV_DICT_SET(LST_NVENC, opts, "tune", s, 0);
+    }
+#endif
     if (self->rc != NV_ENC_PARAMS_RC_AUTO &&
         (s = val2str(self->rc, rctab)) != NULL) {
         AV_DICT_SET(LST_NVENC, opts, "rc", s, 0);
