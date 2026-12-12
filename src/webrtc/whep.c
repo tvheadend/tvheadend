@@ -1427,6 +1427,13 @@ typedef struct whep_session {
   int64_t              ws_bwe_lowqp;      /* since when the QP is low at a reduced size */
   int64_t              ws_bwe_low, ws_bwe_high, ws_bwe_alow, ws_bwe_ahigh;
   int64_t              ws_bwe_reinit, ws_bwe_up, ws_bwe_uok, ws_bwe_evt;
+  int64_t              ws_bwe_uhold;      /* the estimate carries a step up for that long before it is made */
+  int64_t              ws_bwe_upt, ws_bwe_downt;  /* the last step up / down */
+  int64_t              ws_bwe_ous;        /* whep_bwe_t.over_us seen */
+  int                  ws_bwe_otier;      /* the video bitrate (kbit/s) then, 0 passthrough */
+  int64_t              ws_bwe_osent;      /* the bitrate sent then (video and audio) */
+  int                  ws_bwe_ologged;    /* overuses logged */
+  int64_t              ws_bwe_olog;
   int64_t              ws_bwe_est_min, ws_bwe_est_max, ws_bwe_est;
   unsigned             ws_bwe_switches, ws_bwe_reinits, ws_bwe_aswitches;
   int64_t              ws_pli_last;       /* last forced keyframe */
@@ -6578,6 +6585,21 @@ whep_bwe_akbps(const whep_session_t *ws, int one)
   return (int)MAX((one ? (pt ? pt->bwe_bps : 0) : ws->ws_bwe_abps) / 1000, ws->ws_bwe_atc ? 64 : 128);
 }
 
+/* ws_mutex held: a step of the video up or down; a step down soon after a step up doubles the hold */
+static void
+whep_bwe_step(whep_session_t *ws, int64_t now, int up)
+{
+  if (up) {
+    ws->ws_bwe_upt = now;
+  } else {
+    if (ws->ws_bwe_upt && now - ws->ws_bwe_upt < 30000000) {
+      ws->ws_bwe_uhold = MIN(ws->ws_bwe_uhold * 2, 120000000);
+      ws->ws_bwe_upt = 0;
+    }
+    ws->ws_bwe_downt = now;
+  }
+}
+
 /* ws_mutex held: ask the housekeeping thread to subscribe again */
 static void
 whep_bwe_resub(whep_session_t *ws, int64_t now, const char *why)
@@ -6608,9 +6630,10 @@ static void
 whep_bwe_tick(whep_session_t *ws, int64_t now)
 {
   int mode = config.webrtc_bwe_mode;
-  int64_t est, probe = 0, vref, dt;
+  int64_t est, uest, probe = 0, vref, dt, over, ous;
+  whep_bwe_dec_t ld;
   whep_track_t *at;
-  int have, age_ok, away, i;
+  int have, age_ok, away, i, ov;
 
   if (!ws->ws_bwe_on || ws->ws_closing || !ws->ws_connected || now - ws->ws_bwe_tick < 250000)
     return;
@@ -6638,9 +6661,20 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
            ws->ws_bwe.have_remb && now - ws->ws_bwe.remb_us < 6000000;
   if (have && mode > 0)
     probe = whep_bwe_probe_due(&ws->ws_bwe, now);
+  over = ws->ws_bwe.over_bps;
+  ous = ws->ws_bwe.over_us;
+  ov = ws->ws_bwe.overuses;
+  ld = ws->ws_bwe.last_dec;
   tvh_mutex_unlock(&ws->ws_bwe_mutex);
   if (!have)
     return;
+  if (ov != ws->ws_bwe_ologged && now - ws->ws_bwe_olog >= 1000000) {
+    tvhinfo(LS_WEBRTC, "whep: session %s: overuse (%d): trend %.1f threshold %.1f, loss %.1f %%, acked %"PRId64
+            " + %"PRId64" kbit/s: delay based %"PRId64" kbit/s", ws->ws_id, ov - ws->ws_bwe_ologged, ld.mt, ld.thr,
+            ld.loss * 100, ld.acked / 1000, ld.other / 1000, ld.bps / 1000);
+    ws->ws_bwe_ologged = ov;
+    ws->ws_bwe_olog = now;
+  }
   ws->ws_bwe_est = est;
   /* retransmissions on NACK may use a fifth of the estimate (a congested path gets no NACK storm) */
   if (ws->ws_twcc_tr >= 0)
@@ -6686,6 +6720,31 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
   away = whep_bwe_away(ws);         /* a replacement would drop the timeshift position or history */
 
 #if ENABLE_LIBAV
+  /*
+   * Steps up: a path which takes short bursts (the probes) can carry much less for long. For 60 s
+   * after an overuse (whep_bwe_t.over_us) they go by at most 1.5 x what the path carried then, or
+   * what one step above the video of then needs if the path carried what was sent; the estimate carries a step for 10 s, twice as
+   * long whenever a step down followed a step up within 30 s (up to 120 s, 10 s again when a step
+   * up held for 2 min).
+   */
+  if (ous != ws->ws_bwe_ous) {
+    ws->ws_bwe_ous = ous;
+    ws->ws_bwe_otier = ws->ws_vtc ? (ws->ws_bwe_vkbps ?: ws->ws_bwe_nom) : 0;
+    ws->ws_bwe_osent = ws->ws_bwe_vbps + ws->ws_bwe_abps;
+  }
+  uest = est;
+  if (over > 0 && now - ous < WHEP_BWE_OVER_WIN) {
+    int64_t need = 0;
+
+    /* only when the path carried what was sent (else the overuse came from sending too much) */
+    if (ws->ws_bwe_otier > 0 && ws->ws_bwe_nom > 0 && over >= ws->ws_bwe_osent * 9 / 10)
+      need = ws->ws_bwe_otier >= ws->ws_bwe_nom ? vref * 3 / 2 + 1 :
+             ((int64_t)whep_bwe_tier_up(ws->ws_bwe_otier, ws->ws_bwe_nom) + whep_bwe_akbps(ws, 0)) * 100000 / 75 + 1000;
+    uest = MIN(est, MAX(over * 3 / 2, need));
+  }
+  if (!ws->ws_bwe_uhold || (ws->ws_bwe_upt && ws->ws_bwe_upt > ws->ws_bwe_downt && now - ws->ws_bwe_upt >= 120000000))
+    ws->ws_bwe_uhold = 10000000;
+
   /* audio (the conversion needs libav); a profile chosen by the client without an audio encoder
      keeps its audio */
   if (!away && ws->ws_xkind == WA_OPUS && ws->ws_have_audio_pt && ws->ws_cur->su_atc_ok) {
@@ -6702,7 +6761,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
         return;
       }
     } else {
-      if (est <= 600000)
+      if (uest <= 600000)
         ws->ws_bwe_ahigh = 0;
       else if (!ws->ws_bwe_ahigh)
         ws->ws_bwe_ahigh = now;
@@ -6729,20 +6788,22 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
         ws->ws_bwe_low = ws->ws_bwe_high = 0;
         ws->ws_bwe_vkbps = (int)MAX(est * 75 / 100000 - whep_bwe_akbps(ws, ws->ws_cap_reneg), 250);
         ws->ws_bwe_qp = ws->ws_bwe_h = 0;
+        whep_bwe_step(ws, now, 0);
         whep_bwe_resub(ws, now, "video passthrough -> transcoding");
         return;
       }
     } else if (ws->ws_bwe_tc) {
-      if (est <= vref * 3 / 2)
+      if (uest <= vref * 3 / 2)
         ws->ws_bwe_high = 0;
       else if (!ws->ws_bwe_high)
         ws->ws_bwe_high = now;
-      else if (now - ws->ws_bwe_high > 10000000) {
+      else if (now - ws->ws_bwe_high > ws->ws_bwe_uhold) {
         ws->ws_bwe_tc = 0;
         ws->ws_bwe_vkbps = 0;
         ws->ws_bwe_qp = ws->ws_bwe_h = ws->ws_bwe_over = 0;
         ws->ws_bwe_lowqp = 0;
         ws->ws_bwe_low = ws->ws_bwe_high = 0;
+        whep_bwe_step(ws, now, 1);
         whep_bwe_resub(ws, now, "video transcoding -> passthrough");
         return;
       }
@@ -6753,7 +6814,8 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
   if (ws->ws_vtc && ws->ws_cur->su_vtc && ws->ws_bwe_nom > 0) {
     int nom = ws->ws_bwe_nom, cur = ws->ws_bwe_vkbps ? ws->ws_bwe_vkbps : nom;
     int desired = (int)MINMAX(est * 75 / 100000 - whep_bwe_akbps(ws, 0), MIN(250, nom), nom), nk = cur;
-    int ut = ws->ws_bwe_cqp ? cur + 1 : whep_bwe_tier_up(cur, nom), up;
+    int dup = (int)MINMAX(uest * 75 / 100000 - whep_bwe_akbps(ws, 0), MIN(250, nom), nom);
+    int ut = whep_bwe_tier_up(cur, nom), up;
 
     if (desired < cur * 9 / 10) {
       nk = desired;
@@ -6761,19 +6823,26 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
       nk = MIN(desired, cur * 115 / 100 + 1);
       ws->ws_bwe_up = now;
     }
-    /* up only when the estimate carries it for 10 s (a single high probe result does not) */
-    if (ut <= cur || desired < ut)
+    /* one tier up only when the estimate carries it for the hold (a single high probe result does not) */
+    if (ut <= cur || dup < ut)
       ws->ws_bwe_uok = 0;
     else if (!ws->ws_bwe_uok)
       ws->ws_bwe_uok = now;
-    up = ws->ws_bwe_uok && now - ws->ws_bwe_uok >= 10000000;
+    up = ws->ws_bwe_uok && now - ws->ws_bwe_uok >= ws->ws_bwe_uhold;
     if (ws->ws_bwe_cqp) {
       /* constant QP device: our own rate control. Every second the encoded bitrate is measured and
        * the QP moves by at most 3 towards the target; at the highest QP the size steps down (720 /
        * 540 / 360), back up with hysteresis. The QP follows by a ROI QP offset when the driver has
        * it, else by a new encoder (at an IDR frame, dwell 2.5 s down / 10 s up). */
-      if (desired > cur && !up)
-        desired = cur;
+      if (desired < cur * 9 / 10) {
+        whep_bwe_step(ws, now, 0);
+      } else if (desired > cur) {
+        desired = up ? ut : cur;
+        if (up) {
+          whep_bwe_step(ws, now, 1);
+          ws->ws_bwe_uok = 0;
+        }
+      }
       ws->ws_bwe_vkbps = desired;
       if (ws->ws_bwe_qp <= 0)
         ws->ws_bwe_qp = whep_bwe_qp_start(ws, desired);
@@ -6853,11 +6922,13 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
       int t = whep_bwe_tier(nk, nom), ct = whep_bwe_tier(cur, nom);
 
       if (!away && t < ct && now - ws->ws_bwe_reinit >= 2500000) {
+        whep_bwe_step(ws, now, 0);
         ws->ws_bwe_vkbps = t;
         ws->ws_bwe_reinits++;
         whep_bwe_resub(ws, now, ws->ws_bwe_vaapi ? "VAAPI encoder bitrate down" : "software encoder bitrate down");
       } else if (!away && ut > cur && now - ws->ws_bwe_reinit >= 10000000 && up) {
         /* one tier up when the estimate carries it (nk moves by 15 % only, the tiers are further apart) */
+        whep_bwe_step(ws, now, 1);
         ws->ws_bwe_vkbps = ut;
         ws->ws_bwe_reinits++;
         whep_bwe_resub(ws, now, ws->ws_bwe_vaapi ? "VAAPI encoder bitrate up" : "software encoder bitrate up");
@@ -6867,6 +6938,9 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
 #else
   (void)vref;
   (void)away;
+  (void)uest;
+  (void)over;
+  (void)ous;
 #endif
 }
 

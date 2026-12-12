@@ -101,7 +101,7 @@ bwe_detect(whep_bwe_t *b, double send_delta_ms, int64_t arr_us)
     b->hyp = 0;
     return;
   }
-  mt = (b->num_deltas < 60 ? b->num_deltas : 60) * b->trend * BWE_GAIN;
+  mt = b->mt = (b->num_deltas < 60 ? b->num_deltas : 60) * b->trend * BWE_GAIN;
   if (mt > b->thr) {
     if (b->time_over < 0)
       b->time_over = ts / 2;
@@ -272,10 +272,21 @@ bwe_rate_update(whep_bwe_t *b, int64_t now_us)
 
       if (nb < b->delay_bps)
         b->delay_bps = nb;
-      if (acked > 0)
+      if (acked > 0) {
         b->link_bps = acked;
+        if (!b->over_us || now_us - b->over_us >= WHEP_BWE_OVER_WIN || acked < b->over_bps * 9 / 10) {
+          b->over_bps = acked;
+          b->over_us = now_us;
+        }
+      }
       b->dec_us = now_us;
       b->overuses++;
+      b->last_dec.mt = b->mt;
+      b->last_dec.thr = b->thr;
+      b->last_dec.loss = b->loss_frac;
+      b->last_dec.acked = b->acked_bps;
+      b->last_dec.other = b->other_bps;
+      b->last_dec.bps = b->delay_bps;
     }
     b->state = 0;
   } else if (b->hyp < 0) {

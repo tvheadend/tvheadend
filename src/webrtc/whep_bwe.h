@@ -40,6 +40,7 @@ extern "C" {
   "http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01"
 
 #define WHEP_BWE_WIN 20
+#define WHEP_BWE_OVER_WIN 60000000    /* us: window of over_bps */
 
 /* send time (microseconds, any monotonic clock) and size of a packet */
 typedef int (*whep_bwe_sent_cb)(void *opaque, uint16_t seq, int64_t *send_us, int *size);
@@ -63,6 +64,14 @@ typedef struct whep_bwe_probe {
   int64_t  target;                    /* bits per second */
 } whep_bwe_probe_t;
 
+/* a decrease by the delay (overuse), for the log of the caller */
+typedef struct whep_bwe_dec {
+  double   mt, thr;                   /* modified trend (ms) and adaptive threshold */
+  double   loss;                      /* loss fraction */
+  int64_t  acked, other;              /* bits per second */
+  int64_t  bps;                       /* the new delay based estimate */
+} whep_bwe_dec_t;
+
 typedef struct whep_bwe {
   int64_t min_bps, max_bps;
   int     have_twcc;                  /* transport-wide feedback received */
@@ -78,6 +87,7 @@ typedef struct whep_bwe {
   int     nwin, wpos;
   double  trend, prev_trend;
   double  thr;
+  double  mt;                         /* the last modified trend */
   int64_t thr_us;
   double  time_over;
   int     over_count;
@@ -92,6 +102,8 @@ typedef struct whep_bwe {
   int     state;                      /* 0 hold, 1 increase, 2 decrease */
   int64_t delay_bps;
   int64_t link_bps;                   /* capacity seen at the last overuse, 0 unknown */
+  int64_t over_bps;                   /* the same, kept for WHEP_BWE_OVER_WIN from over_us; an overuse */
+  int64_t over_us;                    /* at 0.9 x that or more in the window does not restart it */
   int64_t rc_us;
   int64_t dec_us;
   int64_t quiet_us;                   /* a burst of the sender's own: no decrease by the delay until then (set by the caller) */
@@ -114,6 +126,7 @@ typedef struct whep_bwe {
   /* result */
   int64_t est_bps;
   int     overuses;
+  whep_bwe_dec_t last_dec;            /* the last overuse */
   uint16_t last_seq;
   int     last_seq_valid;
 } whep_bwe_t;
