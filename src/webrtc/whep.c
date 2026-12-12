@@ -1401,7 +1401,11 @@ typedef struct whep_session {
   uint64_t             ws_bwe_vbytes;     /* video bytes at ws_bwe_vprev */
   int64_t              ws_bwe_vprev;
   int64_t              ws_bwe_vbps;       /* video bitrate sent in passthrough (smoothed) */
-  int64_t              ws_bwe_src_bps;    /* the same, kept while transcoding */
+  int64_t              ws_bwe_src_bps;    /* the same of this subscription, 0 not measured yet */
+  const whep_sub_t    *ws_bwe_ssub;       /* the subscription of ws_bwe_sbytes */
+  uint64_t             ws_bwe_sbytes;     /* its bytes before the profile chain at ws_bwe_vprev */
+  int64_t              ws_bwe_sin_bps;    /* its bitrate before the profile chain, all streams (smoothed) */
+  int                  ws_bwe_sin_n;      /* samples of it */
   int64_t              ws_bwe_abps;       /* audio bitrate sent, all m-lines (smoothed) */
   int64_t              ws_bwe_asrc_bps;   /* the same, kept while only one audio stream is offered */
   int                  ws_bwe_aone;       /* only one audio stream is offered (bandwidth adaptation) */
@@ -6631,6 +6635,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
 {
   int mode = config.webrtc_bwe_mode;
   int64_t est, uest, probe = 0, vref, dt, over, ous;
+  uint64_t sb;
   whep_bwe_dec_t ld;
   whep_track_t *at;
   int have, age_ok, away, i, ov;
@@ -6706,13 +6711,37 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
     at->bwe_bytes = at->bytes;
     ws->ws_bwe_abps += at->bwe_bps;
   }
+  /*
+   * The source bitrate of the subscription (all its streams as they arrive, before a transcoder):
+   * while transcoded, what the return to passthrough would send, also for a channel tuned since.
+   * A new subscription measures anew; until then (4 s) no switch is made.
+   */
+  sb = ws->ws_cur && ws->ws_cur->su_sub && !ws->ws_cur->su_dead ?
+       atomic_get_u64(&ws->ws_cur->su_sub->ths_total_bytes_in) : 0;
+  if (ws->ws_cur != ws->ws_bwe_ssub || sb < ws->ws_bwe_sbytes) {
+    ws->ws_bwe_ssub = ws->ws_cur;
+    ws->ws_bwe_sin_bps = ws->ws_bwe_sin_n = 0;
+    ws->ws_bwe_src_bps = 0;
+    ws->ws_bwe_low = ws->ws_bwe_high = 0;   /* no timer of the channel before */
+  } else if (sb == ws->ws_bwe_sbytes) {
+    ws->ws_bwe_high = 0;        /* the source stalls: the reference is held, the hold starts again */
+  } else if (ws->ws_bwe_vprev && dt > 0) {
+    int64_t cur = (int64_t)(sb - ws->ws_bwe_sbytes) * 8 * 1000000 / dt;
+
+    ws->ws_bwe_sin_bps = ws->ws_bwe_sin_n++ ? ws->ws_bwe_sin_bps + (cur - ws->ws_bwe_sin_bps) / 8 : cur;
+  }
+  ws->ws_bwe_sbytes = sb;
   ws->ws_bwe_vprev = now;
   ws->ws_bwe_vbytes = ws->ws_video.bytes;
   if (!ws->ws_vtc && ws->ws_cur && ws->ws_video.epoch_frames > 50 && ws->ws_bwe_vbps > 0)
     ws->ws_bwe_src_bps = ws->ws_bwe_vbps;
   if (!ws->ws_bwe_aone)
     ws->ws_bwe_asrc_bps = ws->ws_bwe_abps;
-  vref = ws->ws_bwe_src_bps + ws->ws_bwe_asrc_bps;   /* the stream in passthrough, all its audio */
+  /* the stream in passthrough with all its audio, 0 not known yet */
+  if (ws->ws_vtc)
+    vref = ws->ws_bwe_sin_n >= 16 ? ws->ws_bwe_sin_bps : 0;
+  else
+    vref = ws->ws_bwe_src_bps > 0 ? ws->ws_bwe_src_bps + ws->ws_bwe_asrc_bps : 0;
 
   if (now - ws->ws_bwe_evt >= (est != ws->ws_bwe.est_bps ? 1000000 : 3000000))
     whep_bwe_event(ws, est, now);
@@ -6764,7 +6793,7 @@ whep_bwe_tick(whep_session_t *ws, int64_t now)
   }
 
   /* video: passthrough <-> transcoding; a profile chosen by the client decides that itself */
-  if (!away && mode == 2 && !ws->ws_cur->su_explicit && ws->ws_have_video_pt && ws->ws_bwe_src_bps > 0 && ws->ws_vcodec == SCT_H264 &&
+  if (!away && mode == 2 && !ws->ws_cur->su_explicit && ws->ws_have_video_pt && vref > 0 && ws->ws_vcodec == SCT_H264 &&
       whep_encoder_ok(ws, 1) && ws->ws_video.es_index >= 0) {
     if (!ws->ws_vtc && !ws->ws_bwe_tc) {
       if (est >= vref * 11 / 10)
