@@ -460,7 +460,8 @@ I18N-C += $(SRCS-SATIP-CLIENT)
 
 # WEBRTC
 SRCS-WEBRTC = \
-	src/webrtc/h264_idr.c
+	src/webrtc/h264_idr.c \
+	src/webrtc/whep_rtpfmt.c
 SRCS-${CONFIG_WEBRTC} += $(SRCS-WEBRTC)
 I18N-C += $(SRCS-WEBRTC)
 
