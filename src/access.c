@@ -1179,12 +1179,12 @@ access_get_by_auth(struct sockaddr_storage *src, const char *id)
 
 /*
  * The same code presented as 'Authorization: Bearer' (never part of a URL).
- * Streaming rights only, like access_get_by_auth().
+ * It keeps WHIP publishing when the user's access entry explicitly has it.
  */
 access_t *
 access_get_by_bearer(struct sockaddr_storage *src, const char *id)
 {
-  return access_get_by_auth_mask(src, id, ACCESS_ADVANCED_STREAMING|ACCESS_STREAMING);
+  return access_get_by_auth_mask(src, id, ACCESS_ADVANCED_STREAMING|ACCESS_STREAMING|ACCESS_WHIP_PUBLISH);
 }
 
 /**
@@ -1387,6 +1387,8 @@ access_entry_update_rights(access_entry_t *ae)
     r |= ACCESS_HTSP_ANONYMIZE;
   if (ae->ae_admin)
     r |= ACCESS_ADMIN;
+  if (ae->ae_whip_publish)
+    r |= ACCESS_WHIP_PUBLISH;
   ae->ae_rights = r;
 }
 
@@ -2222,6 +2224,15 @@ const idclass_t access_entry_class = {
       .name     = N_("Admin"),
       .desc     = N_("Allow/Disallow access to the 'Configuration' tab."),
       .off      = offsetof(access_entry_t, ae_admin),
+    },
+    {
+      .type     = PT_BOOL,
+      .id       = "whip_publish",
+      .name     = N_("WHIP publish"),
+      .desc     = N_("Allow/Disallow publishing WebRTC streams to the "
+                     "WHIP endpoint (/whip/<name>) with this account or "
+                     "its bearer token."),
+      .off      = offsetof(access_entry_t, ae_whip_publish),
     },
     {
       .type     = PT_INT,
