@@ -36,7 +36,7 @@ webui_api_handler
   /* Build arguments */
   args = htsmsg_create_map();
   TAILQ_FOREACH(ha, &hc->hc_req_args, link) {
-    if (ha->val == NULL) {
+    if (ha->val == NULL || strlen(ha->key) > 255) {
       r = EINVAL;
       goto destroy_args;
     }
