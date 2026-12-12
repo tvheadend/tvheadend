@@ -260,11 +260,12 @@ bwe_ack_update(whep_bwe_t *b, int64_t last_arr)
   }
 }
 
-/* what the path carries: the acknowledged bitrate and what is sent without feedback (0 unknown) */
+/* what the path carries: the acknowledged bitrate and what is sent without feedback (0 unknown);
+   the latter is only counted as sent, it gets through like the packets with feedback (their loss) */
 static int64_t
 bwe_acked(const whep_bwe_t *b)
 {
-  return b->acked_bps > 0 ? b->acked_bps + b->other_bps : 0;
+  return b->acked_bps > 0 ? b->acked_bps + (int64_t)(b->other_bps * (1.0 - b->loss_frac)) : 0;
 }
 
 /* ---- AIMD rate control ---------------------------------------------------- */
