@@ -783,13 +783,14 @@ void *timeshift_reader ( void *p )
                   ts->state = TS_LIVE;
                   cur_speed = 100;
                   keyframe_mode = 0;
-                  /* the layout may have changed while the buffer was full */
-                  _timeshift_apply_live_sstart(ts);
                   skip->type = SMT_SKIP_ABS_TIME;
                   skip->time = ts_rescale_inv(ts->buf_time, 1000000);
                   timeshift_fill_status(ts, &skip->timeshift, ts->buf_time);
                   streaming_target_deliver2(ts->output, ctrl);
                   ctrl = NULL;
+                  /* the layout may have changed while the buffer was full;
+                     after the reply, the skip handler flushes queued output */
+                  _timeshift_apply_live_sstart(ts);
                   _timeshift_send_auto_speed(ts, cur_speed);
                   skip = NULL;
                   mono_last_status = mono_now;
