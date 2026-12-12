@@ -885,6 +885,17 @@ whep_rec_duration(whep_rec_t *r)
 }
 
 int64_t
+whep_rec_bitrate(whep_rec_t *r)
+{
+  int64_t rate;
+
+  tvh_mutex_lock(&r->r_mutex);
+  rate = r->r_ncp_ok ? r->r_cp_rate : 0;    /* PTS ticks per MB */
+  tvh_mutex_unlock(&r->r_mutex);
+  return rate > 0 ? 8 * 90000 * 1000000LL / rate : 0;
+}
+
+int64_t
 whep_rec_pos(whep_rec_t *r)
 {
   int64_t d;
