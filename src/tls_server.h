@@ -21,6 +21,7 @@
 #define TLS_SERVER_H_
 
 #include <stddef.h>
+#include <sys/types.h>
 
 /*
  * Server side TLS for stream protocols (HTSP).
@@ -57,11 +58,29 @@ void tls_server_fingerprint(char *dst, size_t dstsize);
  */
 tls_conn_t *tls_server_accept(int fd, const char *peer);
 
+/*
+ * Like tls_server_accept() for HTTPS: also enables kernel TLS when the
+ * OpenSSL build and the kernel support it.
+ */
+tls_conn_t *tls_server_accept_web(int fd, const char *peer);
+
 /* Read exactly len bytes: 0, or an errno value (like tcp_read()). */
 int tls_conn_read(tls_conn_t *conn, void *buf, size_t len);
 
 /* Write all of buf: 0, or 1 on error or timeout (like tvh_write()). */
 int tls_conn_write(tls_conn_t *conn, const void *buf, size_t len);
+
+/* Read some bytes: the count, 0 at the end, -1 on error or timeout. */
+ssize_t tls_conn_recv(tls_conn_t *conn, void *buf, size_t len, int timeout_ms);
+
+/* Like send(MSG_DONTWAIT): the count, or -1 with EAGAIN. */
+ssize_t tls_conn_send_nb(tls_conn_t *conn, const void *buf, size_t len);
+
+/* Send count bytes of a file from its current position: bytes or -1. */
+ssize_t tls_conn_sendfile(tls_conn_t *conn, int infd, size_t count);
+
+/* The peer has closed or reset the connection. */
+int tls_conn_dead(tls_conn_t *conn);
 
 /* Send the TLS close notification (before the socket is shut down). */
 void tls_conn_close(tls_conn_t *conn);
