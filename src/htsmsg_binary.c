@@ -61,9 +61,9 @@ htsmsg_binary_des0(htsmsg_t *msg, const uint8_t *buf, size_t len)
     } else if (type == HMF_LIST || type == HMF_MAP) {
       tlen += sizeof(htsmsg_t);
     } else if (type == HMF_UUID) {
-      tlen = UUID_BIN_SIZE;
-      if (tlen != datalen)
+      if (datalen != UUID_BIN_SIZE)
         return -1;
+      tlen += UUID_BIN_SIZE;
     }
     f = malloc(tlen);
     if (f == NULL)
