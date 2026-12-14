@@ -26,6 +26,9 @@ void linuxdvb_done ( void );
 
 idnode_set_t *linuxdvb_root ( void );
 
+struct mpegts_network;
+void linuxdvb_satconf_network_delete ( struct mpegts_network *mn, int delconf );
+
 #endif /* __TVH_LINUX_DVB_H__ */
 
 /******************************************************************************
