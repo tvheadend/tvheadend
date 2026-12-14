@@ -295,7 +295,7 @@ int rtsp_describe_decode(http_client_t *hc, const char *buf, size_t len) {
     }
     if (strncmp(p, "m=video", 7) == 0) {
       // Parse and select RTP/AVPF stream if available for retransmission support
-      if (sscanf(p, "m=video %d %s %d\n", &t, transport, &transport_type) == 3) {
+      if (sscanf(p, "m=video %d %63s %d\n", &t, transport, &transport_type) == 3) {
         tvhtrace(LS_RTSP, "describe: found transport: %d %s %d", t, transport,
             transport_type);
         if (strncmp(transport, "RTP/AVPF", 8) == 0) {
