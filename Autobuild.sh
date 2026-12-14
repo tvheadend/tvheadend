@@ -18,9 +18,8 @@ RELEASE="--release"
 WORKINGDIR="/var/tmp/showtime-autobuild"
 
 OP="build"
-OSPREFIX=""
 
-while getopts "vht:e:j:w:o:p:a:c:" OPTION
+while getopts "vht:e:j:w:o:a:c:" OPTION
 do
   case $OPTION in
       v)
@@ -47,9 +46,6 @@ do
       a)
 	  ARCHOVR="$OPTARG"
 	  ;;
-      p)
-      OSPREFIX="$OPTARG"
-      ;;
       o)
 	  OP="$OPTARG"
 	  ;;
@@ -63,8 +59,6 @@ if [[ -z $TARGET ]]; then
     fi
     TARGET="$CODENAME-$ARCH"
 fi
-
-TARGET=$OSPREFIX$TARGET
 
 git status
 

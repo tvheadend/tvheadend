@@ -8,9 +8,7 @@
 
 set -eu
 
-TARGET=""
-OSPREFIX=""
-OS=""
+DISTRO_OVERRIDE=""
 FILE=""
 DRYRUN="0"
 PKGMGR="apt"
@@ -21,14 +19,12 @@ CYAN='\033[1;36m'
 RED='\033[1;31m'
 NC='\033[0m'
 
-while getopts "t:p:f:n" OPTION
+while getopts "d:f:n" OPTION
 do
     case $OPTION in
-        t)
-            TARGET="$OPTARG"
-            ;;
-        p)
-            OSPREFIX="$OPTARG"
+        d)
+            # Override the detected distro ID, i.e. the repo section to upload to
+            DISTRO_OVERRIDE="$OPTARG"
             ;;
         f)
             FILE="$OPTARG"
@@ -44,45 +40,21 @@ if [[ -z $FILE ]]; then
     exit 1
 fi
 
-if [[ -z $TARGET ]]; then
-    source Autobuild/identify-os.sh
+source Autobuild/identify-os.sh
+
+if [ -n "$DISTRO_OVERRIDE" ]; then
+    DISTRO=$DISTRO_OVERRIDE
 fi
 
-if [ -n "$OSPREFIX" ]; then
-    DISTRO=$OSPREFIX
-fi
-
+# The distro ID is the Cloudsmith distribution, i.e. the repo section: debian, ubuntu, raspbian, ...
 case $DISTRO in
-    debian|raspbian*)
-        case $CODENAME in
-            bookworm|bullseye|buster|sid|stretch|jessie|trixie|forky)
-                OS="debian"
-                TARGET=$CODENAME;;
-            *)
-                echo -e "${RED}Debian release $CODENAME could not be recognized${NC}"
-                exit 1;;
-        esac;;
-    ubuntu)
-        case $CODENAME in
-            trusty|xenial|bionic|focal|impish|jammy|kinetic|lunar|mantic|noble|plucky|questing|resolute|stonking)
-                OS="ubuntu"
-                TARGET=$CODENAME;;
-            *)
-                echo -e "${RED}Ubuntu release $CODENAME could not be recognized${NC}"
-                exit 1;;
-        esac;;
-    raspios*)
-        OS="raspbian"
-        TARGET=$CODENAME;;
     rhel)
         PKGMGR="dnf"
-        OS="rhel"
         TARGET="${VERSION%%.*}";;
     fedora)
         case $VERSION in
             37|38|39|40|41|42|43|44|45)
                 PKGMGR="dnf"
-                OS="fedora"
                 TARGET=$VERSION;;
             46)
                 echo -e "${YELLOW}Fedora $VERSION (rawhide) is not supported by Cloudsmith${NC}"
@@ -92,8 +64,12 @@ case $DISTRO in
                 exit 1;;
         esac;;
     *)
-        echo -e "${RED}OS $DISTRO $TARGET could not be recognized${NC}"
-        exit 1;;
+        # Cloudsmith rejects releases it does not know
+        TARGET=${CODENAME:-}
+        if [[ -z $TARGET ]]; then
+            echo -e "${RED}Release of OS $DISTRO could not be recognized${NC}"
+            exit 1
+        fi;;
 esac
 
 echo "OS Detected as $DISTRO $TARGET"
@@ -120,10 +96,10 @@ for package in "${FILEARRAY[@]}"; do
     PKGBASENAME=$(basename $package)
     # dryrun exit is performed as late as possible to catch any earlier potential issues
     if [ $DRYRUN = "1" ]; then
-        echo -e "\n${YELLOW}DRYRUN MODE: Skipped pushing $OS $TARGET package $package${NC}"
+        echo -e "\n${YELLOW}DRYRUN MODE: Skipped pushing $DISTRO $TARGET package $package${NC}"
         continue
     fi
-    echo -e "\n${GREEN}Publishing $OS $TARGET package $package${NC}"
+    echo -e "\n${GREEN}Publishing $DISTRO $TARGET package $package${NC}"
     # upload package to file upload endpoint
     echo -e "\n${CYAN}Uploading file${NC}"
     curlUpload=$(
@@ -155,7 +131,7 @@ for package in "${FILEARRAY[@]}"; do
             -u "$CLOUDSMITH_OWNER:$CLOUDSMITH_API_KEY" \
             -d "{
                     \"package_file\": \"$IDENTIFIER\",
-                    \"distribution\": \"$OS/$TARGET\"
+                    \"distribution\": \"$DISTRO/$TARGET\"
                 }" \
             https://api-prd.cloudsmith.io/v1/packages/$CLOUDSMITH_ORG/$CLOUDSMITH_REPO/upload/$EXTENSION/
     )

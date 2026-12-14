@@ -231,7 +231,7 @@ $(LIB_ROOT)/$(LIBX264)/.tvh_build: \
 		$(LIB_ROOT)/$(LIBX264)/.tvh_download
 	cd $(LIB_ROOT)/$(LIBX264) && $(CONFIGURE) \
 		--extra-asflags="-DPIC" \
-		--extra-cflags="$(CFLAGS_PI)" \
+		--extra-cflags="$(CFLAGS_PI) $(EXTRA_X264_CFLAGS)" \
 		--disable-cli \
 		--disable-swscale \
 		--disable-lavf \

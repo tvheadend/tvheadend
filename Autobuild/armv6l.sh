@@ -1,7 +1,6 @@
 AUTOBUILD_CONFIGURE_EXTRA="${AUTOBUILD_CONFIGURE_EXTRA:-} --arch=armhf"
-sed -i -E '/-armv6l$/! s/^Package: (.*)(-armv6l)*$/Package: \1-armv6l/g' debian/control
-sed -i -E 's/^Depends: tvheadend/Depends: tvheadend-armv6l/g' debian/control
-sed -i -E '/armv6l/! s/package=tvheadend([^ ]*)/package=tvheadend\1-armv6l/g' debian/rules
-sed -i -E '/armv6l/! s/--destdir=debian\/tvheadend/--destdir=debian\/tvheadend-armv6l/g' debian/rules
-EXTRA_X265_CMAKE_OPTS="${EXTRA_X265_CMAKE_OPTS:-} -DCROSS_COMPILE_ARM=1"
+# x264 builds for ARMv7 with NEON, unless the CPU or FPU is set explicitly
+EXTRA_X264_CFLAGS="${EXTRA_X264_CFLAGS:-} -march=armv6 -mfpu=vfp"
+# x265 derives the target from uname, which reports aarch64 in 32-bit containers on ARM64 hosts
+EXTRA_X265_CMAKE_OPTS="${EXTRA_X265_CMAKE_OPTS:-} -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=armv6l"
 export LIBTHEORA_HOST='--build=arm-linux-gnueabihf --host=arm-linux-gnueabihf' # needed due to too old config.guess in libtheora-1.2.0alpha1 source tree
