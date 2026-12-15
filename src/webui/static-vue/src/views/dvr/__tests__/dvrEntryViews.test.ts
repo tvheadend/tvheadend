@@ -5,10 +5,11 @@
  * Finished / Failed / Removed — the column sets the three
  * dvr_entry list views hand to the grid.
  *
- * Pins the leading recording-state icon on all three (Classic
- * dvrRowActions, dvr.js:352-373) and the per-row Play icon right
- * after it on Finished and Failed (Classic dvr.js:812-823, 932-944),
- * gated on an on-disk file, while Removed has none (the file is gone).
+ * Pins the leading recording-state icon and the info icon after it
+ * on all three (Classic dvrRowActions, dvr.js:352-373) and the
+ * per-row Play icon after them on Finished and Failed (Classic
+ * dvr.js:812-823, 932-944), gated on an on-disk file, while Removed
+ * has none (the file is gone).
  */
 import { describe, expect, it, vi } from 'vitest'
 import type { Component } from 'vue'
@@ -16,6 +17,7 @@ import { mount } from '@vue/test-utils'
 import FinishedView from '../FinishedView.vue'
 import FailedView from '../FailedView.vue'
 import RemovedView from '../RemovedView.vue'
+import InfoCell from '@/components/InfoCell.vue'
 import PlayCell from '@/components/PlayCell.vue'
 import DvrStateCell from '@/components/DvrStateCell.vue'
 import { dvrEntryColumns } from '../dvrEntryColumns'
@@ -76,17 +78,40 @@ describe('dvrEntryColumns — play option', () => {
   })
 })
 
-describe('DVR entry views — Play column', () => {
-  it('Finished has the Play column after the state icon', () => {
-    const cols = columnsOf(FinishedView)
-    expect(cols[1].field).toBe('_play')
-    expect(cols[1].cellComponent).toBe(PlayCell)
+describe('dvrEntryColumns — details option', () => {
+  it('puts the info icon between the state icon and Play when asked', () => {
+    const open = vi.fn()
+    const cols = dvrEntryColumns(plain, { details: open, play: true })
+    expect(cols.slice(0, 3).map((c) => c.field)).toEqual(['sched_status', '_details', '_play'])
+    const details = cols[1]
+    expect(details.cellComponent).toBe(InfoCell)
+    expect(details.label).toBe('Details')
+    expect(details.hideHeaderLabel).toBe(true)
+    expect(details.infoLabel).toBe('Recording details')
+    expect(details.sortable).toBe(false)
+    /* Not on a phone card, which is one button already. */
+    expect(details.minVisible).toBeUndefined()
+    const row = { uuid: 'a' } as BaseRow
+    details.onInfo?.(row)
+    expect(open).toHaveBeenCalledWith(row)
   })
 
-  it('Failed has the Play column after the state icon', () => {
+  it('has no info icon by default', () => {
+    expect(dvrEntryColumns(plain).some((c) => c.field === '_details')).toBe(false)
+  })
+})
+
+describe('DVR entry views — Play column', () => {
+  it('Finished has the Play column after the state and info icons', () => {
+    const cols = columnsOf(FinishedView)
+    expect(cols[2].field).toBe('_play')
+    expect(cols[2].cellComponent).toBe(PlayCell)
+  })
+
+  it('Failed has the Play column after the state and info icons', () => {
     const cols = columnsOf(FailedView)
-    expect(cols[1].field).toBe('_play')
-    expect(cols[1].cellComponent).toBe(PlayCell)
+    expect(cols[2].field).toBe('_play')
+    expect(cols[2].cellComponent).toBe(PlayCell)
   })
 
   it('Removed has no Play column', () => {

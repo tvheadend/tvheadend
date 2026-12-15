@@ -302,6 +302,11 @@ export interface ColumnDef {
    */
   onInfo?: (row: BaseRow) => void
   /*
+   * InfoCell-specific: tooltip and accessible name of the icon.
+   * Defaults to "Show stream details", the Services grid wording.
+   */
+  infoLabel?: string
+  /*
    * DrillDownCell-specific: row property name that holds the
    * UUID of the referenced entity. The cell reads
    * `row[targetUuidField]` and renders a chevron-right icon

@@ -2686,6 +2686,14 @@ const effectiveEntries = computed<Row[]>(() => {
   return filtered
 })
 
+/* The rows in the order DataGrid shows them, which differs from
+ * `effectiveEntries` once grouping sorts them by group. Before the
+ * table is mounted it is the same list. */
+const displayedEntries = computed<Row[]>(() => {
+  const shown = (dataGridRef.value as { displayedEntries?: Row[] } | null)?.displayedEntries
+  return shown ?? effectiveEntries.value
+})
+
 defineExpose({
   store,
   /* Currently-displayed rows after dirtyAwareSort projection +
@@ -2694,6 +2702,9 @@ defineExpose({
    * server-returned `store.entries`. Read as `.value` since this
    * is a Vue computed ref. */
   effectiveEntries,
+  /* The same rows in on-screen order, grouping applied. Computed,
+   * read as `.value` like `effectiveEntries`. */
+  displayedEntries,
   toggleColumn,
   /* Exposed so GridSettingsMenu's arrow buttons can emit
    * `moveColumn(field, 'up' | 'down')` and IdnodeGrid wires it
