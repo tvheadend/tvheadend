@@ -213,6 +213,12 @@ typedef struct htsp_subscription {
 
   uint32_t hs_data_errors;
 
+  /* The last subscriptionStart the client was sent, serialised, so an
+   * identical one is not sent again (a timeshift seek replays the same
+   * stream map; clients reopen their decoders on every start) */
+  void *hs_start_sent;
+  size_t hs_start_sent_len;
+
 #if ENABLE_TIMESHIFT
   /* The client's place in the shared timeshift */
   struct {
@@ -537,7 +543,43 @@ htsp_subscription_free(htsp_connection_t *htsp, htsp_subscription_t *hs)
 {
   LIST_REMOVE(hs, hs_link);
   htsp_flush_queue(htsp, &hs->hs_q, 1);
+  free(hs->hs_start_sent);
   free(hs);
+}
+
+/**
+ * Forget the last start sent: the next one goes to the client whatever it
+ * holds.
+ */
+static void
+htsp_subscription_start_forget(htsp_subscription_t *hs)
+{
+  free(hs->hs_start_sent);
+  hs->hs_start_sent = NULL;
+  hs->hs_start_sent_len = 0;
+}
+
+/**
+ * Whether a subscriptionStart still waits in the subscription's queue: a
+ * flush drops it, and the client never sees it.
+ */
+static int
+htsp_queue_holds_start(htsp_connection_t *htsp, htsp_msg_q_t *hmq)
+{
+  htsp_msg_t *hm;
+  const char *method;
+  int r = 0;
+
+  tvh_mutex_lock(&htsp->htsp_out_mutex);
+  TAILQ_FOREACH(hm, &hmq->hmq_q, hm_link) {
+    method = htsmsg_get_str(hm->hm_msg, "method");
+    if (method && !strcmp(method, "subscriptionStart")) {
+      r = 1;
+      break;
+    }
+  }
+  tvh_mutex_unlock(&htsp->htsp_out_mutex);
+  return r;
 }
 
 /**
@@ -4762,6 +4804,8 @@ htsp_subscription_start(htsp_subscription_t *hs, const streaming_start_t *ss)
   char ubuf[UUID_HEX_SIZE];
   int i;
   const source_info_t *si;
+  void *bin;
+  size_t len;
 
   tvhdebug(LS_HTSP, "%s - subscription start", hs->hs_htsp->htsp_logname);
 
@@ -4883,6 +4927,24 @@ htsp_subscription_start(htsp_subscription_t *hs, const streaming_start_t *ss)
 
   htsmsg_add_str(m, "method", "subscriptionStart");
   htsmsg_add_u32(m, "subscriptionId", hs->hs_sid);
+
+  /* the same start as the last one: the client already has it */
+  if (!htsmsg_binary_serialize(m, &bin, &len, INT32_MAX)) {
+    if (hs->hs_start_sent && len == hs->hs_start_sent_len &&
+        !memcmp(bin, hs->hs_start_sent, len)) {
+      tvhdebug(LS_HTSP, "%s - subscription start unchanged, not sent again",
+               hs->hs_htsp->htsp_logname);
+      free(bin);
+      htsmsg_destroy(m);
+      return;
+    }
+    free(hs->hs_start_sent);
+    hs->hs_start_sent = bin;
+    hs->hs_start_sent_len = len;
+  } else {
+    htsp_subscription_start_forget(hs);
+  }
+
   htsp_send_subscription(hs->hs_htsp, m, NULL, hs, 0);
 }
 
@@ -4893,6 +4955,8 @@ static void
 htsp_subscription_stop(htsp_subscription_t *hs, const char *err, const char *subscriptionErr)
 {
   htsmsg_t *m = htsmsg_create_map();
+  /* whatever starts next is news to the client */
+  htsp_subscription_start_forget(hs);
   htsmsg_add_str(m, "method", "subscriptionStop");
   htsmsg_add_u32(m, "subscriptionId", hs->hs_sid);
   tvhdebug(LS_HTSP, "%s - subscription stop", hs->hs_htsp->htsp_logname);
@@ -5103,6 +5167,9 @@ htsp_subscription_skip(htsp_subscription_t *hs, streaming_skip_t *skip)
   /* Flush pkt buffers */
 #if ENABLE_TIMESHIFT
   if (skip->type != SMT_SKIP_ERROR && timeshift_conf.enabled) {
+    /* a start dropped with the queue never reached the client */
+    if (htsp_queue_holds_start(hs->hs_htsp, &hs->hs_q))
+      htsp_subscription_start_forget(hs);
     htsp_flush_queue(hs->hs_htsp, &hs->hs_q, 0);
     htsp_subscription_timeshift_status(hs, &skip->timeshift);
   }
