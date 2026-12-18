@@ -30,6 +30,8 @@ OPTIONS=(
   "hdhomerun_client:no"
   "hdhomerun_server:yes"
   "hdhomerun_static:yes"
+  "libdatachannel_static:no"
+  "webrtc:no"
   "iptv:yes"
   "tsfile:yes"
   "dvbscan:yes"
@@ -501,6 +503,14 @@ else
     fi
   fi
 
+fi
+
+#
+# WebRTC - libdatachannel
+#
+if enabled webrtc; then
+  enabled libdatachannel_static || \
+    die "webrtc requires --enable-libdatachannel_static (no system library support yet)"
 fi
 
 if enabled libunwind; then

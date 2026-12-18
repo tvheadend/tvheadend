@@ -36,7 +36,8 @@ _is_profile_available(TVHCodec *self, int profile)
         return 0;
     }
     if (!self->profiles) {
-        tvhwarn(LS_CODEC, "no profiles available for codec '%s'", self->name);
+        /* the encoder has no profiles (libopus, ...): nothing can be selected */
+        tvhtrace(LS_CODEC, "no profiles available for codec '%s'", self->name);
         return 0;
     }
     const AVProfile *p;

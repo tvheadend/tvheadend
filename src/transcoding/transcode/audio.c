@@ -105,8 +105,10 @@ _audio_context_channel_layout(TVHContext *self, AVDictionary **opts, AVChannelLa
         goto _audio_context_channel_layout_exit;
     }
 
-    if (!channel_layouts) {
-        tvh_context_log(self, LOG_ERR, "channel_layouts is not available");
+    // Some encoders (libopus) do not list the layouts they support (the
+    // check is done at open time). The configured layout is used as it is,
+    // the input layout only if the profile selects the layout automatically.
+    if (!channel_layouts && olayout.order == AV_CHANNEL_ORDER_UNSPEC) {
         if (av_channel_layout_copy(&olayout, &ilayout)){
             tvh_context_log(self, LOG_ERR, "unable to copy ch_layout from input layout to output layout");
             goto _audio_context_channel_layout_exit;

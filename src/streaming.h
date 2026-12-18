@@ -130,9 +130,7 @@ struct streaming_skip
     off_t   size;
     int64_t time;
   };
-#if ENABLE_TIMESHIFT
-  timeshift_status_t timeshift;
-#endif
+  timeshift_status_t timeshift;  /* also without timeshift: the recording reader of WebRTC sends it */
 };
 
 
