@@ -105,6 +105,7 @@ constcw_service_destroy(th_descrambler_t *td)
 {
   constcw_service_t *ct = (constcw_service_t *)td; 
   
+  caclient_descrambler_unlink(td);
   LIST_REMOVE(td, td_service_link);
   LIST_REMOVE(ct, cs_link);
   free(ct->td_nicename);

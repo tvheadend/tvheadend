@@ -57,6 +57,8 @@ typedef enum {
  */
 typedef struct th_descrambler {
   LIST_ENTRY(th_descrambler) td_service_link;
+  LIST_ENTRY(th_descrambler) td_caclient_link;
+  struct caclient *td_caclient; /* owner, maintained by caclient.c */
 
   char *td_nicename;
 
