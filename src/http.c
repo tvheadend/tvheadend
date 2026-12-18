@@ -33,6 +33,7 @@
 #endif
 
 void *http_server;
+static void *https_server;
 static int http_server_running;
 
 static tvh_mutex_t http_paths_mutex = TVH_THREAD_MUTEX_INITIALIZER;
@@ -877,9 +878,9 @@ http_extra_flush(http_connection_t *hc)
     if (hd == NULL)
       goto unlock;
     do {
-      r = send(hc->hc_fd, hd->hd_data + hd->hd_data_off,
-               hd->hd_data_size - hd->hd_data_off,
-               MSG_DONTWAIT | (TAILQ_NEXT(hd, hd_link) ? MSG_MORE : 0));
+      r = tcp_send_nb(hc->hc_fd, hd->hd_data + hd->hd_data_off,
+                      hd->hd_data_size - hd->hd_data_off,
+                      TAILQ_NEXT(hd, hd_link) != NULL);
       serr = errno;
     } while (r < 0 && serr == EINTR);
     if (r > 0 && r + hd->hd_data_off >= hd->hd_data_size) {
@@ -980,7 +981,8 @@ http_get_hostpath(http_connection_t *hc, char *buf, size_t buflen)
   proto = http_arg_get(&hc->hc_args, "X-Forwarded-Proto");
 
   snprintf(buf, buflen, "%s://%s%s",
-           proto ?: "http", host ?: "localhost", tvheadend_webroot ?: "");
+           proto ?: (tcp_is_tls(hc->hc_fd) ? "https" : "http"),
+           host ?: "localhost", tvheadend_webroot ?: "");
 
   return buf;
 }
@@ -2100,7 +2102,7 @@ http_serve(int fd, void **opaque, struct sockaddr_storage *peer,
 
   http_serve_requests(&hc);
 
-  close(fd);
+  tcp_close(fd);
 
   // Note: leave global_lock held for parent
   tvh_mutex_lock(&global_lock);
@@ -2129,9 +2131,22 @@ http_server_init(const char *bindaddr)
     .stop   = NULL,
     .cancel = http_cancel
   };
+  static tcp_server_ops_t tls_ops = {
+    .tls    = 1,
+    .start  = http_serve,
+    .stop   = NULL,
+    .cancel = http_cancel
+  };
+  int tls_port = tvheadend_https_port >= 0 ? tvheadend_https_port :
+                                             config.https_port;
+
   RB_INIT(&http_nonces);
   if (tvheadend_webui_port > 0) {
     http_server = tcp_server_create(LS_HTTP, "HTTP", bindaddr, tvheadend_webui_port, &ops, NULL);
+    atomic_set(&http_server_running, 1);
+  }
+  if (tls_port > 0) {
+    https_server = tcp_server_create(LS_HTTP, "HTTPS", bindaddr, tls_port, &tls_ops, NULL);
     atomic_set(&http_server_running, 1);
   }
 }
@@ -2140,6 +2155,7 @@ void
 http_server_register(void)
 {
   tcp_server_register(http_server);
+  tcp_server_register(https_server);
 }
 
 void
@@ -2153,6 +2169,9 @@ http_server_done(void)
   if (http_server)
     tcp_server_delete(http_server);
   http_server = NULL;
+  if (https_server)
+    tcp_server_delete(https_server);
+  https_server = NULL;
   tvh_mutex_lock(&http_paths_mutex);
   while ((hp = LIST_FIRST(&http_paths)) != NULL) {
     LIST_REMOVE(hp, hp_link);

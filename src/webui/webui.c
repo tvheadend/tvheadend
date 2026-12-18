@@ -1422,7 +1422,7 @@ udp_stream_service(http_connection_t *hc, service_t *service, int weight)
       ustream->us_global_lock = &global_lock;
       udp_stream_run(ustream);
       http_output_html(hc);
-      close(hc->hc_fd);
+      tcp_close(hc->hc_fd);
       return 0;
     }
   }
@@ -1671,7 +1671,7 @@ udp_stream_channel(http_connection_t *hc, channel_t *ch, int weight)
       ustream->us_global_lock = &global_lock;
       udp_stream_run(ustream);
       http_output_html(hc);
-      close(hc->hc_fd);
+      tcp_close(hc->hc_fd);
       return 0;
     }
   }
@@ -1798,7 +1798,7 @@ stop_udp_stream(http_connection_t *hc, const char *remain, void *opaque) {
   }
 
   http_output_html(hc);
-  close(hc->hc_fd);
+  tcp_close(hc->hc_fd);
   return 0;
 }
 
@@ -2460,7 +2460,7 @@ http_serve_file(http_connection_t *hc, const char *fname,
   sprintf(range_buf, "bytes %jd-%jd/%jd",
           file_start, file_end, (intmax_t)st.st_size);
 
-#if defined(PLATFORM_LINUX)
+  /* TLS sends from the file position */
   if(file_start > 0) {
     off_t off;
     if ((off = lseek(fd, file_start, SEEK_SET)) != file_start) {
@@ -2470,7 +2470,7 @@ http_serve_file(http_connection_t *hc, const char *fname,
       return HTTP_STATUS_INTERNAL;
     }
   }
-#elif defined(PLATFORM_FREEBSD) || defined(PLATFORM_DARWIN)
+#if defined(PLATFORM_FREEBSD) || defined(PLATFORM_DARWIN)
   o = file_start;
 #endif
 
@@ -2492,19 +2492,27 @@ http_serve_file(http_connection_t *hc, const char *fname,
     while(content_len > 0) {
       chunk = MIN(1024 * ((stats ? 1 : 1024) * 1024), content_len);
 #if defined(PLATFORM_LINUX)
-      r = sendfile(hc->hc_fd, fd, NULL, chunk);
+      r = tcp_sendfile(hc->hc_fd, fd, chunk);
       if (r < 0) {
         ret = -1;
         break;
       }
 #elif defined(PLATFORM_FREEBSD)
-      ret = sendfile(fd, hc->hc_fd, o, chunk, NULL, &r, 0);
+      if (tcp_is_tls(hc->hc_fd)) {
+        r = tcp_sendfile(hc->hc_fd, fd, chunk);
+        ret = r < 0 ? -1 : 0;
+      } else
+        ret = sendfile(fd, hc->hc_fd, o, chunk, NULL, &r, 0);
       if (ret < 0)
         break;
       o += r;
 #elif defined(PLATFORM_DARWIN)
       r = chunk;
-      ret = sendfile(fd, hc->hc_fd, o, &r, NULL, 0);
+      if (tcp_is_tls(hc->hc_fd)) {
+        r = tcp_sendfile(hc->hc_fd, fd, chunk);
+        ret = r < 0 ? -1 : 0;
+      } else
+        ret = sendfile(fd, hc->hc_fd, o, &r, NULL, 0);
       if (ret < 0)
         break;
       o += r;
