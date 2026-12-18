@@ -158,6 +158,7 @@ typedef struct access_entry {
 
   int ae_webui;
   int ae_admin;
+  int ae_whip_publish;
 
   uint64_t ae_chmin;
   uint64_t ae_chmax;
@@ -234,6 +235,7 @@ typedef struct access_ticket {
 #define ACCESS_FAILED_RECORDER    (1<<9)
 #define ACCESS_HTSP_ANONYMIZE     (1<<10)
 #define ACCESS_ADMIN              (1<<11)
+#define ACCESS_WHIP_PUBLISH       (1<<12)
 #define ACCESS_NO_EMPTY_ARGS      (1<<29)
 #define ACCESS_OR                 (1<<30)
 
@@ -242,7 +244,7 @@ typedef struct access_ticket {
    ACCESS_HTSP_STREAMING | ACCESS_WEB_INTERFACE | \
    ACCESS_RECORDER | ACCESS_HTSP_RECORDER | \
    ACCESS_ALL_RECORDER | ACCESS_ALL_RW_RECORDER | \
-   ACCESS_FAILED_RECORDER | ACCESS_ADMIN)
+   ACCESS_FAILED_RECORDER | ACCESS_ADMIN | ACCESS_WHIP_PUBLISH)
 
 #define ACCESS_INTERNAL \
   (ACCESS_NO_EMPTY_ARGS)

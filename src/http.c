@@ -27,6 +27,7 @@
 #include "compat.h"
 #if ENABLE_WEBRTC
 #include "webrtc/whep.h"
+#include "webrtc/whip.h"
 #endif
 
 #include "openssl/opensslv.h"
@@ -1350,6 +1351,8 @@ http_cmd_options(http_connection_t *hc)
       u += wl;
     if (u && strncmp(u, "/whep/", 6) == 0)
       return whep_http_options(hc);
+    if (u && strncmp(u, "/whip/", 6) == 0)
+      return whip_http_options(hc);
   }
 #endif
   http_send_begin(hc);
