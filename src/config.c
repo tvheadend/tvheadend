@@ -36,6 +36,7 @@
 #include "url.h"
 #include "http.h"
 #include "satip/server.h"
+#include "upnp.h"
 #include "channels.h"
 #include "input/mpegts/scanfile.h"
 
@@ -1999,6 +2000,7 @@ void config_done ( void )
   free(config.picon_path);
   free(config.cors_origin);
   free(config.date_mask);
+  free(config.upnp_interfaces);
   free(config.hdhomerun_ip);
   free(config.local_ip);
   file_unlock(config_lock, config_lock_fd);
@@ -2083,6 +2085,31 @@ config_class_language_list ( void *o, const char *lang )
   htsmsg_add_str(m, "uri",   "language/list");
   return m;
 }
+
+#if ENABLE_UPNP
+static int
+config_class_upnp_interfaces_set ( void *o, const void *v )
+{
+  const char *s = v ?: "";
+
+  if (strcmp(s, config.upnp_interfaces ?: "") == 0)
+    return 0;
+  free(config.upnp_interfaces);
+  config.upnp_interfaces = tvh_strdup(s);
+  upnp_ifaces_changed();
+  return 1;
+}
+
+static const void *
+config_class_upnp_active_get ( void *o )
+{
+  char *s = upnp_ifaces_active();
+
+  snprintf(prop_sbuf, PROP_SBUF_LEN, "%s", s);
+  free(s);
+  return &prop_sbuf_ptr;
+}
+#endif
 
 static const void *
 config_class_info_area_get ( void *o )
@@ -2751,6 +2778,36 @@ const idclass_t config_class = {
       .opts   = PO_EXPERT,
       .group  = 6,
     },
+#endif
+#if ENABLE_UPNP
+    {
+      .type   = PT_STR,
+      .id     = "upnp_interfaces",
+      .name   = N_("SSDP/UPnP interfaces"),
+      .desc   = N_("Comma-separated names of the network interfaces used "
+                   "for SSDP/UPnP discovery (SAT>IP server, ...), for "
+                   "example 'eth0,eth1'. Leave empty to use the interface "
+                   "of the default route. Changes are applied within a "
+                   "second without a restart. The --upnp_iface command "
+                   "line option overrides this setting (restart required "
+                   "to change it)."),
+      .off    = offsetof(config_t, upnp_interfaces),
+      .set    = config_class_upnp_interfaces_set,
+      .opts   = PO_ADVANCED,
+      .group  = 6,
+    },
+    {
+      .type   = PT_STR,
+      .id     = "upnp_interfaces_active",
+      .name   = N_("SSDP/UPnP interfaces in use"),
+      .desc   = N_("The interfaces (and IPv4 addresses) SSDP is currently "
+                   "using."),
+      .get    = config_class_upnp_active_get,
+      .opts   = PO_RDONLY | PO_NOSAVE | PO_ADVANCED,
+      .group  = 6,
+    },
+#endif
+#if ENABLE_HDHOMERUN_SERVER
     {
       .type   = PT_STR,
       .id     = "hdhomerun_server_model_name",
