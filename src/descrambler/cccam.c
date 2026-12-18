@@ -946,6 +946,16 @@ caclient_cccam_nodeid_set(void *o, const void *v)
   if (!node_id)
     uuid_random(key, 8);
 
+  /*
+   * The control words of non-extended replies are obfuscated with the
+   * client node id shifted right by 4 bits per byte.  Some servers do
+   * that shift on a signed 64-bit value, which sign-extends into byte 15
+   * (shift by 60) when the most significant bit of the node id is set.
+   * The last byte of every odd control word is then off by 0xF0.
+   * Keep that bit clear, so signed and unsigned servers agree.
+   */
+  key[0] &= 0x7f;
+
   if ((i = memcmp(cccam->cccam_nodeid, key, ARRAY_SIZE(key))) != 0)
     memcpy(cccam->cccam_nodeid, key, ARRAY_SIZE(key));
   return i;
