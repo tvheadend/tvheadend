@@ -973,6 +973,7 @@ capmt_service_destroy(th_descrambler_t *td)
     free(cce);
   }
 
+  caclient_descrambler_unlink(td);
   LIST_REMOVE(td, td_service_link);
 
   LIST_REMOVE(ct, ct_link);
