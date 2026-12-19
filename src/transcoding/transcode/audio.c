@@ -251,18 +251,22 @@ tvh_audio_context_open_encoder(TVHContext *self, AVDictionary **opts)
 }
 
 
+/* frame: first frame of a rebuilt graph, NULL: use the decoder properties */
 static int
-tvh_audio_context_open_filters(TVHContext *self, AVDictionary **opts)
+tvh_audio_context_open_filters(TVHContext *self, AVDictionary **opts, const AVFrame *frame)
 {
     char source_args[128];
     char filters[16];
     char layout[32];
-    int resample = (self->iavctx->sample_rate != self->oavctx->sample_rate);
+    int irate = frame ? frame->sample_rate : self->iavctx->sample_rate;
+    int ifmt = frame ? frame->format : (int)self->iavctx->sample_fmt;
+    int resample = (irate != self->oavctx->sample_rate);
 
     // source args
     memset(source_args, 0, sizeof(source_args));
 #if LIBAVCODEC_VERSION_MAJOR > 59
-    av_channel_layout_describe(&self->iavctx->ch_layout, layout, sizeof(layout));
+    av_channel_layout_describe(frame ? &frame->ch_layout : &self->iavctx->ch_layout,
+                               layout, sizeof(layout));
 #else
     av_get_channel_layout_string(layout, sizeof(layout), self->iavctx->channels, self->iavctx->channel_layout);
 #endif
@@ -270,14 +274,14 @@ tvh_audio_context_open_filters(TVHContext *self, AVDictionary **opts)
             "time_base=%d/%d:sample_rate=%d:sample_fmt=%s:channel_layout=%s",
             self->iavctx->time_base.num,
             self->iavctx->time_base.den,
-            self->iavctx->sample_rate,
-            av_get_sample_fmt_name(self->iavctx->sample_fmt),
+            irate,
+            av_get_sample_fmt_name(ifmt),
             layout)) {
         return -1;
     }
 
     // resample also if there should be a format conversion
-    if (self->iavctx->sample_fmt != self->oavctx->sample_fmt)
+    if (ifmt != (int)self->oavctx->sample_fmt)
         resample = 1;
 
     // context filters
@@ -336,12 +340,55 @@ tvh_audio_context_open(TVHContext *self, TVHOpenPhase phase, AVDictionary **opts
                                            self->oavctx->time_base,
                                            self->iavctx->time_base,
                                            AV_ROUND_NEAR_INF|AV_ROUND_PASS_MINMAX);
-            return tvh_audio_context_open_filters(self, opts);
+            return tvh_audio_context_open_filters(self, opts, NULL);
         default:
             break;
     }
     return 0;
 }
+
+
+#if LIBAVCODEC_VERSION_MAJOR > 59
+/*
+ * libavfilter cannot change the input of a graph on the fly: rebuild it
+ * when the decoder output changes (e.g. AC-3 2.0 -> 5.1). The encoder is
+ * kept, the new graph converts to its layout, rate and format.
+ */
+static int
+tvh_audio_context_reconf(TVHContext *self, AVFrame *frame)
+{
+    const AVFilterLink *link = self->iavfltctx ? self->iavfltctx->outputs[0] : NULL;
+    char ob[64], nb[64];
+    int ret;
+
+    if (link == NULL || !avcodec_is_open(self->oavctx))
+        return 0;
+    if (link->sample_rate == frame->sample_rate && link->format == frame->format &&
+        !av_channel_layout_compare(&link->ch_layout, &frame->ch_layout))
+        return 0;
+    av_channel_layout_describe(&link->ch_layout, ob, sizeof(ob));
+    av_channel_layout_describe(&frame->ch_layout, nb, sizeof(nb));
+    tvh_context_log(self, LOG_INFO,
+                    "audio input changed: %dch/%s/%dHz -> %dch/%s/%dHz (%s -> %s), "
+                    "filter graph rebuilt",
+                    link->ch_layout.nb_channels, av_get_sample_fmt_name(link->format),
+                    link->sample_rate, frame->ch_layout.nb_channels,
+                    av_get_sample_fmt_name(frame->format), frame->sample_rate, ob, nb);
+    avfilter_graph_free(&self->avfltgraph);
+    self->iavfltctx = NULL;
+    self->oavfltctx = NULL;
+    ret = tvh_audio_context_open_filters(self, NULL, frame);
+    if (ret < 0) {
+        /* the error must stop the stream, tvh_context_decode() ignores some */
+        tvh_context_log(self, LOG_ERR, "audio filter graph rebuild failed (%d): stream stopped", ret);
+        avfilter_graph_free(&self->avfltgraph);
+        self->iavfltctx = NULL;
+        self->oavfltctx = NULL;
+        return AVERROR_EXTERNAL;
+    }
+    return 0;
+}
+#endif
 
 
 static int
@@ -402,4 +449,7 @@ TVHContextType TVHAudioContext = {
     .encode     = tvh_audio_context_encode,
     .ship       = tvh_audio_context_ship,
     .wrap       = tvh_audio_context_wrap,
+#if LIBAVCODEC_VERSION_MAJOR > 59
+    .reconf     = tvh_audio_context_reconf,
+#endif
 };
