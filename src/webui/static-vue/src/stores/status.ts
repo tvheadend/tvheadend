@@ -43,10 +43,10 @@
  * bandwidth counter (mpegts_input_stream_status). A refetch would
  * therefore measure only the time since the push and cut the next
  * pushed value short. The store applies such a pushed row to the
- * row with the same uuid in place, as the ExtJS UI does. It
- * refetches only when no row has that uuid yet, or while `error`
- * is set, so the next push retries a failed refetch. Subscriptions
- * and connections keep the refetch.
+ * row with the same uuid in place. It refetches only when no row
+ * has that uuid yet, or while `error` is set, so the next push
+ * retries a failed refetch. Subscriptions and connections keep
+ * the refetch.
  *
  * A refetch that still runs (on a reload, for an unknown uuid or
  * while `error` is set) decides which rows exist and fills the

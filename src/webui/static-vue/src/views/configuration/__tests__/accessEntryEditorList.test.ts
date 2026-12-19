@@ -2,9 +2,8 @@
 // Copyright (C) 2026 Tvheadend contributors
 
 /*
- * Access Entries: the editor's field list follows Classic's
- * `acleditor.js` list2, including the per-user Default tab
- * (`default_tab`), which the server applies at login
+ * Access Entries: the editor's field list includes the per-user
+ * Default tab (`default_tab`), which the server applies at login
  * (src/webui/comet.c). The editor loads only the listed props, so a
  * field missing here cannot be set at all.
  */
@@ -57,7 +56,7 @@ vi.mock('@/composables/useIdnodeMove', async () => {
 })
 
 describe('Access Entries editor field list', () => {
-  it('includes default_tab after langui, in Classic order, for edit and create', () => {
+  it('includes default_tab after langui, for edit and create', () => {
     mount(ConfigUsersAccessEntriesView, {
       global: { stubs: { IdnodeGrid: true, IdnodeEditor: true, ActionMenu: true, AccessCheckDialog: true } },
     })

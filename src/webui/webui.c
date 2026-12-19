@@ -109,18 +109,17 @@ page_root(http_connection_t *hc, const char *remain, void *opaque)
   if(is_client_simple(hc)) {
     http_redirect(hc, "simple.html", &hc->hc_req_args, 0);
   } else {
-#if ENABLE_VUE_UI
-    /* Default desktop UI is the Vue interface at /gui (it is bundled in
-     * this build); the legacy ExtJS UI stays reachable from its in-app
-     * menu. Absolute path so http_redirect applies any tvheadend_webroot. */
+    /* Absolute path so http_redirect applies any tvheadend_webroot. */
     http_redirect(hc, "/gui/", &hc->hc_req_args, 0);
-#else
-    /* No Vue UI in this build (e.g. packager build without node or the
-     * pre-built dist) — keep the ExtJS UI as the default so users land on
-     * a working interface instead of the /gui fallback stub. */
-    http_redirect(hc, "extjs.html", &hc->hc_req_args, 0);
-#endif
   }
+  return 0;
+}
+
+/* Keep bookmarks to the removed Classic UI pages working. */
+static int
+page_classic_redirect(http_connection_t *hc, const char *remain, void *opaque)
+{
+  http_redirect(hc, opaque, NULL, 0);
   return 0;
 }
 
@@ -2728,56 +2727,6 @@ static int http_file_test(const char *path)
   return -1;
 }
 
-/*
- * The legacy interface ships ExtJS widget themes under these names,
- * and "blue" is the one every Vue theme without an ExtJS counterpart
- * falls back to. It is deliberately not the Vue default (that is
- * "auto", see theme_get_ui_list()): this names a stylesheet on
- * disk, not a theme a user can pick.
- */
-#define WEBUI_THEME_EXTJS_FALLBACK "blue"
-
-/*
- * Serve a per-theme stylesheet as a CSS import, falling back to the
- * ExtJS fallback theme when the active one has no legacy variant.
- *
- * The Vue interface's own themes ("auto", "light", "dark") ship no
- * xtheme-<name>.css / ext-<name>.css of their own, because those are
- * full ExtJS widget themes rather than a token palette. Without this
- * fallback the legacy interface would answer its own theme.css
- * request with 400 and render entirely unstyled for anyone who
- * picked such a theme.
- *
- * `prefix`/`suffix` bracket the theme name: the source tree is probed
- * for src/webui/<prefix><name><suffix> and, when that exists, the
- * matching /<prefix><name><suffix> URL is imported.
- */
-static int
-http_theme_css(http_connection_t *hc, const char *prefix,
-               const char *suffix, const char *theme)
-{
-  const char *names[2] = { theme, WEBUI_THEME_EXTJS_FALLBACK };
-  char rel[128];
-  char buf[256];
-  int i;
-
-  for (i = 0; i < 2; i++) {
-    if (names[i] == NULL || names[i][0] == '\0')
-      continue;
-    /* Don't probe the same file twice when the theme IS the default. */
-    if (i && names[0] && !strcmp(names[0], names[1]))
-      break;
-    snprintf(rel, sizeof(rel), "%s%s%s", prefix, names[i], suffix);
-    snprintf(buf, sizeof(buf), "src/webui/%s", rel);
-    if (http_file_test(buf))
-      continue;
-    snprintf(buf, sizeof(buf), "/%s", rel);
-    http_css_import(hc, buf);
-    return 0;
-  }
-  return HTTP_STATUS_BAD_REQUEST;
-}
-
 /**
  * Redirect to the translation catalog of a web UI in the user's
  * language, or send an empty catalog when there is none
@@ -2811,7 +2760,6 @@ http_redir_locale(http_connection_t *hc, const char *name)
 static int
 http_redir(http_connection_t *hc, const char *remain, void *opaque)
 {
-  const char *theme;
   char *components[3];
   int nc;
 
@@ -2822,22 +2770,8 @@ http_redir(http_connection_t *hc, const char *remain, void *opaque)
     return HTTP_STATUS_BAD_REQUEST;
 
   if (nc == 1) {
-    if (!strcmp(components[0], "locale.js"))
-      return http_redir_locale(hc, "tvh");
     if (!strcmp(components[0], "locale-vue.js"))
       return http_redir_locale(hc, "tvh-vue");
-    if (!strcmp(components[0], "theme.css")) {
-      theme = access_get_theme(hc->hc_access);
-      return http_theme_css(hc, "static/tvh.", ".css.gz", theme);
-    }
-    if (!strcmp(components[0], "theme.debug.css")) {
-      theme = access_get_theme(hc->hc_access);
-      return http_theme_css(hc, "static/extjs/resources/css/xtheme-", ".css", theme);
-    }
-    if (!strcmp(components[0], "theme.app.debug.css")) {
-      theme = access_get_theme(hc->hc_access);
-      return http_theme_css(hc, "static/app/ext-", ".css", theme);
-    }
   }
 
   return HTTP_STATUS_BAD_REQUEST;
@@ -2856,9 +2790,6 @@ webui_init(int xspf)
 
   webui_xspf = xspf;
 
-  if (tvheadend_webui_debug)
-    tvhinfo(LS_WEBUI, "Running web interface in debug mode");
-
   s = tvheadend_webroot;
   tvheadend_webroot = NULL;
   http_path_add("", NULL, page_no_webroot, ACCESS_WEB_INTERFACE);
@@ -2867,6 +2798,9 @@ webui_init(int xspf)
   http_path_add("", NULL, page_root2, ACCESS_WEB_INTERFACE);
   hp = http_path_add("/", NULL, page_root, ACCESS_WEB_INTERFACE);
   hp->hp_flags = HTTP_PATH_NO_VERIFICATION; /* redirect only */
+  http_path_add("/extjs.html", (void *)"/gui/", page_classic_redirect, ACCESS_WEB_INTERFACE);
+  http_path_add("/tv.html", (void *)"/gui/", page_classic_redirect, ACCESS_WEB_INTERFACE);
+  http_path_add("/about.html", (void *)"/gui/about", page_classic_redirect, ACCESS_WEB_INTERFACE);
   http_path_add("/login", NULL, page_login, ACCESS_WEB_INTERFACE);
   hp = http_path_add("/logout", NULL, page_logout, ACCESS_WEB_INTERFACE);
   hp->hp_flags = HTTP_PATH_NO_VERIFICATION;
@@ -2920,7 +2854,6 @@ webui_init(int xspf)
   webui_static_content("/static",        "src/webui/static");
 
   simpleui_start();
-  extjs_start();
   comet_init();
   webui_api_init();
   vue_init();

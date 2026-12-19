@@ -16,7 +16,7 @@
  *                         filename because the file is gone)
  *
  * All three lead with the recording state icon (`sched_status`,
- * DvrStateCell), as Classic's dvrRowActions column does.
+ * DvrStateCell).
  *
  * The Basic / Advanced / Expert grouping (controlled server-side
  * via PO_ADVANCED / PO_EXPERT) and the per-field config
@@ -29,8 +29,8 @@ import { t } from '@/composables/useI18n'
 import { DVR_FIELDS } from './dvrFieldDefs'
 
 export interface DvrEntryColumnsOpts {
-  /** Per-row Play icon right after the state icon (Classic's Play
-   *  column on Finished and Failed, `dvr.js:812-823, 932-944`). */
+  /** Per-row Play icon right after the state icon (Finished and
+   *  Failed). */
   play?: boolean
   status?: boolean
   filesize?: boolean
@@ -47,8 +47,8 @@ export interface DvrEntryColumnsOpts {
   phoneFields?: string[]
 }
 
-/* Per-row Play icon. Synthetic column — matches Classic's
- * Play column on DVR Finished and Failed. Disabled for
+/* Per-row Play icon. Synthetic column for DVR Finished and
+ * Failed. Disabled for
  * rows with no on-disk file (rerecord / cleanup case, or a
  * failed recording that never wrote anything). `hideHeaderLabel`
  * keeps the header icon-only while the column picker / screen
@@ -79,9 +79,9 @@ export function dvrEntryColumns(
    * when their flag is off. Keeps the array build linear so the
    * Basic / Advanced / Expert grouping reads top-to-bottom. */
   const cols: ColumnDef[] = [
-    /* Leading state icon — Classic's dvrRowActions column. */
+    /* Leading state icon. */
     { field: 'sched_status', ...DVR_FIELDS.sched_status },
-    /* Play right after it, Classic's lcol order. */
+    /* Play right after it. */
     ...(opts.play ? [dvrPlayColumn()] : []),
     /* Basic */
     { field: 'disp_title', ...DVR_FIELDS.disp_title, format: kodiFmt },

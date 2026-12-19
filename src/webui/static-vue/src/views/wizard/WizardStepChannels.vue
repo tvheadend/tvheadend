@@ -83,14 +83,13 @@ async function handleFinish(): Promise<void> {
   finishing.value = true
   finishError.value = null
   try {
-    /* Cancel first, then save, the order Classic uses (the cancel
-     * in presave, static/app/wizard.js). The save's
-     * channels_changed callback removes the default wide-open
-     * access entry once a wizard admin exists (src/wizard.c), and
-     * wizard/cancel needs admin rights. Sent after the save, the
-     * cancel could hit a credentials prompt and leave the wizard
-     * active. A failed cancel stops here, before the save, so the
-     * wizard and the wide-open entry stay as they are. */
+    /* Cancel first, then save. The save's channels_changed callback
+     * removes the default wide-open access entry once a wizard
+     * admin exists (src/wizard.c), and wizard/cancel needs admin
+     * rights. Sent after the save, the cancel could hit a
+     * credentials prompt and leave the wizard active. A failed
+     * cancel stops here, before the save, so the wizard and the
+     * wide-open entry stay as they are. */
     await wizard.cancel()
     try {
       await apiCall('wizard/channels/save', { node: JSON.stringify({}) })
@@ -115,8 +114,7 @@ async function handleFinish(): Promise<void> {
     return
   }
   /* Reload at /gui/ instead of router.push, and only after a
-   * successful save, as Classic does in its postsave
-   * (static/app/wizard.js:144-156). channels_changed may have
+   * successful save. channels_changed may have
    * just removed the default entry the browser got in through,
    * so the browser needs a fresh auth round trip, and the new
    * comet mailbox brings the access rights that apply now.
@@ -146,8 +144,7 @@ async function handleCancel(): Promise<void> {
         <img v-if="iconUrl" :src="iconUrl" alt="" class="wizard-step__icon" />
         <!-- Server-emitted Markdown description rendered through
              `marked` and v-html'd. Safe by trust: source is
-             compiled-in `docs/wizard/*.md`, not user input.
-             Matches ExtJS at `static/app/wizard.js:106`. -->
+             compiled-in `docs/wizard/*.md`, not user input. -->
         <!-- eslint-disable-next-line vue/no-v-html -->
         <div v-if="descriptionHtml" class="wizard-step__description" v-html="descriptionHtml"></div>
       </header>

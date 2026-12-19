@@ -8,8 +8,8 @@
  *
  * Also pins the title group of the shared group-by options of the
  * dvr_entry list views (Upcoming / Finished / Failed / Removed):
- * Classic groups recordings by title (dvr.js groupRenderer on
- * disp_title), so a series can be folded into one cluster. The
+ * recordings are grouped by title (disp_title), so a series can be
+ * folded into one cluster. The
  * cluster header strips Kodi label codes only when the access flag
  * asks for it, like the title cells.
  */
