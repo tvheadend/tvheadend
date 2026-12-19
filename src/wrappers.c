@@ -5,6 +5,7 @@
 #include <fcntl.h>
 #include <syslog.h>
 #include "tvheadend.h"
+#include "tcp.h"
 #include "tvhregex.h"
 
 /*
@@ -92,6 +93,10 @@ tvh_write(int fd, const void *buf, size_t len)
 {
   int64_t limit = mclk() + sec2mono(25);
   ssize_t c;
+  tls_conn_t *tc = tcp_tls_conn(fd);
+
+  if (tc)
+    return tls_conn_write(tc, buf, len);
 
   while (len) {
     c = write(fd, buf, len);
@@ -117,6 +122,10 @@ tvh_write_in_chunks(int fd, const void *buf, size_t len, size_t chunkSize)
   int64_t limit = mclk() + sec2mono(25);
   ssize_t c;
   ssize_t towrite;
+  tls_conn_t *tc = tcp_tls_conn(fd);
+
+  if (tc)
+    return tls_conn_write(tc, buf, len);
 
   while (len) {
     towrite = (len > chunkSize) ? chunkSize : len;

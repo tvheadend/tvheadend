@@ -27,9 +27,13 @@
 #include <sys/socket.h>
 #include <ifaddrs.h>
 #include <netdb.h>
+#ifdef __linux__
+#include <sys/sendfile.h>
+#endif
 
 #include "tvheadend.h"
 #include "tcp.h"
+#include "config.h"
 #include "tvhpoll.h"
 #include "notify.h"
 #include "access.h"
@@ -44,6 +48,50 @@
 int tcp_preferred_address_family = AF_INET;
 int tcp_server_running;
 th_pipe_t tcp_server_pipe;
+
+/* TLS sessions of accepted HTTPS connections, found by socket */
+#define TCP_TLS_MAXFD 65536
+static tls_conn_t *volatile tcp_tls_table[TCP_TLS_MAXFD];
+
+tls_conn_t *
+tcp_tls_conn(int fd)
+{
+  if (fd < 0 || fd >= TCP_TLS_MAXFD)
+    return NULL;
+  return __atomic_load_n(&tcp_tls_table[fd], __ATOMIC_ACQUIRE);
+}
+
+/**
+ * Handshake on an accepted socket with the configured certificate.
+ */
+static int
+tcp_tls_accept(int fd, const struct sockaddr_storage *peer)
+{
+  tls_conn_t *tc;
+  char *cert, *key, buf[50];
+  int r;
+
+  if (fd >= TCP_TLS_MAXFD)
+    return -1;
+
+  /* the settings may change while the certificate is loaded */
+  tvh_mutex_lock(&global_lock);
+  cert = config.htsp_tls_cert ? tvh_strdup(config.htsp_tls_cert) : NULL;
+  key  = config.htsp_tls_key ? tvh_strdup(config.htsp_tls_key) : NULL;
+  tvh_mutex_unlock(&global_lock);
+  r = tls_server_check(cert, key);
+  free(cert);
+  free(key);
+  if (r)
+    return -1;
+
+  tcp_get_str_from_ip(peer, buf, sizeof(buf));
+  tc = tls_server_accept_web(fd, buf);
+  if (tc == NULL)
+    return -1;
+  __atomic_store_n(&tcp_tls_table[fd], tc, __ATOMIC_RELEASE);
+  return 0;
+}
 
 /**
  *
@@ -275,6 +323,44 @@ tcp_write_queue(int fd, htsbuf_queue_t *q)
 
 
 /**
+ * One read() on a connection, TLS aware. Returns like read().
+ */
+static ssize_t
+tcp_recv_some(int fd, void *buf, size_t len)
+{
+  tls_conn_t *tc = tcp_tls_conn(fd);
+  ssize_t r;
+
+  if (tc)
+    return tls_conn_recv(tc, buf, len, -1);
+  do {
+    r = read(fd, buf, len);
+  } while (r < 0 && ERRNO_AGAIN(errno));
+  return r;
+}
+
+/**
+ * Read exactly len bytes (like recv() with MSG_WAITALL)
+ */
+static ssize_t
+tcp_recv_all(int fd, void *buf, size_t len)
+{
+  tls_conn_t *tc = tcp_tls_conn(fd);
+  size_t tot = 0;
+  ssize_t r;
+
+  if (tc == NULL)
+    return recv(fd, buf, len, MSG_WAITALL);
+  while (tot < len) {
+    r = tls_conn_recv(tc, (char *)buf + tot, len - tot, -1);
+    if (r <= 0)
+      return tot ? (ssize_t)tot : r;
+    tot += r;
+  }
+  return tot;
+}
+
+/**
  *
  */
 static int
@@ -289,9 +375,7 @@ tcp_fill_htsbuf_from_fd(int fd, htsbuf_queue_t *hq)
 
     if(c > 0) {
 
-      do {
-        r = read(fd, hd->hd_data + hd->hd_data_len, c);
-      } while (r < 0 && ERRNO_AGAIN(errno));
+      r = tcp_recv_some(fd, hd->hd_data + hd->hd_data_len, c);
       if(r < 1)
 	return -1;
 
@@ -306,9 +390,7 @@ tcp_fill_htsbuf_from_fd(int fd, htsbuf_queue_t *hq)
   hd->hd_data_size = 1000;
   hd->hd_data = tvh_malloc(hd->hd_data_size);
 
-  do {
-    r = read(fd, hd->hd_data, hd->hd_data_size);
-  } while (r < 0 && ERRNO_AGAIN(errno));
+  r = tcp_recv_some(fd, hd->hd_data, hd->hd_data_size);
   if(r < 1) {
     free(hd->hd_data);
     free(hd);
@@ -363,7 +445,7 @@ tcp_read_data(int fd, char *buf, const size_t bufsize, htsbuf_queue_t *spill)
   if(tot == bufsize)
     return 0;
 
-  x = recv(fd, buf + tot, bufsize - tot, MSG_WAITALL);
+  x = tcp_recv_all(fd, buf + tot, bufsize - tot);
   if(x != bufsize - tot)
     return -1;
 
@@ -376,7 +458,7 @@ tcp_read_data(int fd, char *buf, const size_t bufsize, htsbuf_queue_t *spill)
 int
 tcp_read(int fd, void *buf, size_t len)
 {
-  int x = recv(fd, buf, len, MSG_WAITALL);
+  int x = tcp_recv_all(fd, buf, len);
 
   if(x == -1)
     return errno;
@@ -396,6 +478,18 @@ tcp_read_timeout(int fd, void *buf, size_t len, int timeout)
   struct pollfd fds;
 
   assert(timeout > 0);
+
+  if (tcp_tls_conn(fd)) {
+    while (tot != len) {
+      x = tls_conn_recv(tcp_tls_conn(fd), buf + tot, len - tot, timeout);
+      if (x < 0)
+        return errno;
+      if (x == 0)
+        return ECONNRESET;
+      tot += x;
+    }
+    return 0;
+  }
 
   fds.fd = fd;
   fds.events = POLLIN;
@@ -432,6 +526,61 @@ tcp_read_timeout(int fd, void *buf, size_t len, int timeout)
 }
 
 /**
+ * send(MSG_DONTWAIT) that also works on TLS connections
+ */
+ssize_t
+tcp_send_nb(int fd, const void *buf, size_t len, int more)
+{
+  tls_conn_t *tc = tcp_tls_conn(fd);
+
+  if (tc)
+    return tls_conn_send_nb(tc, buf, len);
+  return send(fd, buf, len, MSG_DONTWAIT | (more ? MSG_MORE : 0));
+}
+
+/**
+ * Send up to count bytes of infd from its current position. Plain
+ * sockets use sendfile(), where available; TLS connections use kernel
+ * TLS when active.
+ */
+ssize_t
+tcp_sendfile(int fd, int infd, size_t count)
+{
+  tls_conn_t *tc = tcp_tls_conn(fd);
+
+  if (tc)
+    return tls_conn_sendfile(tc, infd, count);
+#ifdef __linux__
+  return sendfile(fd, infd, NULL, count);
+#else
+  errno = ENOSYS;
+  return -1;
+#endif
+}
+
+int
+tcp_is_tls(int fd)
+{
+  return tcp_tls_conn(fd) != NULL;
+}
+
+/**
+ * Close a connection socket, ending the TLS session first if any
+ */
+int
+tcp_close(int fd)
+{
+  tls_conn_t *tc = fd >= 0 && fd < TCP_TLS_MAXFD ?
+    __atomic_exchange_n(&tcp_tls_table[fd], NULL, __ATOMIC_ACQ_REL) : NULL;
+
+  if (tc) {
+    tls_conn_close(tc);
+    tls_conn_destroy(tc);
+  }
+  return close(fd);
+}
+
+/**
  *
  */
 int
@@ -439,6 +588,11 @@ tcp_socket_dead(int fd)
 {
   int err = 0;
   socklen_t errlen = sizeof(err);
+  tls_conn_t *tc = tcp_tls_conn(fd);
+
+  /* a TLS peer ends with an alert record: peeking cannot see the FIN */
+  if (tc)
+    return tls_conn_dead(tc) ? -EIO : 0;
 
   if (getsockopt(fd, SOL_SOCKET, SO_ERROR, &err, &errlen))
     return -errno;
@@ -732,7 +886,7 @@ tcp_server_start(void *aux)
 {
   tcp_server_launch_t *tsl = aux;
   struct timeval to;
-  int val;
+  int val, ok;
   char c = 'J';
 
   val = 1;
@@ -760,15 +914,23 @@ tcp_server_start(void *aux)
   to.tv_usec =  0;
   setsockopt(tsl->fd, SOL_SOCKET, SO_SNDTIMEO, &to, sizeof(to));
 
+  /* The handshake runs before the global lock is taken */
+  ok = !tsl->ops.tls || !tcp_tls_accept(tsl->fd, &tsl->peer);
+
   /* Start */
   time(&tsl->started);
   tvh_mutex_lock(&global_lock);
   tsl->id = ++tcp_server_launch_id;
   if (!tsl->id) tsl->id = ++tcp_server_launch_id;
-  tsl->ops.start(tsl->fd, &tsl->opaque, &tsl->peer, &tsl->self);
+  if (ok) {
+    tsl->ops.start(tsl->fd, &tsl->opaque, &tsl->peer, &tsl->self);
 
-  /* Stop */
-  if (tsl->ops.stop) tsl->ops.stop(tsl->opaque);
+    /* Stop */
+    if (tsl->ops.stop) tsl->ops.stop(tsl->opaque);
+  } else {
+    close(tsl->fd);
+    tsl->fd = -1;
+  }
   LIST_REMOVE(tsl, alink);
   LIST_INSERT_HEAD(&tcp_server_join, tsl, jlink);
   tvh_mutex_unlock(&global_lock);
