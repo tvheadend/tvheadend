@@ -81,6 +81,7 @@ typedef struct config {
   int rtsp_udp_max_port;
   uint32_t hdhomerun_server_tuner_count;
   char *hdhomerun_server_model_name;
+  char *upnp_interfaces;
   int hdhomerun_server_enable;
 #if ENABLE_VAAPI
   int enable_vainfo;
