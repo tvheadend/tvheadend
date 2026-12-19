@@ -173,7 +173,7 @@ static int hvcc_parse_ptl(bitstream_t *gb,
     }
     general_ptl.constraint_indicator_flags  = read_bits64(gb, 48);
 
-    if (remaining_bits(gb) < 8 + (8*2 * (max_sub_layers - 1 > 0)))
+    if (remaining_bits(gb) < 8 + (8*2 * (max_sub_layers > 1)))
       return -1;
 
     general_ptl.level_idc                   = read_bits(gb, 8);
@@ -185,7 +185,7 @@ static int hvcc_parse_ptl(bitstream_t *gb,
         sub_layer_level_present_flag[i]   = read_bits1(gb);
     }
 
-    if (max_sub_layers - 1 > 0)
+    if (max_sub_layers > 1)
         for (i = max_sub_layers - 1; i < 8; i++)
             skip_bits(gb, 2); // reserved_zero_2bits[i]
 
