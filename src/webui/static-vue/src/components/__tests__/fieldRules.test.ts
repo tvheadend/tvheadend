@@ -3,7 +3,7 @@
 
 /*
  * fieldRules.ts unit tests — live per-class field dependencies for
- * the codec profile classes.
+ * the codec and stream profile classes.
  */
 import { describe, expect, it } from 'vitest'
 import { overlayProp, resolveFieldOverrides } from '../idnode-fields/fieldRules'
@@ -285,5 +285,31 @@ describe('overlayProp', () => {
     expect(overlayProp({ ...prop, enum: [] }, { enum: opts }).enum).toBe(opts)
     const deferred = { type: 'api' as const, uri: 'x' }
     expect(overlayProp({ ...prop, enum: deferred }, { enum: opts }).enum).toBe(deferred)
+  })
+})
+
+describe('transcode stream profile', () => {
+  const TS = { container: 2, sid: 0, rewrite_pmt: false, rewrite_nit: false }
+
+  it('leaves the service ID and rewrites editable for MPEG-TS', () => {
+    expect(resolveFieldOverrides('profile-transcode', TS)).toEqual({})
+  })
+
+  it('locks the service ID and rewrites for other containers', () => {
+    const o = resolveFieldOverrides('profile-transcode', { ...TS, container: 3 })
+    expect(o).toEqual({
+      sid: { rdonly: true },
+      rewrite_pmt: { rdonly: true },
+      rewrite_nit: { rdonly: true },
+    })
+  })
+
+  it('only locks the fields the form has', () => {
+    const o = resolveFieldOverrides('profile-transcode', { container: 3, rewrite_pmt: false })
+    expect(o).toEqual({ rewrite_pmt: { rdonly: true } })
+  })
+
+  it('does not apply to the other stream profile classes', () => {
+    expect(resolveFieldOverrides('profile-mpegts', { ...TS, container: 3 })).toEqual({})
   })
 })

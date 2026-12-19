@@ -268,6 +268,26 @@ function codecRules(classKey: string, values: Values): FieldOverrides {
   return own ? merge(out, own(values)) : out
 }
 
+/* ---- Stream profiles (src/profile.c) ---- */
+
+/* MC_MPEGTS in src/muxer.h */
+const MC_MPEGTS = 2
+
+/* The service ID and the PMT / NIT rewrites only apply to an MPEG-TS
+ * container. */
+function transcodeProfile(values: Values): FieldOverrides {
+  if (!has(values, 'container') || num(values.container) === MC_MPEGTS) return {}
+  const out: FieldOverrides = {}
+  for (const id of ['sid', 'rewrite_pmt', 'rewrite_nit']) {
+    if (has(values, id)) out[id] = { rdonly: true }
+  }
+  return out
+}
+
+const STREAM_PROFILE_RULES: Record<string, FieldRule> = {
+  'profile-transcode': transcodeProfile,
+}
+
 /* ---- Lookup ---- */
 
 /* Overrides for `classKey` given the form's current values; empty
@@ -275,7 +295,7 @@ function codecRules(classKey: string, values: Values): FieldOverrides {
 export function resolveFieldOverrides(classKey: string | null, values: Values): FieldOverrides {
   if (!classKey) return {}
   if (classKey.startsWith('codec_profile_')) return codecRules(classKey, values)
-  return {}
+  return STREAM_PROFILE_RULES[classKey]?.(values) ?? {}
 }
 
 /* Apply one field's override to its loaded prop. Server rdonly is
