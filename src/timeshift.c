@@ -328,7 +328,24 @@ timeshift_packet( timeshift_t *ts, streaming_message_t *sm )
   if (pkt->pkt_pts != PTS_UNSET) {
     /* avoid to update last_wr_time for TELETEXT packets */
     if (pkt->pkt_type != SCT_TELETEXT) {
-      time = ts_rescale(pkt->pkt_pts, 1000000);
+      int64_t pts = pkt->pkt_pts;
+
+      /*
+       * The PTS of video is not monotonic in decoding order with B frames,
+       * so the running maximum jumps by the reordering delay and the
+       * reader releases frames in bursts. Use the monotonic DTS plus the
+       * largest PTS - DTS seen (the reordering delay) instead.
+       */
+      if (SCT_ISVIDEO(pkt->pkt_type) && pkt->pkt_dts != PTS_UNSET) {
+        int64_t d = pkt->pkt_pts - pkt->pkt_dts;
+
+        if (d >= 0 && d < 2 * 90000) {
+          if (d > ts->pts_dts_delay)
+            ts->pts_dts_delay = d;
+          pts = pkt->pkt_dts + ts->pts_dts_delay;
+        }
+      }
+      time = ts_rescale(pts, 1000000);
       if (ts->last_wr_time < time)
         ts->last_wr_time = time;
     }
@@ -541,6 +558,7 @@ streaming_target_t *timeshift_create
   ts->dobuf      = ts->ondemand ? 0 : 1;
   ts->packet_mode= 1;
   ts->last_wr_time = 0;
+  ts->pts_dts_delay = 0;
   ts->buf_time   = 0;
   ts->start_pts  = 0;
   ts->pts_rebase_pending = 0;
