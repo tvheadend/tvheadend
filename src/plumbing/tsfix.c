@@ -50,6 +50,10 @@ typedef struct tfstream {
 
   int64_t tfs_last_dts_in;
 
+  /* own clock candidate (see tsfix_own_clock_confirmed()) */
+  int64_t tfs_cand_start;
+  int64_t tfs_cand_last;
+
   int tfs_seen;
 
   struct tfstream *tfs_parent;
@@ -221,6 +225,8 @@ tsfix_add_stream(tsfix_t *tf, int index, streaming_component_type_t type)
   tfs->tfs_local_ref = PTS_UNSET;
   tfs->tfs_last_dts_norm = PTS_UNSET;
   tfs->tfs_last_dts_in = PTS_UNSET;
+  tfs->tfs_cand_start = PTS_UNSET;
+  tfs->tfs_cand_last = PTS_UNSET;
   tfs->tfs_dts_epoch = 0;
   tfs->tfs_seen = 0;
 
@@ -402,6 +408,36 @@ txfix_need_to_update_ref(tsfix_t *tf, tfstream_t *tfs, th_pkt_t *pkt)
 }
 
 /**
+ * An audio stream starting far from the session position gets its own
+ * clock anchored at its first DTS. Wait for a stretch of continuous DTS
+ * before trusting it, so that a few stray packets cannot become the
+ * reference the real audio is then offset against.
+ */
+#define OWN_CLOCK_CONFIRM (2 * 90000)
+
+static int
+tsfix_own_clock_confirmed(tfstream_t *tfs, int64_t in, int64_t diff)
+{
+  int64_t step;
+
+  if (tfs->tfs_cand_last != PTS_UNSET) {
+    step = tsfix_ts_fold(in - tfs->tfs_cand_last);
+    if (step >= 0 && step <= 90000) {
+      tfs->tfs_cand_last = in;
+      if (tsfix_ts_fold(in - tfs->tfs_cand_start) < OWN_CLOCK_CONFIRM)
+        return 0;
+      tfs->tfs_cand_start = tfs->tfs_cand_last = PTS_UNSET;
+      return 1;
+    }
+  } else {
+    tvhwarn(LS_TSFIX, "The timediff for %s is big (%"PRId64"), waiting for stable dts",
+            streaming_component_type2txt(tfs->tfs_type), diff);
+  }
+  tfs->tfs_cand_start = tfs->tfs_cand_last = in;
+  return 0;
+}
+
+/**
  *
  */
 static int
@@ -409,6 +445,7 @@ tsfix_update_ref(tsfix_t *tf, tfstream_t *tfs, th_pkt_t *pkt)
 {
   tfstream_t *tfs2;
   int64_t diff;
+  int64_t pending;
   int64_t now;
   int64_t in;
 
@@ -426,6 +463,8 @@ tsfix_update_ref(tsfix_t *tf, tfstream_t *tfs, th_pkt_t *pkt)
   if (tfs->tfs_audio) {
     diff = tsfix_ts_diff(now, in);
     if (diff > 3 * 90000) {
+      if (!tsfix_own_clock_confirmed(tfs, in, diff))
+        return REF_DROP;
       tvhwarn(LS_TSFIX, "The timediff for %s is big (%"PRId64"), using current dts",
               streaming_component_type2txt(tfs->tfs_type), diff);
       tfs->tfs_local_ref = in;
@@ -436,10 +475,22 @@ tsfix_update_ref(tsfix_t *tf, tfstream_t *tfs, th_pkt_t *pkt)
     }
   } else if (tfs->tfs_type == SCT_DVBSUB || tfs->tfs_type == SCT_TEXTSUB) {
     /* find first valid audio stream and check the dts timediffs */
+    pending = INT64_MAX;
     LIST_FOREACH(tfs2, &tf->tf_streams, tfs_link)
       if (tfs2->tfs_audio && tfs2->tfs_last_dts_in != PTS_UNSET) {
         diff = tsfix_ts_diff(tfs2->tfs_last_dts_in, pkt->pkt_dts);
+        /* A distant audio stream without a reference cannot be a parent
+         * yet, remember how close it is */
+        if (tfs2->tfs_local_ref == PTS_UNSET && diff > 6 * 90000) {
+          if (diff < pending)
+            pending = diff;
+          continue;
+        }
         if (diff > 6 * 90000) {
+          /* Do not borrow the clock of a farther stream while a nearer
+           * one is still waiting for its reference */
+          if (pending < diff)
+            return REF_DROP;
           tvhwarn(LS_TSFIX, "The timediff for %s is big (%"PRId64"), using audio dts",
                   streaming_component_type2txt(tfs->tfs_type), diff);
           tfs->tfs_parent = tfs2;
@@ -681,6 +732,15 @@ tsfix_input_packet(tsfix_t *tf, streaming_message_t *sm)
   int pdur = pkt->pkt_duration >> pkt->v.pkt_field;
 
   if (pkt->pkt_dts == PTS_UNSET) {
+    /* Audio without a confirmed reference must not synthesise a DTS from
+     * an unconfirmed tfs_last_dts_in: that would bypass the own clock
+     * confirmation in tsfix_update_ref() and move the session position
+     * to a corrupt base. Wait for a DTS-bearing packet to be confirmed. */
+    if (tfs->tfs_audio && tfs->tfs_local_ref == PTS_UNSET &&
+        tf->tf_tsref != PTS_UNSET) {
+      tsfix_packet_drop(tfs, pkt, "refn");
+      return;
+    }
     if (tfs->tfs_last_dts_in == PTS_UNSET) {
       if (tfs->tfs_type == SCT_TELETEXT) {
         sm = streaming_msg_create_pkt(pkt);
