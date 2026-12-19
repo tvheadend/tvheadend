@@ -21,6 +21,8 @@
 #include "internals.h"
 
 #include <libavutil/opt.h>
+#include <libavutil/avstring.h>
+#include "../codec/vainfo.h"
 
 
 #define TVH_BUFFERSRC_FLAGS AV_BUFFERSRC_FLAG_PUSH | AV_BUFFERSRC_FLAG_KEEP_REF
@@ -260,6 +262,123 @@ tvh_context_setup(TVHContext *self, const AVCodec *iavcodec, const AVCodec *oavc
 
 // open
 
+/*
+ * libx264 / libx265 (WHEP: a conversion the client needs to show the video): the bitrate asked for,
+ * with a VBV limit like that of the VAAPI encoders. Appended to the profile's params, the limit
+ * replaces the one there (the last value of a key counts). A profile in constant quality (crf, no
+ * bitrate) keeps its rate control.
+ */
+static void
+_context_bitrate_override_sw(TVHContext *self, TVHTranscoder *tc, const char *name, AVDictionary **opts)
+{
+    const char *key = NULL;
+    int kbps = __atomic_load_n(&tc->video_kbps, __ATOMIC_RELAXED);
+    AVDictionaryEntry *e;
+    char vbv[64], *v;
+
+    if (!strcmp(name, "libx264"))
+        key = "x264-params";
+    else if (!strcmp(name, "libx265"))
+        key = "x265-params";
+    if (key == NULL || kbps <= 0 || av_dict_get(*opts, "b", NULL, 0) == NULL)
+        return;
+    av_dict_set_int(opts, "b", (int64_t)kbps * 1000, 0);
+    snprintf(vbv, sizeof(vbv), "vbv-maxrate=%d:vbv-bufsize=%d", kbps * 16 / 10, kbps * 6 / 10);
+    e = av_dict_get(*opts, key, NULL, 0);
+    v = e && e->value[0] ? av_asprintf("%s:%s", e->value, vbv) : av_strdup(vbv);
+    if (v)
+        av_dict_set(opts, key, v, AV_DICT_DONT_STRDUP_VAL);
+    tvh_context_log(self, LOG_INFO, "%d kbit/s (requested by the client's bandwidth estimate)", kbps);
+}
+
+/* the rate control the transcoder asks for (transcoder_set_rc()) replaces the one of the codec profile */
+static void
+_context_bitrate_override(TVHContext *self, AVDictionary **opts)
+{
+    TVHTranscoder *tc = self->stream ? self->stream->transcoder : NULL;
+    const char *name = self->oavctx && self->oavctx->codec ? self->oavctx->codec->name : "";
+    int kbps, qp, h, w, ch, cw;
+    int64_t b;
+
+    if (tc == NULL || self->oavctx == NULL)
+        return;
+    if (self->oavctx->codec_type == AVMEDIA_TYPE_AUDIO) {
+        kbps = __atomic_load_n(&tc->audio_kbps, __ATOMIC_RELAXED);
+        if (kbps > 0)
+            av_dict_set_int(opts, "b", (int64_t)kbps * 1000, 0);
+        return;
+    }
+    if (!__atomic_load_n(&tc->rc_auto, __ATOMIC_RELAXED))
+        return;
+    /* video: a software encoder only takes the bitrate (WHEP uses one for conversions, never for the
+       bandwidth alone) */
+    if (!strstr(name, "vaapi")) {
+        _context_bitrate_override_sw(self, tc, name, opts);
+        return;
+    }
+    kbps = __atomic_load_n(&tc->video_kbps, __ATOMIC_RELAXED);
+    qp = __atomic_load_n(&tc->video_qp, __ATOMIC_RELAXED);
+    h = __atomic_load_n(&tc->video_h, __ATOMIC_RELAXED);
+
+    {
+        AVDictionaryEntry *eh = av_dict_get(*opts, "height", NULL, 0), *ew = av_dict_get(*opts, "width", NULL, 0);
+
+        ch = eh ? atoi(eh->value) : 0;
+        cw = ew ? atoi(ew->value) : 0;
+    }
+    if (h > 0 && ch > 0 && cw > 0 && h < ch) {
+        h &= ~1;
+        w = (int)((int64_t)cw * h / ch) & ~1;
+        av_dict_set_int(opts, "height", h, 0);
+        av_dict_set_int(opts, "width", w, 0);
+        tvh_context_log(self, LOG_INFO, "video size %dx%d (bandwidth)", w, h);
+    }
+
+    {
+        vaapi_rc_choice_t rc;
+
+        if (!vainfo_rc_choice(strstr(name, "hevc") != NULL, &rc))
+            return;                         /* no VAAPI entrypoint: the open fails, nothing else to do here */
+        if (kbps <= 0) {
+            AVDictionaryEntry *e = av_dict_get(*opts, "b", NULL, 0);
+
+            kbps = e ? (int)(atoll(e->value) / 1000) : 5000;
+        }
+        b = (int64_t)kbps * 1000;
+        av_dict_set_int(opts, "low_power", rc.low_power, 0);
+        av_dict_set_int(opts, "rc_mode", rc.rc_mode, 0);
+        av_dict_set(opts, "b", NULL, 0);
+        av_dict_set(opts, "maxrate", NULL, 0);
+        av_dict_set(opts, "bufsize", NULL, 0);
+        av_dict_set(opts, "qp", NULL, 0);
+        switch (rc.rc_mode) {
+        case VAAPI_FF_RC_CQP:
+            if (qp <= 0)
+                qp = 30;
+            av_dict_set_int(opts, "qp", qp, 0);
+            __atomic_store_n(&tc->roi_base_qp, rc.roi ? qp : 0, __ATOMIC_RELAXED);
+            tvh_context_log(self, LOG_INFO, "%s CQP qp %d%s (%d kbit/s asked)", rc.low_power ? "low power" : "full",
+                            qp, rc.roi ? ", changes by ROI" : "", kbps);
+            return;
+        case VAAPI_FF_RC_CBR:
+            av_dict_set_int(opts, "b", b, 0);
+            av_dict_set_int(opts, "bufsize", b * 6 / 10, 0);
+            break;
+        case VAAPI_FF_RC_QVBR:
+            av_dict_set_int(opts, "qp", qp > 0 ? qp : 26, 0);
+            /* fall through */
+        default:
+            av_dict_set_int(opts, "b", b, 0);
+            av_dict_set_int(opts, "maxrate", b * 16 / 10, 0);
+            av_dict_set_int(opts, "bufsize", b * 6 / 10, 0);
+            break;
+        }
+        __atomic_store_n(&tc->roi_base_qp, 0, __ATOMIC_RELAXED);
+        tvh_context_log(self, LOG_INFO, "%s %s %d kbit/s (requested by the client's bandwidth estimate)",
+                        rc.low_power ? "low power" : "full", vaapi_rc_name(rc.rc_mode), kbps);
+    }
+}
+
 static int
 tvh_context_open(TVHContext *self, TVHOpenPhase phase)
 {
@@ -285,6 +404,8 @@ tvh_context_open(TVHContext *self, TVHOpenPhase phase)
             }
             helper = self->helper = tvh_encoder_helper_find(avctx->codec);
             ret = tvh_codec_profile_open(self->profile, &opts);
+            if (!ret)
+                _context_bitrate_override(self, &opts);
             break;
         default:
             tvh_context_log(self, LOG_ERR, "invalid open phase");
