@@ -172,6 +172,9 @@ struct iptv_mux
   uint32_t              mm_iptv_satip_dvbs_freq;
 
   uint32_t              mm_iptv_rtp_seq;
+  uint32_t              mm_iptv_rtp_ssrc;
+  uint8_t               mm_iptv_rtp_ssrc_set;
+  int64_t               mm_iptv_rtp_ssrc_seen;
 
   sbuf_t                mm_iptv_buffer;
   sbuf_t                im_temp_buffer;
