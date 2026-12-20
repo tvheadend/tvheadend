@@ -580,6 +580,8 @@ scanfile_load_dvbv5
   } else if (mux->dmc_fe_delsys == DVB_SYS_DVBS ||
              mux->dmc_fe_delsys == DVB_SYS_DVBS2) {
 
+    int32_t sid;
+
     mux->dmc_fe_modulation =
       mux->dmc_fe_delsys == DVB_SYS_DVBS2 ? DVB_MOD_PSK_8 : DVB_MOD_QPSK;
     mux->u.dmc_fe_qpsk.fec_inner = DVB_FEC_AUTO;
@@ -600,15 +602,15 @@ scanfile_load_dvbv5
     if ((x = htsmsg_get_str(l, "PILOT")))
       if ((mux->dmc_fe_pilot = dvb_str2pilot(x)) == -1)
         mux_fail(r, "wrong pilot '%s'", x);
-    if (htsmsg_get_s32(l, "STREAM_ID", &r)) {
+    if (htsmsg_get_s32(l, "STREAM_ID", &sid) || sid < 0) {
       mux->dmc_fe_stream_id = DVB_NO_STREAM_ID_FILTER;
       mux->dmc_fe_pls_mode = 0;
       mux->dmc_fe_pls_code = 1;
     }
     else {
-      mux->dmc_fe_stream_id = r&0xff;
-      mux->dmc_fe_pls_mode = (r>>26)&0x3;
-      mux->dmc_fe_pls_code = (r>>8)&0x3FFFF;
+      mux->dmc_fe_stream_id = sid&0xff;
+      mux->dmc_fe_pls_mode = (sid>>26)&0x3;
+      mux->dmc_fe_pls_code = (sid>>8)&0x3FFFF;
     }
 
     if (htsmsg_get_u32(l, "PLS_CODE", &mux->dmc_fe_pls_code) == 0)
