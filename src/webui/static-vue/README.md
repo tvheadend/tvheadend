@@ -182,8 +182,8 @@ optional-feature pattern of e.g. `--enable-libav`):
 - `--enable-vue_cache` / `--disable-vue_build` — fetch a prebuilt
   bundle instead of building locally (for packagers without a Node
   toolchain).
-- With both disabled, the daemon still builds and `/vue` serves the
-  fallback page.
+- One of the two is required: with both disabled, configure stops
+  with an error.
 
 Working on the UI directly (from this directory):
 
