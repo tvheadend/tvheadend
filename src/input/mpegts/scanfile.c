@@ -467,11 +467,11 @@ str_trim(char *s)
 }
 
 #define mux_fail0(r, text) do { \
-  tvhtrace(LS_SCANFILE, text); \
+  if (!fail[0]) snprintf(fail, sizeof(fail), text); \
   ((r) = -1); \
 } while (0)
 #define mux_fail(r, text, val) do { \
-  tvhtrace(LS_SCANFILE, text, val); \
+  if (!fail[0]) snprintf(fail, sizeof(fail), text, val); \
   ((r) = -1); \
 } while (0)
 #define mux_ok(r)   ((r) = ((r) > 0) ? 0 : (r))
@@ -483,7 +483,7 @@ scanfile_load_dvbv5
     char *line, fb_file *fp, int test )
 {
   int res = 1, r = 1, i;
-  char buf[256];
+  char buf[256], fail[sizeof(buf) + 64] = "";
   char *s, *t;
   const char *x;
   dvb_mux_conf_t *mux;
@@ -722,6 +722,14 @@ scanfile_load_dvbv5
   htsmsg_destroy(l);
 
   if (r) {
+    if (r < 0) {
+      if (test)
+        tvhtrace(LS_SCANFILE, "%s: skipping mux with frequency %u: %s",
+                 path, mux->dmc_fe_freq, fail);
+      else
+        tvhwarn(LS_SCANFILE, "%s: skipping mux with frequency %u: %s",
+                path, mux->dmc_fe_freq, fail);
+    }
     free(mux);
   } else {
     dvb_mux_conf_str(mux, buf, sizeof(buf));
