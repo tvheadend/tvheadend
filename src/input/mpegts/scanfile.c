@@ -598,7 +598,7 @@ scanfile_load_dvbv5
       if ((mux->dmc_fe_rolloff = dvb_str2rolloff(x)) == -1)
         mux_fail(r, "wrong rolloff '%s'", x);
     if ((x = htsmsg_get_str(l, "PILOT")))
-      if ((mux->dmc_fe_pilot = dvb_str2rolloff(x)) == -1)
+      if ((mux->dmc_fe_pilot = dvb_str2pilot(x)) == -1)
         mux_fail(r, "wrong pilot '%s'", x);
     if (htsmsg_get_s32(l, "STREAM_ID", &r)) {
       mux->dmc_fe_stream_id = DVB_NO_STREAM_ID_FILTER;
