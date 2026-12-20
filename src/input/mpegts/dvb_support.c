@@ -939,6 +939,14 @@ static const struct strtab qamtab[] = {
   { "64APSK-L",  DVB_MOD_APSK_64_L },
   { "128APSK-L", DVB_MOD_APSK_128_L },
   { "256APSK-L", DVB_MOD_APSK_256_L },
+  { "QAM/4_NR",  DVB_MOD_QAM_4_NR },
+  { "APSK/16",   DVB_MOD_APSK_16 },
+  { "APSK/32",   DVB_MOD_APSK_32 },
+  { "APSK/64",   DVB_MOD_APSK_64 },
+  { "APSK/8_L",  DVB_MOD_APSK_8_L },
+  { "APSK/16_L", DVB_MOD_APSK_16_L },
+  { "APSK/32_L", DVB_MOD_APSK_32_L },
+  { "APSK/64_L", DVB_MOD_APSK_64_L },
 };
 dvb_str2val(qam);
 
