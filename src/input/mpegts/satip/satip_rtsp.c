@@ -112,6 +112,8 @@ satip_rtsp_setup( http_client_t *hc, int src, int fe,
     { .t = DVB_MOD_QAM_256,                   "256qam"},
     { .t = DVB_MOD_QPSK,                      "qpsk"  },
     { .t = DVB_MOD_PSK_8,                     "8psk"  },
+    { .t = DVB_MOD_APSK_16,                   "16apsk"},
+    { .t = DVB_MOD_APSK_32,                   "32apsk"},
     { .t = TABLE_EOD }
   };
   static tvh2satip_t plts[] = {
