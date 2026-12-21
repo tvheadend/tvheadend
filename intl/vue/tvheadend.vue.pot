@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 02:09+0000\n"
+"POT-Creation-Date: 2026-12-21 02:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -633,8 +633,8 @@ msgid "Changes will be lost when the application next restarts."
 msgstr ""
 
 #: src/webui/static-vue/src/components/EpgRelatedDialog.vue:232
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:361
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:366
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:415
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:420
 #: src/webui/static-vue/src/views/dvr/dvrFieldDefs.ts:425
 #: src/webui/static-vue/src/views/epg/EpgTimeline.vue:586
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:372
@@ -2001,7 +2001,7 @@ msgstr ""
 msgid "Failed to move {0}"
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:189
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:218
 msgid "Failed to play this channel earlier this session"
 msgstr ""
 
@@ -2512,7 +2512,7 @@ msgstr ""
 msgid "Link"
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:175
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:204
 #: src/webui/static-vue/src/views/epg/LiveTvButton.vue:31
 #: src/webui/static-vue/src/views/epg/LiveTvButton.vue:32
 #: src/webui/static-vue/src/views/epg/LiveTvButton.vue:35
@@ -3094,6 +3094,13 @@ msgid ""
 "wait for the scheduled scan to populate them."
 msgstr ""
 
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:192
+msgid ""
+"No sound: this browser is not playing any of this stream's audio. Use the "
+"external player, or ask the administrator for a stream profile that converts "
+"the audio."
+msgstr ""
+
 #: src/webui/static-vue/src/components/PlayProfileDialog.vue:112
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:534
 msgid "No stream profiles are available."
@@ -3220,7 +3227,7 @@ msgid ""
 "Services to start mapping."
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:198
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:227
 msgid "Open Status → Log to see whether the server logged a reason."
 msgstr ""
 
@@ -3461,7 +3468,7 @@ msgstr ""
 msgid "Play {0}"
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:469
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:524
 msgid ""
 "Playback failed. The stream could not be played in the browser using profile "
 "\"{0}\" — try another profile, or use the external player instead."
@@ -4053,7 +4060,7 @@ msgstr ""
 msgid "Search anywhere — {0}K"
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:371
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:425
 msgid "Search channels…"
 msgstr ""
 
@@ -4106,11 +4113,11 @@ msgstr ""
 msgid "Select a CA client on the left to view and edit its configuration."
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:372
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:426
 msgid "Select a channel"
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:447
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:502
 msgid "Select a channel to watch."
 msgstr ""
 
@@ -4549,8 +4556,8 @@ msgstr ""
 
 #: src/webui/static-vue/src/components/PlayProfileDialog.vue:115
 #: src/webui/static-vue/src/components/PlayProfileDialog.vue:119
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:377
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:382
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:431
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:436
 msgid "Stream profile"
 msgstr ""
 
@@ -4629,7 +4636,7 @@ msgstr ""
 msgid "Switched to the selected airing"
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:476
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:531
 msgid "Switching…"
 msgstr ""
 
@@ -4744,7 +4751,7 @@ msgid ""
 "cause is a value that failed validation."
 msgstr ""
 
-#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:193
+#: src/webui/static-vue/src/components/VideoPlayerDialog.vue:222
 msgid ""
 "The stream did not start. Either the server could not start it (for example "
 "no free tuner, no access to an encrypted channel or no signal), or this "
