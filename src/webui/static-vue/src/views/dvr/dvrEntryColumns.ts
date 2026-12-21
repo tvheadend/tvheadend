@@ -16,8 +16,7 @@
  *                         filename because the file is gone)
  *
  * All three lead with the recording state icon (`sched_status`,
- * DvrStateCell) and the info icon that opens the recording details,
- * as Classic's dvrRowActions column does.
+ * DvrStateCell) and the info icon that opens the recording details.
  *
  * The Basic / Advanced / Expert grouping (controlled server-side
  * via PO_ADVANCED / PO_EXPERT) and the per-field config
@@ -33,11 +32,10 @@ import { DVR_FIELDS } from './dvrFieldDefs'
 
 export interface DvrEntryColumnsOpts {
   /** Opens the recording details of a row. Adds the info icon
-   *  right after the state icon (Classic's "Details" column,
-   *  `dvr.js` dvrRowActions). */
+   *  right after the state icon. */
   details?: (row: BaseRow) => void
-  /** Per-row Play icon right after the state icon (Classic's Play
-   *  column on Finished and Failed, `dvr.js:812-823, 932-944`). */
+  /** Per-row Play icon after the state and info icons (Finished
+   *  and Failed). */
   play?: boolean
   status?: boolean
   filesize?: boolean
@@ -54,8 +52,8 @@ export interface DvrEntryColumnsOpts {
   phoneFields?: string[]
 }
 
-/* Per-row Play icon. Synthetic column — matches Classic's
- * Play column on DVR Finished and Failed. Disabled for
+/* Per-row Play icon. Synthetic column for DVR Finished and
+ * Failed. Disabled for
  * rows with no on-disk file (rerecord / cleanup case, or a
  * failed recording that never wrote anything). `hideHeaderLabel`
  * keeps the header icon-only while the column picker / screen
@@ -79,8 +77,7 @@ export function dvrPlayColumn(): ColumnDef {
 }
 
 /* Per-row info icon that opens the recording details drawer.
- * Synthetic column, the second half of Classic's "Details" column
- * (the first half is the state icon). Icon-only header, like Play.
+ * Synthetic column with an icon-only header, like Play.
  * Desktop only: a phone card is one button, and a button inside it
  * would nest two controls. Phones use the toolbar action instead
  * (`dvrDetailsAction` in dvrToolbarHelpers.ts). */
@@ -105,11 +102,11 @@ export function dvrEntryColumns(
    * when their flag is off. Keeps the array build linear so the
    * Basic / Advanced / Expert grouping reads top-to-bottom. */
   const cols: ColumnDef[] = [
-    /* Leading state icon — Classic's dvrRowActions column. */
+    /* Leading state icon. */
     { field: 'sched_status', ...DVR_FIELDS.sched_status },
-    /* The info icon belongs to the same Classic column. */
+    /* The info icon after it. */
     ...(opts.details ? [dvrDetailsColumn(opts.details)] : []),
-    /* Play after them, Classic's lcol order. */
+    /* Play after them. */
     ...(opts.play ? [dvrPlayColumn()] : []),
     /* Basic */
     { field: 'disp_title', ...DVR_FIELDS.disp_title, format: kodiFmt },

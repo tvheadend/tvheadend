@@ -6,8 +6,7 @@
  * (DvrEntryDrawer) for one DVR entry grid.
  *
  * Holds the uuid of the entry on show and steps through the rows of
- * the grid in the order the grid shows them, like the previous and
- * next buttons of Classic's details window.
+ * the grid in the order the grid shows them.
  *
  * `grid` is a getter, read when a step is taken. A view can so call
  * this before the composable that hands it the grid ref.

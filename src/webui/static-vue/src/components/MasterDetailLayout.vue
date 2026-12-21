@@ -32,8 +32,7 @@
  * deep-link work.
  *
  * First consumer: `EpgGrabberModulesView.vue` (Configuration
- * → Channel / EPG → EPG Grabber Modules). Mirrors the legacy
- * `idnode_form_grid` layout.
+ * → Channel / EPG → EPG Grabber Modules).
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import Splitter from 'primevue/splitter'

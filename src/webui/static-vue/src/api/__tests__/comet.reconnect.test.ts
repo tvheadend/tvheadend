@@ -3,9 +3,9 @@
 
 /*
  * Comet client — the first poll after a failure asks for an
- * immediate answer, as Classic does (static/app/comet.js). Without
- * it a mailbox that survived the outage holds that poll for up to
- * 10 s, and the UI learns that the server is back only then.
+ * immediate answer. Without it a mailbox that survived the outage
+ * holds that poll for up to 10 s, and the UI learns that the server
+ * is back only then.
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

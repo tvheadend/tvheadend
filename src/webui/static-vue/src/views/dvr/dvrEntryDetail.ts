@@ -8,13 +8,11 @@
  * The grids load a handful of columns. The description, the image,
  * the credits and the rule that created the entry are not among
  * them, so the drawer loads the entry itself with `api/idnode/load`
- * and an explicit `list`, as Classic's details window does
- * (`static/app/dvr.js`, `tvheadend.dvrDetails`). With a `list` the
- * server returns every named property, PO_NOUI and PO_HIDDEN ones
- * included, at every view level.
+ * and an explicit `list`. With a `list` the server returns every
+ * named property, PO_NOUI and PO_HIDDEN ones included, at every view
+ * level.
  *
- * Classic reads some values by their position in the reply. This
- * reads them by id, so the order of the list does not matter.
+ * Values are read by id, so the order of the list does not matter.
  */
 import { apiCall } from '@/api/client'
 

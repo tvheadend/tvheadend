@@ -23,8 +23,7 @@
  * (`subscribeDeferredEnum`). Each batch of notifications refetches
  * the list once, for all the fields and grid cells showing it. The
  * fetched array replaces `fetchedOptions.value`, which propagates
- * to every renderer reading off `options`. Mirrors Classic ExtJS
- * `static/app/idnode.js:48-52`.
+ * to every renderer reading off `options`.
  *
  * Returns the resolved options as a computed (synchronous when
  * inline, async-populated when deferred — empty until the fetch
@@ -74,10 +73,8 @@ export function useEnumOptions(getProp: () => IdnodeProp): UseEnumOptionsResult 
        * config refs, etc.) are entities — the server emits them
        * in `idnode_find_all` insertion order, which has no
        * meaning for the user. Sort alphabetically by display
-       * label for parity with Classic ExtJS
-       * (`static/app/idnode.js:2277-2278` defaults `sortInfo` to
-       * `{ field: 'val', direction: 'ASC' }`). localeCompare for
-       * accent/case-aware ordering. Clone before sort so the
+       * label instead, with localeCompare for accent/case-aware
+       * ordering. Clone before sort so the
        * cached array stays in fetch order — the computed re-runs
        * on each read but never mutates the source. */
       const raw = fetchedOptions.value
