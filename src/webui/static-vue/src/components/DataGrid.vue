@@ -1652,7 +1652,7 @@ defineExpose({
     <!-- Error banner -->
     <div v-if="error" :class="['data-grid__error', `${bemPrefix}__error`]">
       <slot name="error" :error="error">
-        <strong>Failed to load:</strong> {{ error.message }}
+        <strong>{{ t('Failed to load:') }}</strong> {{ error.message }}
       </slot>
     </div>
 

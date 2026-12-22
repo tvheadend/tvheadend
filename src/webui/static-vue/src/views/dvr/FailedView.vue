@@ -151,7 +151,7 @@ function downloadSelection(selected: BaseRow[]) {
     store-key="dvr-failed"
     :default-sort="{ key: 'start_real', dir: 'DESC' }"
     :virtual-scroller-options="{ itemSize: 36, lazy: false }"
-    count-label="recordings"
+    :count-label="t('Recordings')"
     :groupable-fields="DVR_GROUPABLE_FIELDS"
     class="failed__grid"
     @row-dblclick="(row) => openEditor([row])"

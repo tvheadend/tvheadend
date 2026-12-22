@@ -75,16 +75,15 @@ function setViewport(width: number): void {
   phoneFlag.set(width < 768)
 }
 
-function mountView(rows: Ref<Row[]>, visible: Ref<boolean>) {
+function mountView(rows: Ref<Row[]>, visible: Ref<boolean>, metrics: string[] = ['bps']) {
   return mount(BandwidthChartView, {
     props: {
       visible: visible.value,
       rows: () => rows.value,
       keyField: 'uuid' as const,
-      metrics: ['bps'] as const,
+      metrics,
       units: 'bits' as const,
       rowLabel: (r: Record<string, unknown>) => String(r.input),
-      noun: 'input',
     },
     global: {
       plugins: [[PrimeVue, {}]],
@@ -138,6 +137,19 @@ describe('BandwidthChartView — phone (Drawer) branch', () => {
     expect(stubs).toHaveLength(1)
     /* Two rows × one metric = 2 series in Combined mode. */
     expect(stubs[0].attributes('data-count')).toBe('2')
+  })
+
+  it.each([
+    [['bps'], 1, 'Bandwidth · 1 input'],
+    [['bps'], 2, 'Bandwidth · 2 inputs'],
+    [['in', 'out'], 1, 'Bandwidth · 1 subscription'],
+    [['in', 'out'], 2, 'Bandwidth · 2 subscriptions'],
+  ])('titles a chart of %o with %i rows as %o', (metrics, count, title) => {
+    const rows = ref<Row[]>(
+      Array.from({ length: count }, (_, i) => ({ uuid: `u${i}`, input: `#${i}`, bps: 0 })),
+    )
+    const w = mountView(rows, ref(true), metrics)
+    expect(w.find('.drawer-stub').text()).toContain(title)
   })
 
   it('hides the mode selector when only one row is selected', () => {

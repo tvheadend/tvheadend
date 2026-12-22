@@ -78,7 +78,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const { t } = useI18n()
+const { t, tn } = useI18n()
 const help = useHelp()
 
 function onHelpClick(): void {
@@ -272,9 +272,9 @@ defineExpose({ selection, clearSelection, toggleSelect })
       class="status-grid__selection-strip"
       aria-live="polite"
     >
-      <span>{{ selection.length }} selected</span>
+      <span>{{ tn('{0} selected', '{0} selected', selection.length) }}</span>
       <button type="button" class="status-grid__selection-clear" @click="clearSelection">
-        Clear selection
+        {{ t('Clear selection') }}
       </button>
     </output>
 

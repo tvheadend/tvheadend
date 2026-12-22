@@ -61,7 +61,7 @@ import BandwidthChartBody, {
 import type { ChartSeries } from './BandwidthChart.vue'
 import { useI18n } from '@/composables/useI18n'
 
-const { t } = useI18n()
+const { t, tn } = useI18n()
 
 type Row = Record<string, unknown>
 
@@ -85,8 +85,6 @@ interface Props {
    * E.g. Streams use `input` + `stream` for "DVB-S #0 · Channel A";
    * Subscriptions use `id` + `client` for "sub-12 · kodi". */
   rowLabel: (row: Row) => string
-  /* Singular noun for the header count. "input" / "subscription". */
-  noun: string
 }
 
 const props = defineProps<Props>()
@@ -368,8 +366,9 @@ onBeforeUnmount(() => {
 
 const headerTitle = computed(() => {
   const n = rowCount.value
-  const noun = n === 1 ? props.noun : `${props.noun}s`
-  return t('Bandwidth · {0} {1}', String(n), noun)
+  return isSubscriptions.value
+    ? tn('Bandwidth · {0} subscription', 'Bandwidth · {0} subscriptions', n)
+    : tn('Bandwidth · {0} input', 'Bandwidth · {0} inputs', n)
 })
 </script>
 
@@ -433,7 +432,6 @@ const headerTitle = computed(() => {
       v-model:show-out="showOut"
       :is-subscriptions="isSubscriptions"
       :row-count="rowCount"
-      :noun="noun"
       :units="units"
       :combined-series="combinedSeries"
       :aggregate-series="aggregateSeries"
@@ -527,7 +525,6 @@ const headerTitle = computed(() => {
           v-model:show-out="showOut"
           :is-subscriptions="isSubscriptions"
           :row-count="rowCount"
-          :noun="noun"
           :units="units"
           :combined-series="combinedSeries"
           :aggregate-series="aggregateSeries"

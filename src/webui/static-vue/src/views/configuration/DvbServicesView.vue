@@ -50,7 +50,7 @@ import { useI18n } from '@/composables/useI18n'
 import { DATE_COLUMN_WIDTH } from '@/utils/formatTime'
 import PlayCell from '@/components/PlayCell.vue'
 
-const { t } = useI18n()
+const { t, tn } = useI18n()
 
 /* Service-streams Info dialog state. The `_info` ColumnDef
  * below threads `openInfoDialog` as its `onInfo` callback; the
@@ -464,7 +464,7 @@ async function runRemoveUnseen(type: 'pat' | 'all'): Promise<void> {
 
 function mapServicesLabel(n: number): string {
   if (n === 0) return t('Map all services')
-  return n === 1 ? t('Map 1 service') : t('Map {0} services', n)
+  return tn('Map {0} service', 'Map {0} services', n)
 }
 
 function buildActions(selection: BaseRow[], clearSelection: () => void): ActionDef[] {
