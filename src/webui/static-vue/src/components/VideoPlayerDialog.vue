@@ -397,7 +397,7 @@ function onTimeUpdate(): void {
     v-model:visible="visibleProxy"
     modal
     :draggable="false"
-    :dismissable-mask="true"
+    :dismissable-mask="false"
     :header="headerTitle"
     class="video-player-dialog"
     :style="{ width: '800px', maxWidth: 'calc(100vw - 32px)' }"
