@@ -171,16 +171,13 @@ iptv_rtp_read(iptv_mux_t *im, void (*pkt_cb)(iptv_mux_t *im, uint8_t *pkt, int l
       continue;
     }
 
-    if (pkt_cb)
-      pkt_cb(im, rtp, len);
-
     /* Version 2 */
     if ((rtp[0] & 0xC0) != 0x80)
-      continue;
+      goto invalid_packet;
 
     /* MPEG-TS or DynamicRTP */
     if ((rtp[1] & 0x7F) != 33 && (rtp[1] & 0x7F) != 96)
-      continue;
+      goto invalid_packet;
 
     /* Header length (4bytes per CSRC) */
     hlen = ((rtp[0] & 0xf) * 4) + 12;
@@ -190,14 +187,12 @@ iptv_rtp_read(iptv_mux_t *im, void (*pkt_cb)(iptv_mux_t *im, uint8_t *pkt, int l
     }
     if (rtp[0] & 0x10) {
       if (len < hlen+4)
-        continue;
+        goto invalid_packet;
       hlen += ((rtp[hlen+2] << 8) | rtp[hlen+3]) * 4;
       hlen += 4;
     }
     if (len < hlen || ((len - hlen) % 188) != 0)
-      continue;
-
-    len -= hlen;
+      goto invalid_packet;
 
     nseq = (rtp[2] << 8) | rtp[3];
     if (!from_ret_socket) {
@@ -210,10 +205,17 @@ iptv_rtp_read(iptv_mux_t *im, void (*pkt_cb)(iptv_mux_t *im, uint8_t *pkt, int l
                 im->mm_iptv_rtp_ssrc, ssrc, im->mm_nicename);
         im->mm_iptv_rtp_ssrc = ssrc;
         im->im_rtcp_info.sequence_cycle = 0;
+        if (pkt_cb)
+          im->im_rtcp_info.last_received_sequence = nseq;
         seq = -1; /* a new sender starts a new sequence: no discontinuity */
       }
       im->mm_iptv_rtp_ssrc_seen = now;
     }
+
+    if (pkt_cb)
+      pkt_cb(im, rtp, len);
+
+    len -= hlen;
 
     if (seq == -1 || nseq == 0)
       seq = nseq;
@@ -266,6 +268,12 @@ iptv_rtp_read(iptv_mux_t *im, void (*pkt_cb)(iptv_mux_t *im, uint8_t *pkt, int l
       sbuf_append(&im->mm_iptv_buffer, rtp + hlen, len);
     }
     res += len;
+    continue;
+
+invalid_packet:
+    /* Preserve callbacks for packets rejected by the RTP reader. */
+    if (pkt_cb)
+      pkt_cb(im, rtp, len);
   }
 
   im->mm_iptv_rtp_seq = seq;
