@@ -88,7 +88,7 @@ describe('BouquetsView Force Scan', () => {
     view: BouquetsView,
     actionId: 'force-scan',
     endpoint: 'bouquet/scan',
-    toasts: ['Bouquet scan triggered.', 'Scan triggered for 2 bouquets.'],
+    toasts: ['Scan triggered for 1 bouquet.', 'Scan triggered for 2 bouquets.'],
     failPrefix: 'Failed to trigger scan',
   })
 })

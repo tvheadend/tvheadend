@@ -46,7 +46,7 @@ import { useBulkAction } from '@/composables/useBulkAction'
 import { useI18n } from '@/composables/useI18n'
 import { buildAddEditDeleteActions } from '../dvr/dvrToolbarHelpers'
 
-const { t } = useI18n()
+const { t, tn } = useI18n()
 
 /* Column display set — curated default-visible subset of
  * `mpegts_network_class`'s prop table. Server's PO_HIDDEN flags
@@ -149,7 +149,7 @@ const scan = useBulkAction({
    * until the muxes report back. Same wording as the command
    * palette's Scan for channels (`commands/actionHandlers.ts`). */
   successText: (n) =>
-    n === 1 ? t('Scan started on 1 network.') : t('Scan started on {0} networks.', n),
+    tn('Scan started on {0} network.', 'Scan started on {0} networks.', n),
 })
 
 /* Add-class picker dialog state. Open when the user clicks Add;

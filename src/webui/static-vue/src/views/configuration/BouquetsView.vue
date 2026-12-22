@@ -47,7 +47,7 @@ import { useIdnodeClassStore } from '@/stores/idnodeClass'
 import { listEnumFormat } from '@/utils/listEnumFormat'
 import { buildAddEditDeleteActions } from '../dvr/dvrToolbarHelpers'
 
-const { t } = useI18n()
+const { t, tn } = useI18n()
 const idnodeClass = useIdnodeClassStore()
 
 /* Column declaration — order matches the Classic UI's grid
@@ -171,7 +171,7 @@ const scan = useBulkAction({
   endpoint: 'bouquet/scan',
   failPrefix: t('Failed to trigger scan'),
   successText: (n) =>
-    n === 1 ? t('Bouquet scan triggered.') : t('Scan triggered for {0} bouquets.', n),
+    tn('Scan triggered for {0} bouquet.', 'Scan triggered for {0} bouquets.', n),
 })
 
 function buildActions(selection: BaseRow[], clearSelection: () => void): ActionDef[] {
