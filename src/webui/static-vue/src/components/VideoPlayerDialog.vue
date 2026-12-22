@@ -201,6 +201,13 @@ const visibleProxy = computed({
   },
 })
 
+/* A PrimeVue Select stops every Escape, even with its list closed, so
+ * the Dialog never gets it. An open list keeps the key. */
+function onToolbarKeydown(ev: KeyboardEvent): void {
+  if (ev.key !== 'Escape') return
+  if ((ev.target as Element).matches('[role="combobox"][aria-expanded="false"]')) player.close()
+}
+
 const headerTitle = computed(() => player.current.value?.title ?? t('Live TV'))
 
 /* Selectable profiles + the active one (a ref shared with the
@@ -410,7 +417,7 @@ function onTimeUpdate(): void {
          flagged, in the list and on the selected value. The icon's
          wrapper carries the tooltip: PrimeVue measures the target's
          size only for an HTMLElement, not an <svg>. -->
-    <div class="video-player-dialog__toolbar">
+    <div class="video-player-dialog__toolbar" @keydown.capture="onToolbarKeydown">
       <label class="video-player-dialog__field-label" for="video-player-channel">
         {{ t('Channel') }}
       </label>
