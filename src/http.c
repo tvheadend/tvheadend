@@ -1041,6 +1041,8 @@ http_verify_callback(void *aux, const char *passwd)
    int res;
 
    if (v->d_ha1) {
+     if (v->d_all == NULL || v->d_response == NULL)
+       return 0;
      snprintf(ha1, sizeof(ha1), "%s:%s", v->d_ha1, passwd);
      m = http_get_digest_hash(v->algo, ha1);
      snprintf(all, sizeof(all), "%s:%s", m, v->d_all);
@@ -1085,7 +1087,7 @@ http_verify_prepare(http_connection_t *hc, struct http_verify_structure *v)
       goto end;
     }
 
-    if (qop == NULL || uri == NULL)
+    if (response == NULL || qop == NULL || uri == NULL)
       goto end;
      
     if (strcasecmp(qop, "auth-int") == 0) {
@@ -1534,6 +1536,10 @@ process_request(http_connection_t *hc, htsbuf_queue_t *spill)
           free(hc->hc_nonce);
           hc->hc_nonce = v;
           v = http_get_header_value(argv[1], "username");
+          if (v == NULL) {
+            http_error(hc, HTTP_STATUS_UNAUTHORIZED);
+            return -1;
+          }
           hc->hc_authhdr  = tvh_strdupa(argv[1]);
           hc->hc_username = tvh_strdupa(v);
           http_deescape(hc->hc_username);
