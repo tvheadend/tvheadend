@@ -4,12 +4,16 @@ tone_instructions: >-
   Be brief. Report only problems that should block merging. Do not propose
   hardening, refactoring, or follow-up work.
 reviews:
-  profile: quiet
-  enable_prompt_for_ai_agents: false
   auto_review:
     enabled: true
     drafts: false
-    auto_incremental_review: false
+    auto_incremental_review: true
+  changed_files_summary: false
+  collapse_walkthrough: true
+  enable_prompt_for_ai_agents: false
+  estimate_code_review_effort: false
+  high_level_summary: false
+  in_progress_fortune: false
   path_instructions:
     - path: "**"
       instructions: >-
@@ -17,15 +21,20 @@ reviews:
         normal use. Do not report problems in code added only to address an
         earlier review comment unless they are regressions. Do not report
         pre-existing problems.
-  sequence_diagrams: false
+  poem: false
+  profile: quiet
   related_issues: false
   related_prs: false
+  review_details: false
+  review_info: false
+  review_status: false
+  sequence_diagrams: false
   suggested_labels: false
   suggested_reviewers: false
-  estimate_code_review_effort: false
-  in_progress_fortune: false
 knowledge_base:
   code_guidelines:
     enabled: true
     filePatterns:
       - "AGENTS.md"
+chat:
+  art: false
