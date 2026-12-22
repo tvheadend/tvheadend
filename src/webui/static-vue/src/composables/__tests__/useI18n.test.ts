@@ -321,6 +321,19 @@ describe('loadLocale()', () => {
     await second
   })
 
+  it.each([
+    ['cs', 'cs'],
+    ['en_GB', 'en-GB'],
+    ['', 'en'],
+  ])('sets the page language for the catalog %o', async (code, lang) => {
+    const { loadLocale } = await import('../useI18n')
+    const promise = loadLocale()
+    ;(globalThis as { tvh_locale_lang?: string }).tvh_locale_lang = code
+    capturedScripts[0].onload?.(new Event('load'))
+    await promise
+    expect(document.documentElement.lang).toBe(lang)
+  })
+
   it('rejects on script error', async () => {
     const { loadLocale } = await import('../useI18n')
     const promise = loadLocale()
