@@ -17,6 +17,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, ref, type Component } from 'vue'
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { setActivePinia, createPinia } from 'pinia'
+import PrimeVue from 'primevue/config'
 import VideoPlayerDialog from '../VideoPlayerDialog.vue'
 import { useVideoPlayer } from '@/composables/useVideoPlayer'
 import { useStreamProfilesStore } from '@/stores/streamProfiles'
@@ -465,6 +466,38 @@ describe('VideoPlayerDialog', () => {
     const video = wrapper.find('video')
     expect(video.element).not.toBe(dropped)
     expect(video.attributes('src')).toBe('/stream/channel/ch-abc?profile=webtv')
+  })
+
+  it('keeps playing on a click outside the dialog, closes on Escape', async () => {
+    mockApi()
+    mount(VideoPlayerDialog, {
+      global: {
+        plugins: [PrimeVue],
+        /* The Dialog listens for Escape only after its real
+         * transition's enter hook. */
+        stubs: {
+          PlayerRecordButton: true,
+          Select: SelectStub,
+          'router-link': routerLinkStub,
+          transition: false,
+        },
+        directives: { tooltip: tooltipStub },
+      },
+    })
+    useVideoPlayer().open(TARGET)
+    await flushPromises()
+    const mask = document.querySelector('.p-dialog-mask')!
+    expect(mask.querySelector('video')).not.toBeNull()
+
+    mask.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+    mask.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+    await flushPromises()
+    expect(useVideoPlayer().isOpen.value).toBe(true)
+    expect(pauseStub).not.toHaveBeenCalled()
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape' }))
+    await flushPromises()
+    expect(useVideoPlayer().isOpen.value).toBe(false)
   })
 
   it('shows the error overlay (video stays mounted) on a media error', async () => {
