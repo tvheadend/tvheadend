@@ -465,7 +465,7 @@ elementary_stream_create_parent
   (elementary_set_t *set, int pid, int parent_pid, streaming_component_type_t type)
 {
   elementary_stream_t *st;
-  int idx = 0;
+  unsigned int idx = 0;
 
   TAILQ_FOREACH(st, &set->set_all, es_link) {
     if(st->es_index > idx)
