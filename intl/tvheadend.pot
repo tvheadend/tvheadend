@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 11:51+0000\n"
+"POT-Creation-Date: 2026-12-23 15:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -761,7 +761,7 @@ msgid "Allow/Disallow access to the 'Configuration' tab."
 msgstr ""
 
 #: src/access.c:2144
-msgid "Allow/Disallow web interface access (this  includes access to the EPG)."
+msgid "Allow/Disallow web interface access (this includes access to the EPG)."
 msgstr ""
 
 #: src/access.c:2132
@@ -908,6 +908,10 @@ msgstr ""
 msgid "Audio codec profile"
 msgstr ""
 
+#: src/tvhlog.c:134
+msgid "Audio muxer"
+msgstr ""
+
 #: src/transcoding/codec/profile_audio_class.c:331
 msgid "Audio sample format."
 msgstr ""
@@ -918,10 +922,6 @@ msgstr ""
 
 #: src/profile.c:1946
 msgid "Audio type"
-msgstr ""
-
-#: src/tvhlog.c:134
-msgid "Audioes muxer"
 msgstr ""
 
 #: src/webui/webui.c:215
@@ -1055,7 +1055,7 @@ msgid "Autorec maximum count (0=unlimited)"
 msgstr ""
 
 #: src/dvr/dvr_config.c:1516
-msgid "Autorec maximum schedules limit (0=unlimited)"
+msgid "Autorec maximum schedule limit (0=unlimited)"
 msgstr ""
 
 #: src/tvhlog.c:107
@@ -5396,7 +5396,7 @@ msgid "Maximum period (mins)"
 msgstr ""
 
 #: src/dvr/dvr_autorec.c:1445
-msgid "Maximum schedules limit (0=default)"
+msgid "Maximum schedule limit (0=default)"
 msgstr ""
 
 #: src/dvr/dvr_autorec.c:1382
@@ -6172,8 +6172,8 @@ msgstr ""
 #: src/timeshift.c:214
 msgid ""
 "Only activate timeshift when the client makes the first rewind, fast-forward "
-"or pause request. Note, because there is no buffer on the first request "
-"rewinding is not possible at that point."
+"or pause request. Note that, because there is no buffer on the first "
+"request, rewinding is not possible at that point."
 msgstr ""
 
 #: src/webui/comet.c:423
@@ -6433,7 +6433,7 @@ msgstr ""
 
 #: src/input/mpegts/satip/satip_frontend.c:323
 msgid ""
-"Pass subscription weight to the SAT>IP server (Tvheadend specific extension)."
+"Pass subscription weight to the SAT>IP server (Tvheadend-specific extension)."
 msgstr ""
 
 #: src/tvhlog.c:133
@@ -7743,12 +7743,12 @@ msgstr ""
 #: src/input/mpegts/satip/satip_frontend.c:495
 #: src/input/mpegts/satip/satip_frontend.c:536
 msgid ""
-"Select the master tuner.The signal from the standard universal LNB can be "
+"Select the master tuner. The signal from the standard universal LNB can be "
 "split using a simple coaxial splitter (no multiswitch) to several outputs. "
 "In this case, the position, the polarization and low-high band settings must "
-"be equal.if you set other tuner as master, then this tuner will act like a "
-"slave one and Tvheadend will assure that this tuner will not use "
-"incompatible parameters (position, polarization, lo-hi)."
+"be equal. If you set another tuner as master, then this tuner will act as a "
+"slave and Tvheadend will ensure that this tuner will not use incompatible "
+"parameters (position, polarization, lo-hi)."
 msgstr ""
 
 #: src/input/mpegts/satip/satip_frontend.c:483
@@ -7837,8 +7837,8 @@ msgstr ""
 
 #: src/input/mpegts/satip/satip_frontend.c:291
 msgid ""
-"Send the full RTSP PLAY command after full RTSP SETUP command. Some devices "
-"firmware require this to get an MPEG-TS stream."
+"Send the full RTSP PLAY command after full RTSP SETUP command. Some devices' "
+"firmware requires this to get an MPEG-TS stream."
 msgstr ""
 
 #: src/input/mpegts/satip/satip.c:452
@@ -7997,7 +7997,8 @@ msgid "Set the encoding preset (cf. x264 --fullhelp)."
 msgstr ""
 
 #: src/input/mpegts/satip/satip.c:317
-msgid "Set the maxiumum packet identifiers your SAT>IP server supports."
+msgid ""
+"Set the maximum number of packet identifiers your SAT>IP server supports."
 msgstr ""
 
 #: src/config.c:2321
@@ -9108,7 +9109,7 @@ msgstr ""
 
 #: src/config.c:2349
 msgid ""
-"The default language to use if the user  language isn't set (in the Access "
+"The default language to use if the user language isn't set (in the Access "
 "Entries tab)."
 msgstr ""
 
@@ -9243,16 +9244,10 @@ msgstr ""
 msgid "The input path used by the device."
 msgstr ""
 
-#: src/input/mpegts/iptv/iptv.c:816
+#: src/input/mpegts/iptv/iptv.c:816 src/input/mpegts/iptv/iptv_mux.c:172
 msgid ""
 "The input stream is remuxed with A/V library (libav or ffmpeg) to the MPEG-"
 "TS format which is accepted by Tvheadend."
-msgstr ""
-
-#: src/input/mpegts/iptv/iptv_mux.c:172
-msgid ""
-"The input stream is remuxed with A/V library (libav or or ffmpeg) to the "
-"MPEG-TS format which is accepted by Tvheadend."
 msgstr ""
 
 #: src/esfilter.c:650 src/esfilter.c:745 src/esfilter.c:841 src/esfilter.c:936
@@ -9338,7 +9333,7 @@ msgstr ""
 #: src/esfilter.c:1065
 msgid ""
 "The logical stream index to compare. Note that this index is computed using "
-"all filters.Example: If filter is set to AC3 audio type and the language to "
+"all filters. Example: If filter is set to AC3 audio type and the language to "
 "'eng' and there are two AC3 'eng' streams in the service, the first stream "
 "could be identified using number 1 and the second using number 2."
 msgstr ""
@@ -9564,7 +9559,7 @@ msgid ""
 msgstr ""
 
 #: src/config.c:2640
-msgid "The number of days cookies set by Tvheadend should expire."
+msgid "The number of days after which cookies set by Tvheadend expire."
 msgstr ""
 
 #: src/input/mpegts/mpegts_network.c:358
@@ -9768,7 +9763,7 @@ msgid ""
 "coaxial splitter (no multiswitch) to several outputs. In this case, the "
 "position, the polarization and low-high band settings must be equal. If you "
 "set another tuner as master, then this tuner will act as a slave and "
-"Tvheadend will assure that this tuner will not use incompatible parameters "
+"Tvheadend will ensure that this tuner will not use incompatible parameters "
 "(position, polarization, lo-hi)."
 msgstr ""
 
@@ -9911,7 +9906,7 @@ msgstr ""
 
 #: src/config.c:2910
 msgid ""
-"This will create an NTP driver (using shmem interface) that you can feed "
+"This will create an NTP driver (using a shmem interface) that you can feed "
 "into ntpd. This can be run without root privileges, but generally the "
 "performance is not that great."
 msgstr ""
