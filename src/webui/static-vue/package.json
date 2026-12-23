@@ -44,6 +44,9 @@
     "vue-tsc": "^3.3.14"
   },
   "overrides": {
-    "domutils": "^4.1.2"
+    "domutils": "^4.1.2",
+    "js-beautify": {
+      "glob": "^14.0.6"
+    }
   }
 }
