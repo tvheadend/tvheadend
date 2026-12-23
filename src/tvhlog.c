@@ -130,7 +130,7 @@ tvhlog_subsys_t tvhlog_subsystems[] = {
   [LS_TSFIX]         = { "tsfix",         N_("Time Stamp Fix") },
   [LS_HEVC]          = { "hevc",          N_("HEVC - H.265") },
   [LS_MUXER]         = { "muxer",         N_("Muxer") },
-  [LS_PASS]          = { "pass",          N_("Pass-thru muxer") },
+  [LS_PASS]          = { "pass",          N_("Pass-through muxer") },
   [LS_AUDIOES]       = { "audioes",       N_("Audioes muxer") },
   [LS_MKV]           = { "mkv",           N_("Matroska muxer") },
   [LS_SERVICE]       = { "service",       N_("Service") },
@@ -161,7 +161,7 @@ tvhlog_subsys_t tvhlog_subsystems[] = {
   [LS_TRANSCODE]     = { "transcode",     N_("Transcode") },
   [LS_IPTV]          = { "iptv",          N_("IPTV") },
   [LS_IPTV_PCR]      = { "iptv-pcr",      N_("IPTV PCR") },
-  [LS_IPTV_SUB]      = { "iptv-sub",      N_("IPTV Subcription") },
+  [LS_IPTV_SUB]      = { "iptv-sub",      N_("IPTV Subscription") },
   [LS_LINUXDVB]      = { "linuxdvb",      N_("LinuxDVB Input") },
   [LS_DISEQC]        = { "diseqc",        N_("DiseqC") },
   [LS_EN50221]       = { "en50221",       N_("CI Module") },
@@ -903,7 +903,7 @@ const idclass_t tvhlog_conf_class = {
       .id     = "tracesubs",
       .name   = N_("Trace subsystems"),
       .desc   = N_("Enter comma-separated list of subsystems you want "
-                   "to get traces for (e.g linuxdvb,subscription,mpegts)."),
+                   "to get traces for (e.g. linuxdvb,subscription,mpegts)."),
       .get    = tvhlog_class_tracesubs_get,
       .set    = tvhlog_class_tracesubs_set,
 #if !ENABLE_TRACE

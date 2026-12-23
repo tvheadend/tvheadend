@@ -16,4 +16,4 @@ Scheme                 | Description
 **System**             | Change nothing and rely on standard (default) system caching to behave as it normally would.
 **Don't keep**         | Tell the system that you’re not expecting to re-use the data soon, so don’t keep it in cache. The data will still be buffered for writing. Useful e.g. in a RAM-limited system like a Pi (given that you’re unlikely to be watching while recording, so data can be discarded now and read back from disc later).
 **Sync**               | Tell the system to write the data immediately. This doesn’t affect whether or not it’s cached. Useful e.g. if you’ve a particular problem with data loss due to delayed write (such as if you get frequent transient power problems).
-**Sync + Don't keep**  | A combination of last two variants above - data is written immediately and then discarded from cache.
+**Sync + Don't keep**  | A combination of the last two variants above - data is written immediately and then discarded from cache.

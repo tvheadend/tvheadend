@@ -25,14 +25,14 @@ Network type                                        | Description
 ----------------------------------------------------|-------------------
 **C (Cable)**                                       | **Cable TV, delivered via a cable to your house.**
 [DVB-C](class/dvb_network_dvbc)                     | Common in most of Europe.
-[ISDB-C](class/dvb_network_isdb_c)                  | Common in Brazil and various other countries throughout south America.
+[ISDB-C](class/dvb_network_isdb_c)                  | Common in Brazil and various other countries throughout South America.
 [ATSC-C](class/dvb_network_atsc_c)                  | Common in north and central America and parts of south Asia.
 **S (Satellite)**                                   | **Satellite, any signal coming in via a dish.**
 [DVB-S](class/dvb_network_dvbs)                     | Available worldwide.
-[ISDB-S](class/dvb_network_isdb_s)                  | Available worldwide but common in Brazil and various other countries throughout south America.
+[ISDB-S](class/dvb_network_isdb_s)                  | Available worldwide but common in Brazil and various other countries throughout South America.
 **T (Terrestrial)**                                 | Over-the-air broadcasts received through a traditional television aerial/antenna.
 [DVB-T](class/dvb_network_dvbt)                     | Common in most of Europe.
-[ISDB-T](class/dvb_network_isdb_t)                  | Common in Brazil and various other countries throughout south America.
+[ISDB-T](class/dvb_network_isdb_t)                  | Common in Brazil and various other countries throughout South America.
 [ATSC-T](class/dvb_network_atsc_t)                  | Common in north and central America.
 **IPTV**                                            | **TV over the Internet via your broadband connection.**
 [IPTV](class/iptv_network)                          | Manual IPTV input.

@@ -781,7 +781,7 @@ const idclass_t satip_server_class = {
       .type   = PT_INT,
       .id     = "satip_nat_rtsp",
       .name   = N_("External RTSP port (NAT)"),
-      .desc   = N_("Enter external PORT if behind Forwarding redirection."
+      .desc   = N_("Enter external PORT if behind Forwarding redirection. "
                    "(0 = use the same local port)."),
       .off    = offsetof(struct satip_server_conf, satip_nat_rtsp),
       .opts   = PO_EXPERT,
@@ -791,7 +791,7 @@ const idclass_t satip_server_class = {
       .type   = PT_BOOL,
       .id     = "satip_nat_name_force",
       .name   = N_("Force RTSP announcement of the external (NAT) ip:port"),
-      .desc   = N_("Advertise only NAT address and port in RTSP commands,"
+      .desc   = N_("Advertise only NAT address and port in RTSP commands, "
                    "even for local connections."),
       .off    = offsetof(struct satip_server_conf, satip_nat_name_force),
       .opts   = PO_EXPERT,
@@ -852,7 +852,7 @@ const idclass_t satip_server_class = {
       .type   = PT_INT,
       .id     = "satip_dvbt",
       .name   = N_("DVB-T"),
-      .desc   = N_("The number of DVB-T (Terresterial) tuners to export."),
+      .desc   = N_("The number of DVB-T (Terrestrial) tuners to export."),
       .off    = offsetof(struct satip_server_conf, satip_dvbt),
       .group  = 4,
     },
@@ -860,7 +860,7 @@ const idclass_t satip_server_class = {
       .type   = PT_INT,
       .id     = "satip_dvbt2",
       .name   = N_("DVB-T2"),
-      .desc   = N_("The number of DVB-T2 (Terresterial) tuners to export."),
+      .desc   = N_("The number of DVB-T2 (Terrestrial) tuners to export."),
       .off    = offsetof(struct satip_server_conf, satip_dvbt2),
       .group  = 4,
     },
@@ -884,7 +884,7 @@ const idclass_t satip_server_class = {
       .type   = PT_INT,
       .id     = "satip_atsct",
       .name   = N_("ATSC-T"),
-      .desc   = N_("The number of ATSC-T (Terresterial) tuners to export."),
+      .desc   = N_("The number of ATSC-T (Terrestrial) tuners to export."),
       .off    = offsetof(struct satip_server_conf, satip_atsc_t),
       .group  = 4,
     },
@@ -900,7 +900,7 @@ const idclass_t satip_server_class = {
       .type   = PT_INT,
       .id     = "satip_isdbt",
       .name   = N_("ISDB-T"),
-      .desc   = N_("The number of ISDB-T (Terresterial) tuners to export."),
+      .desc   = N_("The number of ISDB-T (Terrestrial) tuners to export."),
       .off    = offsetof(struct satip_server_conf, satip_isdb_t),
       .group  = 4,
     },

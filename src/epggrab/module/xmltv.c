@@ -1510,12 +1510,12 @@ static int _xmltv_parse
 
 #define DN_CHNUM_NAME N_("Channel numbers (heuristic)")
 #define DN_CHNUM_DESC \
-  N_("Try to obtain channel numbers from the display-name xml tag. " \
-     "If the first word is number, it is used as the channel number.")
+  N_("Try to obtain channel numbers from the display-name XML tag. " \
+     "If the first word is a number, it is used as the channel number.")
 
 #define SCRAPE_EXTRA_NAME N_("Scrape credits and extra information")
 #define SCRAPE_EXTRA_DESC \
-  N_("Obtain list of credits (actors, etc.), keywords and extra information from the xml tags (if available). "  \
+  N_("Obtain list of credits (actors, etc.), keywords and extra information from the XML tags (if available). "  \
      "Some xmltv providers supply a list of actors and additional keywords to " \
      "describe programmes. This option will retrieve this additional information. " \
      "This can be very detailed (20+ actors per movie) " \

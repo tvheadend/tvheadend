@@ -821,8 +821,8 @@ dvr_config_class_remove_after_playback_list ( void *o, const char *lang )
     { N_("30 minutes"),         ONE_MINUTE * 30 },
     { N_("1 hour"),             ONE_HOUR },
     { N_("2 hours"),            ONE_HOUR * 2 },
-    { N_("4 hour"),             ONE_HOUR * 4 },
-    { N_("8 hour"),             ONE_HOUR * 8 },
+    { N_("4 hours"),            ONE_HOUR * 4 },
+    { N_("8 hours"),            ONE_HOUR * 8 },
     { N_("12 hours"),           ONE_HOUR * 12 },
     { N_("1 day"),              ONE_DAY },
     { N_("2 days"),             ONE_DAY * 2 },
@@ -1178,7 +1178,7 @@ const idclass_t dvr_config_class = {
                      "year, season and episode. "
                      "Without this information, lookups will frequently fail "
                      "or return incorrect artwork. "
-                     "The default is to only lookup fanart for broadcasts that "
+                     "The default is to only look up fanart for broadcasts that "
                      "have high quality identifiable information."
                     ),
       .off      = offsetof(dvr_config_t, dvr_fetch_artwork_allow_unknown),

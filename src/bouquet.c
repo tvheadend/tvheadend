@@ -1218,7 +1218,7 @@ const idclass_t bouquet_class = {
     {
       .type     = PT_BOOL,
       .id       = "maptoch",
-      .name     = N_("Auto-Map to channels"),
+      .name     = N_("Auto-map to channels"),
       .desc     = N_("Automatically map channels defined within the "
                      "bouquet."),
       .off      = offsetof(bouquet_t, bq_maptoch),

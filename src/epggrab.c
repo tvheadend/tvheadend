@@ -515,7 +515,7 @@ const idclass_t epggrab_class = {
       .id     = "ota_timeout",
       .name   = N_("EPG scan time-out in seconds (30-7200)"),
       .desc   = N_("The maximum amount of time a grabber is allowed "
-                   "scan a mux for data (in seconds)."),
+                   "to scan a mux for data (in seconds)."),
       .off    = offsetof(epggrab_conf_t, ota_timeout),
       .opts   = PO_EXPERT,
       .group  = 3,

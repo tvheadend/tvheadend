@@ -15,7 +15,7 @@ The wizard helps you get up and running fast, if you don't see the
 wizard on the initial run, or would like to use it, you can do so by 
 pressing the **Start wizard** button in **Configuration -> General -> Base**.
 
-**If you haven't already don't so**, please take a look at the 
+**If you haven't already done so**, please take a look at the 
 [Introduction](introduction) before continuing with the wizard, as it 
 contains lots of useful info!
 
@@ -54,7 +54,7 @@ strong credentials and do not allow anonymous access at all.
 
 ### 3. Tuner and Network
 
-Many tuners are able to receive different signal types, If you receive 
+Many tuners are able to receive different signal types. If you receive 
 your channels through an..
 
 Signal type                      | Use tuners with .. in the name   
@@ -125,13 +125,13 @@ Create network tags              | Create and link a network tag to the mapped c
 
 * Many providers include undesirable services - Teleshopping, Adult
   Entertainment, etc; using the 'Map all services' will include these.
-* You may need to enable specific EPG grabbers to receive OTA EPG data,
+* You may need to enable specific EPG grabbers to receive OTA EPG data.
 See the *EPG Grabber Modules* Help doc for details.
 
 ### 7. Finished
 
 You've now finished the wizard, at this point you should be able to 
-view your channels and make further changes; If not, please take a look 
+view your channels and make further changes; if not, please take a look 
 at the manual set-up below.
 
 ---
@@ -209,7 +209,7 @@ when you set up your initial network. However, should there be any issues,
 this is where you can manually add missing muxes. You only really need to
 worry about this if the pre-defined list didn't work (e.g. because of
 out-of-date data as broadcasters re-arrange their services or because automatic
-detection (network discovery) hasn't successfully found all the muxes over time. 
+detection (network discovery) hasn't successfully found all the muxes over time).
 
 If you do need to add something manually, you'll need to search the Internet
 for details of the appropriate transmitter and settings: satellites tend not

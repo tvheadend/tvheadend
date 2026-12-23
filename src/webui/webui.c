@@ -217,7 +217,7 @@ page_logout(http_connection_t *hc, const char *remain, void *opaque)
 
   text = tvh_gettext_lang(lang, N_("\
 Please, follow %s link and cancel the next authorization to correctly clear \
-the cached browser credentals (login and password cache). Then click to \
+the cached browser credentials (login and password cache). Then click to \
 the 'Default login' (anonymous access) or 'New login' link in the error page \
 to reauthenticate."));
   logout = tvh_gettext_lang(lang, N_("logout"));

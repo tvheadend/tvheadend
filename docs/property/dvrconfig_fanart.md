@@ -16,7 +16,7 @@ tmdb   | `--tmdb-key ABC`               | Key from [tmdb.org](https://www.themov
 tvdb   | `--tvdb-key ABC`               | Key from [thetvdb.com](https://www.thetvdb.com/login) (TV Series)
 tvdb   | `--tvdb-languages en,sv,hu,de` | Languages to use for searching for episode.
 
-Fanart grabbers only work correctly if your scrapper provides
+Fanart grabbers only work correctly if your scraper provides
 high quality information. In particular, they require season
 and episode details for series, and year details for movies.
 
