@@ -89,7 +89,7 @@ enum streaming_component_type {
  * Stream info, one media component for a service.
  */
 struct elementary_info {
-  int es_index;
+  unsigned int es_index;
   int16_t es_pid;
   int es_type;
 
