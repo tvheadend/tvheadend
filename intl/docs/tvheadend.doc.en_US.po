@@ -4,17 +4,17 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# Andi Chandler <andi@gowling.com>, 2026
 # Christian Hewitt, 2026
+# Andi Chandler <andi@gowling.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 11:51+0000\n"
+"POT-Creation-Date: 2026-12-23 15:02+0000\n"
 "PO-Revision-Date: 2023-12-11 10:56+0000\n"
-"Last-Translator: Christian Hewitt, 2026\n"
+"Last-Translator: Andi Chandler <andi@gowling.com>, 2026\n"
 "Language-Team: English (United States) (https://app.transifex.com/tvheadend/teams/43381/en_US/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -143,8 +143,8 @@ msgid "'Access Entries' Tab"
 msgstr "'Access Entries' Tab"
 
 #: src/docs_inc.c:3029
-msgid "'Bouqets' Tab"
-msgstr "'Bouquets' Tab"
+msgid "'Bouquets' Tab"
+msgstr ""
 
 #: src/docs_inc.c:3067
 msgid "'CA Client Configuration Example'"
@@ -1105,7 +1105,7 @@ msgstr "Actual numbers don't matter, just that it's a number"
 
 #: src/docs_inc.c:5376 src/docs_inc.c:5428
 msgid "Actual transport stream only"
-msgstr ""
+msgstr "Actual transport stream only"
 
 #: src/docs_inc.c:772
 msgid "Adapter example"
@@ -1113,7 +1113,7 @@ msgstr "Adapter example"
 
 #: src/docs_inc.c:5396 src/docs_inc.c:5448
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptive"
 
 #: src/docs_inc.c:1164
 msgid "Add"
@@ -2487,7 +2487,7 @@ msgstr "DVR profiles and related settings"
 
 #: src/docs_inc.c:6254 src/docs_inc.c:6262
 msgid "Dark"
-msgstr ""
+msgstr "Dark"
 
 #: src/docs_inc.c:13
 msgid "Debug options"
@@ -3729,7 +3729,7 @@ msgstr "IPTV PCR"
 
 #: src/docs_inc.c:3665
 msgid "IPTV Subscription"
-msgstr ""
+msgstr "IPTV Subscription"
 
 #: src/docs_inc.c:4341
 msgid "IPTV using a playlist as the source -"
@@ -3863,10 +3863,8 @@ msgstr ""
 #: src/docs_inc.c:6374
 msgid ""
 "If you confirm this dialog, the default administrator account will be "
-"removed. Please then the use credentials you defined through this wizard."
-msgstr ""
-"If you confirm this dialog, the default administrator account will be "
 "removed. Please then use the credentials you defined through this wizard."
+msgstr ""
 
 #: src/docs_inc.c:812
 msgid ""
@@ -4332,7 +4330,7 @@ msgstr "Licensing"
 
 #: src/docs_inc.c:6250 src/docs_inc.c:6258
 msgid "Light"
-msgstr ""
+msgstr "Light"
 
 #: src/docs_inc.c:5124
 msgid "Limit access to DVR functionality only."
@@ -5365,7 +5363,7 @@ msgstr "Other stream filter."
 
 #: src/docs_inc.c:5384 src/docs_inc.c:5436
 msgid "Other transport stream only"
-msgstr ""
+msgstr "Other transport stream only"
 
 #: src/docs_inc.c:980
 msgid "Output Targets"
@@ -5741,14 +5739,10 @@ msgstr ""
 #: src/docs_inc.c:4516
 msgid ""
 "Ratings from the OTA EPG do not contain rating text like 'PG', instead, a "
-"combination of country code and age is transmitted, eg: AUS + 8. It is the "
+"combination of country code and age is transmitted, e.g. AUS + 8. It is the "
 "responsibility of the receiver unit to decode this combination and determine"
 " the rating text to display."
 msgstr ""
-"Ratings from the OTA EPG do not contain rating text like 'PG', instead, a "
-"combination of country code and age is transmitted, e.g.: AUS + 8. It is the"
-" responsibility of the receiver unit to decode this combination and "
-"determine the rating text to display."
 
 #: src/docs_inc.c:1366
 msgid "Re-fetch images"
@@ -6164,11 +6158,9 @@ msgstr "Saves (or add a new entry) & closes the dialog."
 
 #: src/docs_inc.c:1538
 msgid ""
-"Saves pending changes but doesn't close the dialog, so you can more entries "
-"without having to fill in the fields again."
-msgstr ""
 "Saves pending changes but doesn't close the dialog, so you can add more "
 "entries without having to fill in the fields again."
+msgstr ""
 
 #: src/docs_inc.c:3721
 msgid "Scanfile"
