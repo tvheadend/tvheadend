@@ -290,7 +290,7 @@ const idclass_t mpegts_input_class =
       .desc     = N_("Allow the initial scan tuning on this device "
                      "(scan when Tvheadend starts or when a new multiplex "
                      "is added automatically). At least one tuner or input "
-                     "should have this settings turned on. "
+                     "should have this setting turned on. "
                      "See also 'Skip Startup Scan' in the network settings "
                      "for further details."),
       .off      = offsetof(mpegts_input_t, mi_initscan),
@@ -312,7 +312,7 @@ const idclass_t mpegts_input_class =
       .name     = N_("Free subscription weight"),
       .desc     = N_("If the subscription weight for the input is below "
                      "the specified threshold, the tuner is handled as free "
-                     "(according the priority settings). Otherwise, the next "
+                     "(according to the priority settings). Otherwise, the next "
                      "tuner (without any subscriptions) is used. Set this value "
                      "to 10, if you are willing to override scan and epggrab "
                      "subscriptions."),

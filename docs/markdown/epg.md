@@ -184,7 +184,7 @@ channel, tag, or similar.
 ## Watching TV
 
 If you want to watch live TV in the web UI, the *[Watch TV]* button will
-pop up a HTML5 video player, where you can select the channel to watch and a
+pop up an HTML5 video player, where you can select the channel to watch and a
 stream profile to use. A transcoding stream profile is required to transcode 
 the stream to a format that is supported by your browser, as browsers only
 support certain formats and codecs.

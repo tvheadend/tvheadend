@@ -305,7 +305,7 @@ const idclass_t mpegts_service_class =
       .type     = PT_U16,
       .id       = "force_caid",
       .name     = N_("Force CA ID (e.g. 0x2600)"),
-      .desc     = N_("Force usage of entered CA ID on this service."),
+      .desc     = N_("Force usage of the entered CA ID on this service."),
       .off      = offsetof(mpegts_service_t, s_dvb_forcecaid),
       .opts     = PO_EXPERT | PO_HEXA,
     },

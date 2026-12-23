@@ -36,7 +36,7 @@ to give a higher priority to the grabber that provides you with richer data.
 
 Don't forget to set the *EIT time offset* for your network(s)!
 
-### OTA Scrapper
+### OTA Scraper
 
 Some OTA EIT grabber mechanisms support additional scraping options.
 
@@ -44,7 +44,7 @@ The OTA broadcast data often does not have specific dedicated fields
 to describe the programme season, episode, etc. Sometimes this
 information is included in the programme summary.
 
-The scraper configuration files contains regular expressions to scrape
+The scraper configuration files contain regular expressions to scrape
 additional information from the broadcast information.  For example
 the broadcast summary may include the text '(S10 E5)' and the
 configuration file will extract this.

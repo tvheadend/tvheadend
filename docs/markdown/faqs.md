@@ -18,7 +18,7 @@ If you're not seeing any service names at all this may indicate an issue with yo
 
 This usually happens when Tvheadend is installed incorrectly. As a start, make sure that the web interface path `/usr/share/tvheadend/src/webui/static/` exists and isn't empty. 
 
-Note: The above path only applies to Debian/Ubuntu systems others may differ.
+Note: The above path only applies to Debian/Ubuntu systems; others may differ.
 
 ### Q: Why can't I see my tuners in Tvheadend's interface?
 

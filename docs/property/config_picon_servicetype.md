@@ -7,5 +7,5 @@ to re-generate them.
 
 Scheme                        | Description
 ------------------------------|------------
-**Standard**                  | Choose this if your picon pack uses the standard naming scheme, e.g "1_0_19_xxxx".
+**Standard**                  | Choose this if your picon pack uses the standard naming scheme, e.g. "1_0_19_xxxx".
 **force service type to 1**   | Choose this if your picon pack has icons that start with "1_0_1_xxxx".

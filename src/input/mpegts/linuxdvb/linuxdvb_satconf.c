@@ -701,7 +701,7 @@ const idclass_t linuxdvb_satconf_advanced_class =
       .name     = N_("Rotor initialization time (seconds)"),
       .desc     = N_("Upon start, Tvheadend doesn't know the last rotor "
                      "position. This value defines the initial rotor "
-                     "movement. TVHeadend waits the specified time when "
+                     "movement. Tvheadend waits the specified time when "
                      "the first movement is requested."),
       .off      = offsetof(linuxdvb_satconf_t, ls_max_rotor_move),
       .opts     = PO_ADVANCED,

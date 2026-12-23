@@ -5,7 +5,7 @@ mux lists. Please select an option from the list for each network.
 
 
 Pre-defined lists are not always up-to-date, this generally 
-isn't a problem provided that one of the muxes in list 
+isn't a problem provided that one of the muxes in the list 
 is active, and contains network information. 
 
 

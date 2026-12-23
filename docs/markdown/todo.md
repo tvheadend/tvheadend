@@ -5,15 +5,15 @@ These are not part of the final product, obviously!
 
 They're just some of the areas I'm aware of that we need to close off before release
 
-1. Complete the content for 4.0 (4.2 can wait) - strip out what isn't stricly necessary now (we can come back)
+1. Complete the content for 4.0 (4.2 can wait) - strip out what isn't strictly necessary now (we can come back)
 
-2. Check non-univeral (i.e. item-specific) configuration items (e.g. the IPTV mux parameters) and make sure they're documented
+2. Check non-universal (i.e. item-specific) configuration items (e.g. the IPTV mux parameters) and make sure they're documented
 
 3. Obviously, fill in the minor gaps as highlighted in the document: buttons, descriptions, etc.
 
 4. Generate new webUI help pages and push them to the Tvheadend repo
 
-5. Check all link from tvh (e.g. there are no help buttons on the 'Stream' tabs)
+5. Check all links from tvh (e.g. there are no help buttons on the 'Stream' tabs)
 
 
 

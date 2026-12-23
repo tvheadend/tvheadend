@@ -2028,7 +2028,7 @@ const idclass_t access_entry_class = {
       .name     = N_("Persistent user interface level"),
       .desc     = N_("Prevent the user from overriding the default user "
                    "interface level setting and removes the view level "
-                   "drop-dowm from the interface."),
+                   "drop-down from the interface."),
       .doc      = prop_doc_persistent_viewlevel,
       .off      = offsetof(access_entry_t, ae_uilevel_nochange),
       .list     = uilevel_nochange_get_list,
@@ -2077,8 +2077,8 @@ const idclass_t access_entry_class = {
       .id       = "streaming",
       .name     = N_("Streaming"),
       .desc     = N_("Streaming flags, allow/disallow HTTP streaming, "
-                     "advanced HTTP streaming (e.g, direct service or mux links), "
-                     "HTSP protocol streaming (e.g, Kodi (via pvr.hts) or Movian."),
+                     "advanced HTTP streaming (e.g. direct service or mux links), "
+                     "HTSP protocol streaming (e.g. Kodi (via pvr.hts) or Movian)."),
       .list     = access_entry_class_streaming_enum,
       .get      = access_entry_class_streaming_get,
       .set      = access_entry_class_streaming_set,
@@ -2118,8 +2118,8 @@ const idclass_t access_entry_class = {
       .type     = PT_BOOL,
       .id       = "htsp_anonymize",
       .name     = N_("Anonymize HTSP access"),
-      .desc     = N_("Do not send any stream specific information to "
-                     "the HTSP client like signal strength, input source "
+      .desc     = N_("Do not send any stream-specific information to "
+                     "the HTSP client, like signal strength, input source, "
                      "etc."),
       .off      = offsetof(access_entry_t, ae_htsp_anonymize),
       .opts     = PO_EXPERT | PO_HIDDEN,
@@ -2711,7 +2711,7 @@ const idclass_t ipblock_entry_class = {
       .id       = "prefix",
       .name     = N_("Network prefix"),
       .desc     = N_("The network prefix(es) to block, "
-                     "e.g.192.168.2.0/24 (comma-separated list)."),
+                     "e.g. 192.168.2.0/24 (comma-separated list)."),
       .set      = ipblock_entry_class_prefix_set,
       .get      = ipblock_entry_class_prefix_get,
     },

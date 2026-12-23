@@ -449,7 +449,7 @@ const idclass_t channel_class = {
       .id       = "name",
       .name     = N_("Name"),
       .desc     = N_("The name given to/of the channel (This is "
-                     "how it'll appear in your EPG.)"),
+                     "how it'll appear in your EPG)."),
       .off      = offsetof(channel_t, ch_name),
       .set      = channel_class_set_name,
       .get      = channel_class_get_name,
@@ -517,7 +517,7 @@ const idclass_t channel_class = {
       .id       = "epggrab",
       .name     = N_("EPG source"),
       .desc     = N_("Name of the module, grabber or channel "
-                     "that should be used to update this channels "
+                     "that should be used to update this channel's "
                      "EPG info."),
       .set      = channel_class_epggrab_set,
       .get      = channel_class_epggrab_get,

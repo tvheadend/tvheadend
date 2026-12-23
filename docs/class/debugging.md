@@ -20,7 +20,7 @@ This tab is used to configure various debugging options in Tvheadend.
 * Settings are not saved to a storage. Any change is available 
 only while Tvheadend is running, and will be lost on a restart. 
 To change the default behaviour permanently, use command line options 
-such as `-l,` `–debug`, `–trace`.
+such as `-l,` `--debug`, `--trace`.
 
 * Depending on your distribution, the default command-line configuration 
 is usually stored in the `/etc/sysconfig` tree or an init script. 
@@ -125,7 +125,7 @@ libav          | libav / ffmpeg
 transcode      | Transcode
 iptv           | IPTV
 iptv-pcr       | IPTV PCR
-iptv-sub       | IPTV Subcription
+iptv-sub       | IPTV Subscription
 linuxdvb       | LinuxDVB Input
 diseqc         | DiseqC
 en50221        | CI Module

@@ -286,7 +286,7 @@ const idclass_t timeshift_conf_class = {
       .name   = N_("RAM only"),
       .desc   = N_("Keep timeshift buffers in RAM only. "
                    "With this option enabled, the amount of rewind time "
-                   "is limited by how much RAM TVHeadend is allowed."),
+                   "is limited by how much RAM Tvheadend is allowed."),
       .off    = offsetof(timeshift_conf_t, ram_only),
       .opts   = PO_ADVANCED,
     },

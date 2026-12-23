@@ -250,7 +250,7 @@ const idclass_t satip_frontend_class =
       .type     = PT_INT,
       .id       = "fe_number",
       .name     = N_("Frontend number"),
-      .desc     = N_("SAT->IP frontend number."),
+      .desc     = N_("SAT>IP frontend number."),
       .opts     = PO_RDONLY | PO_NOSAVE,
       .off      = offsetof(satip_frontend_t, sf_number),
     },

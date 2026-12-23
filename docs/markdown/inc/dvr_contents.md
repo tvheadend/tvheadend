@@ -1,6 +1,6 @@
 Contents                                                  | Description
 ----------------------------------------------------------|------------------------------
-[Overview](dvr)                                           | Click to return the DVR help index
+[Overview](dvr)                                           | Click to return to the DVR help index
 [Items/Properties](#items)                                | Items and Properties
 [Upcoming / Current Recordings](class/dvrentry)           | Lists current and upcoming recording entries. Entries shown here are either currently recording or are soon-to-be recorded.
 [Finished Recordings](class/dvrentry)                     | Lists all completed recording entries. Entries shown here have reached the end of the scheduled (or EITp/f defined) recording time.

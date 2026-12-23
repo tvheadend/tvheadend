@@ -543,7 +543,7 @@ const idclass_t dvb_mux_dvbs_class =
       .id       = "dvb_satip_dvbc_freq",
       .name     = N_("SAT>IP DVB-C frequency (Hz)"),
       .off      = offsetof(dvb_mux_t, mm_dvb_satip_dvbc_freq),
-      .desc     = N_("For example: 312000000. This frequency is 312Mhz."),
+      .desc     = N_("For example: 312000000. This frequency is 312MHz."),
       .opts     = PO_ADVANCED
     },
     {
@@ -551,7 +551,7 @@ const idclass_t dvb_mux_dvbs_class =
       .id       = "dvb_satip_dvbt_freq",
       .name     = N_("SAT>IP DVB-T frequency (Hz)"),
       .off      = offsetof(dvb_mux_t, mm_dvb_satip_dvbt_freq),
-      .desc     = N_("For example: 312000000. This frequency is 312Mhz."),
+      .desc     = N_("For example: 312000000. This frequency is 312MHz."),
       .opts     = PO_ADVANCED
     },
     {

@@ -1792,7 +1792,7 @@ static const idclass_t epggrab_mod_eit_class = {
       .type   = PT_INT,
       .id     = "short_target",
       .name   = N_("Short EIT description"),
-      .desc   = N_("Set the short EIT destription to given target (subtitle, summary or both)."),
+      .desc   = N_("Set the short EIT description to given target (subtitle, summary or both)."),
       .off    = offsetof(eit_module_t, short_target),
       .list   = epggrab_mod_eit_class_short_list,
       .group  = 1,
@@ -1804,7 +1804,7 @@ static const idclass_t epggrab_mod_eit_class = {
       .name   = N_("Running state immediately"),
       .desc   = N_("Handle the running state (EITp/f) immediately. "
                    "Usually, keep this off. It might increase "
-                   "the recordings accuracy on very slow systems."),
+                   "the recording accuracy on very slow systems."),
       .off    = offsetof(eit_module_t, running_immediate),
       .group  = 1,
       .opts   = PO_EXPERT,
