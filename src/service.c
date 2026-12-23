@@ -547,11 +547,22 @@ service_find_instance
       if (si == NULL || next->si_prio > si->si_prio)
         si = next;
 
-  /* Idle */
+  /* Idle, or only scanning / grabbing EPG (weight below SUBSCRIPTION_PRIO_MIN
+   * and below ours): the highest priority wins, the truly idle one on equal
+   * priority. Taking only weight 0 here made a continuous idle scan defeat
+   * the input priorities: any idle low-priority tuner won over a
+   * higher-priority one that was just scanning. */
   if (!si) {
-    TAILQ_FOREACH_REVERSE(si, sil, service_instance_list, si_link)
-      if (si->si_weight == 0 && si->si_error == 0)
-        break;
+    TAILQ_FOREACH_REVERSE(next, sil, service_instance_list, si_link) {
+      if (next->si_error)
+        continue;
+      if (next->si_weight != 0 &&
+          (next->si_weight >= SUBSCRIPTION_PRIO_MIN || next->si_weight >= weight))
+        continue;
+      if (si == NULL || next->si_prio > si->si_prio ||
+          (next->si_prio == si->si_prio && next->si_weight < si->si_weight))
+        si = next;
+    }
   }
 
   /* Bump the one with lowest weight or bigger priority */
