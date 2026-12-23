@@ -4,19 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# Christian Hewitt, 2025
 # Wurenji Wu, 2025
 # herosam gong <herosam.gong@gmail.com>, 2026
 # gitciu8080, 2026
+# Christian Hewitt, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 11:51+0000\n"
+"POT-Creation-Date: 2026-12-23 15:02+0000\n"
 "PO-Revision-Date: 2023-12-11 10:56+0000\n"
-"Last-Translator: gitciu8080, 2026\n"
+"Last-Translator: Christian Hewitt, 2026\n"
 "Language-Team: Chinese Simplified (https://app.transifex.com/tvheadend/teams/43381/zh-Hans/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -144,7 +144,7 @@ msgid "'Access Entries' Tab"
 msgstr "'访问条目' 标签页"
 
 #: src/docs_inc.c:3029
-msgid "'Bouqets' Tab"
+msgid "'Bouquets' Tab"
 msgstr "'频道包' 标签页"
 
 #: src/docs_inc.c:3067
@@ -426,7 +426,7 @@ msgstr "，针对单个频道启用/禁用将覆盖录像配置设置。"
 msgid ""
 ", note that not all devices supply correct signal information, so the value "
 "here can sometimes be ambiguous."
-msgstr ""
+msgstr "，请注意并非所有设备都提供正确的信号信息，此处的值有时可能不明确。"
 
 #: src/docs_inc.c:5526
 msgid ", so if that changes it won't make any difference."
@@ -865,6 +865,7 @@ msgid ""
 "kernel X') or might be a separate piece of software that you need to "
 "install, and maybe even compile, separately."
 msgstr ""
+"驱动程序是操作系统用来与调谐器通信的软件模块。它可以内置于操作系统中（例如\"自内核版本 X 起支持\"），也可能是你需要单独安装甚至编译的独立软件。"
 
 #: src/docs_inc.c:1080
 msgid ""
@@ -878,7 +879,7 @@ msgstr "调谐器是解读数字电视信号并从中提取节目流所需的硬
 msgid ""
 "A combination of the last two variants above - data is written immediately "
 "and then discarded from cache."
-msgstr ""
+msgstr "上述最后两种变体的组合 - 数据立即写入，然后从缓存中丢弃。"
 
 #: src/docs_inc.c:4460
 msgid "A general Matroska container profile."
@@ -1490,7 +1491,7 @@ msgstr "可用的网络类型（含帮助页面链接）"
 msgid ""
 "Available worldwide but common in Brazil and various other countries "
 "throughout South America."
-msgstr ""
+msgstr "全球可用，但在巴西和南美各国尤为常见。"
 
 #: src/docs_inc.c:4309
 msgid "Available worldwide."
@@ -1855,13 +1856,13 @@ msgstr "字符集"
 msgid ""
 "Check all links from tvh (e.g. there are no help buttons on the 'Stream' "
 "tabs)"
-msgstr ""
+msgstr "检查所有来自 tvh 的链接（例如\"流\"标签页上没有帮助按钮）"
 
 #: src/docs_inc.c:1979
 msgid ""
 "Check non-universal (i.e. item-specific) configuration items (e.g. the IPTV "
 "mux parameters) and make sure they're documented"
-msgstr ""
+msgstr "检查非通用（即特定于项目）的配置项（例如 IPTV 复用器参数）并确保它们有文档说明"
 
 #: src/docs_inc.c:447
 msgid ""
@@ -1877,7 +1878,7 @@ msgstr "如果频道图标包中的图标以\"1_0_1_xxxx\"开头，请选择此�
 msgid ""
 "Choose this if your picon pack uses the standard naming scheme, e.g. "
 "\"1_0_19_xxxx\"."
-msgstr ""
+msgstr "如果频道图标包使用标准命名方案，例如\"1_0_19_xxxx\"，请选择此项。"
 
 #: src/docs_inc.c:1360
 msgid "Clean image (icon) cache"
@@ -1911,7 +1912,7 @@ msgstr "点击以显示所选录像的详细信息。"
 
 #: src/docs_inc.c:2622
 msgid "Click to return to the DVR help index"
-msgstr ""
+msgstr "点击返回录像帮助索引"
 
 #: src/docs_inc.c:4388
 msgid "Clicking the !"
@@ -1971,7 +1972,7 @@ msgstr "注释"
 
 #: src/docs_inc.c:4297 src/docs_inc.c:4325
 msgid "Common in Brazil and various other countries throughout South America."
-msgstr ""
+msgstr "在巴西和南美各国通用。"
 
 #: src/docs_inc.c:4293 src/docs_inc.c:4321
 msgid "Common in most of Europe."
@@ -1989,7 +1990,7 @@ msgstr "在北美和中美通用。"
 msgid ""
 "Complete the content for 4.0 (4.2 can wait) - strip out what isn't strictly "
 "necessary now (we can come back)"
-msgstr ""
+msgstr "完成 4.0 版的内容（4.2 可稍后）—— 删除当前不完全必要的内容（后续可以再补充）"
 
 #: src/docs_inc.c:1942
 msgid "Conditional Access (CA)"
@@ -2146,7 +2147,7 @@ msgstr "目录"
 
 #: src/docs_inc.c:2355
 msgid "Copy these contents to your oscam.srvid2 and start/restart the server."
-msgstr ""
+msgstr "将此内容复制到你的 oscam.srvid2 中并启动/重启服务器。"
 
 #: src/docs_inc.c:5734
 msgid "Countdown/Countdown (episode without guide season/episode information)"
@@ -2175,7 +2176,7 @@ msgstr "基于频道类型创建标签并将其链接到频道。"
 msgid ""
 "Create a tag with the bouquet's name and link it to all channels created by "
 "the bouquet."
-msgstr ""
+msgstr "使用频道包名称创建标签并将其链接到该频道包创建的所有频道。"
 
 #: src/docs_inc.c:4852
 msgid ""
@@ -2454,7 +2455,7 @@ msgid ""
 "Detaching channels from a bouquet will prevent any further updates provided "
 "by the bouquet, which unfortunately means you will have to manually re-map "
 "when changes to services occur (e.g. mux moves, ceased broadcasting etc)."
-msgstr ""
+msgstr "从频道包中分离频道将阻止频道包提供的任何后续更新，但不幸的是，这意味着当服务发生更改（例如复用器迁移、停止广播等）时，你需要手动重新映射。"
 
 #: src/docs_inc.c:2046
 msgid ""
@@ -2955,7 +2956,7 @@ msgid ""
 "Fanart grabbers only work correctly if your scraper provides high quality "
 "information. In particular, they require season and episode details for "
 "series, and year details for movies."
-msgstr ""
+msgstr "粉丝艺术抓取器只有在抓取器提供高质量信息时才能正常工作。特别是，电视剧需要季和剧集详细信息，电影需要年份详细信息。"
 
 #: src/docs_inc.c:3509
 msgid "Fastscan DVB"
@@ -2985,7 +2986,7 @@ msgstr "文件缺失"
 
 #: src/docs_inc.c:5698
 msgid "Filename extension (from the active stream muxer)"
-msgstr ""
+msgstr "文件扩展名（来自当前活动的流复用器"
 
 #: src/docs_inc.c:3385
 msgid "Filesystem monitor"
@@ -3117,7 +3118,7 @@ msgstr ""
 #: src/docs_inc.c:1609
 msgid ""
 "For example, to include the passwd items you'd enter something like this:"
-msgstr ""
+msgstr "例如，要包含密码项目，你需要输入类似如下内容："
 
 #: src/docs_inc.c:5762
 msgid "For example, with S02-E06:"
@@ -3556,7 +3557,7 @@ msgstr "IPTV PCR"
 
 #: src/docs_inc.c:3665
 msgid "IPTV Subscription"
-msgstr ""
+msgstr "IPTV 订阅"
 
 #: src/docs_inc.c:4341
 msgid "IPTV using a playlist as the source -"
@@ -3600,6 +3601,12 @@ msgid ""
 "automatic detection (network discovery) hasn't successfully found all the "
 "muxes over time)."
 msgstr ""
+"Ideally, this is where you'll see a 列表 of the pre-populated 复用器 as created "
+"when you set up your initial 网络. However, should there be any issues, this "
+"is where you can manually 添加 missing 复用器. You only really need to worry "
+"about this if the pre-defined 列表 didn't work (e.g. because of out-of-日期 数据 "
+"as broadcasters re-arrange their 服务 or because 自动 detection (网络 discovery) "
+"hasn't successfully found all the 复用器 over 时间."
 
 #: src/docs_inc.c:1889
 msgid "Idle"
@@ -3686,7 +3693,7 @@ msgstr ""
 #: src/docs_inc.c:6374
 msgid ""
 "If you confirm this dialog, the default administrator account will be "
-"removed. Please then the use credentials you defined through this wizard."
+"removed. Please then use the credentials you defined through this wizard."
 msgstr ""
 "If you confirm this 对话框, the 默认 administrator account will be 已移除. Please "
 "then the use credentials you defined through this 向导."
@@ -3775,6 +3782,10 @@ msgid ""
 " the stream to a format that is supported by your browser, as browsers only "
 "support certain formats and codecs."
 msgstr ""
+"If you want to watch 直播 电视 in the Web UI, the _[Watch 电视]_ 按钮 will pop up a "
+"HTML5 视频 player, where you can 选择 the 频道 to watch and a 流 配置方案 to use. A 转码 "
+"流 配置方案 is 必需 to 转码 the 流 to a 格式 that is 支持的 by your browser, as browsers "
+"only 支持 certain formats and 编解码器."
 
 #: src/docs_inc.c:4059
 msgid ""
@@ -3782,6 +3793,8 @@ msgid ""
 " the grid with the _ANY_ (not defined) comparison(s) and the action set to "
 "_IGNORE_ ."
 msgstr ""
+"If you'd like to 忽略 unknown elementary 流, 添加 a 规则 to the end of 网格 with the "
+"_ANY_ (not defined) comparison(s) and the action set to _IGNORE_ ."
 
 #: src/docs_inc.c:3041
 msgid ""
@@ -4162,6 +4175,7 @@ msgid ""
 "Limited information for low memory devices that don't correctly process TV "
 "channel names."
 msgstr ""
+"Limited 信息 for low memory 设备 that don't correctly process 电视 频道 names."
 
 #: src/docs_inc.c:5482 src/docs_inc.c:6354
 msgid "Limited information for low memory devices."
@@ -4333,7 +4347,7 @@ msgstr "MPEG-TS 解析器"
 
 #: src/docs_inc.c:4450
 msgid "MPEG-TS Pass-through Profile"
-msgstr ""
+msgstr "MPEG-TS 透传配置"
 
 #: src/docs_inc.c:4454
 msgid "MPEG-TS Spawn"
@@ -4344,6 +4358,8 @@ msgid ""
 "MPEG-TS pass-through, this is a simple profile that just passes on the data "
 "received, can be configured to remove unneeded data packets."
 msgstr ""
+"MPEG-TS pass-thru, this is a simple 配置方案 that just passes on the 数据 "
+"received, can be configured to 移除 unneeded 数据 packets."
 
 #: src/docs_inc.c:4472
 msgid "MPEG-TS profile."
@@ -4412,6 +4428,8 @@ msgid ""
 "Many tuners are able to receive different signal types. If you receive your "
 "channels through an.."
 msgstr ""
+"Many 调谐器 are able to receive different 信号 类型, If you receive your 频道 through"
+" an.."
 
 #: src/docs_inc.c:1226
 msgid "Map Services"
@@ -4924,6 +4942,7 @@ msgid ""
 "Note: The above path only applies to Debian/Ubuntu systems; others may "
 "differ."
 msgstr ""
+"注意: The above 路径 only applies to Debian/Ubuntu systems others may differ."
 
 #: src/docs_inc.c:2491 src/docs_inc.c:3137 src/docs_inc.c:3319
 #: src/docs_inc.c:3899 src/docs_inc.c:3963
@@ -5018,7 +5037,7 @@ msgstr "OSCam pc-nodmx (版本 >= 9756)"
 
 #: src/docs_inc.c:3905
 msgid "OTA Scraper"
-msgstr ""
+msgstr "空中抓取器"
 
 #: src/docs_inc.c:1981
 msgid ""
@@ -5242,6 +5261,9 @@ msgid ""
 "(standard is 9000) for the code words. Only one channel can be decoded at a "
 "time."
 msgstr ""
+"PRELOAD / wrapper hack 活动. TVH listens on the local specified UDP 端口 "
+"(standard is 9000) for the code words. Only onechannel can be decoded at a "
+"时间."
 
 #: src/docs_inc.c:3201
 msgid ""
@@ -5364,6 +5386,8 @@ msgid ""
 "provided that one of the muxes in the list is active, and contains network "
 "information."
 msgstr ""
+"Pre-defined lists are not always up-to-日期, this generally isn't a problem "
+"provided that one of the 复用器 in 列表 is 活动, and contains 网络 信息."
 
 #: src/docs_inc.c:2677
 msgid "Prefix"
@@ -5374,6 +5398,8 @@ msgid ""
 "Prevent the user from changing their view level and hide the view level "
 "drop-down from the interface."
 msgstr ""
+"Prevent the 用户 from changing their 查看 级别 and 隐藏 the 查看 级别 放置-dowm from the "
+"界面."
 
 #: src/docs_inc.c:2372
 msgid ""
@@ -5430,7 +5456,7 @@ msgstr "节目标题"
 
 #: src/docs_inc.c:42
 msgid "Project documentation"
-msgstr ""
+msgstr "项目文档"
 
 #: src/docs_inc.c:40
 msgid "Project website"
@@ -5523,7 +5549,7 @@ msgstr ""
 #: src/docs_inc.c:4516
 msgid ""
 "Ratings from the OTA EPG do not contain rating text like 'PG', instead, a "
-"combination of country code and age is transmitted, eg: AUS + 8. It is the "
+"combination of country code and age is transmitted, e.g. AUS + 8. It is the "
 "responsibility of the receiver unit to decode this combination and determine"
 " the rating text to display."
 msgstr ""
@@ -5680,7 +5706,7 @@ msgstr "相关事件"
 
 #: src/docs_inc.c:1114
 msgid "Relationship Between Tuners, Networks, Muxes, Services and Channels"
-msgstr ""
+msgstr "Relationship Between 调谐器, Neworks, 复用器, 服务 and 频道"
 
 #: src/docs_inc.c:1248
 msgid "Remove all unseen services"
@@ -5727,6 +5753,8 @@ msgid ""
 "Return the XMLTV EPG export. By default (if the rest of path is omitted), a "
 "redirection answer will be sent where /channels remainder is used."
 msgstr ""
+"Return the xmltv EPG export. By 默认 (if the rest of 路径 is ommitted), an "
+"redirection answer will be sent where /频道 remainder is used."
 
 #: src/docs_inc.c:2121
 msgid ""
@@ -5734,6 +5762,8 @@ msgid ""
 "is omitted), a redirection answer will be sent where /channels remainder is "
 "used."
 msgstr ""
+"Return the M3U playlist in Enigma2 格式. By 默认 (if the rest of 路径 is "
+"ommitted), an redirection answer will be sent where /频道 remainder is used."
 
 #: src/docs_inc.c:2099
 msgid ""
@@ -5942,8 +5972,8 @@ msgstr "Saves (or 添加 a 新建 条目) & closes the 对话框."
 
 #: src/docs_inc.c:1538
 msgid ""
-"Saves pending changes but doesn't close the dialog, so you can more entries "
-"without having to fill in the fields again."
+"Saves pending changes but doesn't close the dialog, so you can add more "
+"entries without having to fill in the fields again."
 msgstr ""
 "Saves pending 更改 but doesn't close the 对话框, so you can more 条目 without "
 "having to fill in the 字段 again."
@@ -6171,6 +6201,9 @@ msgid ""
 "behaviour permanently, use command line options such as `-l,` `--debug`, "
 "`--trace`."
 msgstr ""
+"设置 are not saved to a storage. Any 更改 is 可用 only while Tvheadend is running,"
+" and will be lost on a restart. To 更改 the 默认 behaviour permanently, use "
+"command line 选项 such as `-l,` `–调试`, `–trace`."
 
 #: src/docs_inc.c:3337
 msgid "Short Description"
@@ -6303,6 +6336,10 @@ msgid ""
 "rating does not have an 'age' or 'country' that matches a DVB OTA source, "
 "only a 'display age'."
 msgstr ""
+"Sources can also be kept seperated by ensuring that a DVB OTA rating does "
+"not have an 'authority' that matches any xmltv sources and that an xmltv "
+"rating does not have an 'age' or 'country' that matches a DVB OTA source, "
+"only a '显示 age'."
 
 #: src/docs_inc.c:3381
 msgid "Spawn"
@@ -6819,6 +6856,9 @@ msgid ""
 "note that changing the scheme will not update existing icons, you must "
 "select the channels and use the _[Reset Icon]_ button in the"
 msgstr ""
+"The _Channel 图标 path_ (above) must be set to generate the filenames. Also 注意"
+" that changing the scheme will not 更新 现有 图标, you must use the _[重置 图标]_ 按钮 "
+"in the"
 
 #: src/docs_inc.c:1496
 msgid ""
@@ -6836,6 +6876,8 @@ msgid ""
 "that changing the scheme will not update existing icons, you must select the"
 " channels and use the _[Reset Icon]_ button in the"
 msgstr ""
+"The _Picon path_ (above) must be set to generate the filenames. Also 注意 that"
+" changing the scheme will not 更新 现有 图标, you must use the _[重置 图标]_ 按钮 in the"
 
 #: src/docs_inc.c:4650
 msgid ""
@@ -6884,6 +6926,8 @@ msgid ""
 "The `$Q` and `$q` formats also have two numeric modifiers to select variant "
 "formats and can be used as `$1Q`, `$2Q`, `$3Q`, `$1q`, `$2q`, and `$3q`."
 msgstr ""
+"The `$Q` and `$q` formats also have two numeric modifiers to 选择 variant "
+"formats and can be used as `$1Q`, `$2Q`, `3Q`, `$1q`, `$2q`, and `$3q`."
 
 #: src/docs_inc.c:5728
 msgid ""
@@ -7011,7 +7055,7 @@ msgid ""
 "The fastscan bouquets are pre-defined in the configuration tree. These "
 "bouquets must be manually enabled to let Tvheadend subscribe and listen to "
 "the specific MPEG-TS PIDs."
-msgstr ""
+msgstr "快速扫描频道包在配置树中预定义。必须手动启用这些频道包，Tvheadend 才能订阅并监听特定的 MPEG-TS PID。"
 
 #: src/docs_inc.c:314
 msgid ""
@@ -7119,6 +7163,12 @@ msgid ""
 "identified as movies or vice-versa. Any xmltv guide data should contain the "
 "category \"movie\" for movies."
 msgstr ""
+"The 格式 strings `$q` and `$Q` generate filenames that are suitable for many "
+"external scrapers. They rely on correct 计划 数据 that correctly identifies "
+"episodes and genres. If your 指南 数据 incorrectly identifies movies as shows "
+"then the filenames will be incorrect and 显示 could be identifies as movies or"
+" vice-versa. Any xmltv 指南 数据 should contain the category \"movie\" for "
+"movies."
 
 #: src/docs_inc.c:5710
 #, c-format
@@ -7179,6 +7229,9 @@ msgid ""
 "the channel \"BBC One\" on channel number 1 it will be renamed \"MyTV\" with"
 " channel number 155."
 msgstr ""
+"The 最后 mapped 服务's 值 will override the 频道 值 set by the 频道包, e,g, if 服务 "
+"\"MyTV\" with 频道 编号 155 gets mapped to the 频道 \"BBC One\" on 频道 编号 1 it will"
+" be renamed \"MyTV\" with 频道 编号 155."
 
 #: src/docs_inc.c:1824
 msgid "The level of a desired signal to the level of background noise"
@@ -7274,6 +7327,9 @@ msgid ""
 "will put movies in separate directories for each movie and tvshows in "
 "separate per-season directories."
 msgstr ""
+"The 编号 3 variants (`$3Q` and `$3q`) is an alternative directory layout that "
+"can be used if your 指南 数据 has accurate 节目 信息. It will put movies in separate"
+" directories for each movie and tvshows in separate per-季 directories."
 
 #: src/docs_inc.c:621
 msgid ""
@@ -7290,6 +7346,8 @@ msgid ""
 "The out-of-the-box default settings should suit most set-ups, you should "
 "rarely need to change them."
 msgstr ""
+"The out-of-the-box 默认 设置 should suit most set-ups, you should rarely need to"
+" 更改 the them."
 
 #: src/docs_inc.c:1486
 msgid ""
@@ -7329,7 +7387,7 @@ msgstr "The refresh 图标 allows you to refresh the currently-displayed rows."
 
 #: src/docs_inc.c:2101
 msgid "The remaining part can be any URL starting with /stream ."
-msgstr ""
+msgstr "The remain part can be any URL starting with /流 ."
 
 #: src/docs_inc.c:1460
 msgid ""
@@ -7363,6 +7421,9 @@ msgid ""
 "broadcast summary may include the text '(S10 E5)' and the configuration file"
 " will extract this."
 msgstr ""
+"The scraper 配置 文件 contains regular expressions to scrape additional 信息 from "
+"the 广播 信息. For example the 广播 摘要 may 包含 the 文本 '(S10 E5)' and the 配置 文件 will"
+" extract this."
 
 #: src/docs_inc.c:6214
 msgid "The service is no longer available on this mux."
@@ -7511,6 +7572,8 @@ msgid ""
 "This URL scheme is used for streaming. The stream contents depend on the "
 "streaming profile. It might be MPEG-TS, Matroska or MP4."
 msgstr ""
+"This URL scheme is used for streaming. The 流 contents depends on the "
+"streaming 配置方案. It might be MPEG-TS, Matroska or MP4."
 
 #: src/docs_inc.c:338
 msgid ""
@@ -7564,7 +7627,7 @@ msgstr ""
 msgid ""
 "This code may be used instead of/alongside the password to access "
 "playlists/streams."
-msgstr ""
+msgstr "This code may be used instead of/along side the 密码 to 访问 playlists/流."
 
 #: src/docs_inc.c:24
 msgid "This documentation forms part of the Tvheadend project."
@@ -8065,6 +8128,8 @@ msgid ""
 "To use bouquets, make sure to add and scan all available muxes using the "
 "predefined muxes or manual configuration."
 msgstr ""
+"To use 频道包, ensure to 添加 and 扫描 all 可用 复用器 using the predefined 复用器 or "
+"manual 配置."
 
 #: src/docs_inc.c:5906 src/docs_inc.c:5994
 msgid ""
@@ -8443,6 +8508,10 @@ msgid ""
 "For example, when one AC3 elementary stream is marked to be used with ‘eng’ "
 "language and another rule with the ONE"
 msgstr ""
+"Use this elementary 流 only one 时间 per 服务 类型 (like 视频, 音频, subtitles) and "
+"language. The 第一个 sucessfully compared 规则 wins. For example, when one AC3 "
+"elementary 流 is marked to be used with ‘eng’ language and another 规则 with "
+"the ONE"
 
 #: src/docs_inc.c:4720
 msgid "Use this elementary stream."
@@ -8722,7 +8791,7 @@ msgstr "Where you 配置 various 设置 related to your DVB-S 调谐器."
 msgid ""
 "Whereas the number 2 variant forces the recording to be formatted as a TV "
 "series."
-msgstr ""
+msgstr "Whereas the 编号 2 variant forces the 录像 to be formatted as a 电视 系列."
 
 #: src/docs_inc.c:5832 src/docs_inc.c:5940 src/docs_inc.c:6040
 msgid "Who created this recording"
@@ -8898,6 +8967,12 @@ msgid ""
 "instead, you can do so by removing the /play/ path from the URL - see URL "
 "Syntax for more info."
 msgstr ""
+"You can 播放 a 流 by clicking the 播放 图标. This will automatically launch an "
+"appropriate player, otherwise you will need to manually open the playlist to"
+" 开始 watching (normally a double-点击 on the downloaded 文件). 注意, the 链接 don't "
+"链接 to the actual 流 but to a playlist for use with media players such as VLC,"
+" If you'd prefer to receive the raw 流 instead, you can do so by removing the"
+" /播放/ 路径 from the URL - see URL Syntax for more 信息."
 
 #: src/docs_inc.c:4626
 msgid ""
@@ -8919,7 +8994,7 @@ msgstr ""
 
 #: src/docs_inc.c:1645
 msgid "You can't have properly indented paragraphs within list items."
-msgstr ""
+msgstr "You can't have have properly indented paragraphs within 列表 项目."
 
 #: src/docs_inc.c:5132
 msgid ""
@@ -8954,6 +9029,8 @@ msgid ""
 "You may need to enable specific EPG grabbers to receive OTA EPG data. See "
 "the _EPG Grabber Modules_ Help doc for details."
 msgstr ""
+"You may need to 启用 specific EPG 抓取器 to receive OTA EPG 数据, See the _EPG 抓取器 "
+"Modules_ 帮助 doc for 详情."
 
 #: src/docs_inc.c:4644
 msgid "You must enter a _SAT>IP source number_ for all the"
@@ -8965,6 +9042,9 @@ msgid ""
 "`192.168.6.66` enter `192.168.6.66/32` or to block all the addresses in the "
 "`192.168.6` range, enter `192.168.6.0/24`."
 msgstr ""
+"You must enter a 网络 prefix to block. For example, to block just "
+"`192.168.6.66` enter `192.168.6.66/32` or to block the all addresses in the "
+"`192.168.6` range, enter `192.168.6.0/24`."
 
 #: src/docs_inc.c:758
 msgid ""
@@ -8972,6 +9052,8 @@ msgid ""
 "your channels and make further changes; if not, please take a look at the "
 "manual set-up below."
 msgstr ""
+"You've now finished the 向导, at this point you should be able to 查看 your 频道 "
+"and make further 更改; If not, please take a look at the manual set-up below."
 
 #: src/docs_inc.c:2719
 msgid ""
@@ -9237,6 +9319,10 @@ msgid ""
 "than you'd imagine; if you find yourself in trouble, this is the first thing"
 " to check, along with kernel support for your hardware."
 msgstr ""
+"__Firmware__ is a small piece of binary microcode that your 系统 驱动程序 sends to"
+" the 调谐器 upon initialisation. 这是 the cause of more problems than you'd "
+"imagine... if you 查找 yourself in trouble, this is the 第一个 thing to 检查 along "
+"with kernel 支持 for your 硬件."
 
 #: src/docs_inc.c:1857
 msgid "__Hostname__ : Hostname/IP address using the subscription."
@@ -9256,7 +9342,7 @@ msgstr ""
 
 #: src/docs_inc.c:658
 msgid "__If you haven't already done so__ , please take a look at the"
-msgstr ""
+msgstr "__如果你还没有这么做__，请查看"
 
 #: src/docs_inc.c:1761
 msgid "__Ignored__ : Number of services ignored."
@@ -9342,6 +9428,17 @@ msgid ""
 " Across normal operation (no restart), Adaptive self-heals after the first "
 "actual-TS arrival."
 msgstr ""
+"__One operational caveat for Adaptive.__ The \"actual-TS observed\" state is"
+" per session and resets when tvheadend restarts. For a short 窗口 at startup, "
+"other-TS may briefly overwrite the detailed EPG until each 服务's own actual-"
+"TS 计划 is re- observed in the 新建 session. 录像 条目 whose 链接 to an EPG 事件 was "
+"made before the restart are reconnected by the 现有 fuzzy-match fallback in "
+"`dvr_entry_fuzzy_match` once actual-TS 数据 returns. The one remaining edge is"
+" a 录像 already in progress at restart that happens to receive a 停止-时间-"
+"extension 更新 during this swap 窗口 — the extension lands on the placeholder "
+"rather than the resumed 条目, so the 录像 stops at its originally-已计划 时间. Across"
+" normal operation (no restart), Adaptive self-heals after the 第一个 actual-TS "
+"arrival."
 
 #: src/docs_inc.c:5402
 msgid ""
@@ -9358,6 +9455,17 @@ msgid ""
 "normal operation (no restart), Adaptive self-heals after the first actual-TS"
 " arrival and the placeholder is then permanently filtered for that service."
 msgstr ""
+"__One operational caveat for Adaptive.__ The \"actual-TS observed\" state is"
+" per session and resets when tvheadend restarts. For a short 窗口 at startup, "
+"other-TS may briefly overwrite the detailed EPG until the 服务's own actual-TS"
+" 计划 is re- observed in the 新建 session. 录像 条目 whose 链接 to an EPG 事件 was made "
+"before the restart are reconnected by the 现有 fuzzy-match fallback in "
+"`dvr_entry_fuzzy_match` once actual-TS 数据 returns. The one remaining edge is"
+" a 录像 already in progress at restart that happens to receive a 停止-时间-"
+"extension 更新 during this swap 窗口 — the extension lands on the placeholder "
+"rather than the resumed 条目, so the 录像 stops at its originally-已计划 时间. Across"
+" normal operation (no restart), Adaptive self-heals after the 第一个 actual-TS "
+"arrival and the placeholder is then permanently 已过滤 for that 服务."
 
 #: src/docs_inc.c:5416
 msgid ""
@@ -9457,6 +9565,8 @@ msgid ""
 "that not all devices supply correct signal information, so the value here "
 "can sometimes be ambiguous"
 msgstr ""
+"__Signal Strength__ : The 信号 强度 as reported by the 设备, 注意 that not all 设备 "
+"supply correct 信号 信息, the 值 here can sometimes be ambiguous"
 
 #: src/docs_inc.c:416
 msgid "__Stars__ : Rating (in stars) of the program."
@@ -9492,6 +9602,8 @@ msgid ""
 "Note that some (notably, UK) providers use this for a program synopsis "
 "instead of a true subtitle."
 msgstr ""
+"__Subtitle__ : The 副标题 of the 节目, if gien by your EPG provider. 注意 that some"
+" (notably, UK) providers use this for a 节目 synopsis instead of a true 副标题."
 
 #: src/docs_inc.c:1792
 msgid "__Sweep/Clean Icon !"
@@ -9533,6 +9645,10 @@ msgid ""
 "increase at a fast pace and you have no playback issues, there is nothing to"
 " worry about."
 msgstr ""
+"__Transport Errors__ : 编号 of 传输 流 errors. A fast increasing 值 here can "
+"indicate 信号 issues. 设备 drivers can sometimes send garbage 数据 at the "
+"beginning of a 流, as long as the 值 doesn't increase at a fast pace and you "
+"have no playback issues, there is nothing to worry about."
 
 #: src/docs_inc.c:6476
 msgid "__Tuner and Network__"
@@ -9688,6 +9804,8 @@ msgid ""
 "available. Tvheadend will parse the NIT then add the newly discovered muxes "
 "automatically."
 msgstr ""
+"可用. Tvheadend will parse the NIT then the 添加 newly discovered 复用器 "
+"automatically."
 
 #: src/docs_inc.c:1086
 msgid ""
@@ -10204,6 +10322,7 @@ msgid ""
 "mode, but a named pipe (/tmp/camd.socket) connection is used instead of the "
 "TCP connection."
 msgstr ""
+"模式, but a namedpipe (/tmp/camd.socket) 连接 is used instead of the TCP 连接."
 
 #: src/docs_inc.c:3183
 msgid ""
@@ -10307,7 +10426,7 @@ msgstr "单张图像的详情 / 过滤"
 
 #: src/docs_inc.c:2137
 msgid "permanent code which must be enabled in the password table"
-msgstr ""
+msgstr "pernament code which must be 已启用 in the 密码 表格"
 
 #: src/docs_inc.c:2297
 msgid "pids"
