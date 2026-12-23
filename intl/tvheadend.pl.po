@@ -4,17 +4,17 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# Christian Hewitt, 2024
 # Marek Adamski, 2026
+# Christian Hewitt, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 11:51+0000\n"
+"POT-Creation-Date: 2026-12-23 15:02+0000\n"
 "PO-Revision-Date: 2023-12-11 10:56+0000\n"
-"Last-Translator: Marek Adamski, 2026\n"
+"Last-Translator: Christian Hewitt, 2026\n"
 "Language-Team: Polish (https://app.transifex.com/tvheadend/teams/43381/pl/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -269,7 +269,7 @@ msgstr "4"
 
 #: src/dvr/dvr_config.c:824
 msgid "4 hours"
-msgstr ""
+msgstr "4 godziny"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:805
 msgid "4-Port switch (universal LNB)"
@@ -315,7 +315,7 @@ msgstr "8"
 
 #: src/dvr/dvr_config.c:825
 msgid "8 hours"
-msgstr ""
+msgstr "8 godzin"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:79
 msgid "9"
@@ -658,6 +658,8 @@ msgid ""
 "Advertise only NAT address and port in RTSP commands, even for local "
 "connections."
 msgstr ""
+"W poleceniach RTSP należy ogłaszać wyłącznie adres NAT oraz port, nawet w "
+"przypadku połączeń lokalnych."
 
 #: src/epg.c:2223
 msgid "Advertisement / Shopping"
@@ -773,6 +775,11 @@ msgid ""
 "should have this setting turned on. See also 'Skip Startup Scan' in the "
 "network settings for further details."
 msgstr ""
+"Zezwól na wstępne skanowanie w celu dostrojenia na tym urządzeniu "
+"(skanowanie podczas uruchamiania programu Tvheadend lub automatycznie po "
+"dodaniu nowego multipleksu). Co najmniej jeden tuner lub wejście powinno "
+"mieć włączone to ustawienie. Więcej informacji można znaleźć w sekcji „Pomiń"
+" skanowanie przy uruchomieniu” w ustawieniach sieci."
 
 #: src/timeshift.c:243
 msgid ""
@@ -789,8 +796,7 @@ msgid "Allow/Disallow access to the 'Configuration' tab."
 msgstr "Zezwalaj/Nie zezwalaj na dostęp do karty „Konfiguracja”."
 
 #: src/access.c:2144
-msgid ""
-"Allow/Disallow web interface access (this  includes access to the EPG)."
+msgid "Allow/Disallow web interface access (this includes access to the EPG)."
 msgstr ""
 "Zezwalaj/Nie zezwalaj na dostęp do interfejsu sieciowego (w tym dostęp do "
 "EPG)."
@@ -931,6 +937,12 @@ msgid ""
 "default is to only look up fanart for broadcasts that have high quality "
 "identifiable information."
 msgstr ""
+"Aby pobrać grafikę, materiały muszą zawierać wysokiej jakości dane, które "
+"pozwalają na ich jednoznaczną identyfikację – na przykład rok, sezon oraz "
+"numer odcinka. W przypadku braku takich informacji wyszukiwanie często "
+"kończy się niepowodzeniem lub zwraca nieprawidłową grafikę. Domyślnie "
+"grafiki są wyszukiwane tylko dla tych materiałów, które mają wiarygodne i "
+"precyzyjne dane identyfikacyjne."
 
 #: src/input/mpegts/mpegts_input.c:338
 msgid "Associate this device with one or more networks."
@@ -952,6 +964,10 @@ msgstr "Układ kanałów audio."
 msgid "Audio codec profile"
 msgstr "Profil kodeka audio"
 
+#: src/tvhlog.c:134
+msgid "Audio muxer"
+msgstr "Multiplekser audio"
+
 #: src/transcoding/codec/profile_audio_class.c:331
 msgid "Audio sample format."
 msgstr "Format próbki dźwiękowej."
@@ -963,10 +979,6 @@ msgstr "Strumień dźwięku"
 #: src/profile.c:1946
 msgid "Audio type"
 msgstr "Typ dźwięku"
-
-#: src/tvhlog.c:134
-msgid "Audioes muxer"
-msgstr "Multiplekser dźwiękowy"
 
 #: src/webui/webui.c:215
 msgid "Authenticated user"
@@ -1020,7 +1032,7 @@ msgstr "Automatycznie mapuj źródła EPG na nowych kanałach"
 
 #: src/bouquet.c:1221
 msgid "Auto-map to channels"
-msgstr ""
+msgstr "Automatycznie mapuj do kanałów"
 
 #: src/service.c:180
 msgid "Automatic checking"
@@ -1111,7 +1123,7 @@ msgid "Autorec maximum count (0=unlimited)"
 msgstr "Maksymalna liczba autonagrań (0=nieograniczona)"
 
 #: src/dvr/dvr_config.c:1516
-msgid "Autorec maximum schedules limit (0=unlimited)"
+msgid "Autorec maximum schedule limit (0=unlimited)"
 msgstr "Maksymalne ograniczenie harmonogramów autonagrań (0=bez ograniczeń)"
 
 #: src/tvhlog.c:107
@@ -1905,6 +1917,11 @@ msgid ""
 "default or set to one of the Tvheadend configurations from the "
 "epggrab/eit/scrape directory such as \"uk\" (without the quotes)."
 msgstr ""
+"Konfiguracja zawierająca wyrażenia regularne do użycia w celu pobrania "
+"dodatkowych informacji z przewodnika programowego. Ta opcja nie uzyskuje ani"
+" nie pobiera szczegółów z Internetu. Można ją pozostawić pustą, aby użyć "
+"domyślnych ustawień lub ustawić na jedną z konfiguracji Tvheadend z katalogu"
+" epggrab/eit/scrape, taką jak \"uk\" (bez cudzysłowu)."
 
 #: src/dvr/dvr_config.c:1010
 msgid "Configuration name"
@@ -2710,6 +2727,12 @@ msgid ""
 "This option does not usually need changing. See "
 "https://en.wikipedia.org/wiki/Differentiated_services for more information. "
 msgstr ""
+"Punkt kodowy usług zróżnicowanych / typ usługi: Ustaw klasę usługi, którą "
+"Tvheadend wysyła z każdym pakietem. W zależności od wybranej opcji, "
+"informuje to router o priorytecie, jaki powinien nadać pakietom pochodzącym "
+"z Tvheadend. Zazwyczaj nie ma potrzeby zmiany tego ustawienia. Więcej "
+"informacji można znaleźć pod adresem: "
+"https://en.wikipedia.org/wiki/Differentiated_services."
 
 #: src/config.c:2192
 msgid "Digest"
@@ -2854,6 +2877,8 @@ msgid ""
 "Do not send any stream-specific information to the HTSP client, like signal "
 "strength, input source, etc."
 msgstr ""
+"Nie wysyłaj do klienta HTSP informacji o strumieniu takich jak: siła "
+"sygnału, żródło itp."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:233
 msgid "Do not set"
@@ -2879,7 +2904,7 @@ msgstr ""
 
 #: src/main.c:889
 msgid "Don't back up configuration tree at upgrade"
-msgstr ""
+msgstr "Nie wykonuj kopii zapasowej konfiguracji przy aktualizacji"
 
 #: src/dvr/dvr_config.c:1418
 msgid "Don't include the title in the filename."
@@ -3173,7 +3198,7 @@ msgstr ""
 
 #: src/config.c:2485
 msgid "Enable parser for Kodi label formatting"
-msgstr ""
+msgstr "Włącz analizator składni formatowania etykiet Kodi"
 
 #: src/tvhlog.c:862
 msgid "Enable syslog"
@@ -3460,6 +3485,8 @@ msgid ""
 "Enter comma-separated list of subsystems you want to get traces for (e.g. "
 "linuxdvb,subscription,mpegts)."
 msgstr ""
+"Wprowadź oddzieloną przecinkami listę podsystemów, dla których chcesz pobrać"
+" ślady (np. linuxdvb,subscription,mpegts)."
 
 #: src/satip/server.c:774
 msgid ""
@@ -3474,6 +3501,8 @@ msgid ""
 "Enter external PORT if behind Forwarding redirection. (0 = use the same "
 "local port)."
 msgstr ""
+"Wprowadź zewnętrzny PORT, jeśli znajdujesz się za przekierowaniem. (0 = użyj"
+" tego samego portu lokalnego)."
 
 #: src/tvhlog.c:853
 msgid ""
@@ -3873,15 +3902,16 @@ msgstr "W przypadku autonagrań, spróbuj znaleźć lepsze sloty czasowe"
 #: src/input/mpegts/iptv/iptv_mux.c:291
 msgid "For example: 12610500. This frequency is 12610.5MHz or 12.6105GHz."
 msgstr ""
+"Na przykład: 12610500. Ta częstotliwość to 12610,5 MHz lub 12,6105 GHz."
 
 #: src/input/mpegts/mpegts_mux_dvb.c:546 src/input/mpegts/mpegts_mux_dvb.c:554
 #: src/input/mpegts/iptv/iptv_mux.c:283
 msgid "For example: 312000000. This frequency is 312MHz."
-msgstr ""
+msgstr "Na przykład: 312000000. Ta częstotliwość to 312 MHz."
 
 #: src/input/mpegts/iptv/iptv_mux.c:275
 msgid "For example: 658000000. This frequency is 658MHz."
-msgstr ""
+msgstr "Na przykład: 658000000. Ta częstotliwość to 658 MHz."
 
 #: src/input/mpegts/mpegts_mux.c:495
 msgid "Force (auto)"
@@ -3993,7 +4023,7 @@ msgstr ""
 
 #: src/input/mpegts/mpegts_service.c:308
 msgid "Force usage of the entered CA ID on this service."
-msgstr ""
+msgstr "Wymuś użycie wprowadzonego identyfikatora CA w tej usłudze."
 
 #: src/streaming.c:453
 msgid "Forced OK"
@@ -4332,6 +4362,8 @@ msgid ""
 "Handle the running state (EITp/f) immediately. Usually, keep this off. It "
 "might increase the recording accuracy on very slow systems."
 msgstr ""
+"Obsłuż stan działania (EITp/f) natychmiast. Zazwyczaj trzymaj to wyłączone. "
+"Może to zwiększyć dokładność nagrywania na bardzo wolnych systemach."
 
 #: src/transcoding/codec/profile_video_class.c:291
 msgid "Hardware acceleration"
@@ -4504,7 +4536,7 @@ msgstr "PCR IPTV"
 
 #: src/tvhlog.c:164
 msgid "IPTV Subscription"
-msgstr ""
+msgstr "Subskrypcja IPTV"
 
 #: src/input/mpegts/iptv/iptv.c:123
 msgid "IPTV input"
@@ -4668,6 +4700,12 @@ msgid ""
 "5+1HD' and 'Channel 5 +1HD' would all merge into the same channel. The exact"
 " name chosen depends on the order the channels are mapped."
 msgstr ""
+"Jeśli włączona jest opcja łączenia tych samych nazw, to usługi o tej samej "
+"nazwie zostaną połączone w jeden kanał, ale z użyciem logiki rozmytej, "
+"takiej jak ignorowanie białych znaków, wielkości liter i niektórych "
+"przyrostków kanałów, np. HD. Zatem 'Kanał 5+1', 'Kanał 5 +1', 'Kanał 5+1HD' "
+"i 'Kanał 5 +1HD' zostaną połączone w ten sam kanał. Dokładna nazwa wybrana "
+"zależy od kolejności mapowania kanałów."
 
 #: src/dvr/dvr_config.c:1126
 msgid ""
@@ -4725,6 +4763,9 @@ msgid ""
 " Do not try to iterate through all inputs/tuners which are capable of "
 "receiving the service."
 msgstr ""
+"Jeśli coś się nie powiedzie, spróbuj przełączyć się na inną usługę w innej "
+"sieci. Nie próbuj przeglądać wszystkich wejść/tunerów, które mogą odbierać "
+"usługę."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:693
 msgid ""
@@ -4749,6 +4790,10 @@ msgid ""
 "Otherwise, the next tuner (without any subscriptions) is used. Set this "
 "value to 10, if you are willing to override scan and epggrab subscriptions."
 msgstr ""
+"Jeśli ranga abonamentu dla wejścia jest poniżej określonego progu, tuner "
+"jest traktowany jako wolny (zgodnie z ustawieniami priorytetu). W przeciwnym"
+" razie używany jest następny tuner (bez żadnych abonamentów). Ustaw tę "
+"wartość na 10, jeśli chcesz zastąpić subskrypcje scan i epggrab."
 
 #: src/input/mpegts/mpegts_mux.c:482
 msgid "Ignore"
@@ -5478,7 +5523,7 @@ msgstr "Parser MPEG-TS"
 
 #: src/profile.c:1341
 msgid "MPEG-TS Pass-through/built-in"
-msgstr ""
+msgstr "Przekazywany/wbudowany MPEG-TS"
 
 #: src/profile.c:1587
 msgid "MPEG-TS Spawn/built-in"
@@ -5553,6 +5598,9 @@ msgid ""
 "Manually set up a retransmission URL for Multicast streams. For RTSP streams"
 " this URL is automatically set up if this value is not set."
 msgstr ""
+"Ręcznie skonfiguruj adres URL retransmisji dla strumieni multicast. Dla "
+"strumieni RTSP ten adres URL jest automatycznie ustawiany, jeśli ta wartość "
+"nie jest ustawiona."
 
 #: src/input/mpegts/satip/satip.c:468
 msgid "Manufacturer"
@@ -5709,7 +5757,7 @@ msgid "Maximum period (mins)"
 msgstr "Maksymalny okres (minuty)"
 
 #: src/dvr/dvr_autorec.c:1445
-msgid "Maximum schedules limit (0=default)"
+msgid "Maximum schedule limit (0=default)"
 msgstr "Maksymalny limit harmonogramu (0=bez limitu)"
 
 #: src/dvr/dvr_autorec.c:1382
@@ -6004,6 +6052,8 @@ msgid ""
 "Name of the module, grabber or channel that should be used to update this "
 "channel's EPG info."
 msgstr ""
+"Nazwa modułu, grabbera lub kanału, którego należy użyć do aktualizacji "
+"informacji EPG tego kanału."
 
 #: src/wizard.c:866 src/input/mpegts/mpegts_network.c:200
 msgid "Name of the network."
@@ -6463,6 +6513,14 @@ msgid ""
 "pass this information to your client machines and GUI too, using memory and "
 "resources on those boxes too. Do not enable on low-spec machines."
 msgstr ""
+"Uzyskaj listę zaangażowanych (aktorów itp.), słów kluczowych i dodatkowych "
+"informacji z tagów XML (jeśli są dostępne). Niektórzy dostawcy xmltv "
+"dostarczają listę aktorów i dodatkowych słów kluczowych do opisu programów. "
+"Ta opcja pobierze te dodatkowe informacje. Może to być bardzo szczegółowe "
+"(ponad 20 aktorów na film) i będzie wymagać dużej ilości pamięci i zasobów "
+"na tym urządzeniu, a także przekazywać te informacje do klientów i "
+"interfejsu GUI, również zużywając pamięć i zasoby na tych urządzeniach. Nie "
+"włączaj na maszynach o niskich parametrach."
 
 #: src/descrambler/constcw.c:375 src/descrambler/constcw.c:448
 #: src/descrambler/constcw.c:521 src/descrambler/constcw.c:594
@@ -6516,8 +6574,8 @@ msgstr ""
 #: src/timeshift.c:214
 msgid ""
 "Only activate timeshift when the client makes the first rewind, fast-forward"
-" or pause request. Note, because there is no buffer on the first request "
-"rewinding is not possible at that point."
+" or pause request. Note that, because there is no buffer on the first "
+"request, rewinding is not possible at that point."
 msgstr ""
 "Aktywuj funkcję Timeshift tylko wtedy, gdy klient wykona pierwsze żądanie "
 "przewinięcia do tyłu, do przodu lub wstrzymania. Uwaga, ponieważ na "
@@ -6749,6 +6807,11 @@ msgid ""
 "connections. Both enable tunneled connections. This option should be "
 "disabled for standard usage."
 msgstr ""
+"Protokół PROXY to rozszerzenie obsługujące przychodzące połączenia TCP ze "
+"zdalnego serwera (jak zapora sieciowa) wysyłające pierwotny adres IP "
+"klienta. Nagłówek HTTP „X-Forwarded-For” robi to samo z połączeniami HTTP. "
+"Oba umożliwiają połączenia tunelowane. Ta opcja powinna być wyłączona do "
+"standardowego użytku."
 
 #: src/config.c:2854
 msgid "Packet backlog"
@@ -6793,7 +6856,7 @@ msgstr "Przekazuj rangę subskrypcji"
 
 #: src/input/mpegts/satip/satip_frontend.c:323
 msgid ""
-"Pass subscription weight to the SAT>IP server (Tvheadend specific "
+"Pass subscription weight to the SAT>IP server (Tvheadend-specific "
 "extension)."
 msgstr ""
 "Przekazuj rangę subskrypcji do serwera SAT>IP (specyficzne rozszerzenie "
@@ -6837,6 +6900,9 @@ msgid ""
 "either a local (file://) or remote (http://) image. See Help for more "
 "information."
 msgstr ""
+"Ścieżka do ikony dla tego kanału. Można to nazwać w dowolny sposób, jako "
+"obraz lokalny (file://) lub zdalny (http://). Zobacz Pomoc, aby uzyskać "
+"więcej informacji."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:105
 msgid "Path to the frontend used by the device."
@@ -6949,6 +7015,11 @@ msgid ""
 " 'Default login' (anonymous access) or 'New login' link in the error page to"
 " reauthenticate."
 msgstr ""
+"Kliknij łącze %s i anuluj następną autoryzację, aby poprawnie wyczyścić "
+"poświadczenia przeglądarki zapisane w pamięci podręcznej (pamięć podręczna "
+"loginu i hasła). Następnie kliknij łącze „Domyślne logowanie” (dostęp "
+"anonimowy) lub „Nowe logowanie” na stronie błędu, aby ponownie "
+"uwierzytelnić."
 
 #: src/input/mpegts/mpegts_mux_dvb.c:485
 msgid "Polarization"
@@ -7105,6 +7176,8 @@ msgid ""
 "Prevent the user from overriding the default user interface level setting "
 "and removes the view level drop-down from the interface."
 msgstr ""
+"Uniemożliwia użytkownikowi zastąpienie domyślnego ustawienia poziomu "
+"interfejsu użytkownika i usuwa listę rozwijaną poziomu widoku z interfejsu."
 
 #: src/config.c:2403
 msgid ""
@@ -7580,6 +7653,8 @@ msgstr ""
 msgid ""
 "Restart when the subscription is overridden (in the timeout time window)."
 msgstr ""
+"Uruchom ponownie, gdy subskrypcja zostanie zastąpiona (w tym czasie "
+"przekroczenia limitu czasu)."
 
 #: src/satip/server.c:960
 msgid "Restrict \"pids=all\""
@@ -7809,7 +7884,7 @@ msgstr "Tabele SI serwera SAT>IP"
 
 #: src/input/mpegts/satip/satip_frontend.c:253
 msgid "SAT>IP frontend number."
-msgstr ""
+msgstr "Numer nakładki SAT->IP."
 
 #: src/input/mpegts/mpegts_network.c:305
 msgid "SAT>IP source number"
@@ -8188,12 +8263,12 @@ msgstr ""
 #: src/input/mpegts/satip/satip_frontend.c:495
 #: src/input/mpegts/satip/satip_frontend.c:536
 msgid ""
-"Select the master tuner.The signal from the standard universal LNB can be "
+"Select the master tuner. The signal from the standard universal LNB can be "
 "split using a simple coaxial splitter (no multiswitch) to several outputs. "
 "In this case, the position, the polarization and low-high band settings must"
-" be equal.if you set other tuner as master, then this tuner will act like a "
-"slave one and Tvheadend will assure that this tuner will not use "
-"incompatible parameters (position, polarization, lo-hi)."
+" be equal. If you set another tuner as master, then this tuner will act as a"
+" slave and Tvheadend will ensure that this tuner will not use incompatible "
+"parameters (position, polarization, lo-hi)."
 msgstr ""
 "Wybierz główny tuner. Sygnał z standardowego uniwersalnego LNB można "
 "podzielić za pomocą prostego rozdzielacza koaksjalnego (bez multiswitcha) na"
@@ -8304,8 +8379,8 @@ msgstr "Wysłać ustawienia rolloff dla DVB-S2"
 
 #: src/input/mpegts/satip/satip_frontend.c:291
 msgid ""
-"Send the full RTSP PLAY command after full RTSP SETUP command. Some devices "
-"firmware require this to get an MPEG-TS stream."
+"Send the full RTSP PLAY command after full RTSP SETUP command. Some devices'"
+" firmware requires this to get an MPEG-TS stream."
 msgstr ""
 "Wyślij pełne polecenie RTSP PLAY po pełnym poleceniu RTSP SETUP. "
 "Oprogramowanie układowe niektórych urządzeń wymaga tego, aby uzyskać "
@@ -8471,7 +8546,8 @@ msgid "Set the encoding preset (cf. x264 --fullhelp)."
 msgstr "Ustaw predefiniowane ustawienie kodowania (por. x264 --fullhelp)."
 
 #: src/input/mpegts/satip/satip.c:317
-msgid "Set the maxiumum packet identifiers your SAT>IP server supports."
+msgid ""
+"Set the maximum number of packet identifiers your SAT>IP server supports."
 msgstr ""
 "Ustaw maksymalne identyfikatory pakietów obsługiwane przez serwer SAT>IP."
 
@@ -8492,12 +8568,13 @@ msgstr "Ustaw priorytet tej konfiguracji."
 #: src/epggrab/module/eit.c:1795
 msgid ""
 "Set the short EIT description to given target (subtitle, summary or both)."
-msgstr ""
+msgstr "Ustaw krótki opis EIT na podany cel (podtytuł, podsumowanie lub oba)."
 
 #: src/transcoding/codec/codecs/libs/libx26x.c:98
 #: src/transcoding/codec/codecs/libs/libvpx.c:143
 msgid "Sets the Group of Pictures (GOP) size in frames (default 0 is 3 sec.)"
 msgstr ""
+"Ustawia rozmiar grupy obrazów (GOP) w klatkach (domyślnie 0 to 3 sekundy)."
 
 #: src/tvhlog.c:102
 msgid "Settings"
@@ -9067,6 +9144,10 @@ msgid ""
 "(e.g. direct service or mux links), HTSP protocol streaming (e.g. Kodi (via "
 "pvr.hts) or Movian)."
 msgstr ""
+"Flagi strumieniowania, zezwalaj/nie zezwalaj na przesyłanie strumieniowe "
+"HTTP, zaawansowane przesyłanie strumieniowe HTTP (np. bezpośrednie usługi "
+"lub łącza multipleksera), przesyłanie strumieniowe protokołu HTSP (np. Kodi "
+"(przez pvr.hts) lub Movian."
 
 #: src/input/mpegts/mpegts_input.c:259 src/input/mpegts/iptv/iptv.c:856
 #: src/input/mpegts/iptv/iptv_mux.c:122
@@ -9614,6 +9695,12 @@ msgid ""
 "selection list is empty then it means your provider does not supply "
 "programme categories."
 msgstr ""
+"Kategoria programu do wyszukania. Dostawcy xmltv często dostarczają "
+"szczegółowe kategorie, takie jak Sitcom, Film, Sport itp. Pozwala to wybrać "
+"kategorie dla bieżących programów. Następnie jest łączone (ORAZ) z innymi "
+"polami, aby ograniczyć się do programów, które pasują do wszystkich "
+"kategorii. Jeśli ta lista wyboru jest pusta, oznacza to, że dostawca nie "
+"dostarcza kategorii programów."
 
 #: src/dvr/dvr_db.c:4672
 msgid "The channel name the entry will record from."
@@ -9694,7 +9781,7 @@ msgstr "Domyślny poziom widoku interfejsu (obok przycisku Pomoc)."
 
 #: src/config.c:2349
 msgid ""
-"The default language to use if the user  language isn't set (in the Access "
+"The default language to use if the user language isn't set (in the Access "
 "Entries tab)."
 msgstr ""
 "Domyślny język używany, jeśli język użytkownika nie jest ustawiony (na "
@@ -9856,16 +9943,10 @@ msgstr ""
 msgid "The input path used by the device."
 msgstr "Ścieżka wejściowa używana przez urządzenie."
 
-#: src/input/mpegts/iptv/iptv.c:816
+#: src/input/mpegts/iptv/iptv.c:816 src/input/mpegts/iptv/iptv_mux.c:172
 msgid ""
 "The input stream is remuxed with A/V library (libav or ffmpeg) to the MPEG-"
 "TS format which is accepted by Tvheadend."
-msgstr ""
-
-#: src/input/mpegts/iptv/iptv_mux.c:172
-msgid ""
-"The input stream is remuxed with A/V library (libav or or ffmpeg) to the "
-"MPEG-TS format which is accepted by Tvheadend."
 msgstr ""
 "Strumień wejściowy jest remuksowany za pomocą biblioteki A/V (libav lub "
 "ffmpeg) do formatu MPEG-TS, który jest akceptowany przez Tvheadend."
@@ -9959,8 +10040,8 @@ msgstr ""
 #: src/esfilter.c:1065
 msgid ""
 "The logical stream index to compare. Note that this index is computed using "
-"all filters.Example: If filter is set to AC3 audio type and the language to "
-"'eng' and there are two AC3 'eng' streams in the service, the first stream "
+"all filters. Example: If filter is set to AC3 audio type and the language to"
+" 'eng' and there are two AC3 'eng' streams in the service, the first stream "
 "could be identified using number 1 and the second using number 2."
 msgstr ""
 "Indeks strumienia logicznego do porównania. Zwróć uwagę, że ten indeks jest "
@@ -9996,6 +10077,8 @@ msgid ""
 "The maximum amount of time a grabber is allowed to scan a mux for data (in "
 "seconds)."
 msgstr ""
+"Maksymalny czas, przez jaki grabber może skanować multiplekser w "
+"poszukiwaniu danych (w sekundach)."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:251
 msgid ""
@@ -10115,7 +10198,7 @@ msgstr "Nazwa (lub częstotliwość), na której znajduje się multiplekser."
 #: src/channels.c:451
 msgid ""
 "The name given to/of the channel (This is how it'll appear in your EPG)."
-msgstr ""
+msgstr "Nazwa nadana kanałowi (tak będzie wyglądać w EPG)."
 
 #: src/profile.c:315
 msgid "The name of the profile."
@@ -10123,12 +10206,14 @@ msgstr "Nazwa profilu."
 
 #: src/dvr/dvr_autorec.c:1157
 msgid "The name of the rule."
-msgstr ""
+msgstr "Nazwa reguły."
 
 #: src/access.c:2713
 msgid ""
 "The network prefix(es) to block, e.g. 192.168.2.0/24 (comma-separated list)."
 msgstr ""
+"Prefiks(y) sieci do zablokowania, np. 192.168.2.0/24 (lista oddzielona "
+"przecinkami)."
 
 #: src/input/mpegts/mpegts_mux.c:570
 msgid "The network the mux is on."
@@ -10169,7 +10254,7 @@ msgstr "Liczba tunerów ATSC-C (kablowych/załącznika B) do wyeksportowania."
 
 #: src/satip/server.c:887
 msgid "The number of ATSC-T (Terrestrial) tuners to export."
-msgstr ""
+msgstr "Liczba tunerów ATSC-T (naziemnych) do wyeksportowania."
 
 #: src/satip/server.c:871
 msgid "The number of DVB-C (Cable) tuners to export."
@@ -10189,15 +10274,15 @@ msgstr "Liczba tunerów DVB-S2 (satelitarnych) do wyeksportowania."
 
 #: src/satip/server.c:855
 msgid "The number of DVB-T (Terrestrial) tuners to export."
-msgstr ""
+msgstr "Liczba tunerów DVB-T (naziemnych) do wyeksportowania."
 
 #: src/satip/server.c:863
 msgid "The number of DVB-T2 (Terrestrial) tuners to export."
-msgstr ""
+msgstr "Liczba tunerów DVB-T2 (naziemnych) do wyeksportowania."
 
 #: src/satip/server.c:903
 msgid "The number of ISDB-T (Terrestrial) tuners to export."
-msgstr ""
+msgstr "Liczba tunerów ISDB-T (terestrialnych) do wyeksportowania."
 
 #: src/config.c:2845
 msgid ""
@@ -10220,7 +10305,7 @@ msgstr ""
 "18800 bajtów. Akceptowany zakres to 18800-1880000 bajtów."
 
 #: src/config.c:2640
-msgid "The number of days cookies set by Tvheadend should expire."
+msgid "The number of days after which cookies set by Tvheadend expire."
 msgstr ""
 "Liczba dni, po których pliki ciasteczek ustawione przez Tvheadend powinny "
 "wygasnąć."
@@ -10394,6 +10479,8 @@ msgid ""
 "RTSP session). Selecting this option enables this mode in all tuners by "
 "default."
 msgstr ""
+"Serwer obsługuje tryb transferu TCP z przeplotem (osadzone dane w sesji "
+"RTSP). Wybranie tej opcji domyślnie włącza ten tryb we wszystkich tunerach."
 
 #: src/descrambler/constcw.c:574
 msgid "The service ID"
@@ -10456,7 +10543,7 @@ msgid ""
 "coaxial splitter (no multiswitch) to several outputs. In this case, the "
 "position, the polarization and low-high band settings must be equal. If you "
 "set another tuner as master, then this tuner will act as a slave and "
-"Tvheadend will assure that this tuner will not use incompatible parameters "
+"Tvheadend will ensure that this tuner will not use incompatible parameters "
 "(position, polarization, lo-hi)."
 msgstr ""
 "Sygnał ze standardowego uniwersalnego LNB można rozdzielić za pomocą "
@@ -10523,6 +10610,9 @@ msgid ""
 "The time in days after the cached URL will be removed. The time starts when "
 "the URL was last requested. Zero means unlimited cache (not recommended)."
 msgstr ""
+"Czas w dniach po którym zostanie usunięty buforowany adres URL. Czas "
+"rozpoczyna się od ostatniego żądania adresu URL. Zero oznacza nieograniczony"
+" bufor (niezalecane)."
 
 #: src/dvr/dvr_db.c:4637
 msgid "The time the entry stops/stopped being recorded."
@@ -10593,7 +10683,7 @@ msgstr ""
 
 #: src/config.c:2809
 msgid "The user agent string for the built-in HTTP client."
-msgstr ""
+msgstr "Ciąg agenta użytkownika dla wbudowanego klienta HTTP."
 
 #: src/dvr/dvr_db.c:4876 src/dvr/dvr_autorec.c:1482 src/dvr/dvr_timerec.c:670
 msgid ""
@@ -10632,7 +10722,7 @@ msgstr "Ten tuner"
 
 #: src/config.c:2910
 msgid ""
-"This will create an NTP driver (using shmem interface) that you can feed "
+"This will create an NTP driver (using a shmem interface) that you can feed "
 "into ntpd. This can be run without root privileges, but generally the "
 "performance is not that great."
 msgstr ""
@@ -10920,6 +11010,8 @@ msgid ""
 "Try to obtain channel numbers from the display-name XML tag. If the first "
 "word is a number, it is used as the channel number."
 msgstr ""
+"Spróbuj uzyskać numery kanałów ze znacznika XML nazwy wyświetlanej. Jeśli "
+"pierwszym słowem jest numer, jest ono używane jako numer kanału."
 
 #: src/dvr/dvr_autorec.c:917
 msgid "Tue"
@@ -11347,6 +11439,9 @@ msgid ""
 "defines the initial rotor movement. Tvheadend waits the specified time when "
 "the first movement is requested."
 msgstr ""
+"Podczas startu Tvheadend nie zna ostatniej pozycji rotora. Ta wartość "
+"określa początkowy ruch rotora. Tvheadend czeka określony czas, gdy żądany "
+"jest pierwszy ruch."
 
 #: src/main.c:565
 #, c-format
@@ -11944,6 +12039,9 @@ msgid ""
 "client (this server), sent to the server. This is especially useful when "
 "using firewalls and NAT or containers."
 msgstr ""
+"W przypadku korzystania z IPTV RTSP odpowiada to minimalnemu powiązaniu "
+"portu klienta (tego serwera), wysyłanemu do serwera. Jest to szczególnie "
+"przydatne w przypadku korzystania z zapór sieciowych, NAT lub kontenerów."
 
 #: src/input/mpegts/mpegts_service.c:245
 msgid ""
