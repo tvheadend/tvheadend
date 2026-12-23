@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-15 03:11+0000\n"
+"POT-Creation-Date: 2026-12-23 15:02+0000\n"
 "PO-Revision-Date: 2023-12-11 11:01+0000\n"
 "Last-Translator: Andi Chandler <andi@gowling.com>, 2026\n"
 "Language-Team: English (United Kingdom) (https://app.transifex.com/tvheadend/teams/43381/en_GB/)\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. /finished recordings to autorecs.
-#: src/webui/static/app/epg.js:1558
+#: src/webui/static/app/epg.js:1564
 msgid " - "
 msgstr " - "
 
@@ -45,11 +45,11 @@ msgstr "(Clear filter)"
 msgid "(None)"
 msgstr "(None)"
 
-#: src/webui/static/app/epg.js:415
+#: src/webui/static/app/epg.js:416
 msgid "(default DVR Profile)"
 msgstr "(default DVR Profile)"
 
-#: src/webui/static/app/tvheadend.js:622
+#: src/webui/static/app/tvheadend.js:649
 msgid ""
 "**You'll also see this page if you try and view documentation (for a feature) not included with your version of Tvheadend.**\n"
 "\n"
@@ -137,15 +137,15 @@ msgstr "8 #monthNumber"
 msgid "9 #monthNumber"
 msgstr "9 #monthNumber"
 
-#: src/webui/static/app/dvr.js:534
+#: src/webui/static/app/dvr.js:537
 msgid "Abort"
 msgstr "Abort"
 
-#: src/webui/static/app/dvr.js:532
+#: src/webui/static/app/dvr.js:535
 msgid "Abort the selected recording"
 msgstr "Abort the selected recording"
 
-#: src/webui/static/app/tvheadend.js:1269
+#: src/webui/static/app/tvheadend.js:1286
 msgid "About"
 msgstr "About"
 
@@ -157,7 +157,7 @@ msgstr "Access Entries"
 msgid "Access Entry"
 msgstr "Access Entry"
 
-#: src/webui/static/app/epg.js:605 src/webui/static/app/epg.js:606
+#: src/webui/static/app/epg.js:606 src/webui/static/app/epg.js:607
 msgid "Actions"
 msgstr "Actions"
 
@@ -165,23 +165,23 @@ msgstr "Actions"
 msgid "Active"
 msgstr "Active"
 
-#: src/webui/static/app/idnode.js:1858 src/webui/static/app/idnode.js:2368
+#: src/webui/static/app/idnode.js:1869 src/webui/static/app/idnode.js:2379
 msgid "Add"
 msgstr "Add"
 
-#: src/webui/static/app/idnode.js:1856 src/webui/static/app/idnode.js:2366
+#: src/webui/static/app/idnode.js:1867 src/webui/static/app/idnode.js:2377
 msgid "Add a new entry"
 msgstr "Add a new entry"
 
-#: src/webui/static/app/idnode.js:1401 src/webui/static/app/idnode.js:1603
+#: src/webui/static/app/idnode.js:1412 src/webui/static/app/idnode.js:1614
 msgid "Add {0}"
 msgstr "Add {0}"
 
-#: src/webui/static/app/idnode.js:606 src/webui/static/app/idnode.js:622
+#: src/webui/static/app/idnode.js:616 src/webui/static/app/idnode.js:632
 msgid "Advanced"
 msgstr "Advanced"
 
-#: src/webui/static/app/idnode.js:1057
+#: src/webui/static/app/idnode.js:1068
 msgid "Advanced Settings"
 msgstr "Advanced Settings"
 
@@ -193,16 +193,16 @@ msgstr "After"
 msgid "After filtering and reordering (without PCR and PMT)"
 msgstr "After filtering and reordering (without PCR and PMT)"
 
-#: src/webui/static/app/epg.js:880 src/webui/static/app/epg.js:881
+#: src/webui/static/app/epg.js:882 src/webui/static/app/epg.js:883
 msgid "Age"
 msgstr "Age"
 
-#: src/webui/static/app/epg.js:275 src/webui/static/app/dvr.js:124
+#: src/webui/static/app/epg.js:276 src/webui/static/app/dvr.js:124
 msgid "Age Rating"
 msgstr "Age Rating"
 
-#: src/webui/static/app/idnode.js:2005 src/webui/static/app/idnode.js:2044
-#: src/webui/static/app/epg.js:935
+#: src/webui/static/app/idnode.js:2016 src/webui/static/app/idnode.js:2055
+#: src/webui/static/app/epg.js:937
 msgid "All"
 msgstr "All"
 
@@ -210,17 +210,17 @@ msgstr "All"
 msgid "All subsystems"
 msgstr "All subsystems"
 
-#: src/webui/static/app/epgevent.js:146
+#: src/webui/static/app/epgevent.js:149
 msgid "Alternative Showings"
 msgstr "Alternative Showings"
 
-#: src/webui/static/app/epgevent.js:207
+#: src/webui/static/app/epgevent.js:210
 msgid "Alternative showings"
 msgstr "Alternative showings"
 
-#: src/webui/static/app/idnode.js:1188 src/webui/static/app/idnode.js:1201
-#: src/webui/static/app/idnode.js:1210 src/webui/static/app/idnode.js:1527
-#: src/webui/static/app/idnode.js:1545 src/webui/static/app/idnode.js:1555
+#: src/webui/static/app/idnode.js:1199 src/webui/static/app/idnode.js:1212
+#: src/webui/static/app/idnode.js:1221 src/webui/static/app/idnode.js:1538
+#: src/webui/static/app/idnode.js:1556 src/webui/static/app/idnode.js:1566
 msgid "Apply"
 msgstr "Apply"
 
@@ -232,7 +232,7 @@ msgstr "Apply any changes made below to the run-time configuration."
 msgid "Apply configuration (run-time only)"
 msgstr "Apply configuration (run-time only)"
 
-#: src/webui/static/app/idnode.js:1526
+#: src/webui/static/app/idnode.js:1537
 msgid "Apply settings"
 msgstr "Apply settings"
 
@@ -244,7 +244,7 @@ msgstr "Apr"
 msgid "April"
 msgstr "April"
 
-#: src/webui/static/app/epg.js:305
+#: src/webui/static/app/epg.js:306
 msgid "Aspect"
 msgstr "Aspect"
 
@@ -264,7 +264,7 @@ msgstr "Audio Stream Filter"
 msgid "Audio Stream Filters"
 msgstr "Audio Stream Filters"
 
-#: src/webui/static/app/epg.js:313
+#: src/webui/static/app/epg.js:314
 msgid "Audio description#EPG"
 msgstr "Audio description#EPG"
 
@@ -276,40 +276,40 @@ msgstr "Aug"
 msgid "August"
 msgstr "August"
 
-#: src/webui/static/app/epg.js:1529
+#: src/webui/static/app/epg.js:1535
 msgid "Auto Recorder"
 msgstr "Auto Recorder"
 
-#: src/webui/static/app/tvheadend.js:742
+#: src/webui/static/app/tvheadend.js:769
 msgid "Auto-refresh"
 msgstr "Auto-refresh"
 
-#: src/webui/static/app/epg.js:434 src/webui/static/app/dvr.js:136
-#: src/webui/static/app/dvr.js:1054
+#: src/webui/static/app/epg.js:435 src/webui/static/app/dvr.js:136
+#: src/webui/static/app/dvr.js:1057
 msgid "Autorec"
 msgstr "Autorec"
 
-#: src/webui/static/app/dvr.js:1055
+#: src/webui/static/app/dvr.js:1058
 msgid "Autorecs"
 msgstr "Autorecs"
 
-#: src/webui/static/app/idnode.js:462 src/webui/static/app/idnode.js:703
+#: src/webui/static/app/idnode.js:470 src/webui/static/app/idnode.js:713
 msgid "Available"
 msgstr "Available"
 
-#: src/webui/static/app/status.js:451
+#: src/webui/static/app/status.js:462
 msgid "BER"
 msgstr "BER"
 
-#: src/webui/static/app/tvheadend.js:555 src/webui/static/app/tvheadend.js:556
+#: src/webui/static/app/tvheadend.js:582 src/webui/static/app/tvheadend.js:583
 msgid "Back to top"
 msgstr "Back to top"
 
-#: src/webui/static/app/status.js:443
+#: src/webui/static/app/status.js:454
 msgid "Bandwidth (kb/s)"
 msgstr "Bandwidth (kb/s)"
 
-#: src/webui/static/app/status.js:881 src/webui/static/app/status.js:972
+#: src/webui/static/app/status.js:898 src/webui/static/app/status.js:989
 msgid "Bandwidth monitor"
 msgstr "Bandwidth monitor"
 
@@ -317,11 +317,11 @@ msgstr "Bandwidth monitor"
 msgid "Base"
 msgstr "Base"
 
-#: src/webui/static/app/idnode.js:604 src/webui/static/app/idnode.js:616
+#: src/webui/static/app/idnode.js:614 src/webui/static/app/idnode.js:626
 msgid "Basic"
 msgstr "Basic"
 
-#: src/webui/static/app/idnode.js:1055
+#: src/webui/static/app/idnode.js:1066
 msgid "Basic Settings"
 msgstr "Basic Settings"
 
@@ -345,7 +345,7 @@ msgstr "Broadcast Details"
 msgid "Broadcast details"
 msgstr "Broadcast details"
 
-#: src/webui/static/app/epg.js:1305 src/webui/static/app/epgevent.js:79
+#: src/webui/static/app/epg.js:1307 src/webui/static/app/epgevent.js:79
 msgid "Buffering. Please wait…"
 msgstr "Buffering. Please wait…"
 
@@ -370,55 +370,55 @@ msgid "CAs"
 msgstr "CAs"
 
 #: src/webui/static/app/i18n-post.js:111 src/webui/static/app/i18n-post.js:138
-#: src/webui/static/app/idnode.js:1143 src/webui/static/app/idnode.js:1566
+#: src/webui/static/app/idnode.js:1154 src/webui/static/app/idnode.js:1577
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/webui/static/app/status.js:629
+#: src/webui/static/app/status.js:640
 msgid "Cancel Connection"
 msgstr "Cancel Connection"
 
-#: src/webui/static/app/idnode.js:1565
+#: src/webui/static/app/idnode.js:1576
 msgid "Cancel operation"
 msgstr "Cancel operation"
 
-#: src/webui/static/app/status.js:630
+#: src/webui/static/app/status.js:641
 msgid "Cancel the selected connection?"
 msgstr "Cancel the selected connection?"
 
-#: src/webui/static/app/status.js:626
+#: src/webui/static/app/status.js:637
 msgid "Cancel this connection"
 msgstr "Cancel this connection"
 
-#: src/webui/static/app/idnode.js:1210 src/webui/static/app/idnode.js:1555
+#: src/webui/static/app/idnode.js:1221 src/webui/static/app/idnode.js:1566
 msgid "Cannot apply"
 msgstr "Cannot apply"
 
-#: src/webui/static/app/epg.js:267 src/webui/static/app/dvr.js:120
+#: src/webui/static/app/epg.js:268 src/webui/static/app/dvr.js:120
 msgid "Categories"
 msgstr "Categories"
 
-#: src/webui/static/app/epg.js:1523 src/webui/static/app/epg.js:1525
-#: src/webui/static/app/epg.js:1527
+#: src/webui/static/app/epg.js:1529 src/webui/static/app/epg.js:1531
+#: src/webui/static/app/epg.js:1533
 msgid "Category"
 msgstr "Category"
 
-#: src/webui/static/app/idnode.js:634
+#: src/webui/static/app/idnode.js:644
 msgid "Change the user interface level (basic, advanced, expert)"
 msgstr "Change the user interface level (basic, advanced, expert)"
 
-#: src/webui/static/app/idnode.js:1202 src/webui/static/app/idnode.js:1546
+#: src/webui/static/app/idnode.js:1213 src/webui/static/app/idnode.js:1557
 msgid "Changes were applied!"
 msgstr "Changes were applied!"
 
-#: src/webui/static/app/chconf.js:232 src/webui/static/app/epg.js:850
-#: src/webui/static/app/epg.js:851 src/webui/static/app/epg.js:1533
-#: src/webui/static/app/epgevent.js:134 src/webui/static/app/epgevent.js:135
-#: src/webui/static/app/status.js:123
+#: src/webui/static/app/chconf.js:232 src/webui/static/app/epg.js:852
+#: src/webui/static/app/epg.js:853 src/webui/static/app/epg.js:1539
+#: src/webui/static/app/epgevent.js:136 src/webui/static/app/epgevent.js:137
+#: src/webui/static/app/status.js:127
 msgid "Channel"
 msgstr "Channel"
 
-#: src/webui/static/app/tvheadend.js:1168
+#: src/webui/static/app/tvheadend.js:1185
 msgid "Channel / EPG"
 msgstr "Channel / EPG"
 
@@ -462,7 +462,7 @@ msgstr "Clear Trace"
 msgid "Clear all debug subsystems."
 msgstr "Clear all debug subsystems."
 
-#: src/webui/static/app/status.js:534
+#: src/webui/static/app/status.js:545
 msgid "Clear all statistics"
 msgstr "Clear all statistics"
 
@@ -470,23 +470,23 @@ msgstr "Clear all statistics"
 msgid "Clear all trace subsystems."
 msgstr "Clear all trace subsystems."
 
-#: src/webui/static/app/status.js:318 src/webui/static/app/status.js:321
+#: src/webui/static/app/status.js:327 src/webui/static/app/status.js:330
 msgid "Clear statistics"
 msgstr "Clear statistics"
 
-#: src/webui/static/app/status.js:322
+#: src/webui/static/app/status.js:331
 msgid "Clear statistics for selected input?"
 msgstr "Clear statistics for selected input?"
 
-#: src/webui/static/app/status.js:116
+#: src/webui/static/app/status.js:119
 msgid "Client / User agent"
 msgstr "Client / User agent"
 
-#: src/webui/static/app/status.js:692
+#: src/webui/static/app/status.js:704
 msgid "Client Address"
 msgstr "Client Address"
 
-#: src/webui/static/app/status.js:704
+#: src/webui/static/app/status.js:717
 msgid "Client Data Ports"
 msgstr "Client Data Ports"
 
@@ -494,19 +494,19 @@ msgstr "Client Data Ports"
 msgid "Client Name"
 msgstr "Client Name"
 
-#: src/webui/static/app/status.js:698
+#: src/webui/static/app/status.js:711
 msgid "Client Port"
 msgstr "Client Port"
 
-#: src/webui/static/app/idnode.js:1474 src/webui/static/app/idnode.js:2381
+#: src/webui/static/app/idnode.js:1485 src/webui/static/app/idnode.js:2392
 msgid "Clone"
 msgstr "Clone"
 
-#: src/webui/static/app/idnode.js:2379
+#: src/webui/static/app/idnode.js:2390
 msgid "Clone a new entry"
 msgstr "Clone a new entry"
 
-#: src/webui/static/app/epg.js:466
+#: src/webui/static/app/epg.js:467
 msgid "Close"
 msgstr "Close"
 
@@ -522,7 +522,7 @@ msgstr "Comet failure"
 msgid "Comment"
 msgstr "Comment"
 
-#: src/webui/static/app/status.js:928
+#: src/webui/static/app/status.js:945
 msgid "Compression ratio"
 msgstr "Compression ratio"
 
@@ -530,11 +530,11 @@ msgstr "Compression ratio"
 msgid "Conditional Access Client"
 msgstr "Conditional Access Client"
 
-#: src/webui/static/app/tvhlog.js:361 src/webui/static/app/tvheadend.js:1107
+#: src/webui/static/app/tvhlog.js:361 src/webui/static/app/tvheadend.js:1124
 msgid "Configuration"
 msgstr "Configuration"
 
-#: src/webui/static/app/status.js:816
+#: src/webui/static/app/status.js:833
 msgid "Connections"
 msgstr "Connections"
 
@@ -542,24 +542,24 @@ msgstr "Connections"
 msgid "Content Icons"
 msgstr "Content Icons"
 
-#: src/webui/static/app/epg.js:289 src/webui/static/app/epg.js:887
-#: src/webui/static/app/epg.js:888
+#: src/webui/static/app/epg.js:290 src/webui/static/app/epg.js:889
+#: src/webui/static/app/epg.js:890
 msgid "Content Type"
 msgstr "Content Type"
 
-#: src/webui/static/app/status.js:477
+#: src/webui/static/app/status.js:488
 msgid "Continuity Errors"
 msgstr "Continuity Errors"
 
-#: src/webui/static/app/idnode.js:1500
+#: src/webui/static/app/idnode.js:1511
 msgid "Create"
 msgstr "Create"
 
-#: src/webui/static/app/epg.js:1318
+#: src/webui/static/app/epg.js:1320
 msgid "Create AutoRec"
 msgstr "Create AutoRec"
 
-#: src/webui/static/app/epg.js:433 src/webui/static/app/epg.js:1320
+#: src/webui/static/app/epg.js:434 src/webui/static/app/epg.js:1322
 msgid ""
 "Create an automatic recording rule to record all future programs that match "
 "the current query."
@@ -567,32 +567,32 @@ msgstr ""
 "Create an automatic recording rule to record all future programmes that "
 "match the current query."
 
-#: src/webui/static/app/idnode.js:1499
+#: src/webui/static/app/idnode.js:1510
 msgid "Create new entry"
 msgstr "Create new entry"
 
-#: src/webui/static/app/epg.js:1552
+#: src/webui/static/app/epg.js:1558
 msgid "Created from EPG query"
 msgstr "Created from EPG query"
 
-#: src/webui/static/app/tvheadend.js:405
+#: src/webui/static/app/tvheadend.js:432
 msgid "Crew"
 msgstr "Crew"
 
-#: src/webui/static/app/epg.js:1539
+#: src/webui/static/app/epg.js:1545
 #, javascript-format
 msgid "Currently this will match (and record) %d events."
 msgstr "Currently this will match (and record) %d events."
 
-#: src/webui/static/app/tvheadend.js:1149
+#: src/webui/static/app/tvheadend.js:1166
 msgid "DVB Inputs"
 msgstr "DVB Inputs"
 
-#: src/webui/static/app/epg.js:587
+#: src/webui/static/app/epg.js:588
 msgid "DVR"
 msgstr "DVR"
 
-#: src/webui/static/app/epg.js:309
+#: src/webui/static/app/epg.js:310
 msgid "Deaf signed#EPG"
 msgstr "Deaf signed#EPG"
 
@@ -600,7 +600,7 @@ msgstr "Deaf signed#EPG"
 msgid "Debug"
 msgstr "Debug"
 
-#: src/webui/static/app/tvheadend.js:1223
+#: src/webui/static/app/tvheadend.js:1240
 msgid "Debugging"
 msgstr "Debugging"
 
@@ -612,23 +612,23 @@ msgstr "Dec"
 msgid "December"
 msgstr "December"
 
-#: src/webui/static/app/idnode.js:1872 src/webui/static/app/idnode.js:2394
+#: src/webui/static/app/idnode.js:1883 src/webui/static/app/idnode.js:2405
 msgid "Delete"
 msgstr "Delete"
 
-#: src/webui/static/app/epg.js:403
+#: src/webui/static/app/epg.js:404
 msgid "Delete recording"
 msgstr "Delete recording"
 
-#: src/webui/static/app/epg.js:402
+#: src/webui/static/app/epg.js:403
 msgid "Delete scheduled recording of this program"
 msgstr "Delete scheduled recording of this programme"
 
-#: src/webui/static/app/idnode.js:1870 src/webui/static/app/idnode.js:2392
+#: src/webui/static/app/idnode.js:1881 src/webui/static/app/idnode.js:2403
 msgid "Delete selected entries"
 msgstr "Delete selected entries"
 
-#: src/webui/static/app/status.js:179
+#: src/webui/static/app/status.js:187
 msgid "Descramble"
 msgstr "Descramble"
 
@@ -644,33 +644,33 @@ msgstr "Detach from bouquet"
 msgid "Detach selected channels from bouquet"
 msgstr "Detach selected channels from bouquet"
 
-#: src/webui/static/app/mpegts.js:356
+#: src/webui/static/app/mpegts.js:362
 msgid "Detailed stream info"
 msgstr "Detailed stream info"
 
-#: src/webui/static/app/mpegts.js:169 src/webui/static/app/mpegts.js:352
+#: src/webui/static/app/mpegts.js:169 src/webui/static/app/mpegts.js:358
 #: src/webui/static/app/epg.js:15 src/webui/static/app/epg.js:16
 #: src/webui/static/app/dvr.js:355 src/webui/static/app/dvr.js:356
 msgid "Details"
 msgstr "Details"
 
-#: src/webui/static/app/dvr.js:1194
+#: src/webui/static/app/dvr.js:1197
 msgid "Digital Video Recorder"
 msgstr "Digital Video Recorder"
 
-#: src/webui/static/app/dvr.js:1024
+#: src/webui/static/app/dvr.js:1027
 msgid "Digital Video Recorder Profile"
 msgstr "Digital Video Recorder Profile"
 
-#: src/webui/static/app/dvr.js:1025
+#: src/webui/static/app/dvr.js:1028
 msgid "Digital Video Recorder Profiles"
 msgstr "Digital Video Recorder Profiles"
 
-#: src/webui/static/app/tvheadend.js:403
+#: src/webui/static/app/tvheadend.js:430
 msgid "Director"
 msgstr "Director"
 
-#: src/webui/static/app/dvr.js:724
+#: src/webui/static/app/dvr.js:727
 msgid "Disable grouping"
 msgstr "Disable grouping"
 
@@ -682,11 +682,11 @@ msgstr "Disabled"
 msgid "Discover SAT>IP servers"
 msgstr "Discover SAT>IP servers"
 
-#: src/webui/static/app/epgevent.js:190
+#: src/webui/static/app/epgevent.js:193
 msgid "Display dialog of related broadcasts"
 msgstr "Display dialogue of related broadcasts"
 
-#: src/webui/static/app/epgevent.js:205
+#: src/webui/static/app/epgevent.js:208
 msgid "Display dialog showing alternative broadcasts"
 msgstr "Display dialogue showing alternative broadcasts"
 
@@ -694,35 +694,35 @@ msgstr "Display dialogue showing alternative broadcasts"
 msgid "Displaying {0} - {1} of {2}"
 msgstr "Displaying {0} - {1} of {2}"
 
-#: src/webui/static/app/dvr.js:540
+#: src/webui/static/app/dvr.js:543
 msgid "Do you really want to abort/unschedule the selection?"
 msgstr "Do you really want to abort/unschedule the selection?"
 
-#: src/webui/static/app/dvr.js:910
+#: src/webui/static/app/dvr.js:913
 msgid "Do you really want to delete the selected recordings?"
 msgstr "Do you really want to delete the selected recordings?"
 
-#: src/webui/static/app/tvheadend.js:701
+#: src/webui/static/app/tvheadend.js:728
 msgid "Do you really want to delete the selection?"
 msgstr "Do you really want to delete the selection?"
 
-#: src/webui/static/app/dvr.js:524
+#: src/webui/static/app/dvr.js:527
 msgid "Do you really want to gracefully stop/unschedule the selection?"
 msgstr "Do you really want to gracefully stop/unschedule the selection?"
 
-#: src/webui/static/app/epg.js:559
+#: src/webui/static/app/epg.js:560
 msgid "Do you really want to gracefully stop/unschedule this recording?"
 msgstr "Do you really want to gracefully stop/unschedule this recording?"
 
-#: src/webui/static/app/dvr.js:719
+#: src/webui/static/app/dvr.js:722
 msgid "Do you really want to remove the selected recordings from storage?"
 msgstr "Do you really want to remove the selected recordings from storage?"
 
-#: src/webui/static/app/epg.js:572
+#: src/webui/static/app/epg.js:573
 msgid "Do you really want to remove this recording?"
 msgstr "Do you really want to remove this recording?"
 
-#: src/webui/static/app/dvr.js:556
+#: src/webui/static/app/dvr.js:559
 msgid ""
 "Do you really want to toggle the previously recorded state for the selected "
 "recordings?"
@@ -730,38 +730,38 @@ msgstr ""
 "Do you really want to toggle the previously recorded state for the selected "
 "recordings?"
 
-#: src/webui/static/app/epg.js:1500 src/webui/static/app/epg.js:1512
-#: src/webui/static/app/epg.js:1515 src/webui/static/app/epg.js:1518
-#: src/webui/static/app/epg.js:1521
+#: src/webui/static/app/epg.js:1506 src/webui/static/app/epg.js:1518
+#: src/webui/static/app/epg.js:1521 src/webui/static/app/epg.js:1524
+#: src/webui/static/app/epg.js:1527
 msgid "Don't care"
 msgstr "Don't care"
 
-#: src/webui/static/app/dvr.js:664 src/webui/static/app/dvr.js:849
+#: src/webui/static/app/dvr.js:667 src/webui/static/app/dvr.js:852
 msgid "Download"
 msgstr "Download"
 
-#: src/webui/static/app/dvr.js:662 src/webui/static/app/dvr.js:847
+#: src/webui/static/app/dvr.js:665 src/webui/static/app/dvr.js:850
 msgid "Download the selected recording"
 msgstr "Download the selected recording"
 
-#: src/webui/static/app/status.js:761
+#: src/webui/static/app/status.js:778
 msgid "Drop (current) connections to Tvheadend."
 msgstr "Drop (current) connections to Tvheadend."
 
-#: src/webui/static/app/status.js:764
+#: src/webui/static/app/status.js:781
 msgid "Drop Connections"
 msgstr "Drop Connections"
 
-#: src/webui/static/app/status.js:760
+#: src/webui/static/app/status.js:777
 msgid "Drop all connections"
 msgstr "Drop all connections"
 
-#: src/webui/static/app/status.js:765
+#: src/webui/static/app/status.js:782
 msgid "Drop all current connections?"
 msgstr "Drop all current connections?"
 
-#: src/webui/static/app/epg.js:246 src/webui/static/app/epg.js:833
-#: src/webui/static/app/epg.js:834 src/webui/static/app/epg.js:1536
+#: src/webui/static/app/epg.js:247 src/webui/static/app/epg.js:835
+#: src/webui/static/app/epg.js:836 src/webui/static/app/epg.js:1542
 #: src/webui/static/app/dvr.js:94
 msgid "Duration"
 msgstr "Duration"
@@ -794,37 +794,37 @@ msgstr "EPG Grabber Name"
 msgid "EPG Update"
 msgstr "EPG Update"
 
-#: src/webui/static/app/idnode.js:1321 src/webui/static/app/idnode.js:1959
+#: src/webui/static/app/idnode.js:1332 src/webui/static/app/idnode.js:1970
 msgid "Edit"
 msgstr "Edit"
 
-#: src/webui/static/app/idnode.js:1957
+#: src/webui/static/app/idnode.js:1968
 msgid "Edit selected entry"
 msgstr "Edit selected entry"
 
-#: src/webui/static/app/idnode.js:1358 src/webui/static/app/idnode.js:1973
+#: src/webui/static/app/idnode.js:1369 src/webui/static/app/idnode.js:1984
 msgid "Edit {0}"
 msgstr "Edit {0}"
 
-#: src/webui/static/app/idnode.js:1355
+#: src/webui/static/app/idnode.js:1366
 msgid "Edit {0} ({1} entries)"
 msgstr "Edit {0} ({1} entries)"
 
-#: src/webui/static/app/epg.js:1366
+#: src/webui/static/app/epg.js:1368
 msgid "Electronic Program Guide"
 msgstr "Electronic Programme Guide"
 
-#: src/webui/static/app/tvheadend.js:1540
+#: src/webui/static/app/tvheadend.js:1557
 msgid "Enable debug output"
 msgstr "Enable debug output"
 
-#: src/webui/static/app/dvr.js:724 src/webui/static/app/dvr.js:733
+#: src/webui/static/app/dvr.js:727 src/webui/static/app/dvr.js:736
 msgid "Enable grouping"
 msgstr "Enable grouping"
 
-#: src/webui/static/app/epg.js:242 src/webui/static/app/epg.js:825
-#: src/webui/static/app/epg.js:826 src/webui/static/app/epgevent.js:126
-#: src/webui/static/app/epgevent.js:127
+#: src/webui/static/app/epg.js:243 src/webui/static/app/epg.js:827
+#: src/webui/static/app/epg.js:828 src/webui/static/app/epgevent.js:128
+#: src/webui/static/app/epgevent.js:129
 msgid "End Time"
 msgstr "End Time"
 
@@ -832,20 +832,20 @@ msgstr "End Time"
 msgid "Enter Filter Text..."
 msgstr "Enter Filter Text..."
 
-#: src/webui/static/app/epg.js:808 src/webui/static/app/epg.js:809
-#: src/webui/static/app/epgevent.js:111 src/webui/static/app/epgevent.js:112
+#: src/webui/static/app/epg.js:810 src/webui/static/app/epg.js:811
+#: src/webui/static/app/epgevent.js:112 src/webui/static/app/epgevent.js:113
 msgid "Episode"
 msgstr "Episode"
 
-#: src/webui/static/app/tvheadend.js:611
+#: src/webui/static/app/tvheadend.js:638
 msgid "Error"
 msgstr "Error"
 
-#: src/webui/static/app/status.js:186
+#: src/webui/static/app/status.js:195
 msgid "Errors"
 msgstr "Errors"
 
-#: src/webui/static/app/epg.js:1373 src/webui/static/app/epgevent.js:156
+#: src/webui/static/app/epg.js:1375 src/webui/static/app/epgevent.js:159
 msgid "Events"
 msgstr "Events"
 
@@ -853,23 +853,23 @@ msgstr "Events"
 msgid "Every day"
 msgstr "Every day"
 
-#: src/webui/static/app/idnode.js:607 src/webui/static/app/idnode.js:628
+#: src/webui/static/app/idnode.js:617 src/webui/static/app/idnode.js:638
 msgid "Expert"
 msgstr "Expert"
 
-#: src/webui/static/app/idnode.js:1059
+#: src/webui/static/app/idnode.js:1070
 msgid "Expert Settings"
 msgstr "Expert Settings"
 
-#: src/webui/static/app/epg.js:800 src/webui/static/app/epgevent.js:103
+#: src/webui/static/app/epg.js:802 src/webui/static/app/epgevent.js:104
 msgid "Extra text"
 msgstr "Extra text"
 
-#: src/webui/static/app/epg.js:801 src/webui/static/app/epgevent.js:104
+#: src/webui/static/app/epg.js:803 src/webui/static/app/epgevent.js:105
 msgid "Extra text: subtitle or summary or description"
 msgstr "Extra text: subtitle or summary or description"
 
-#: src/webui/static/app/epg.js:295
+#: src/webui/static/app/epg.js:296
 msgid "FHDTV"
 msgstr "FHDTV"
 
@@ -877,11 +877,11 @@ msgstr "FHDTV"
 msgid "Failed"
 msgstr "Failed"
 
-#: src/webui/static/app/dvr.js:904
+#: src/webui/static/app/dvr.js:907
 msgid "Failed Recording"
 msgstr "Failed Recording"
 
-#: src/webui/static/app/dvr.js:905
+#: src/webui/static/app/dvr.js:908
 msgid "Failed Recordings"
 msgstr "Failed Recordings"
 
@@ -901,23 +901,23 @@ msgstr "File name"
 msgid "File size"
 msgstr "File size"
 
-#: src/webui/static/app/epg.js:1053
+#: src/webui/static/app/epg.js:1055
 msgid "Filter category…"
 msgstr "Filter category…"
 
-#: src/webui/static/app/epg.js:978
+#: src/webui/static/app/epg.js:980
 msgid "Filter channel…"
 msgstr "Filter channel…"
 
-#: src/webui/static/app/epg.js:1104
+#: src/webui/static/app/epg.js:1106
 msgid "Filter content type…"
 msgstr "Filter content type…"
 
-#: src/webui/static/app/epg.js:1125
+#: src/webui/static/app/epg.js:1127
 msgid "Filter duration…"
 msgstr "Filter duration…"
 
-#: src/webui/static/app/epg.js:1013
+#: src/webui/static/app/epg.js:1015
 msgid "Filter tag…"
 msgstr "Filter tag…"
 
@@ -925,11 +925,11 @@ msgstr "Filter tag…"
 msgid "Filters"
 msgstr "Filters"
 
-#: src/webui/static/app/epg.js:441 src/webui/static/app/dvr.js:185
+#: src/webui/static/app/epg.js:442 src/webui/static/app/dvr.js:185
 msgid "Find alternative showings for the DVR entry."
 msgstr "Find alternative showings for the DVR entry."
 
-#: src/webui/static/app/epg.js:446 src/webui/static/app/dvr.js:190
+#: src/webui/static/app/epg.js:447 src/webui/static/app/dvr.js:190
 msgid "Find related showings for the DVR entry."
 msgstr "Find related showings for the DVR entry."
 
@@ -937,15 +937,15 @@ msgstr "Find related showings for the DVR entry."
 msgid "Finish"
 msgstr "Finish"
 
-#: src/webui/static/app/dvr.js:781
+#: src/webui/static/app/dvr.js:784
 msgid "Finished Recording"
 msgstr "Finished Recording"
 
-#: src/webui/static/app/dvr.js:782
+#: src/webui/static/app/dvr.js:785
 msgid "Finished Recordings"
 msgstr "Finished Recordings"
 
-#: src/webui/static/app/epg.js:244 src/webui/static/app/dvr.js:92
+#: src/webui/static/app/epg.js:245 src/webui/static/app/dvr.js:92
 msgid "First Aired"
 msgstr "First Aired"
 
@@ -961,7 +961,7 @@ msgstr "Force Scan"
 msgid "Force new scan (all muxes) for selected networks"
 msgstr "Force new scan (all muxes) for selected networks"
 
-#: src/webui/static/app/tvheadend.js:1425
+#: src/webui/static/app/tvheadend.js:1442
 msgid "Free"
 msgstr "Free"
 
@@ -973,43 +973,43 @@ msgstr "Fri"
 msgid "Friday"
 msgstr "Friday"
 
-#: src/webui/static/app/tvheadend.js:986
+#: src/webui/static/app/tvheadend.js:1003
 msgid "Fullscreen"
 msgstr "Fullscreen"
 
-#: src/webui/static/app/epg.js:1326 src/webui/static/app/epg.js:1502
+#: src/webui/static/app/epg.js:1328 src/webui/static/app/epg.js:1508
 msgid "Fulltext"
 msgstr "Fulltext"
 
-#: src/webui/static/app/tvheadend.js:1117
+#: src/webui/static/app/tvheadend.js:1134
 msgid "General"
 msgstr "General"
 
-#: src/webui/static/app/epg.js:1535
+#: src/webui/static/app/epg.js:1541
 msgid "Genre"
 msgstr "Genre"
 
-#: src/webui/static/app/tvheadend.js:1415
+#: src/webui/static/app/tvheadend.js:1432
 msgid "GiB"
 msgstr "GiB"
 
-#: src/webui/static/app/epg.js:998
+#: src/webui/static/app/epg.js:1000
 msgid "Go to next channel"
 msgstr "Go to next channel"
 
-#: src/webui/static/app/epg.js:459 src/webui/static/app/dvr.js:203
+#: src/webui/static/app/epg.js:460 src/webui/static/app/dvr.js:203
 msgid "Go to next event"
 msgstr "Go to next event"
 
-#: src/webui/static/app/epg.js:992
+#: src/webui/static/app/epg.js:994
 msgid "Go to previous channel"
 msgstr "Go to previous channel"
 
-#: src/webui/static/app/epg.js:453 src/webui/static/app/dvr.js:197
+#: src/webui/static/app/epg.js:454 src/webui/static/app/dvr.js:197
 msgid "Go to previous event"
 msgstr "Go to previous event"
 
-#: src/webui/static/app/idnode.js:1679
+#: src/webui/static/app/idnode.js:1690
 msgid "Grid Update"
 msgstr "Grid Update"
 
@@ -1017,7 +1017,7 @@ msgstr "Grid Update"
 msgid "Group By This Field"
 msgstr "Group By This Field"
 
-#: src/webui/static/app/epg.js:297
+#: src/webui/static/app/epg.js:298
 msgid "HDTV"
 msgstr "HDTV"
 
@@ -1025,19 +1025,19 @@ msgstr "HDTV"
 msgid "HbbTv"
 msgstr "HbbTv"
 
-#: src/webui/static/app/idnode.js:1245 src/webui/static/app/idnode.js:2118
-#: src/webui/static/app/idnode.js:2525 src/webui/static/app/idnode.js:2971
-#: src/webui/static/app/epg.js:1350 src/webui/static/app/status.js:220
-#: src/webui/static/app/status.js:555 src/webui/static/app/status.js:778
+#: src/webui/static/app/idnode.js:1256 src/webui/static/app/idnode.js:2129
+#: src/webui/static/app/idnode.js:2536 src/webui/static/app/idnode.js:2982
+#: src/webui/static/app/epg.js:1352 src/webui/static/app/status.js:229
+#: src/webui/static/app/status.js:566 src/webui/static/app/status.js:795
 #: src/webui/static/app/servicemapper.js:53
 msgid "Help"
 msgstr "Help"
 
-#: src/webui/static/app/idnode.js:2021
+#: src/webui/static/app/idnode.js:2032
 msgid "Hide"
 msgstr "Hide"
 
-#: src/webui/static/app/idnode.js:2469
+#: src/webui/static/app/idnode.js:2480
 msgid "Hide passwords"
 msgstr "Hide passwords"
 
@@ -1065,19 +1065,23 @@ msgstr "Ignored"
 msgid "Image Cache"
 msgstr "Image Cache"
 
-#: src/webui/static/app/status.js:926
+#: src/webui/static/app/status.js:943
 msgid "In"
 msgstr "In"
+
+#: src/webui/static/app/idnode.js:2015
+msgid "Inactive services"
+msgstr "Inactive services"
 
 #: src/webui/static/app/mpegts.js:165
 msgid "Index"
 msgstr "Index"
 
-#: src/webui/static/app/status.js:402 src/webui/static/app/status.js:1014
+#: src/webui/static/app/status.js:411 src/webui/static/app/status.js:1031
 msgid "Input"
 msgstr "Input"
 
-#: src/webui/static/app/status.js:193
+#: src/webui/static/app/status.js:202
 msgid "Input (kb/s)"
 msgstr "Input (kb/s)"
 
@@ -1085,11 +1089,11 @@ msgstr "Input (kb/s)"
 msgid "Invalid JSON from comet"
 msgstr "Invalid JSON from comet"
 
-#: src/webui/static/app/idnode.js:2140
+#: src/webui/static/app/idnode.js:2151
 msgid "Item"
 msgstr "Item"
 
-#: src/webui/static/app/idnode.js:2140
+#: src/webui/static/app/idnode.js:2151
 msgid "Items"
 msgstr "Items"
 
@@ -1117,11 +1121,11 @@ msgstr "Jun"
 msgid "June"
 msgstr "June"
 
-#: src/webui/static/app/epg.js:265 src/webui/static/app/dvr.js:118
+#: src/webui/static/app/epg.js:266 src/webui/static/app/dvr.js:118
 msgid "Keywords"
 msgstr "Keywords"
 
-#: src/webui/static/app/tvheadend.js:1419
+#: src/webui/static/app/tvheadend.js:1436
 msgid "KiB"
 msgstr "KiB"
 
@@ -1129,7 +1133,7 @@ msgstr "KiB"
 msgid "Language"
 msgstr "Language"
 
-#: src/webui/static/app/tvheadend.js:491
+#: src/webui/static/app/tvheadend.js:518
 msgid "Last Help Pages"
 msgstr "Last Help Pages"
 
@@ -1137,7 +1141,7 @@ msgstr "Last Help Pages"
 msgid "Last Page"
 msgstr "Last Page"
 
-#: src/webui/static/app/epg.js:307
+#: src/webui/static/app/epg.js:308
 msgid "Lines"
 msgstr "Lines"
 
@@ -1149,27 +1153,27 @@ msgstr "Link"
 msgid "Listing Subsystems"
 msgstr "Listing Subsystems"
 
-#: src/webui/static/app/tvheadend.js:942
+#: src/webui/static/app/tvheadend.js:963
 msgid "Live TV Player"
 msgstr "Live TV Player"
 
-#: src/webui/static/app/tvheadend.js:724
+#: src/webui/static/app/tvheadend.js:751
 msgid "Loading, please wait..."
 msgstr "Loading, please wait..."
 
 #: src/webui/static/app/i18n-post.js:5 src/webui/static/app/i18n-post.js:17
-#: src/webui/static/app/i18n-post.js:197 src/webui/static/app/tvheadend.js:879
-#: src/webui/static/app/tvheadend.js:918
+#: src/webui/static/app/i18n-post.js:197 src/webui/static/app/tvheadend.js:906
+#: src/webui/static/app/tvheadend.js:946
 msgid "Loading..."
 msgstr "Loading..."
 
-#: src/webui/static/app/epg.js:969 src/webui/static/app/epg.js:1004
-#: src/webui/static/app/epg.js:1044 src/webui/static/app/epg.js:1095
-#: src/webui/static/app/epg.js:1116
+#: src/webui/static/app/epg.js:971 src/webui/static/app/epg.js:1006
+#: src/webui/static/app/epg.js:1046 src/webui/static/app/epg.js:1097
+#: src/webui/static/app/epg.js:1118
 msgid "Loading…"
 msgstr "Loading…"
 
-#: src/webui/static/app/tvheadend.js:1396
+#: src/webui/static/app/tvheadend.js:1413
 msgid "Logged in as"
 msgstr "Logged in as"
 
@@ -1177,45 +1181,45 @@ msgstr "Logged in as"
 msgid "Look for new SAT>IP servers"
 msgstr "Look for new SAT>IP servers"
 
-#: src/webui/static/app/mpegts.js:340
+#: src/webui/static/app/mpegts.js:346
 msgid "Maintenance"
 msgstr "Maintenance"
 
-#: src/webui/static/app/mpegts.js:338
+#: src/webui/static/app/mpegts.js:344
 msgid "Maintenance operations"
 msgstr "Maintenance operations"
 
-#: src/webui/static/app/mpegts.js:306
+#: src/webui/static/app/mpegts.js:312
 msgid "Map All"
 msgstr "Map All"
 
-#: src/webui/static/app/mpegts.js:304
+#: src/webui/static/app/mpegts.js:310
 msgid "Map Selected"
 msgstr "Map Selected"
 
-#: src/webui/static/app/mpegts.js:285 src/webui/static/app/chconf.js:147
+#: src/webui/static/app/mpegts.js:291 src/webui/static/app/chconf.js:147
 msgid "Map all services"
 msgstr "Map all services"
 
-#: src/webui/static/app/mpegts.js:283 src/webui/static/app/chconf.js:145
+#: src/webui/static/app/mpegts.js:289 src/webui/static/app/chconf.js:145
 msgid "Map all services to channels"
 msgstr "Map all services to channels"
 
-#: src/webui/static/app/mpegts.js:279 src/webui/static/app/chconf.js:141
+#: src/webui/static/app/mpegts.js:285 src/webui/static/app/chconf.js:141
 msgid "Map selected services"
 msgstr "Map selected services"
 
-#: src/webui/static/app/mpegts.js:277 src/webui/static/app/chconf.js:139
+#: src/webui/static/app/mpegts.js:283 src/webui/static/app/chconf.js:139
 msgid "Map selected services to channels"
 msgstr "Map selected services to channels"
 
-#: src/webui/static/app/mpegts.js:290 src/webui/static/app/chconf.js:158
+#: src/webui/static/app/mpegts.js:296 src/webui/static/app/chconf.js:158
 #: src/webui/static/app/servicemapper.js:120
 #: src/webui/static/app/servicemapper.js:136
 msgid "Map services"
 msgstr "Map services"
 
-#: src/webui/static/app/mpegts.js:288 src/webui/static/app/chconf.js:156
+#: src/webui/static/app/mpegts.js:294 src/webui/static/app/chconf.js:156
 #: src/webui/static/app/servicemapper.js:117
 #: src/webui/static/app/servicemapper.js:133
 msgid "Map services to channels"
@@ -1233,11 +1237,11 @@ msgstr "Mar"
 msgid "March"
 msgstr "March"
 
-#: src/webui/static/app/dvr.js:696
+#: src/webui/static/app/dvr.js:699
 msgid "Mark the selected recording as failed"
 msgstr "Mark the selected recording as failed"
 
-#: src/webui/static/app/dvr.js:881
+#: src/webui/static/app/dvr.js:884
 msgid "Mark the selected recording as finished"
 msgstr "Mark the selected recording as finished"
 
@@ -1257,15 +1261,15 @@ msgstr "Memory Information Entries"
 msgid "Memory Information Entry"
 msgstr "Memory Information Entry"
 
-#: src/webui/static/app/epg.js:1326 src/webui/static/app/epg.js:1505
+#: src/webui/static/app/epg.js:1328 src/webui/static/app/epg.js:1511
 msgid "Mergetext"
 msgstr "Mergetext"
 
-#: src/webui/static/app/tvheadend.js:700
+#: src/webui/static/app/tvheadend.js:727
 msgid "Message"
 msgstr "Message"
 
-#: src/webui/static/app/tvheadend.js:1417
+#: src/webui/static/app/tvheadend.js:1434
 msgid "MiB"
 msgstr "MiB"
 
@@ -1277,11 +1281,11 @@ msgstr "Mon"
 msgid "Monday"
 msgstr "Monday"
 
-#: src/webui/static/app/idnode.js:1928 src/webui/static/app/idnode.js:2441
+#: src/webui/static/app/idnode.js:1939 src/webui/static/app/idnode.js:2452
 msgid "Move Down"
 msgstr "Move Down"
 
-#: src/webui/static/app/idnode.js:1903 src/webui/static/app/idnode.js:2420
+#: src/webui/static/app/idnode.js:1914 src/webui/static/app/idnode.js:2431
 msgid "Move Up"
 msgstr "Move Up"
 
@@ -1293,27 +1297,27 @@ msgstr "Move channel one number down"
 msgid "Move channel one number up"
 msgstr "Move channel one number up"
 
-#: src/webui/static/app/idnode.js:1926
+#: src/webui/static/app/idnode.js:1937
 msgid "Move selected entries down"
 msgstr "Move selected entries down"
 
-#: src/webui/static/app/idnode.js:1901
+#: src/webui/static/app/idnode.js:1912
 msgid "Move selected entries up"
 msgstr "Move selected entries up"
 
-#: src/webui/static/app/idnode.js:2439
+#: src/webui/static/app/idnode.js:2450
 msgid "Move selected entry down"
 msgstr "Move selected entry down"
 
-#: src/webui/static/app/idnode.js:2418
+#: src/webui/static/app/idnode.js:2429
 msgid "Move selected entry up"
 msgstr "Move selected entry up"
 
-#: src/webui/static/app/dvr.js:698
+#: src/webui/static/app/dvr.js:701
 msgid "Move to failed"
 msgstr "Move to failed"
 
-#: src/webui/static/app/dvr.js:883
+#: src/webui/static/app/dvr.js:886
 msgid "Move to finished"
 msgstr "Move to finished"
 
@@ -1321,11 +1325,11 @@ msgstr "Move to finished"
 msgid "Mux"
 msgstr "Mux"
 
-#: src/webui/static/app/mpegts.js:425 src/webui/static/app/mpegts.js:433
+#: src/webui/static/app/mpegts.js:431 src/webui/static/app/mpegts.js:439
 msgid "Mux Scheduler"
 msgstr "Mux Scheduler"
 
-#: src/webui/static/app/mpegts.js:426
+#: src/webui/static/app/mpegts.js:432
 msgid "Mux Schedulers"
 msgstr "Mux Schedulers"
 
@@ -1346,11 +1350,11 @@ msgstr "Network"
 msgid "Networks"
 msgstr "Networks"
 
-#: src/webui/static/app/epg.js:1326 src/webui/static/app/epg.js:1508
+#: src/webui/static/app/epg.js:1328 src/webui/static/app/epg.js:1514
 msgid "New only"
 msgstr "New only"
 
-#: src/webui/static/app/epg.js:299
+#: src/webui/static/app/epg.js:300
 msgid "New#EPG"
 msgstr "New#EPG"
 
@@ -1374,21 +1378,21 @@ msgstr "No data to display"
 msgid "No days"
 msgstr "No days"
 
-#: src/webui/static/app/tvheadend.js:1399
+#: src/webui/static/app/tvheadend.js:1416
 msgid "No verified access"
 msgstr "No verified access"
 
 #. / {0} title (lowercase), {1} title
-#: src/webui/static/app/tvheadend.js:737
+#: src/webui/static/app/tvheadend.js:764
 msgid "No {0} to display"
 msgstr "No {0} to display"
 
-#: src/webui/static/app/idnode.js:2006 src/webui/static/app/mpegts.js:213
+#: src/webui/static/app/idnode.js:2017 src/webui/static/app/mpegts.js:213
 #: src/webui/static/app/mpegts.js:223
 msgid "None"
 msgstr "None"
 
-#: src/webui/static/app/tvheadend.js:620
+#: src/webui/static/app/tvheadend.js:647
 msgid "Not Available"
 msgstr "Not Available"
 
@@ -1404,11 +1408,11 @@ msgstr "Nov"
 msgid "November"
 msgstr "November"
 
-#: src/webui/static/app/epg.js:936
+#: src/webui/static/app/epg.js:938
 msgid "Now"
 msgstr "Now"
 
-#: src/webui/static/app/epg.js:841 src/webui/static/app/epg.js:842
+#: src/webui/static/app/epg.js:843 src/webui/static/app/epg.js:844
 msgid "Number"
 msgstr "Number"
 
@@ -1448,15 +1452,15 @@ msgstr "Other Stream Filter"
 msgid "Other Stream Filters"
 msgstr "Other Stream Filters"
 
-#: src/webui/static/app/status.js:927
+#: src/webui/static/app/status.js:944
 msgid "Out"
 msgstr "Out"
 
-#: src/webui/static/app/status.js:202
+#: src/webui/static/app/status.js:211
 msgid "Output (kb/s)"
 msgstr "Output (kb/s)"
 
-#: src/webui/static/app/status.js:458
+#: src/webui/static/app/status.js:469
 msgid "PER"
 msgstr "PER"
 
@@ -1464,7 +1468,7 @@ msgstr "PER"
 msgid "PID"
 msgstr "PID"
 
-#: src/webui/static/app/status.js:162 src/webui/static/app/status.js:427
+#: src/webui/static/app/status.js:170 src/webui/static/app/status.js:438
 msgid "PID list"
 msgstr "PID list"
 
@@ -1472,16 +1476,12 @@ msgstr "PID list"
 msgid "Page"
 msgstr "Page"
 
-#: src/webui/static/app/idnode.js:2556 src/webui/static/app/idnode.js:2742
-#: src/webui/static/app/epg.js:315
+#: src/webui/static/app/idnode.js:2567 src/webui/static/app/idnode.js:2753
+#: src/webui/static/app/epg.js:316
 msgid "Parameters"
 msgstr "Parameters"
 
-#: src/webui/static/app/idnode.js:2004
-msgid "Inactive services"
-msgstr ""
-
-#: src/webui/static/app/epg.js:277 src/webui/static/app/epg.js:873
+#: src/webui/static/app/epg.js:278 src/webui/static/app/epg.js:875
 #: src/webui/static/app/dvr.js:126
 msgid "Parental Rating"
 msgstr "Parental Rating"
@@ -1494,33 +1494,33 @@ msgstr "Password"
 msgid "Passwords"
 msgstr "Passwords"
 
-#: src/webui/static/app/tvheadend.js:971
+#: src/webui/static/app/tvheadend.js:988
 msgid "Pause"
 msgstr "Pause"
 
-#: src/webui/static/app/tvheadend.js:748
+#: src/webui/static/app/tvheadend.js:775
 msgid "Per page"
 msgstr "Per page"
 
 #: src/webui/static/app/mpegts.js:121 src/webui/static/app/mpegts.js:122
-#: src/webui/static/app/mpegts.js:397 src/webui/static/app/mpegts.js:398
+#: src/webui/static/app/mpegts.js:403 src/webui/static/app/mpegts.js:404
 #: src/webui/static/app/chconf.js:245 src/webui/static/app/chconf.js:246
-#: src/webui/static/app/epg.js:367 src/webui/static/app/dvr.js:816
-#: src/webui/static/app/dvr.js:817 src/webui/static/app/dvr.js:936
-#: src/webui/static/app/dvr.js:937 src/webui/static/app/tvheadend.js:860
-#: src/webui/static/app/tvheadend.js:954
+#: src/webui/static/app/epg.js:368 src/webui/static/app/dvr.js:819
+#: src/webui/static/app/dvr.js:820 src/webui/static/app/dvr.js:939
+#: src/webui/static/app/dvr.js:940 src/webui/static/app/tvheadend.js:887
+#: src/webui/static/app/tvheadend.js:975
 msgid "Play"
 msgstr "Play"
 
-#: src/webui/static/tv.js:468
+#: src/webui/static/tv.js:474
 msgid "Play Selected Channel"
 msgstr "Play Selected Channel"
 
-#: src/webui/static/app/epg.js:366
+#: src/webui/static/app/epg.js:367
 msgid "Play this program"
 msgstr "Play this programme"
 
-#: src/webui/static/app/tvheadend.js:860
+#: src/webui/static/app/tvheadend.js:887
 msgid "Play this stream"
 msgstr "Play this stream"
 
@@ -1528,11 +1528,11 @@ msgstr "Play this stream"
 msgid "Please Wait..."
 msgstr "Please Wait..."
 
-#: src/webui/static/app/tvheadend.js:613
+#: src/webui/static/app/tvheadend.js:640
 msgid "Please check Tvheadend is running and try again."
 msgstr "Please check Tvheadend is running and try again."
 
-#: src/webui/static/app/tvheadend.js:623
+#: src/webui/static/app/tvheadend.js:650
 msgid ""
 "Please take a look at the other Help pages (Table of Contents), if you still"
 " can't find what you're "
@@ -1540,7 +1540,7 @@ msgstr ""
 "Please take a look at the other Help pages (Table of Contents), if you still"
 " can't find what you're "
 
-#: src/webui/static/app/tvheadend.js:827
+#: src/webui/static/app/tvheadend.js:854
 msgid "Premiere"
 msgstr "Premiere"
 
@@ -1556,31 +1556,31 @@ msgstr "Previous Month (Control+Left)"
 msgid "Previous Page"
 msgstr "Previous Page"
 
-#: src/webui/static/app/tvheadend.js:845
+#: src/webui/static/app/tvheadend.js:872
 msgid "Previous day"
 msgstr "Previous day"
 
-#: src/webui/static/app/dvr.js:550
+#: src/webui/static/app/dvr.js:553
 msgid "Previously recorded"
 msgstr "Previously recorded"
 
-#: src/webui/static/app/status.js:137
+#: src/webui/static/app/status.js:143
 msgid "Profile"
 msgstr "Profile"
 
-#: src/webui/static/app/dvr.js:1026
+#: src/webui/static/app/dvr.js:1029
 msgid "Profile Name"
 msgstr "Profile Name"
 
-#: src/webui/static/app/epg.js:761 src/webui/static/app/epg.js:762
+#: src/webui/static/app/epg.js:763 src/webui/static/app/epg.js:764
 msgid "Progress"
 msgstr "Progress"
 
-#: src/webui/static/app/status.js:752
+#: src/webui/static/app/status.js:768
 msgid "Proxy Address"
 msgstr "Proxy Address"
 
-#: src/webui/static/app/epg.js:872
+#: src/webui/static/app/epg.js:874
 msgid "Rating"
 msgstr "Rating"
 
@@ -1596,8 +1596,8 @@ msgstr "Rating Labels"
 msgid "Re-fetch images"
 msgstr "Re-fetch images"
 
-#: src/webui/static/app/dvr.js:683 src/webui/static/app/dvr.js:868
-#: src/webui/static/app/dvr.js:966
+#: src/webui/static/app/dvr.js:686 src/webui/static/app/dvr.js:871
+#: src/webui/static/app/dvr.js:969
 msgid "Re-record"
 msgstr "Re-record"
 
@@ -1609,7 +1609,7 @@ msgstr "Re-run Internal EPG Grabbers"
 msgid "Re-run all internal EPG grabbers to import EPG data now"
 msgstr "Re-run all internal EPG grabbers to import EPG data now"
 
-#: src/webui/static/app/idnode.js:1061
+#: src/webui/static/app/idnode.js:1072
 msgid "Read-only Info"
 msgstr "Read-only Info"
 
@@ -1621,19 +1621,19 @@ msgstr "Reconnected to Tvheadend"
 msgid "Reconnecting to Tvheadend..."
 msgstr "Reconnecting to Tvheadend..."
 
-#: src/webui/static/app/epg.js:427
+#: src/webui/static/app/epg.js:428
 msgid "Record"
 msgstr "Record"
 
-#: src/webui/static/app/epg.js:434
+#: src/webui/static/app/epg.js:435
 msgid "Record series"
 msgstr "Record series"
 
-#: src/webui/static/app/epg.js:426
+#: src/webui/static/app/epg.js:427
 msgid "Record this program now"
 msgstr "Record this programme now"
 
-#: src/webui/static/app/dvr.js:829 src/webui/static/app/tvheadend.js:1203
+#: src/webui/static/app/dvr.js:832 src/webui/static/app/tvheadend.js:1220
 msgid "Recording"
 msgstr "Recording"
 
@@ -1641,7 +1641,7 @@ msgstr "Recording"
 msgid "Recording details"
 msgstr "Recording details"
 
-#: src/webui/static/app/dvr.js:829
+#: src/webui/static/app/dvr.js:832
 msgid "Recordings"
 msgstr "Recordings"
 
@@ -1649,55 +1649,55 @@ msgstr "Recordings"
 msgid "Refresh"
 msgstr "Refresh"
 
-#: src/webui/static/app/epgevent.js:146
+#: src/webui/static/app/epgevent.js:149
 msgid "Related Showings"
 msgstr "Related Showings"
 
-#: src/webui/static/app/epgevent.js:192
+#: src/webui/static/app/epgevent.js:195
 msgid "Related broadcasts"
 msgstr "Related broadcasts"
 
-#: src/webui/static/app/dvr.js:713
+#: src/webui/static/app/dvr.js:716
 msgid "Remove"
 msgstr "Remove"
 
-#: src/webui/static/app/mpegts.js:335
+#: src/webui/static/app/mpegts.js:341
 msgid "Remove all unseen services (7 days+)"
 msgstr "Remove all unseen services (7 days+)"
 
-#: src/webui/static/app/mpegts.js:327
-msgid ""
-"Remove old services marked as missing in PAT/SDT which were not detected "
-"more than 7 days (last seen column)"
-msgstr ""
-"Remove old services marked as missing in PAT/SDT which were not detected "
-"more than 7 days (last seen column)"
-
 #: src/webui/static/app/mpegts.js:333
 msgid ""
+"Remove old services marked as missing in PAT/SDT which were not detected "
+"more than 7 days (last seen column)"
+msgstr ""
+"Remove old services marked as missing in PAT/SDT which were not detected "
+"more than 7 days (last seen column)"
+
+#: src/webui/static/app/mpegts.js:339
+msgid ""
 "Remove old services which were not detected more than 7 days (last seen "
 "column)"
 msgstr ""
 "Remove old services which were not detected more than 7 days (last seen "
 "column)"
 
-#: src/webui/static/app/dvr.js:711
+#: src/webui/static/app/dvr.js:714
 msgid "Remove the selected recording from storage"
 msgstr "Remove the selected recording from storage"
 
-#: src/webui/static/app/mpegts.js:329
+#: src/webui/static/app/mpegts.js:335
 msgid "Remove unseen services (PAT/SDT) (7 days+)"
 msgstr "Remove unseen services (PAT/SDT) (7 days+)"
 
-#: src/webui/static/app/dvr.js:984
+#: src/webui/static/app/dvr.js:987
 msgid "Removed Recording"
 msgstr "Removed Recording"
 
-#: src/webui/static/app/dvr.js:985
+#: src/webui/static/app/dvr.js:988
 msgid "Removed Recordings"
 msgstr "Removed Recordings"
 
-#: src/webui/static/app/epg.js:301
+#: src/webui/static/app/epg.js:302
 msgid "Repeat#EPG"
 msgstr "Repeat#EPG"
 
@@ -1709,7 +1709,7 @@ msgstr "Rescan the mux for changes to the bouquet."
 msgid "Reset (clear) the selected icon URLs"
 msgstr "Reset (clear) the selected icon URLs"
 
-#: src/webui/static/app/epg.js:1332
+#: src/webui/static/app/epg.js:1334
 msgid "Reset All"
 msgstr "Reset All"
 
@@ -1717,7 +1717,7 @@ msgstr "Reset All"
 msgid "Reset Icon"
 msgstr "Reset Icon"
 
-#: src/webui/static/app/epg.js:1334
+#: src/webui/static/app/epg.js:1336
 msgid "Reset all filters (show all)"
 msgstr "Reset all filters (show all)"
 
@@ -1737,8 +1737,8 @@ msgstr "Restore the debug subsystems to their initial state."
 msgid "Restore the trace subsystems to their initial state."
 msgstr "Restore the trace subsystems to their initial state."
 
-#: src/webui/static/app/idnode.js:1842 src/webui/static/app/idnode.js:2353
-#: src/webui/static/app/idnode.js:2900
+#: src/webui/static/app/idnode.js:1853 src/webui/static/app/idnode.js:2364
+#: src/webui/static/app/idnode.js:2911
 msgid "Revert pending changes (marked with red border)"
 msgstr "Revert pending changes (marked with red border)"
 
@@ -1746,11 +1746,11 @@ msgstr "Revert pending changes (marked with red border)"
 msgid "SAT>IP Server"
 msgstr "SAT>IP Server"
 
-#: src/webui/static/app/status.js:492
+#: src/webui/static/app/status.js:503
 msgid "SNR"
 msgstr "SNR"
 
-#: src/webui/static/app/tvheadend.js:829
+#: src/webui/static/app/tvheadend.js:856
 msgid "Same day"
 msgstr "Same day"
 
@@ -1762,8 +1762,8 @@ msgstr "Sat"
 msgid "Saturday"
 msgstr "Saturday"
 
-#: src/webui/static/app/idnode.js:1153 src/webui/static/app/idnode.js:1817
-#: src/webui/static/app/idnode.js:2333 src/webui/static/app/idnode.js:2881
+#: src/webui/static/app/idnode.js:1164 src/webui/static/app/idnode.js:1828
+#: src/webui/static/app/idnode.js:2344 src/webui/static/app/idnode.js:2892
 msgid "Save"
 msgstr "Save"
 
@@ -1771,8 +1771,8 @@ msgstr "Save"
 msgid "Save & Next"
 msgstr "Save & Next"
 
-#: src/webui/static/app/idnode.js:1815 src/webui/static/app/idnode.js:2331
-#: src/webui/static/app/idnode.js:2879
+#: src/webui/static/app/idnode.js:1826 src/webui/static/app/idnode.js:2342
+#: src/webui/static/app/idnode.js:2890
 msgid "Save pending changes (marked with red border)"
 msgstr "Save pending changes (marked with red border)"
 
@@ -1784,7 +1784,7 @@ msgstr "Scheduled Start Time"
 msgid "Scheduled Stop Time"
 msgstr "Scheduled Stop Time"
 
-#: src/webui/static/app/epg.js:950
+#: src/webui/static/app/epg.js:952
 msgid "Search title…"
 msgstr "Search title…"
 
@@ -1796,11 +1796,11 @@ msgstr "Section"
 msgid "Select Subsystems"
 msgstr "Select Subsystems"
 
-#: src/webui/static/app/tvheadend.js:886
+#: src/webui/static/app/tvheadend.js:913
 msgid "Select channel..."
 msgstr "Select channel..."
 
-#: src/webui/static/app/tvheadend.js:924
+#: src/webui/static/app/tvheadend.js:952
 msgid "Select stream profile..."
 msgstr "Select stream profile..."
 
@@ -1808,11 +1808,11 @@ msgstr "Select stream profile..."
 msgid "Select trace/debug options from a list of subsystems."
 msgstr "Select trace/debug options from a list of subsystems."
 
-#: src/webui/static/app/idnode.js:478 src/webui/static/app/idnode.js:727
+#: src/webui/static/app/idnode.js:486 src/webui/static/app/idnode.js:737
 msgid "Select {0} ..."
 msgstr "Select {0} ..."
 
-#: src/webui/static/app/idnode.js:461 src/webui/static/app/idnode.js:702
+#: src/webui/static/app/idnode.js:469 src/webui/static/app/idnode.js:712
 msgid "Selected"
 msgstr "Selected"
 
@@ -1824,15 +1824,15 @@ msgstr "Sep"
 msgid "September"
 msgstr "September"
 
-#: src/webui/static/app/status.js:740
+#: src/webui/static/app/status.js:755
 msgid "Server Address"
 msgstr "Server Address"
 
-#: src/webui/static/app/status.js:746
+#: src/webui/static/app/status.js:762
 msgid "Server Port"
 msgstr "Server Port"
 
-#: src/webui/static/app/mpegts.js:387 src/webui/static/app/status.js:130
+#: src/webui/static/app/mpegts.js:393 src/webui/static/app/status.js:135
 msgid "Service"
 msgstr "Service"
 
@@ -1841,15 +1841,15 @@ msgstr "Service"
 msgid "Service Mapper"
 msgstr "Service Mapper"
 
-#: src/webui/static/app/mpegts.js:254
+#: src/webui/static/app/mpegts.js:260
 msgid "Service details for"
 msgstr "Service details for"
 
-#: src/webui/static/app/mpegts.js:388
+#: src/webui/static/app/mpegts.js:394
 msgid "Services"
 msgstr "Services"
 
-#: src/webui/static/app/idnode.js:1005
+#: src/webui/static/app/idnode.js:1016
 msgid "Settings"
 msgstr "Settings"
 
@@ -1857,15 +1857,15 @@ msgstr "Settings"
 msgid "Show in Groups"
 msgstr "Show in Groups"
 
-#: src/webui/static/app/idnode.js:2463
+#: src/webui/static/app/idnode.js:2474
 msgid "Show or hide passwords"
 msgstr "Show or hide passwords"
 
-#: src/webui/static/app/idnode.js:2465 src/webui/static/app/idnode.js:2469
+#: src/webui/static/app/idnode.js:2476 src/webui/static/app/idnode.js:2480
 msgid "Show passwords"
 msgstr "Show passwords"
 
-#: src/webui/static/app/status.js:512
+#: src/webui/static/app/status.js:523
 msgid "Signal Strength"
 msgstr "Signal Strength"
 
@@ -1877,25 +1877,25 @@ msgstr "Sort Ascending"
 msgid "Sort Descending"
 msgstr "Sort Descending"
 
-#: src/webui/static/app/epg.js:269
+#: src/webui/static/app/epg.js:270
 msgid "Star Rating"
 msgstr "Star Rating"
 
-#: src/webui/static/app/tvheadend.js:402
+#: src/webui/static/app/tvheadend.js:429
 msgid "Starring"
 msgstr "Starring"
 
-#: src/webui/static/app/epg.js:864 src/webui/static/app/epg.js:865
+#: src/webui/static/app/epg.js:866 src/webui/static/app/epg.js:867
 msgid "Stars"
 msgstr "Stars"
 
-#: src/webui/static/app/status.js:144
+#: src/webui/static/app/status.js:151
 msgid "Start"
 msgstr "Start"
 
-#: src/webui/static/app/epg.js:240 src/webui/static/app/epg.js:816
-#: src/webui/static/app/epg.js:817 src/webui/static/app/epgevent.js:118
-#: src/webui/static/app/epgevent.js:119
+#: src/webui/static/app/epg.js:241 src/webui/static/app/epg.js:818
+#: src/webui/static/app/epg.js:819 src/webui/static/app/epgevent.js:120
+#: src/webui/static/app/epgevent.js:121
 msgid "Start Time"
 msgstr "Start Time"
 
@@ -1907,40 +1907,40 @@ msgstr "Start initial configuration wizard"
 msgid "Start wizard"
 msgstr "Start wizard"
 
-#: src/webui/static/app/status.js:727
+#: src/webui/static/app/status.js:741
 msgid "Started"
 msgstr "Started"
 
-#: src/webui/static/app/status.js:155
+#: src/webui/static/app/status.js:162
 msgid "State"
 msgstr "State"
 
-#: src/webui/static/app/dvr.js:128 src/webui/static/app/status.js:826
+#: src/webui/static/app/dvr.js:128 src/webui/static/app/status.js:843
 msgid "Status"
 msgstr "Status"
 
-#: src/webui/static/app/dvr.js:518 src/webui/static/app/tvheadend.js:978
+#: src/webui/static/app/dvr.js:521 src/webui/static/app/tvheadend.js:995
 msgid "Stop"
 msgstr "Stop"
 
-#: src/webui/static/app/epg.js:394
+#: src/webui/static/app/epg.js:395
 msgid "Stop recording"
 msgstr "Stop recording"
 
-#: src/webui/static/app/epg.js:393
+#: src/webui/static/app/epg.js:394
 msgid "Stop recording of this program"
 msgstr "Stop recording of this programme"
 
-#: src/webui/static/app/dvr.js:516
+#: src/webui/static/app/dvr.js:519
 msgid "Stop the selected recording"
 msgstr "Stop the selected recording"
 
-#: src/webui/static/app/tvheadend.js:1422
+#: src/webui/static/app/tvheadend.js:1439
 msgid "Storage space"
 msgstr "Storage space"
 
-#: src/webui/static/app/status.js:408 src/webui/static/app/status.js:595
-#: src/webui/static/app/tvheadend.js:1187
+#: src/webui/static/app/status.js:418 src/webui/static/app/status.js:606
+#: src/webui/static/app/tvheadend.js:1204
 msgid "Stream"
 msgstr "Stream"
 
@@ -1960,15 +1960,15 @@ msgstr "Stream Profile Name"
 msgid "Stream Profiles"
 msgstr "Stream Profiles"
 
-#: src/webui/static/app/status.js:734
+#: src/webui/static/app/status.js:748
 msgid "Streaming"
 msgstr "Streaming"
 
-#: src/webui/static/app/status.js:414
+#: src/webui/static/app/status.js:425
 msgid "Subs No."
 msgstr "Subs No."
 
-#: src/webui/static/app/status.js:258
+#: src/webui/static/app/status.js:267
 msgid "Subscriptions"
 msgstr "Subscriptions"
 
@@ -1984,7 +1984,7 @@ msgstr "Subtitle Stream Filter"
 msgid "Subtitle Stream Filters"
 msgstr "Subtitle Stream Filters"
 
-#: src/webui/static/app/epg.js:311
+#: src/webui/static/app/epg.js:312
 msgid "Subtitled#EPG"
 msgstr "Subtitled#EPG"
 
@@ -2004,7 +2004,7 @@ msgstr "Swap Numbers"
 msgid "Swap the numbers for the two selected channels"
 msgstr "Swap the numbers for the two selected channels"
 
-#: src/webui/static/app/status.js:711
+#: src/webui/static/app/status.js:724
 msgid "TCP"
 msgstr "TCP"
 
@@ -2012,7 +2012,7 @@ msgstr "TCP"
 msgid "TV adapters"
 msgstr "TV adapters"
 
-#: src/webui/static/app/epg.js:1534
+#: src/webui/static/app/epg.js:1540
 msgid "Tag"
 msgstr "Tag"
 
@@ -2024,7 +2024,7 @@ msgstr "Teletext Stream Filter"
 msgid "Teletext Stream Filters"
 msgstr "Teletext Stream Filters"
 
-#: src/webui/static/app/dvr.js:911
+#: src/webui/static/app/dvr.js:914
 msgid "The associated file will be removed from storage."
 msgstr "The associated file will be removed from storage."
 
@@ -2048,7 +2048,7 @@ msgstr "The maximum value for this field is {0}"
 msgid "The minimum length for this field is {0}"
 msgstr "The minimum length for this field is {0}"
 
-#: src/webui/static/app/idnode.js:1474
+#: src/webui/static/app/idnode.js:1485
 msgid "The selected entry is the original!"
 msgstr "The selected entry is the original!"
 
@@ -2072,11 +2072,11 @@ msgstr ""
 "There seems to be a problem with the live update feed from Tvheadend. Trying"
 " to reconnect..."
 
-#: src/webui/static/app/tvheadend.js:612
+#: src/webui/static/app/tvheadend.js:639
 msgid "There was a problem displaying the Help!"
 msgstr "There was a problem displaying the Help!"
 
-#: src/webui/static/app/tvheadend.js:621
+#: src/webui/static/app/tvheadend.js:648
 msgid ""
 "There's no documentation available, or there was a problem loading the page.\n"
 "\n"
@@ -2100,7 +2100,7 @@ msgstr "This date is before the minimum date"
 msgid "This field is required"
 msgstr "This field is required"
 
-#: src/webui/static/app/epg.js:1529
+#: src/webui/static/app/epg.js:1535
 msgid ""
 "This will create an automatic rule that continuously scans the EPG for "
 "programs to record that match this query"
@@ -2120,11 +2120,11 @@ msgstr "Thursday"
 msgid "Time Scheduler"
 msgstr "Time Scheduler"
 
-#: src/webui/static/app/dvr.js:1139
+#: src/webui/static/app/dvr.js:1142
 msgid "Timer"
 msgstr "Timer"
 
-#: src/webui/static/app/dvr.js:1140
+#: src/webui/static/app/dvr.js:1143
 msgid "Timers"
 msgstr "Timers"
 
@@ -2132,9 +2132,9 @@ msgstr "Timers"
 msgid "Timeshift"
 msgstr "Timeshift"
 
-#: src/webui/static/app/epg.js:785 src/webui/static/app/epg.js:786
-#: src/webui/static/app/epg.js:1532 src/webui/static/app/epgevent.js:96
-#: src/webui/static/app/epgevent.js:97 src/webui/static/app/status.js:109
+#: src/webui/static/app/epg.js:787 src/webui/static/app/epg.js:788
+#: src/webui/static/app/epg.js:1538 src/webui/static/app/epgevent.js:96
+#: src/webui/static/app/epgevent.js:97 src/webui/static/app/status.js:111
 msgid "Title"
 msgstr "Title"
 
@@ -2142,20 +2142,20 @@ msgstr "Title"
 msgid "Today"
 msgstr "Today"
 
-#: src/webui/static/app/tvheadend.js:996
+#: src/webui/static/app/tvheadend.js:1013
 msgid "Toggle mute"
 msgstr "Toggle mute"
 
-#: src/webui/static/app/dvr.js:681 src/webui/static/app/dvr.js:866
-#: src/webui/static/app/dvr.js:964
+#: src/webui/static/app/dvr.js:684 src/webui/static/app/dvr.js:869
+#: src/webui/static/app/dvr.js:967
 msgid "Toggle re-record functionality"
 msgstr "Toggle re-record functionality"
 
-#: src/webui/static/app/dvr.js:548
+#: src/webui/static/app/dvr.js:551
 msgid "Toggle the previously recorded state."
 msgstr "Toggle the previously recorded state."
 
-#: src/webui/static/app/tvheadend.js:1425
+#: src/webui/static/app/tvheadend.js:1442
 msgid "Total"
 msgstr "Total"
 
@@ -2163,7 +2163,7 @@ msgstr "Total"
 msgid "Trace"
 msgstr "Trace"
 
-#: src/webui/static/app/status.js:471
+#: src/webui/static/app/status.js:482
 msgid "Transport Errors"
 msgstr "Transport Errors"
 
@@ -2183,25 +2183,25 @@ msgstr "Tuesday"
 msgid "Tune to the over-the-air EPG muxes to grab new events now"
 msgstr "Tune to the over-the-air EPG muxes to grab new events now"
 
-#: src/webui/static/app/tvheadend.js:1517
+#: src/webui/static/app/tvheadend.js:1534
 msgid "Tvheadend Web-Panel"
 msgstr "Tvheadend Web-Panel"
 
-#: src/webui/static/app/tvheadend.js:1536
+#: src/webui/static/app/tvheadend.js:1553
 msgid "Tvheadend log"
 msgstr "Tvheadend log"
 
 #: src/webui/static/app/caclient.js:49 src/webui/static/app/profile.js:64
 #: src/webui/static/app/mpegts.js:74 src/webui/static/app/mpegts.js:167
-#: src/webui/static/app/status.js:686
+#: src/webui/static/app/status.js:697
 msgid "Type"
 msgstr "Type"
 
-#: src/webui/static/app/status.js:714
+#: src/webui/static/app/status.js:727
 msgid "UDP"
 msgstr "UDP"
 
-#: src/webui/static/app/epg.js:293
+#: src/webui/static/app/epg.js:294
 msgid "UHDTV"
 msgstr "UHDTV"
 
@@ -2209,36 +2209,36 @@ msgstr "UHDTV"
 msgid "Unable to obtain wizard page!"
 msgstr "Unable to obtain wizard page!"
 
-#: src/webui/static/app/status.js:465
+#: src/webui/static/app/status.js:476
 msgid "Uncorrected Blocks"
 msgstr "Uncorrected Blocks"
 
-#: src/webui/static/app/idnode.js:1844 src/webui/static/app/idnode.js:2355
-#: src/webui/static/app/idnode.js:2902
+#: src/webui/static/app/idnode.js:1855 src/webui/static/app/idnode.js:2366
+#: src/webui/static/app/idnode.js:2913
 msgid "Undo"
 msgstr "Undo"
 
-#: src/webui/static/app/status.js:505 src/webui/static/app/status.js:525
+#: src/webui/static/app/status.js:516 src/webui/static/app/status.js:536
 msgid "Unknown"
 msgstr "Unknown"
 
-#: src/webui/static/app/dvr.js:583
+#: src/webui/static/app/dvr.js:586
 msgid "Upcoming / Current Recordings"
 msgstr "Upcoming / Current Recordings"
 
-#: src/webui/static/app/dvr.js:582
+#: src/webui/static/app/dvr.js:585
 msgid "Upcoming Recording"
 msgstr "Upcoming Recording"
 
-#: src/webui/static/app/tvheadend.js:1425
+#: src/webui/static/app/tvheadend.js:1442
 msgid "Used by tvheadend"
 msgstr "Used by tvheadend"
 
-#: src/webui/static/app/status.js:102 src/webui/static/app/status.js:721
+#: src/webui/static/app/status.js:103 src/webui/static/app/status.js:734
 msgid "Username"
 msgstr "Username"
 
-#: src/webui/static/app/tvheadend.js:1133
+#: src/webui/static/app/tvheadend.js:1150
 msgid "Users"
 msgstr "Users"
 
@@ -2250,31 +2250,31 @@ msgstr "Video Stream Filter"
 msgid "Video Stream Filters"
 msgstr "Video Stream Filters"
 
-#: src/webui/static/app/idnode.js:1246 src/webui/static/app/idnode.js:2119
-#: src/webui/static/app/idnode.js:2526 src/webui/static/app/idnode.js:2972
-#: src/webui/static/app/epg.js:1351 src/webui/static/app/epg.js:1353
-#: src/webui/static/app/status.js:221 src/webui/static/app/status.js:556
-#: src/webui/static/app/status.js:779 src/webui/static/app/servicemapper.js:54
+#: src/webui/static/app/idnode.js:1257 src/webui/static/app/idnode.js:2130
+#: src/webui/static/app/idnode.js:2537 src/webui/static/app/idnode.js:2983
+#: src/webui/static/app/epg.js:1353 src/webui/static/app/epg.js:1355
+#: src/webui/static/app/status.js:230 src/webui/static/app/status.js:567
+#: src/webui/static/app/status.js:796 src/webui/static/app/servicemapper.js:54
 msgid "View help docs."
 msgstr "View help docs."
 
-#: src/webui/static/app/idnode.js:636
+#: src/webui/static/app/idnode.js:646
 msgid "View level"
 msgstr "View level"
 
-#: src/webui/static/app/idnode.js:639
+#: src/webui/static/app/idnode.js:649
 msgid "View level: "
 msgstr "View level: "
 
-#: src/webui/static/app/tvheadend.js:1005
+#: src/webui/static/app/tvheadend.js:1022
 msgid "Volume"
 msgstr "Volume"
 
-#: src/webui/static/app/epg.js:612 src/webui/static/app/epg.js:1339
+#: src/webui/static/app/epg.js:613 src/webui/static/app/epg.js:1341
 msgid "Watch TV"
 msgstr "Watch TV"
 
-#: src/webui/static/app/epg.js:1341
+#: src/webui/static/app/epg.js:1343
 msgid "Watch live TV in a new browser window."
 msgstr "Watch live TV in a new browser window."
 
@@ -2286,15 +2286,15 @@ msgstr "Wed"
 msgid "Wednesday"
 msgstr "Wednesday"
 
-#: src/webui/static/app/status.js:420
+#: src/webui/static/app/status.js:431
 msgid "Weight"
 msgstr "Weight"
 
-#: src/webui/static/app/dvr.js:731
+#: src/webui/static/app/dvr.js:734
 msgid "When enabled, group the recordings by the selected column."
 msgstr "When enabled, group the recordings by the selected column."
 
-#: src/webui/static/app/epg.js:303
+#: src/webui/static/app/epg.js:304
 msgid "Widescreen"
 msgstr "Widescreen"
 
@@ -2306,7 +2306,7 @@ msgstr "Will be skipped"
 msgid "Wizard - page \"{0}\" not found"
 msgstr "Wizard - page \"{0}\" not found"
 
-#: src/webui/static/app/tvheadend.js:404
+#: src/webui/static/app/tvheadend.js:431
 msgid "Writer"
 msgstr "Writer"
 
@@ -2314,7 +2314,7 @@ msgstr "Writer"
 msgid "Yes"
 msgstr "Yes"
 
-#: src/webui/static/app/idnode.js:488 src/webui/static/app/idnode.js:867
+#: src/webui/static/app/idnode.js:498 src/webui/static/app/idnode.js:878
 msgid "You must provide a value - use octal chmod notation, e.g. 0664"
 msgstr "You must provide a value - use octal chmod notation, e.g. 0664"
 
@@ -2326,7 +2326,7 @@ msgstr "You must select at least one item in this group"
 msgid "You must select one item in this group"
 msgstr "You must select one item in this group"
 
-#: src/webui/static/app/status.js:172 src/webui/static/app/status.js:437
+#: src/webui/static/app/status.js:180 src/webui/static/app/status.js:448
 msgid "all"
 msgstr "all"
 
@@ -2351,19 +2351,19 @@ msgstr ""
 "A|gi|hi|gia|hia|g|H#TimeField"
 
 #: src/webui/static/app/idnode.js:381 src/webui/static/app/idnode.js:382
-#: src/webui/static/app/epg.js:715 src/webui/static/app/epg.js:717
+#: src/webui/static/app/epg.js:716 src/webui/static/app/epg.js:718
 msgid "hrs"
 msgstr "hrs"
 
-#: src/webui/static/app/tvheadend.js:1400
+#: src/webui/static/app/tvheadend.js:1417
 msgid "login"
 msgstr "login"
 
-#: src/webui/static/app/tvheadend.js:1397
+#: src/webui/static/app/tvheadend.js:1414
 msgid "logout"
 msgstr "logout"
 
-#: src/webui/static/app/tvheadend.js:624
+#: src/webui/static/app/tvheadend.js:651
 msgid ""
 "looking for please see the "
 "[documentation](http://docs.tvheadend.org/documentation) "
@@ -2396,8 +2396,8 @@ msgid "m/d/y#DatePicker"
 msgstr "m/d/y#DatePicker"
 
 #: src/webui/static/app/idnode.js:382 src/webui/static/app/idnode.js:384
-#: src/webui/static/app/epg.js:246 src/webui/static/app/epg.js:717
-#: src/webui/static/app/epg.js:720 src/webui/static/app/dvr.js:94
+#: src/webui/static/app/epg.js:247 src/webui/static/app/epg.js:718
+#: src/webui/static/app/epg.js:721 src/webui/static/app/dvr.js:94
 msgid "min"
 msgstr "min"
 
@@ -2405,7 +2405,7 @@ msgstr "min"
 msgid "of {0}"
 msgstr "of {0}"
 
-#: src/webui/static/app/tvheadend.js:625
+#: src/webui/static/app/tvheadend.js:652
 msgid ""
 "or join the [IRC channel on "
 "libera](https://web.libera.chat/?nick=tvhhelp|?#hts)."
@@ -2438,6 +2438,6 @@ msgid "{0} selected row{1}"
 msgstr "{0} selected row{1}"
 
 #. / {0} start, {1} end, {2} total, {3} title
-#: src/webui/static/app/tvheadend.js:735
+#: src/webui/static/app/tvheadend.js:762
 msgid "{3} {0} - {1} of {2}"
 msgstr "{3} {0} - {1} of {2}"
