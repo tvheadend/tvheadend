@@ -6,17 +6,17 @@
 # Translators:
 # euca01, 2026
 # PY RENAUT <pyrenaut@gmail.com>, 2026
-# Christian Hewitt, 2026
 # slim Kheli, 2026
+# Christian Hewitt, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 11:51+0000\n"
+"POT-Creation-Date: 2026-12-23 15:02+0000\n"
 "PO-Revision-Date: 2023-12-11 10:56+0000\n"
-"Last-Translator: slim Kheli, 2026\n"
+"Last-Translator: Christian Hewitt, 2026\n"
 "Language-Team: French (https://app.transifex.com/tvheadend/teams/43381/fr/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -142,7 +142,7 @@ msgid "'Access Entries' Tab"
 msgstr "'Access Entries' Tab"
 
 #: src/docs_inc.c:3029
-msgid "'Bouqets' Tab"
+msgid "'Bouquets' Tab"
 msgstr "Onglet 'Bouquets'"
 
 #: src/docs_inc.c:3067
@@ -426,6 +426,8 @@ msgid ""
 ", note that not all devices supply correct signal information, so the value "
 "here can sometimes be ambiguous."
 msgstr ""
+", note that not all devices supply correct signal information, the value "
+"here can sometimes be ambiguous."
 
 #: src/docs_inc.c:5526
 msgid ", so if that changes it won't make any difference."
@@ -879,6 +881,10 @@ msgid ""
 "kernel X') or might be a separate piece of software that you need to "
 "install, and maybe even compile, separately."
 msgstr ""
+"A __driver__ is the piece of software that your operating system uses to "
+"talk to the tuner. This can be built into the OS (e.g. 'supported since "
+"kernel X') or might be a separate piece of software that you need install, "
+"and maybe even compile, separately."
 
 #: src/docs_inc.c:1080
 msgid ""
@@ -897,6 +903,8 @@ msgid ""
 "A combination of the last two variants above - data is written immediately "
 "and then discarded from cache."
 msgstr ""
+"A combination of last two variants above - data is written immediately and "
+"then discarded from cache."
 
 #: src/docs_inc.c:4460
 msgid "A general Matroska container profile."
@@ -1550,6 +1558,8 @@ msgid ""
 "Available worldwide but common in Brazil and various other countries "
 "throughout South America."
 msgstr ""
+"Available worldwide but common in Brazil and various other countries "
+"throughout south America."
 
 #: src/docs_inc.c:4309
 msgid "Available worldwide."
@@ -1933,12 +1943,16 @@ msgid ""
 "Check all links from tvh (e.g. there are no help buttons on the 'Stream' "
 "tabs)"
 msgstr ""
+"Check all link from tvh (e.g. there are no help buttons on the 'Stream' "
+"tabs)"
 
 #: src/docs_inc.c:1979
 msgid ""
 "Check non-universal (i.e. item-specific) configuration items (e.g. the IPTV "
 "mux parameters) and make sure they're documented"
 msgstr ""
+"Check non-univeral (i.e. item-specific) configuration items (e.g. the IPTV "
+"mux parameters) and make sure they're documented"
 
 #: src/docs_inc.c:447
 msgid ""
@@ -1957,6 +1971,8 @@ msgid ""
 "Choose this if your picon pack uses the standard naming scheme, e.g. "
 "\"1_0_19_xxxx\"."
 msgstr ""
+"Choose this if your picon pack uses the standard naming scheme, e.g "
+"\"1_0_19_xxxx\"."
 
 #: src/docs_inc.c:1360
 msgid "Clean image (icon) cache"
@@ -1992,7 +2008,7 @@ msgstr "Click to display detailed information about the selected recording."
 
 #: src/docs_inc.c:2622
 msgid "Click to return to the DVR help index"
-msgstr ""
+msgstr "Click to return the DVR help index"
 
 #: src/docs_inc.c:4388
 msgid "Clicking the !"
@@ -2053,6 +2069,7 @@ msgstr "Commentaire"
 #: src/docs_inc.c:4297 src/docs_inc.c:4325
 msgid "Common in Brazil and various other countries throughout South America."
 msgstr ""
+"Common in Brazil and various other countries throughout south America."
 
 #: src/docs_inc.c:4293 src/docs_inc.c:4321
 msgid "Common in most of Europe."
@@ -2071,6 +2088,8 @@ msgid ""
 "Complete the content for 4.0 (4.2 can wait) - strip out what isn't strictly "
 "necessary now (we can come back)"
 msgstr ""
+"Complete the content for 4.0 (4.2 can wait) - strip out what isn't stricly "
+"necessary now (we can come back)"
 
 #: src/docs_inc.c:1942
 msgid "Conditional Access (CA)"
@@ -2233,7 +2252,7 @@ msgstr "Contents"
 
 #: src/docs_inc.c:2355
 msgid "Copy these contents to your oscam.srvid2 and start/restart the server."
-msgstr ""
+msgstr "Copy this contents to your oscam.srvid2 and start/restart the server."
 
 #: src/docs_inc.c:5734
 msgid "Countdown/Countdown (episode without guide season/episode information)"
@@ -2267,6 +2286,8 @@ msgid ""
 "Create a tag with the bouquet's name and link it to all channels created by "
 "the bouquet."
 msgstr ""
+"Create a tag with the bouquets name and link it to all channels created by "
+"the bouquet."
 
 #: src/docs_inc.c:4852
 msgid ""
@@ -2555,6 +2576,9 @@ msgid ""
 "by the bouquet, which unfortunately means you will have to manually re-map "
 "when changes to services occur (e.g. mux moves, ceased broadcasting etc)."
 msgstr ""
+"Detaching channels from a bouquet will prevent any further updates provided "
+"by the bouquet, which unfortunately means you will have to manually re-map "
+"when changes to services occur (e.g, mux moves, ceased broadcasting etc)."
 
 #: src/docs_inc.c:2046
 msgid ""
@@ -3063,6 +3087,9 @@ msgid ""
 "information. In particular, they require season and episode details for "
 "series, and year details for movies."
 msgstr ""
+"Fanart grabbers only work correctly if your scrapper provides high quality "
+"information. In particular, they require season and episode details for "
+"series, and year details for movies."
 
 #: src/docs_inc.c:3509
 msgid "Fastscan DVB"
@@ -3092,7 +3119,7 @@ msgstr "Fichier manquant"
 
 #: src/docs_inc.c:5698
 msgid "Filename extension (from the active stream muxer)"
-msgstr ""
+msgstr "Filename extension (from the active stream muxer"
 
 #: src/docs_inc.c:3385
 msgid "Filesystem monitor"
@@ -3236,6 +3263,7 @@ msgstr ""
 msgid ""
 "For example, to include the passwd items you'd enter something like this:"
 msgstr ""
+"For example to include the passwd items you'd enter something like this:"
 
 #: src/docs_inc.c:5762
 msgid "For example, with S02-E06:"
@@ -3685,7 +3713,7 @@ msgstr "IPTV PCR"
 
 #: src/docs_inc.c:3665
 msgid "IPTV Subscription"
-msgstr ""
+msgstr "IPTV Subcription"
 
 #: src/docs_inc.c:4341
 msgid "IPTV using a playlist as the source -"
@@ -3729,6 +3757,13 @@ msgid ""
 "automatic detection (network discovery) hasn't successfully found all the "
 "muxes over time)."
 msgstr ""
+"Ideally, this is where you'll see a list of the pre-populated muxes as "
+"created when you set up your initial network. However, should there be any "
+"issues, this is where you can manually add missing muxes. You only really "
+"need to worry about this if the pre-defined list didn't work (e.g. because "
+"of out-of-date data as broadcasters re-arrange their services or because "
+"automatic detection (network discovery) hasn't successfully found all the "
+"muxes over time."
 
 #: src/docs_inc.c:1889
 msgid "Idle"
@@ -3816,7 +3851,7 @@ msgstr ""
 #: src/docs_inc.c:6374
 msgid ""
 "If you confirm this dialog, the default administrator account will be "
-"removed. Please then the use credentials you defined through this wizard."
+"removed. Please then use the credentials you defined through this wizard."
 msgstr ""
 
 #: src/docs_inc.c:812
@@ -3909,6 +3944,11 @@ msgid ""
 " the stream to a format that is supported by your browser, as browsers only "
 "support certain formats and codecs."
 msgstr ""
+"If you want to watch live TV in the web UI, the _[Watch TV]_ button will pop"
+" up a HTML5 video player, where you can select the channel to watch and a "
+"stream profile to use. A transcoding stream profile is required to transcode"
+" the stream to a format that is supported by your browser, as browsers only "
+"support certain formats and codecs."
 
 #: src/docs_inc.c:4059
 msgid ""
@@ -3916,6 +3956,9 @@ msgid ""
 " the grid with the _ANY_ (not defined) comparison(s) and the action set to "
 "_IGNORE_ ."
 msgstr ""
+"If you'd like to ignore unknown elementary streams, add a rule to the end of"
+" grid with the _ANY_ (not defined) comparison(s) and the action set to "
+"_IGNORE_ ."
 
 #: src/docs_inc.c:3041
 msgid ""
@@ -4294,6 +4337,8 @@ msgid ""
 "Limited information for low memory devices that don't correctly process TV "
 "channel names."
 msgstr ""
+"Limited information for low memory devices that don't correctly process tv "
+"channel names."
 
 #: src/docs_inc.c:5482 src/docs_inc.c:6354
 msgid "Limited information for low memory devices."
@@ -4467,7 +4512,7 @@ msgstr "Parseur MPEG-TS"
 
 #: src/docs_inc.c:4450
 msgid "MPEG-TS Pass-through Profile"
-msgstr ""
+msgstr "MPEG-TS Pass-thru Profile"
 
 #: src/docs_inc.c:4454
 msgid "MPEG-TS Spawn"
@@ -4478,6 +4523,8 @@ msgid ""
 "MPEG-TS pass-through, this is a simple profile that just passes on the data "
 "received, can be configured to remove unneeded data packets."
 msgstr ""
+"MPEG-TS pass-thru, this is a simple profile that just passes on the data "
+"received, can be configured to remove unneeded data packets."
 
 #: src/docs_inc.c:4472
 msgid "MPEG-TS profile."
@@ -4547,6 +4594,8 @@ msgid ""
 "Many tuners are able to receive different signal types. If you receive your "
 "channels through an.."
 msgstr ""
+"Many tuners are able to receive different signal types, If you receive your "
+"channels through an.."
 
 #: src/docs_inc.c:1226
 msgid "Map Services"
@@ -5060,6 +5109,8 @@ msgid ""
 "Note: The above path only applies to Debian/Ubuntu systems; others may "
 "differ."
 msgstr ""
+"Note: The above path only applies to Debian/Ubuntu systems others may "
+"differ."
 
 #: src/docs_inc.c:2491 src/docs_inc.c:3137 src/docs_inc.c:3319
 #: src/docs_inc.c:3899 src/docs_inc.c:3963
@@ -5154,7 +5205,7 @@ msgstr "OSCam pc-nodmx (rev >= 9756)"
 
 #: src/docs_inc.c:3905
 msgid "OTA Scraper"
-msgstr ""
+msgstr "OTA Scrapper"
 
 #: src/docs_inc.c:1981
 msgid ""
@@ -5388,6 +5439,9 @@ msgid ""
 "(standard is 9000) for the code words. Only one channel can be decoded at a "
 "time."
 msgstr ""
+"PRELOAD / wrapper hack active. TVH listens on the local specified UDP port "
+"(standard is 9000) for the code words. Only onechannel can be decoded at a "
+"time."
 
 #: src/docs_inc.c:3201
 msgid ""
@@ -5511,6 +5565,9 @@ msgid ""
 "provided that one of the muxes in the list is active, and contains network "
 "information."
 msgstr ""
+"Pre-defined lists are not always up-to-date, this generally isn't a problem "
+"provided that one of the muxes in list is active, and contains network "
+"information."
 
 #: src/docs_inc.c:2677
 msgid "Prefix"
@@ -5521,6 +5578,8 @@ msgid ""
 "Prevent the user from changing their view level and hide the view level "
 "drop-down from the interface."
 msgstr ""
+"Prevent the user from changing their view level and hide the view level "
+"drop-dowm from the interface."
 
 #: src/docs_inc.c:2372
 msgid ""
@@ -5675,7 +5734,7 @@ msgstr ""
 #: src/docs_inc.c:4516
 msgid ""
 "Ratings from the OTA EPG do not contain rating text like 'PG', instead, a "
-"combination of country code and age is transmitted, eg: AUS + 8. It is the "
+"combination of country code and age is transmitted, e.g. AUS + 8. It is the "
 "responsibility of the receiver unit to decode this combination and determine"
 " the rating text to display."
 msgstr ""
@@ -5834,7 +5893,7 @@ msgstr "Related events"
 
 #: src/docs_inc.c:1114
 msgid "Relationship Between Tuners, Networks, Muxes, Services and Channels"
-msgstr ""
+msgstr "Relationship Between Tuners, Neworks, Muxes, Services and Channels"
 
 #: src/docs_inc.c:1248
 msgid "Remove all unseen services"
@@ -5881,6 +5940,8 @@ msgid ""
 "Return the XMLTV EPG export. By default (if the rest of path is omitted), a "
 "redirection answer will be sent where /channels remainder is used."
 msgstr ""
+"Return the XMLTV EPG export. By default (if the rest of path is ommitted), "
+"an redirection answer will be sent where /channels remainder is used."
 
 #: src/docs_inc.c:2121
 msgid ""
@@ -5888,6 +5949,9 @@ msgid ""
 "is omitted), a redirection answer will be sent where /channels remainder is "
 "used."
 msgstr ""
+"Return the m3u playlist in Enigma2 format. By default (if the rest of path "
+"is ommitted), an redirection answer will be sent where /channels remainder "
+"is used."
 
 #: src/docs_inc.c:2099
 msgid ""
@@ -6098,8 +6162,8 @@ msgstr "Saves (or add a new entry) & closes the dialog."
 
 #: src/docs_inc.c:1538
 msgid ""
-"Saves pending changes but doesn't close the dialog, so you can more entries "
-"without having to fill in the fields again."
+"Saves pending changes but doesn't close the dialog, so you can add more "
+"entries without having to fill in the fields again."
 msgstr ""
 "Saves pending changes but doesn't close the dialog, so you can more entries "
 "without having to fill in the fields again."
@@ -6332,6 +6396,10 @@ msgid ""
 "behaviour permanently, use command line options such as `-l,` `--debug`, "
 "`--trace`."
 msgstr ""
+"Settings are not saved to a storage. Any change is available only while "
+"Tvheadend is running, and will be lost on a restart. To change the default "
+"behaviour permanently, use command line options such as `-l,` `–debug`, "
+"`–trace`."
 
 #: src/docs_inc.c:3337
 msgid "Short Description"
@@ -6466,6 +6534,10 @@ msgid ""
 "rating does not have an 'age' or 'country' that matches a DVB OTA source, "
 "only a 'display age'."
 msgstr ""
+"Sources can also be kept seperated by ensuring that a DVB OTA rating does "
+"not have an 'authority' that matches any XMLTV sources and that an XMLTV "
+"rating does not have an 'age' or 'country' that matches a DVB OTA source, "
+"only a 'display age'."
 
 #: src/docs_inc.c:3381
 msgid "Spawn"
@@ -6975,6 +7047,9 @@ msgid ""
 "note that changing the scheme will not update existing icons, you must "
 "select the channels and use the _[Reset Icon]_ button in the"
 msgstr ""
+"The _Channel icon path_ (above) must be set to generate the filenames. Also "
+"note that changing the scheme will not update existing icons, you must use "
+"the _[Reset Icons]_ button in the"
 
 #: src/docs_inc.c:1496
 msgid ""
@@ -6992,6 +7067,9 @@ msgid ""
 "that changing the scheme will not update existing icons, you must select the"
 " channels and use the _[Reset Icon]_ button in the"
 msgstr ""
+"The _Picon path_ (above) must be set to generate the filenames. Also note "
+"that changing the scheme will not update existing icons, you must use the "
+"_[Reset Icons]_ button in the"
 
 #: src/docs_inc.c:4650
 msgid ""
@@ -7040,6 +7118,8 @@ msgid ""
 "The `$Q` and `$q` formats also have two numeric modifiers to select variant "
 "formats and can be used as `$1Q`, `$2Q`, `$3Q`, `$1q`, `$2q`, and `$3q`."
 msgstr ""
+"The `$Q` and `$q` formats also have two numeric modifiers to select variant "
+"formats and can be used as `$1Q`, `$2Q`, `3Q`, `$1q`, `$2q`, and `$3q`."
 
 #: src/docs_inc.c:5728
 msgid ""
@@ -7171,6 +7251,9 @@ msgid ""
 "bouquets must be manually enabled to let Tvheadend subscribe and listen to "
 "the specific MPEG-TS PIDs."
 msgstr ""
+"The fastscan bouquets are pre-defined in the configuration tree. These "
+"bouquets must be manually enabled to let Tvheadend to subscribe and listen "
+"to the specific MPEG-TS PIDs."
 
 #: src/docs_inc.c:314
 msgid ""
@@ -7274,6 +7357,12 @@ msgid ""
 "identified as movies or vice-versa. Any xmltv guide data should contain the "
 "category \"movie\" for movies."
 msgstr ""
+"The format strings `$q` and `$Q` generate filenames that are suitable for "
+"many external scrapers. They rely on correct schedule data that correctly "
+"identifies episodes and genres. If your guide data incorrectly identifies "
+"movies as shows then the filenames will be incorrect and show could be "
+"identifies as movies or vice-versa. Any xmltv guide data should contain the "
+"category \"movie\" for movies."
 
 #: src/docs_inc.c:5710
 #, c-format
@@ -7336,6 +7425,10 @@ msgid ""
 "the channel \"BBC One\" on channel number 1 it will be renamed \"MyTV\" with"
 " channel number 155."
 msgstr ""
+"The last mapped service's values will override the channel values set by the"
+" bouquet, e,g, if service \"MyTV\" with channel number 155 gets mapped to "
+"the channel \"BBC One\" on channel number 1 it will be renamed \"MyTV\" with"
+" channel number 155."
 
 #: src/docs_inc.c:1824
 msgid "The level of a desired signal to the level of background noise"
@@ -7432,6 +7525,10 @@ msgid ""
 "will put movies in separate directories for each movie and tvshows in "
 "separate per-season directories."
 msgstr ""
+"The number 3 variants (`$3Q` and `$3q`) is an alternative directory layout "
+"that can be used if your guide data has accurate programme information. It "
+"will put movies in separate directories for each movie and tvshows in "
+"separate per-season directories."
 
 #: src/docs_inc.c:621
 msgid ""
@@ -7448,6 +7545,8 @@ msgid ""
 "The out-of-the-box default settings should suit most set-ups, you should "
 "rarely need to change them."
 msgstr ""
+"The out-of-the-box default settings should suit most set-ups, you should "
+"rarely need to change the them."
 
 #: src/docs_inc.c:1486
 msgid ""
@@ -7487,7 +7586,7 @@ msgstr "The refresh icon allows you to refresh the currently-displayed rows."
 
 #: src/docs_inc.c:2101
 msgid "The remaining part can be any URL starting with /stream ."
-msgstr ""
+msgstr "The remain part can be any URL starting with /stream ."
 
 #: src/docs_inc.c:1460
 msgid ""
@@ -7522,6 +7621,10 @@ msgid ""
 "broadcast summary may include the text '(S10 E5)' and the configuration file"
 " will extract this."
 msgstr ""
+"The scraper configuration files contains regular expressions to scrape "
+"additional information from the broadcast information. For example the "
+"broadcast summary may include the text '(S10 E5)' and the configuration file"
+" will extract this."
 
 #: src/docs_inc.c:6214
 msgid "The service is no longer available on this mux."
@@ -7676,6 +7779,8 @@ msgid ""
 "This URL scheme is used for streaming. The stream contents depend on the "
 "streaming profile. It might be MPEG-TS, Matroska or MP4."
 msgstr ""
+"This URL scheme is used for streaming. The stream contents depends on the "
+"streaming profile. It might be MPEG-TS, Matroska or MP4."
 
 #: src/docs_inc.c:338
 msgid ""
@@ -7732,6 +7837,8 @@ msgid ""
 "This code may be used instead of/alongside the password to access "
 "playlists/streams."
 msgstr ""
+"This code may be used instead of/along side the password to access "
+"playlists/streams."
 
 #: src/docs_inc.c:24
 msgid "This documentation forms part of the Tvheadend project."
@@ -8236,6 +8343,8 @@ msgid ""
 "To use bouquets, make sure to add and scan all available muxes using the "
 "predefined muxes or manual configuration."
 msgstr ""
+"To use bouquets, ensure to add and scan all available muxes using the "
+"predefined muxes or manual configuration."
 
 #: src/docs_inc.c:5906 src/docs_inc.c:5994
 msgid ""
@@ -8627,6 +8736,10 @@ msgid ""
 "For example, when one AC3 elementary stream is marked to be used with ‘eng’ "
 "language and another rule with the ONE"
 msgstr ""
+"Use this elementary stream only one time per service type (like video, "
+"audio, subtitles) and language. The first sucessfully compared rule wins. "
+"For example, when one AC3 elementary stream is marked to be used with ‘eng’ "
+"language and another rule with the ONE"
 
 #: src/docs_inc.c:4720
 msgid "Use this elementary stream."
@@ -8907,6 +9020,8 @@ msgid ""
 "Whereas the number 2 variant forces the recording to be formatted as a TV "
 "series."
 msgstr ""
+"Whereas the number 2 variant forces the recording to be formatted as a tv "
+"series."
 
 #: src/docs_inc.c:5832 src/docs_inc.c:5940 src/docs_inc.c:6040
 msgid "Who created this recording"
@@ -9078,6 +9193,13 @@ msgid ""
 "instead, you can do so by removing the /play/ path from the URL - see URL "
 "Syntax for more info."
 msgstr ""
+"You can play a stream by clicking the play icon. This will automatically "
+"launch an appropriate player, otherwise you will need to manually open the "
+"playlist to start watching (normally a double-click on the downloaded file)."
+" Note, the links don't link to the actual stream but to a playlist for use "
+"with media players such as VLC, If you'd prefer to receive the raw stream "
+"instead, you can do so by removing the /play/ path from the URL - see URL "
+"Syntax for more info."
 
 #: src/docs_inc.c:4626
 msgid ""
@@ -9099,7 +9221,7 @@ msgstr ""
 
 #: src/docs_inc.c:1645
 msgid "You can't have properly indented paragraphs within list items."
-msgstr ""
+msgstr "You can't have have properly indented paragraphs within list items."
 
 #: src/docs_inc.c:5132
 msgid ""
@@ -9135,6 +9257,8 @@ msgid ""
 "You may need to enable specific EPG grabbers to receive OTA EPG data. See "
 "the _EPG Grabber Modules_ Help doc for details."
 msgstr ""
+"You may need to enable specific EPG grabbers to receive OTA EPG data, See "
+"the _EPG Grabber Modules_ Help doc for details."
 
 #: src/docs_inc.c:4644
 msgid "You must enter a _SAT>IP source number_ for all the"
@@ -9146,6 +9270,9 @@ msgid ""
 "`192.168.6.66` enter `192.168.6.66/32` or to block all the addresses in the "
 "`192.168.6` range, enter `192.168.6.0/24`."
 msgstr ""
+"You must enter a network prefix to block. For example, to block just "
+"`192.168.6.66` enter `192.168.6.66/32` or to block the all addresses in the "
+"`192.168.6` range, enter `192.168.6.0/24`."
 
 #: src/docs_inc.c:758
 msgid ""
@@ -9153,6 +9280,9 @@ msgid ""
 "your channels and make further changes; if not, please take a look at the "
 "manual set-up below."
 msgstr ""
+"You've now finished the wizard, at this point you should be able to view "
+"your channels and make further changes; If not, please take a look at the "
+"manual set-up below."
 
 #: src/docs_inc.c:2719
 msgid ""
@@ -9416,6 +9546,10 @@ msgid ""
 "than you'd imagine; if you find yourself in trouble, this is the first thing"
 " to check, along with kernel support for your hardware."
 msgstr ""
+"__Firmware__ is a small piece of binary microcode that your system driver "
+"sends to the tuner upon initialisation. This is the cause of more problems "
+"than you'd imagine... if you find yourself in trouble, this is the first "
+"thing to check along with kernel support for your hardware."
 
 #: src/docs_inc.c:1857
 msgid "__Hostname__ : Hostname/IP address using the subscription."
@@ -9435,7 +9569,7 @@ msgstr ""
 
 #: src/docs_inc.c:658
 msgid "__If you haven't already done so__ , please take a look at the"
-msgstr ""
+msgstr "__If you haven't already don't so__ , please take a look at the"
 
 #: src/docs_inc.c:1761
 msgid "__Ignored__ : Number of services ignored."
@@ -9638,6 +9772,9 @@ msgid ""
 "that not all devices supply correct signal information, so the value here "
 "can sometimes be ambiguous"
 msgstr ""
+"__Signal Strength__ : The signal strength as reported by the device, note "
+"that not all devices supply correct signal information, the value here can "
+"sometimes be ambiguous"
 
 #: src/docs_inc.c:416
 msgid "__Stars__ : Rating (in stars) of the program."
@@ -9673,6 +9810,9 @@ msgid ""
 "Note that some (notably, UK) providers use this for a program synopsis "
 "instead of a true subtitle."
 msgstr ""
+"__Subtitle__ : The subtitle of the program, if gien by your EPG provider. "
+"Note that some (notably, UK) providers use this for a program synopsis "
+"instead of a true subtitle."
 
 #: src/docs_inc.c:1792
 msgid "__Sweep/Clean Icon !"
@@ -9717,6 +9857,11 @@ msgid ""
 "increase at a fast pace and you have no playback issues, there is nothing to"
 " worry about."
 msgstr ""
+"__Transport Errors__ : Number of transport streams errors. A fast increasing"
+" value here can indicate signal issues. Device drivers can sometimes send "
+"garbage data at the beginning of a stream, as long as the value doesn't "
+"increase at a fast pace and you have no playback issues, there is nothing to"
+" worry about."
 
 #: src/docs_inc.c:6476
 msgid "__Tuner and Network__"
@@ -9871,6 +10016,8 @@ msgid ""
 "available. Tvheadend will parse the NIT then add the newly discovered muxes "
 "automatically."
 msgstr ""
+"available. Tvheadend will parse the NIT then the add newly discovered muxes "
+"automatically."
 
 #: src/docs_inc.c:1086
 msgid ""
@@ -10392,6 +10539,8 @@ msgid ""
 "mode, but a named pipe (/tmp/camd.socket) connection is used instead of the "
 "TCP connection."
 msgstr ""
+"mode, but a namedpipe (/tmp/camd.socket) connection is used instead of the "
+"TCP connection."
 
 #: src/docs_inc.c:3183
 msgid ""
@@ -10496,7 +10645,7 @@ msgstr ""
 
 #: src/docs_inc.c:2137
 msgid "permanent code which must be enabled in the password table"
-msgstr ""
+msgstr "pernament code which must be enabled in the password table"
 
 #: src/docs_inc.c:2297
 msgid "pids"
