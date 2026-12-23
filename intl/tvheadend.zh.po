@@ -4,21 +4,21 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# Christian Hewitt, 2023
 # tfkzptzt, 2025
 # Wurenji Wu, 2025
 # chen chen <qwec01@163.com>, 2025
 # herosam gong <herosam.gong@gmail.com>, 2026
 # gitciu8080, 2026
+# Christian Hewitt, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 11:51+0000\n"
+"POT-Creation-Date: 2026-12-23 15:02+0000\n"
 "PO-Revision-Date: 2023-12-11 10:56+0000\n"
-"Last-Translator: gitciu8080, 2026\n"
+"Last-Translator: Christian Hewitt, 2026\n"
 "Language-Team: Chinese (https://app.transifex.com/tvheadend/teams/43381/zh/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -271,7 +271,7 @@ msgstr "4"
 
 #: src/dvr/dvr_config.c:824
 msgid "4 hours"
-msgstr ""
+msgstr "4 小时"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:805
 msgid "4-Port switch (universal LNB)"
@@ -317,7 +317,7 @@ msgstr "8"
 
 #: src/dvr/dvr_config.c:825
 msgid "8 hours"
-msgstr ""
+msgstr "8 小时"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:79
 msgid "9"
@@ -657,7 +657,7 @@ msgstr "冒险"
 msgid ""
 "Advertise only NAT address and port in RTSP commands, even for local "
 "connections."
-msgstr ""
+msgstr "Advertise only NAT 地址 and 端口 in RTSP commands,even for local 连接."
 
 #: src/epg.c:2223
 msgid "Advertisement / Shopping"
@@ -767,6 +767,8 @@ msgid ""
 "should have this setting turned on. See also 'Skip Startup Scan' in the "
 "network settings for further details."
 msgstr ""
+"允许在此设备上进行初始扫描（在 Tvheadend "
+"启动时或有新的复用器被自动加入时进行扫描）。至少一个调谐器或输入应启用此设置。另请参阅网络设置中的“跳过初始扫描”。"
 
 #: src/timeshift.c:243
 msgid ""
@@ -780,8 +782,7 @@ msgid "Allow/Disallow access to the 'Configuration' tab."
 msgstr "允许或禁止访问“配置”选项卡。"
 
 #: src/access.c:2144
-msgid ""
-"Allow/Disallow web interface access (this  includes access to the EPG)."
+msgid "Allow/Disallow web interface access (this includes access to the EPG)."
 msgstr "允许或禁止访问 Web 界面（包括访问EPG数据）。"
 
 #: src/access.c:2132
@@ -911,6 +912,7 @@ msgid ""
 "default is to only look up fanart for broadcasts that have high quality "
 "identifiable information."
 msgstr ""
+"获取剧集封面图需要广播节目具备能唯一标识其身份的高质量信息，例如年份、季数和集数。若缺少这些信息，查找操作往往会失败或返回错误的封面图。默认情况下，仅对具备高质量可识别信息的广播节目查找封面图。"
 
 #: src/input/mpegts/mpegts_input.c:338
 msgid "Associate this device with one or more networks."
@@ -932,6 +934,10 @@ msgstr "声道布局。"
 msgid "Audio codec profile"
 msgstr "音频编解码器配置文件"
 
+#: src/tvhlog.c:134
+msgid "Audio muxer"
+msgstr "音频复用器"
+
 #: src/transcoding/codec/profile_audio_class.c:331
 msgid "Audio sample format."
 msgstr "音频采样格式。"
@@ -943,10 +949,6 @@ msgstr "音频流"
 #: src/profile.c:1946
 msgid "Audio type"
 msgstr "音频类型"
-
-#: src/tvhlog.c:134
-msgid "Audioes muxer"
-msgstr "音频复用器"
 
 #: src/webui/webui.c:215
 msgid "Authenticated user"
@@ -1000,7 +1002,7 @@ msgstr "为新频道自动映射 EPG 来源"
 
 #: src/bouquet.c:1221
 msgid "Auto-map to channels"
-msgstr ""
+msgstr "自动映射到频道"
 
 #: src/service.c:180
 msgid "Automatic checking"
@@ -1081,7 +1083,7 @@ msgid "Autorec maximum count (0=unlimited)"
 msgstr "自动录制最大计数（0=无限制）"
 
 #: src/dvr/dvr_config.c:1516
-msgid "Autorec maximum schedules limit (0=unlimited)"
+msgid "Autorec maximum schedule limit (0=unlimited)"
 msgstr "自动录制最大计划数限制（0=无限制）"
 
 #: src/tvhlog.c:107
@@ -1850,6 +1852,8 @@ msgid ""
 "default or set to one of the Tvheadend configurations from the "
 "epggrab/eit/scrape directory such as \"uk\" (without the quotes)."
 msgstr ""
+"包含正则表达式的配置，用于从 EPG 中抓取附加信息。此选项不会从互联网访问或获取详细信息。它可以留空以使用默认值，也可以设置为 "
+"epggrab/eit/ scrape 目录中的 Tvheadend 配置之一，例如“uk”（不带引号）。"
 
 #: src/dvr/dvr_config.c:1010
 msgid "Configuration name"
@@ -2631,6 +2635,9 @@ msgid ""
 "This option does not usually need changing. See "
 "https://en.wikipedia.org/wiki/Differentiated_services for more information. "
 msgstr ""
+"区分服务代码点/服务类型：设置 Tvheadend 随每个报文发送的服务分类。根据选择的选项，它告诉你的路由器从 Tvheadend "
+"发送数据包的优先级，这个选项通常不需要改变。更多信息请参见 "
+"https://en.wikipedia.org/wiki/Differentiated_services 。"
 
 #: src/config.c:2192
 msgid "Digest"
@@ -2763,7 +2770,7 @@ msgstr "不要将 XML 描述中的 X_SATIPM3U 信息发送到客户端。"
 msgid ""
 "Do not send any stream-specific information to the HTSP client, like signal "
 "strength, input source, etc."
-msgstr ""
+msgstr "不要将任何特定于流的信息发送到 HTSP 客户端，如信号强度、输入源等。"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:233
 msgid "Do not set"
@@ -2786,7 +2793,7 @@ msgstr "不要当一个加密的流不能被通常应该能够解密的CA客户�
 
 #: src/main.c:889
 msgid "Don't back up configuration tree at upgrade"
-msgstr ""
+msgstr "不要在升级时备份配置树。"
 
 #: src/dvr/dvr_config.c:1418
 msgid "Don't include the title in the filename."
@@ -3067,7 +3074,7 @@ msgstr "在此输入设备上启用 OTA 电子节目指南（EPG）扫描。"
 
 #: src/config.c:2485
 msgid "Enable parser for Kodi label formatting"
-msgstr ""
+msgstr "启用 Kodi 标签格式解析器"
 
 #: src/tvhlog.c:862
 msgid "Enable syslog"
@@ -3341,6 +3348,8 @@ msgid ""
 "Enter comma-separated list of subsystems you want to get traces for (e.g. "
 "linuxdvb,subscription,mpegts)."
 msgstr ""
+"Enter comma-separated 列表 of subsystems you want to get traces for (e.g "
+"linuxdvb,订阅,mpegts)."
 
 #: src/satip/server.c:774
 msgid ""
@@ -3355,6 +3364,8 @@ msgid ""
 "Enter external PORT if behind Forwarding redirection. (0 = use the same "
 "local port)."
 msgstr ""
+"Enter external 端口 if behind Forwarding redirection.(0 = use the same local "
+"端口)."
 
 #: src/tvhlog.c:853
 msgid ""
@@ -3752,16 +3763,16 @@ msgstr "For autorecs, attempt to 查找 better 时间 slots"
 
 #: src/input/mpegts/iptv/iptv_mux.c:291
 msgid "For example: 12610500. This frequency is 12610.5MHz or 12.6105GHz."
-msgstr ""
+msgstr "For example: 12610500. This 频率 is 12610.5Mhz or 12.6105Ghz."
 
 #: src/input/mpegts/mpegts_mux_dvb.c:546 src/input/mpegts/mpegts_mux_dvb.c:554
 #: src/input/mpegts/iptv/iptv_mux.c:283
 msgid "For example: 312000000. This frequency is 312MHz."
-msgstr ""
+msgstr "For example: 312000000. This 频率 is 312Mhz."
 
 #: src/input/mpegts/iptv/iptv_mux.c:275
 msgid "For example: 658000000. This frequency is 658MHz."
-msgstr ""
+msgstr "For example: 658000000. This 频率 is 658Mhz."
 
 #: src/input/mpegts/mpegts_mux.c:495
 msgid "Force (auto)"
@@ -3867,7 +3878,7 @@ msgstr ""
 
 #: src/input/mpegts/mpegts_service.c:308
 msgid "Force usage of the entered CA ID on this service."
-msgstr ""
+msgstr "Force usage of entered 条件接收 ID on this 服务."
 
 #: src/streaming.c:453
 msgid "Forced OK"
@@ -4203,6 +4214,8 @@ msgid ""
 "Handle the running state (EITp/f) immediately. Usually, keep this off. It "
 "might increase the recording accuracy on very slow systems."
 msgstr ""
+"Handle the running state (EITp/f) immediately. Usually, 保留 this off. It "
+"might increase the 录像 accuracy on very slow systems."
 
 #: src/transcoding/codec/profile_video_class.c:291
 msgid "Hardware acceleration"
@@ -4372,7 +4385,7 @@ msgstr "IPTV PCR"
 
 #: src/tvhlog.c:164
 msgid "IPTV Subscription"
-msgstr ""
+msgstr "IPTV 订阅"
 
 #: src/input/mpegts/iptv/iptv.c:123
 msgid "IPTV input"
@@ -4527,6 +4540,10 @@ msgid ""
 "5+1HD' and 'Channel 5 +1HD' would all merge into the same channel. The exact"
 " name chosen depends on the order the channels are mapped."
 msgstr ""
+"If merge same 名称 is 已启用 then merge 服务 with the same 名称 into one 频道 but using"
+" fuzzy logic such as ignoring whitespace, case and some 频道 suffixes such as "
+"HD. So '频道 5+1', '频道 5 +1', '频道 5+1HD' and '频道 5 +1HD' would all merge in to"
+" the same 频道. The exact 名称 chosen depends on the order the 频道 are mapped."
 
 #: src/dvr/dvr_config.c:1126
 msgid ""
@@ -4580,6 +4597,8 @@ msgid ""
 " Do not try to iterate through all inputs/tuners which are capable of "
 "receiving the service."
 msgstr ""
+"If something fails, try to switch to a different 服务 on another 网络. Do not "
+"try to iterate through all 输入/调谐器 which are capable to receive the 服务."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:693
 msgid ""
@@ -4604,6 +4623,10 @@ msgid ""
 "Otherwise, the next tuner (without any subscriptions) is used. Set this "
 "value to 10, if you are willing to override scan and epggrab subscriptions."
 msgstr ""
+"If the 订阅 weight for the 输入 is below the specified threshold, the 调谐器 is "
+"handled as free (according the priority 设置). Otherwise, the 下一个 调谐器 (without"
+" any 订阅) is used. Set this 值 to 10, if you are willing to override 扫描 and "
+"epggrab 订阅."
 
 #: src/input/mpegts/mpegts_mux.c:482
 msgid "Ignore"
@@ -4873,6 +4896,8 @@ msgid ""
 "Keep timeshift buffers in RAM only. With this option enabled, the amount of "
 "rewind time is limited by how much RAM Tvheadend is allowed."
 msgstr ""
+"保留 时移 buffers in RAM only. With this 选项 已启用, the amount of rewind 时间 is "
+"limited by how much RAM TVHeadend is allowed."
 
 #: src/dvr/dvr_config.c:1222
 msgid "Keep x amount of storage space free."
@@ -5314,7 +5339,7 @@ msgstr "MPEG-TS 解析器"
 
 #: src/profile.c:1341
 msgid "MPEG-TS Pass-through/built-in"
-msgstr ""
+msgstr "MPEG-TS 透传/内置"
 
 #: src/profile.c:1587
 msgid "MPEG-TS Spawn/built-in"
@@ -5389,6 +5414,8 @@ msgid ""
 "Manually set up a retransmission URL for Multicast streams. For RTSP streams"
 " this URL is automatically set up if this value is not set."
 msgstr ""
+"Manually setup a retransmission URL for Multicast 流. For RTSP 流 this URL is "
+"automatically setup if this 值 is not set."
 
 #: src/input/mpegts/satip/satip.c:468
 msgid "Manufacturer"
@@ -5545,7 +5572,7 @@ msgid "Maximum period (mins)"
 msgstr "最大周期（分钟）"
 
 #: src/dvr/dvr_autorec.c:1445
-msgid "Maximum schedules limit (0=default)"
+msgid "Maximum schedule limit (0=default)"
 msgstr "Maximum schedules limit (0=默认)"
 
 #: src/dvr/dvr_autorec.c:1382
@@ -5835,7 +5862,7 @@ msgstr "名称 of the module used to grab EPG 数据."
 msgid ""
 "Name of the module, grabber or channel that should be used to update this "
 "channel's EPG info."
-msgstr ""
+msgstr "名称 of the module, 抓取器 or 频道 that should be used to 更新 this 频道 EPG 信息."
 
 #: src/wizard.c:866 src/input/mpegts/mpegts_network.c:200
 msgid "Name of the network."
@@ -6293,6 +6320,13 @@ msgid ""
 "pass this information to your client machines and GUI too, using memory and "
 "resources on those boxes too. Do not enable on low-spec machines."
 msgstr ""
+"Obtain 列表 of credits (actors, etc.), keywords and extra 信息 from the xml 标签 "
+"(if 可用). Some xmltv providers supply a 列表 of actors and additional keywords "
+"to describe programmes. This 选项 will retrieve this additional 信息. This can "
+"be very detailed (20+ actors per movie) and will take a lot of memory and "
+"resources on this box, and will pass this 信息 to your 客户端 machines and GUI "
+"too, using memory and resources on those boxes too. Do not 启用 on low-spec "
+"machines."
 
 #: src/descrambler/constcw.c:375 src/descrambler/constcw.c:448
 #: src/descrambler/constcw.c:521 src/descrambler/constcw.c:594
@@ -6345,8 +6379,8 @@ msgstr ""
 #: src/timeshift.c:214
 msgid ""
 "Only activate timeshift when the client makes the first rewind, fast-forward"
-" or pause request. Note, because there is no buffer on the first request "
-"rewinding is not possible at that point."
+" or pause request. Note that, because there is no buffer on the first "
+"request, rewinding is not possible at that point."
 msgstr ""
 "Only activate 时移 when the 客户端 makes the 第一个 rewind, fast-forward or 暂停 "
 "request. 注意, because there is no buffer on the 第一个 request rewinding is not "
@@ -6573,6 +6607,10 @@ msgid ""
 "connections. Both enable tunneled connections. This option should be "
 "disabled for standard usage."
 msgstr ""
+"PROXY 协议 is an extension for 支持 incoming TCP 连接 from a remote 服务器 (like a "
+"firewall) sending the original IP 地址 of the 客户端. The HTTP header "
+"'X-Forwarded-For' do the same with HTTP 连接. Both 启用 tunneled 连接.This 选项 "
+"should be 已禁用 for standard usage."
 
 #: src/config.c:2854
 msgid "Packet backlog"
@@ -6617,7 +6655,7 @@ msgstr "Pass 订阅 weight"
 
 #: src/input/mpegts/satip/satip_frontend.c:323
 msgid ""
-"Pass subscription weight to the SAT>IP server (Tvheadend specific "
+"Pass subscription weight to the SAT>IP server (Tvheadend-specific "
 "extension)."
 msgstr "Pass 订阅 weight to the SAT>IP 服务器 (Tvheadend specific extension)."
 
@@ -6659,6 +6697,8 @@ msgid ""
 "either a local (file://) or remote (http://) image. See Help for more "
 "information."
 msgstr ""
+"路径 to an 图标 for this 频道. This can be named however you wish, as either a "
+"local (文件://) or remote (HTTP://) 图像. See 帮助 for more infomation."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:105
 msgid "Path to the frontend used by the device."
@@ -6769,6 +6809,9 @@ msgid ""
 " 'Default login' (anonymous access) or 'New login' link in the error page to"
 " reauthenticate."
 msgstr ""
+"Please, follow %s 链接 and cancel the 下一个 authorization to correctly clear the"
+" cached browser credentals (登录 and 密码 cache). Then 点击 to the '默认 登录' "
+"(anonymous 访问) or '新建 登录' 链接 in the 错误 页面 to reauthenticate."
 
 #: src/input/mpegts/mpegts_mux_dvb.c:485
 msgid "Polarization"
@@ -6925,6 +6968,8 @@ msgid ""
 "Prevent the user from overriding the default user interface level setting "
 "and removes the view level drop-down from the interface."
 msgstr ""
+"Prevent the 用户 from overriding the 默认 用户 界面 级别 设置 and removes the 查看 级别 放置-"
+"dowm from the 界面."
 
 #: src/config.c:2403
 msgid ""
@@ -7393,7 +7438,7 @@ msgstr ""
 #: src/input/mpegts/mpegts_mux_sched.c:174
 msgid ""
 "Restart when the subscription is overridden (in the timeout time window)."
-msgstr ""
+msgstr "Restart when the 订阅 is overriden (in then timeout 时间 窗口)."
 
 #: src/satip/server.c:960
 msgid "Restrict \"pids=all\""
@@ -7613,7 +7658,7 @@ msgstr "SAT>IP 服务端 SI 表"
 
 #: src/input/mpegts/satip/satip_frontend.c:253
 msgid "SAT>IP frontend number."
-msgstr ""
+msgstr "SAT->IP frontend 编号."
 
 #: src/input/mpegts/mpegts_network.c:305
 msgid "SAT>IP source number"
@@ -7980,12 +8025,12 @@ msgstr ""
 #: src/input/mpegts/satip/satip_frontend.c:495
 #: src/input/mpegts/satip/satip_frontend.c:536
 msgid ""
-"Select the master tuner.The signal from the standard universal LNB can be "
+"Select the master tuner. The signal from the standard universal LNB can be "
 "split using a simple coaxial splitter (no multiswitch) to several outputs. "
 "In this case, the position, the polarization and low-high band settings must"
-" be equal.if you set other tuner as master, then this tuner will act like a "
-"slave one and Tvheadend will assure that this tuner will not use "
-"incompatible parameters (position, polarization, lo-hi)."
+" be equal. If you set another tuner as master, then this tuner will act as a"
+" slave and Tvheadend will ensure that this tuner will not use incompatible "
+"parameters (position, polarization, lo-hi)."
 msgstr ""
 "选择 the master 调谐器.The 信号 from the standard universal 高频头 can be split using "
 "a simple coaxial splitter (no multiswitch) to several 输出. In this case, the "
@@ -8090,8 +8135,8 @@ msgstr "Send rolloff 设置 for DVB-S2"
 
 #: src/input/mpegts/satip/satip_frontend.c:291
 msgid ""
-"Send the full RTSP PLAY command after full RTSP SETUP command. Some devices "
-"firmware require this to get an MPEG-TS stream."
+"Send the full RTSP PLAY command after full RTSP SETUP command. Some devices'"
+" firmware requires this to get an MPEG-TS stream."
 msgstr ""
 "Send the full RTSP 播放 command after full RTSP SETUP command. Some 设备 "
 "firmware require this to get an MPEG-TS 流."
@@ -8254,7 +8299,8 @@ msgid "Set the encoding preset (cf. x264 --fullhelp)."
 msgstr "Set the 编码 preset (cf. x264 --fullhelp)."
 
 #: src/input/mpegts/satip/satip.c:317
-msgid "Set the maxiumum packet identifiers your SAT>IP server supports."
+msgid ""
+"Set the maximum number of packet identifiers your SAT>IP server supports."
 msgstr "Set the maxiumum packet identifiers your SAT>IP 服务器 supports."
 
 #: src/config.c:2321
@@ -8274,12 +8320,12 @@ msgstr "Set the priority of this 配置."
 #: src/epggrab/module/eit.c:1795
 msgid ""
 "Set the short EIT description to given target (subtitle, summary or both)."
-msgstr ""
+msgstr "Set the short EIT destription to given target (副标题, 摘要 or both)."
 
 #: src/transcoding/codec/codecs/libs/libx26x.c:98
 #: src/transcoding/codec/codecs/libs/libvpx.c:143
 msgid "Sets the Group of Pictures (GOP) size in frames (default 0 is 3 sec.)"
-msgstr ""
+msgstr "Sets the Group of Pictures (GOP) size in frame (默认 0 is 3 sec.)"
 
 #: src/tvhlog.c:102
 msgid "Settings"
@@ -8830,6 +8876,8 @@ msgid ""
 "(e.g. direct service or mux links), HTSP protocol streaming (e.g. Kodi (via "
 "pvr.hts) or Movian)."
 msgstr ""
+"Streaming flags, 允许/disallow HTTP streaming, advanced HTTP streaming (e.g, "
+"direct 服务 or 复用器 链接), HTSP 协议 streaming (e.g, Kodi (via pvr.hts) or Movian."
 
 #: src/input/mpegts/mpegts_input.c:259 src/input/mpegts/iptv/iptv.c:856
 #: src/input/mpegts/iptv/iptv_mux.c:122
@@ -9367,6 +9415,11 @@ msgid ""
 "selection list is empty then it means your provider does not supply "
 "programme categories."
 msgstr ""
+"The category of the 节目 to look for. The xmltv providers often supply "
+"detailed categories such as Sitcom, Movie, Track/字段, etc. This let you 选择 "
+"from categories for 当前 programmes. It is then combined (AND) with other 字段 "
+"to limit to programmes that match all categories. If this 选择 列表 is empty "
+"then it means your provider does not supply 节目 categories."
 
 #: src/dvr/dvr_db.c:4672
 msgid "The channel name the entry will record from."
@@ -9446,7 +9499,7 @@ msgstr "The 默认 界面 查看 级别 (下一个 to the 帮助 按钮)."
 
 #: src/config.c:2349
 msgid ""
-"The default language to use if the user  language isn't set (in the Access "
+"The default language to use if the user language isn't set (in the Access "
 "Entries tab)."
 msgstr ""
 "The 默认 language to use if the 用户  language isn't set (in the 访问 条目 标签页)."
@@ -9598,16 +9651,10 @@ msgstr "The imagecache 路径 to the 图标 to use/used for the rating label."
 msgid "The input path used by the device."
 msgstr "The 输入 路径 used by the 设备."
 
-#: src/input/mpegts/iptv/iptv.c:816
+#: src/input/mpegts/iptv/iptv.c:816 src/input/mpegts/iptv/iptv_mux.c:172
 msgid ""
 "The input stream is remuxed with A/V library (libav or ffmpeg) to the MPEG-"
 "TS format which is accepted by Tvheadend."
-msgstr ""
-
-#: src/input/mpegts/iptv/iptv_mux.c:172
-msgid ""
-"The input stream is remuxed with A/V library (libav or or ffmpeg) to the "
-"MPEG-TS format which is accepted by Tvheadend."
 msgstr ""
 "The 输入 流 is remuxed with A/V library (libav or or ffmpeg) to the MPEG-TS 格式 "
 "which is accepted by Tvheadend."
@@ -9700,8 +9747,8 @@ msgstr ""
 #: src/esfilter.c:1065
 msgid ""
 "The logical stream index to compare. Note that this index is computed using "
-"all filters.Example: If filter is set to AC3 audio type and the language to "
-"'eng' and there are two AC3 'eng' streams in the service, the first stream "
+"all filters. Example: If filter is set to AC3 audio type and the language to"
+" 'eng' and there are two AC3 'eng' streams in the service, the first stream "
 "could be identified using number 1 and the second using number 2."
 msgstr ""
 "The logical 流 索引 to compare. 注意 that this 索引 is computed using all 过滤器.示例： "
@@ -9735,6 +9782,7 @@ msgid ""
 "The maximum amount of time a grabber is allowed to scan a mux for data (in "
 "seconds)."
 msgstr ""
+"The maximum amount of 时间 a 抓取器 is allowed 扫描 a 复用器 for 数据 (in seconds)."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:251
 msgid ""
@@ -9848,7 +9896,7 @@ msgstr "The 名称 (or 频率) the 复用器 is on."
 #: src/channels.c:451
 msgid ""
 "The name given to/of the channel (This is how it'll appear in your EPG)."
-msgstr ""
+msgstr "The 名称 given to/of the 频道 (这是 how it'll appear in your EPG.)"
 
 #: src/profile.c:315
 msgid "The name of the profile."
@@ -9856,12 +9904,12 @@ msgstr "The 名称 of the 配置方案."
 
 #: src/dvr/dvr_autorec.c:1157
 msgid "The name of the rule."
-msgstr ""
+msgstr "The 名称 of the the 规则."
 
 #: src/access.c:2713
 msgid ""
 "The network prefix(es) to block, e.g. 192.168.2.0/24 (comma-separated list)."
-msgstr ""
+msgstr "The 网络 prefix(es) to block, e.g.192.168.2.0/24 (comma-separated 列表)."
 
 #: src/input/mpegts/mpegts_mux.c:570
 msgid "The network the mux is on."
@@ -9901,7 +9949,7 @@ msgstr "The 编号 of ATSC-C (有线/AnnexB) 调谐器 to export."
 
 #: src/satip/server.c:887
 msgid "The number of ATSC-T (Terrestrial) tuners to export."
-msgstr ""
+msgstr "The 编号 of ATSC-T (Terresterial) 调谐器 to export."
 
 #: src/satip/server.c:871
 msgid "The number of DVB-C (Cable) tuners to export."
@@ -9921,15 +9969,15 @@ msgstr "The 编号 of DVB-S2 (卫星) 调谐器 to export."
 
 #: src/satip/server.c:855
 msgid "The number of DVB-T (Terrestrial) tuners to export."
-msgstr ""
+msgstr "The 编号 of DVB-T (Terresterial) 调谐器 to export."
 
 #: src/satip/server.c:863
 msgid "The number of DVB-T2 (Terrestrial) tuners to export."
-msgstr ""
+msgstr "The 编号 of DVB-T2 (Terresterial) 调谐器 to export."
 
 #: src/satip/server.c:903
 msgid "The number of ISDB-T (Terrestrial) tuners to export."
-msgstr ""
+msgstr "The 编号 of ISDB-T (Terresterial) 调谐器 to export."
 
 #: src/config.c:2845
 msgid ""
@@ -9952,7 +10000,7 @@ msgstr ""
 "The accepted range is 18800-1880000 bytes."
 
 #: src/config.c:2640
-msgid "The number of days cookies set by Tvheadend should expire."
+msgid "The number of days after which cookies set by Tvheadend expire."
 msgstr "The 编号 of days cookies set by Tvheadend should expire."
 
 #: src/input/mpegts/mpegts_network.c:358
@@ -10117,6 +10165,8 @@ msgid ""
 "RTSP session). Selecting this option enables this mode in all tuners by "
 "default."
 msgstr ""
+"The 服务器 suports the Interlaved TCP transfer 模式 (embedded 数据 in the RTSP "
+"session). Selecting this 选项 enables this 模式 in all 调谐器 by 默认."
 
 #: src/descrambler/constcw.c:574
 msgid "The service ID"
@@ -10175,7 +10225,7 @@ msgid ""
 "coaxial splitter (no multiswitch) to several outputs. In this case, the "
 "position, the polarization and low-high band settings must be equal. If you "
 "set another tuner as master, then this tuner will act as a slave and "
-"Tvheadend will assure that this tuner will not use incompatible parameters "
+"Tvheadend will ensure that this tuner will not use incompatible parameters "
 "(position, polarization, lo-hi)."
 msgstr ""
 "The 信号 from the standard universal 高频头 can be split using a simple coaxial "
@@ -10238,6 +10288,8 @@ msgid ""
 "The time in days after the cached URL will be removed. The time starts when "
 "the URL was last requested. Zero means unlimited cache (not recommended)."
 msgstr ""
+"The 时间 in days after the cached URL will be 已移除. The 时间 starts when the URL "
+"was lastly requested. Zero means unlimited cache (not recommended)."
 
 #: src/dvr/dvr_db.c:4637
 msgid "The time the entry stops/stopped being recorded."
@@ -10304,7 +10356,7 @@ msgstr ""
 
 #: src/config.c:2809
 msgid "The user agent string for the built-in HTTP client."
-msgstr ""
+msgstr "The 用户 agent 字符串 for the build-in HTTP 客户端."
 
 #: src/dvr/dvr_db.c:4876 src/dvr/dvr_autorec.c:1482 src/dvr/dvr_timerec.c:670
 msgid ""
@@ -10342,7 +10394,7 @@ msgstr "This 调谐器"
 
 #: src/config.c:2910
 msgid ""
-"This will create an NTP driver (using shmem interface) that you can feed "
+"This will create an NTP driver (using a shmem interface) that you can feed "
 "into ntpd. This can be run without root privileges, but generally the "
 "performance is not that great."
 msgstr ""
@@ -10628,6 +10680,8 @@ msgid ""
 "Try to obtain channel numbers from the display-name XML tag. If the first "
 "word is a number, it is used as the channel number."
 msgstr ""
+"Try to obtain 频道 编号 from the 显示-名称 xml 标签. If the 第一个 word is 编号, it is used"
+" as the 频道 编号."
 
 #: src/dvr/dvr_autorec.c:917
 msgid "Tue"
@@ -11053,6 +11107,9 @@ msgid ""
 "defines the initial rotor movement. Tvheadend waits the specified time when "
 "the first movement is requested."
 msgstr ""
+"Upon 开始, Tvheadend doesn't know the 最后 rotor position. This 值 defines the "
+"initial rotor movement. TVHeadend waits the specified 时间 when the 第一个 "
+"movement is requested."
 
 #: src/main.c:565
 #, c-format
@@ -11628,6 +11685,9 @@ msgid ""
 "client (this server), sent to the server. This is especially useful when "
 "using firewalls and NAT or containers."
 msgstr ""
+"When using RTSP IPTV, this correspond to the minimum 端口 bind on the 客户端 "
+"(this 服务器), sent to the 服务器. 这是 especially useful when using firewalls and "
+"NAT or containers."
 
 #: src/input/mpegts/mpegts_service.c:245
 msgid ""
