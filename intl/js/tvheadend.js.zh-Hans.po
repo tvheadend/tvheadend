@@ -6,16 +6,16 @@
 # Translators:
 # Wurenji Wu, 2025
 # herosam gong <herosam.gong@gmail.com>, 2026
-# jiezhao li, 2026
+# gitciu8080, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-22 03:11+0000\n"
+"POT-Creation-Date: 2026-12-23 15:02+0000\n"
 "PO-Revision-Date: 2023-12-11 11:01+0000\n"
-"Last-Translator: jiezhao li, 2026\n"
+"Last-Translator: gitciu8080, 2026\n"
 "Language-Team: Chinese Simplified (https://app.transifex.com/tvheadend/teams/43381/zh-Hans/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. /finished recordings to autorecs.
-#: src/webui/static/app/epg.js:1558
+#: src/webui/static/app/epg.js:1564
 msgid " - "
 msgstr " - "
 
@@ -46,11 +46,11 @@ msgstr "（清除过滤）"
 msgid "(None)"
 msgstr "（无）"
 
-#: src/webui/static/app/epg.js:415
+#: src/webui/static/app/epg.js:416
 msgid "(default DVR Profile)"
 msgstr "（默认录像配置）"
 
-#: src/webui/static/app/tvheadend.js:622
+#: src/webui/static/app/tvheadend.js:649
 msgid ""
 "**You'll also see this page if you try and view documentation (for a feature) not included with your version of Tvheadend.**\n"
 "\n"
@@ -138,15 +138,15 @@ msgstr "8 #monthNumber"
 msgid "9 #monthNumber"
 msgstr "9 #monthNumber"
 
-#: src/webui/static/app/dvr.js:534
+#: src/webui/static/app/dvr.js:537
 msgid "Abort"
 msgstr "中止"
 
-#: src/webui/static/app/dvr.js:532
+#: src/webui/static/app/dvr.js:535
 msgid "Abort the selected recording"
 msgstr "中止所选录像"
 
-#: src/webui/static/app/tvheadend.js:1269
+#: src/webui/static/app/tvheadend.js:1286
 msgid "About"
 msgstr "关于"
 
@@ -158,7 +158,7 @@ msgstr "访问条目"
 msgid "Access Entry"
 msgstr "访问条目"
 
-#: src/webui/static/app/epg.js:605 src/webui/static/app/epg.js:606
+#: src/webui/static/app/epg.js:606 src/webui/static/app/epg.js:607
 msgid "Actions"
 msgstr "操作"
 
@@ -166,23 +166,23 @@ msgstr "操作"
 msgid "Active"
 msgstr "活动"
 
-#: src/webui/static/app/idnode.js:1858 src/webui/static/app/idnode.js:2368
+#: src/webui/static/app/idnode.js:1869 src/webui/static/app/idnode.js:2379
 msgid "Add"
 msgstr "添加"
 
-#: src/webui/static/app/idnode.js:1856 src/webui/static/app/idnode.js:2366
+#: src/webui/static/app/idnode.js:1867 src/webui/static/app/idnode.js:2377
 msgid "Add a new entry"
 msgstr "添加新条目"
 
-#: src/webui/static/app/idnode.js:1401 src/webui/static/app/idnode.js:1603
+#: src/webui/static/app/idnode.js:1412 src/webui/static/app/idnode.js:1614
 msgid "Add {0}"
 msgstr "添加 {0}"
 
-#: src/webui/static/app/idnode.js:606 src/webui/static/app/idnode.js:622
+#: src/webui/static/app/idnode.js:616 src/webui/static/app/idnode.js:632
 msgid "Advanced"
 msgstr "高级"
 
-#: src/webui/static/app/idnode.js:1057
+#: src/webui/static/app/idnode.js:1068
 msgid "Advanced Settings"
 msgstr "高级设置"
 
@@ -194,16 +194,16 @@ msgstr "之后"
 msgid "After filtering and reordering (without PCR and PMT)"
 msgstr "过滤并重排序后（不含 PCR 和 PMT）"
 
-#: src/webui/static/app/epg.js:880 src/webui/static/app/epg.js:881
+#: src/webui/static/app/epg.js:882 src/webui/static/app/epg.js:883
 msgid "Age"
 msgstr "年龄"
 
-#: src/webui/static/app/epg.js:275 src/webui/static/app/dvr.js:124
+#: src/webui/static/app/epg.js:276 src/webui/static/app/dvr.js:124
 msgid "Age Rating"
 msgstr "年龄分级"
 
-#: src/webui/static/app/idnode.js:2005 src/webui/static/app/idnode.js:2044
-#: src/webui/static/app/epg.js:935
+#: src/webui/static/app/idnode.js:2016 src/webui/static/app/idnode.js:2055
+#: src/webui/static/app/epg.js:937
 msgid "All"
 msgstr "全部"
 
@@ -211,17 +211,17 @@ msgstr "全部"
 msgid "All subsystems"
 msgstr "所有子系统"
 
-#: src/webui/static/app/epgevent.js:146
+#: src/webui/static/app/epgevent.js:149
 msgid "Alternative Showings"
 msgstr "备选场次"
 
-#: src/webui/static/app/epgevent.js:207
+#: src/webui/static/app/epgevent.js:210
 msgid "Alternative showings"
 msgstr "备选场次"
 
-#: src/webui/static/app/idnode.js:1188 src/webui/static/app/idnode.js:1201
-#: src/webui/static/app/idnode.js:1210 src/webui/static/app/idnode.js:1527
-#: src/webui/static/app/idnode.js:1545 src/webui/static/app/idnode.js:1555
+#: src/webui/static/app/idnode.js:1199 src/webui/static/app/idnode.js:1212
+#: src/webui/static/app/idnode.js:1221 src/webui/static/app/idnode.js:1538
+#: src/webui/static/app/idnode.js:1556 src/webui/static/app/idnode.js:1566
 msgid "Apply"
 msgstr "应用"
 
@@ -233,7 +233,7 @@ msgstr "将下面所做的更改应用到运行时配置。"
 msgid "Apply configuration (run-time only)"
 msgstr "应用配置（仅运行时）"
 
-#: src/webui/static/app/idnode.js:1526
+#: src/webui/static/app/idnode.js:1537
 msgid "Apply settings"
 msgstr "应用设置"
 
@@ -245,7 +245,7 @@ msgstr "4月"
 msgid "April"
 msgstr "四月"
 
-#: src/webui/static/app/epg.js:305
+#: src/webui/static/app/epg.js:306
 msgid "Aspect"
 msgstr "宽高比"
 
@@ -265,7 +265,7 @@ msgstr "音频流过滤器"
 msgid "Audio Stream Filters"
 msgstr "音频流过滤器"
 
-#: src/webui/static/app/epg.js:313
+#: src/webui/static/app/epg.js:314
 msgid "Audio description#EPG"
 msgstr "音频描述#EPG"
 
@@ -277,40 +277,40 @@ msgstr "8月"
 msgid "August"
 msgstr "八月"
 
-#: src/webui/static/app/epg.js:1529
+#: src/webui/static/app/epg.js:1535
 msgid "Auto Recorder"
 msgstr "自动录制器"
 
-#: src/webui/static/app/tvheadend.js:742
+#: src/webui/static/app/tvheadend.js:769
 msgid "Auto-refresh"
 msgstr "自动刷新"
 
-#: src/webui/static/app/epg.js:434 src/webui/static/app/dvr.js:136
-#: src/webui/static/app/dvr.js:1054
+#: src/webui/static/app/epg.js:435 src/webui/static/app/dvr.js:136
+#: src/webui/static/app/dvr.js:1057
 msgid "Autorec"
 msgstr "自动录制"
 
-#: src/webui/static/app/dvr.js:1055
+#: src/webui/static/app/dvr.js:1058
 msgid "Autorecs"
 msgstr "自动录制规则"
 
-#: src/webui/static/app/idnode.js:462 src/webui/static/app/idnode.js:703
+#: src/webui/static/app/idnode.js:470 src/webui/static/app/idnode.js:713
 msgid "Available"
 msgstr "可用"
 
-#: src/webui/static/app/status.js:451
+#: src/webui/static/app/status.js:462
 msgid "BER"
 msgstr "BER"
 
-#: src/webui/static/app/tvheadend.js:555 src/webui/static/app/tvheadend.js:556
+#: src/webui/static/app/tvheadend.js:582 src/webui/static/app/tvheadend.js:583
 msgid "Back to top"
 msgstr "回到顶部"
 
-#: src/webui/static/app/status.js:443
+#: src/webui/static/app/status.js:454
 msgid "Bandwidth (kb/s)"
 msgstr "带宽 (kb/s)"
 
-#: src/webui/static/app/status.js:881 src/webui/static/app/status.js:972
+#: src/webui/static/app/status.js:898 src/webui/static/app/status.js:989
 msgid "Bandwidth monitor"
 msgstr "带宽监视器"
 
@@ -318,11 +318,11 @@ msgstr "带宽监视器"
 msgid "Base"
 msgstr "基础"
 
-#: src/webui/static/app/idnode.js:604 src/webui/static/app/idnode.js:616
+#: src/webui/static/app/idnode.js:614 src/webui/static/app/idnode.js:626
 msgid "Basic"
 msgstr "基本"
 
-#: src/webui/static/app/idnode.js:1055
+#: src/webui/static/app/idnode.js:1066
 msgid "Basic Settings"
 msgstr "基础设置"
 
@@ -346,7 +346,7 @@ msgstr "广播详情"
 msgid "Broadcast details"
 msgstr "广播详情"
 
-#: src/webui/static/app/epg.js:1305 src/webui/static/app/epgevent.js:79
+#: src/webui/static/app/epg.js:1307 src/webui/static/app/epgevent.js:79
 msgid "Buffering. Please wait…"
 msgstr "缓冲中，请稍候…"
 
@@ -371,55 +371,55 @@ msgid "CAs"
 msgstr "条件接收系统"
 
 #: src/webui/static/app/i18n-post.js:111 src/webui/static/app/i18n-post.js:138
-#: src/webui/static/app/idnode.js:1143 src/webui/static/app/idnode.js:1566
+#: src/webui/static/app/idnode.js:1154 src/webui/static/app/idnode.js:1577
 msgid "Cancel"
 msgstr "取消"
 
-#: src/webui/static/app/status.js:629
+#: src/webui/static/app/status.js:640
 msgid "Cancel Connection"
 msgstr "取消连接"
 
-#: src/webui/static/app/idnode.js:1565
+#: src/webui/static/app/idnode.js:1576
 msgid "Cancel operation"
 msgstr "取消操作"
 
-#: src/webui/static/app/status.js:630
+#: src/webui/static/app/status.js:641
 msgid "Cancel the selected connection?"
 msgstr "取消所选连接吗？"
 
-#: src/webui/static/app/status.js:626
+#: src/webui/static/app/status.js:637
 msgid "Cancel this connection"
 msgstr "取消此连接"
 
-#: src/webui/static/app/idnode.js:1210 src/webui/static/app/idnode.js:1555
+#: src/webui/static/app/idnode.js:1221 src/webui/static/app/idnode.js:1566
 msgid "Cannot apply"
 msgstr "无法应用"
 
-#: src/webui/static/app/epg.js:267 src/webui/static/app/dvr.js:120
+#: src/webui/static/app/epg.js:268 src/webui/static/app/dvr.js:120
 msgid "Categories"
 msgstr "分类"
 
-#: src/webui/static/app/epg.js:1523 src/webui/static/app/epg.js:1525
-#: src/webui/static/app/epg.js:1527
+#: src/webui/static/app/epg.js:1529 src/webui/static/app/epg.js:1531
+#: src/webui/static/app/epg.js:1533
 msgid "Category"
 msgstr "分类："
 
-#: src/webui/static/app/idnode.js:634
+#: src/webui/static/app/idnode.js:644
 msgid "Change the user interface level (basic, advanced, expert)"
 msgstr "更改用户界面级别（基础、高级、专家）"
 
-#: src/webui/static/app/idnode.js:1202 src/webui/static/app/idnode.js:1546
+#: src/webui/static/app/idnode.js:1213 src/webui/static/app/idnode.js:1557
 msgid "Changes were applied!"
 msgstr "更改已应用！"
 
-#: src/webui/static/app/chconf.js:232 src/webui/static/app/epg.js:850
-#: src/webui/static/app/epg.js:851 src/webui/static/app/epg.js:1533
-#: src/webui/static/app/epgevent.js:134 src/webui/static/app/epgevent.js:135
-#: src/webui/static/app/status.js:123
+#: src/webui/static/app/chconf.js:232 src/webui/static/app/epg.js:852
+#: src/webui/static/app/epg.js:853 src/webui/static/app/epg.js:1539
+#: src/webui/static/app/epgevent.js:136 src/webui/static/app/epgevent.js:137
+#: src/webui/static/app/status.js:127
 msgid "Channel"
 msgstr "频道"
 
-#: src/webui/static/app/tvheadend.js:1168
+#: src/webui/static/app/tvheadend.js:1185
 msgid "Channel / EPG"
 msgstr "频道 / EPG"
 
@@ -463,7 +463,7 @@ msgstr "清除追踪"
 msgid "Clear all debug subsystems."
 msgstr "清除所有调试子系统。"
 
-#: src/webui/static/app/status.js:534
+#: src/webui/static/app/status.js:545
 msgid "Clear all statistics"
 msgstr "清除所有统计"
 
@@ -471,23 +471,23 @@ msgstr "清除所有统计"
 msgid "Clear all trace subsystems."
 msgstr "清除所有追踪子系统。"
 
-#: src/webui/static/app/status.js:318 src/webui/static/app/status.js:321
+#: src/webui/static/app/status.js:327 src/webui/static/app/status.js:330
 msgid "Clear statistics"
 msgstr "清除统计信息"
 
-#: src/webui/static/app/status.js:322
+#: src/webui/static/app/status.js:331
 msgid "Clear statistics for selected input?"
 msgstr "清除所选输入的统计信息？"
 
-#: src/webui/static/app/status.js:116
+#: src/webui/static/app/status.js:119
 msgid "Client / User agent"
 msgstr "客户端/用户代理"
 
-#: src/webui/static/app/status.js:692
+#: src/webui/static/app/status.js:704
 msgid "Client Address"
 msgstr "客户端地址"
 
-#: src/webui/static/app/status.js:704
+#: src/webui/static/app/status.js:717
 msgid "Client Data Ports"
 msgstr "客户端数据端口"
 
@@ -495,19 +495,19 @@ msgstr "客户端数据端口"
 msgid "Client Name"
 msgstr "客户端名称"
 
-#: src/webui/static/app/status.js:698
+#: src/webui/static/app/status.js:711
 msgid "Client Port"
 msgstr "客户端端口"
 
-#: src/webui/static/app/idnode.js:1474 src/webui/static/app/idnode.js:2381
+#: src/webui/static/app/idnode.js:1485 src/webui/static/app/idnode.js:2392
 msgid "Clone"
 msgstr "克隆"
 
-#: src/webui/static/app/idnode.js:2379
+#: src/webui/static/app/idnode.js:2390
 msgid "Clone a new entry"
 msgstr "克隆新条目"
 
-#: src/webui/static/app/epg.js:466
+#: src/webui/static/app/epg.js:467
 msgid "Close"
 msgstr "关闭"
 
@@ -523,7 +523,7 @@ msgstr "Comet 失败"
 msgid "Comment"
 msgstr "注释"
 
-#: src/webui/static/app/status.js:928
+#: src/webui/static/app/status.js:945
 msgid "Compression ratio"
 msgstr "压缩比"
 
@@ -531,11 +531,11 @@ msgstr "压缩比"
 msgid "Conditional Access Client"
 msgstr "CA 客户端"
 
-#: src/webui/static/app/tvhlog.js:361 src/webui/static/app/tvheadend.js:1107
+#: src/webui/static/app/tvhlog.js:361 src/webui/static/app/tvheadend.js:1124
 msgid "Configuration"
 msgstr "设置"
 
-#: src/webui/static/app/status.js:816
+#: src/webui/static/app/status.js:833
 msgid "Connections"
 msgstr "连接"
 
@@ -543,55 +543,55 @@ msgstr "连接"
 msgid "Content Icons"
 msgstr "内容图标"
 
-#: src/webui/static/app/epg.js:289 src/webui/static/app/epg.js:887
-#: src/webui/static/app/epg.js:888
+#: src/webui/static/app/epg.js:290 src/webui/static/app/epg.js:889
+#: src/webui/static/app/epg.js:890
 msgid "Content Type"
 msgstr "内容类型"
 
-#: src/webui/static/app/status.js:477
+#: src/webui/static/app/status.js:488
 msgid "Continuity Errors"
 msgstr "连续性错误"
 
-#: src/webui/static/app/idnode.js:1500
+#: src/webui/static/app/idnode.js:1511
 msgid "Create"
 msgstr "创建"
 
-#: src/webui/static/app/epg.js:1318
+#: src/webui/static/app/epg.js:1320
 msgid "Create AutoRec"
 msgstr "创建自动录制"
 
-#: src/webui/static/app/epg.js:433 src/webui/static/app/epg.js:1320
+#: src/webui/static/app/epg.js:434 src/webui/static/app/epg.js:1322
 msgid ""
 "Create an automatic recording rule to record all future programs that match "
 "the current query."
 msgstr "创建自动录制规则，以录制所有匹配当前查询的未来节目。"
 
-#: src/webui/static/app/idnode.js:1499
+#: src/webui/static/app/idnode.js:1510
 msgid "Create new entry"
 msgstr "创建新条目"
 
-#: src/webui/static/app/epg.js:1552
+#: src/webui/static/app/epg.js:1558
 msgid "Created from EPG query"
 msgstr "通过 EPG 查询创建"
 
-#: src/webui/static/app/tvheadend.js:405
+#: src/webui/static/app/tvheadend.js:432
 msgid "Crew"
 msgstr "制作团队"
 
-#: src/webui/static/app/epg.js:1539
+#: src/webui/static/app/epg.js:1545
 #, javascript-format
 msgid "Currently this will match (and record) %d events."
 msgstr "当前将匹配（并录制）%d 个事件。"
 
-#: src/webui/static/app/tvheadend.js:1149
+#: src/webui/static/app/tvheadend.js:1166
 msgid "DVB Inputs"
 msgstr "DVB 输入"
 
-#: src/webui/static/app/epg.js:587
+#: src/webui/static/app/epg.js:588
 msgid "DVR"
 msgstr "DVR"
 
-#: src/webui/static/app/epg.js:309
+#: src/webui/static/app/epg.js:310
 msgid "Deaf signed#EPG"
 msgstr "手语#EPG"
 
@@ -599,7 +599,7 @@ msgstr "手语#EPG"
 msgid "Debug"
 msgstr "调试"
 
-#: src/webui/static/app/tvheadend.js:1223
+#: src/webui/static/app/tvheadend.js:1240
 msgid "Debugging"
 msgstr "调试"
 
@@ -611,23 +611,23 @@ msgstr "12月"
 msgid "December"
 msgstr "十二月"
 
-#: src/webui/static/app/idnode.js:1872 src/webui/static/app/idnode.js:2394
+#: src/webui/static/app/idnode.js:1883 src/webui/static/app/idnode.js:2405
 msgid "Delete"
 msgstr "删除"
 
-#: src/webui/static/app/epg.js:403
+#: src/webui/static/app/epg.js:404
 msgid "Delete recording"
 msgstr "删除录像"
 
-#: src/webui/static/app/epg.js:402
+#: src/webui/static/app/epg.js:403
 msgid "Delete scheduled recording of this program"
 msgstr "删除此节目的计划录制"
 
-#: src/webui/static/app/idnode.js:1870 src/webui/static/app/idnode.js:2392
+#: src/webui/static/app/idnode.js:1881 src/webui/static/app/idnode.js:2403
 msgid "Delete selected entries"
 msgstr "删除所选条目"
 
-#: src/webui/static/app/status.js:179
+#: src/webui/static/app/status.js:187
 msgid "Descramble"
 msgstr "解扰"
 
@@ -643,33 +643,33 @@ msgstr "从频道包分离"
 msgid "Detach selected channels from bouquet"
 msgstr "从频道包中分离所选频道"
 
-#: src/webui/static/app/mpegts.js:356
+#: src/webui/static/app/mpegts.js:362
 msgid "Detailed stream info"
 msgstr "详细流信息"
 
-#: src/webui/static/app/mpegts.js:169 src/webui/static/app/mpegts.js:352
+#: src/webui/static/app/mpegts.js:169 src/webui/static/app/mpegts.js:358
 #: src/webui/static/app/epg.js:15 src/webui/static/app/epg.js:16
 #: src/webui/static/app/dvr.js:355 src/webui/static/app/dvr.js:356
 msgid "Details"
 msgstr "详情"
 
-#: src/webui/static/app/dvr.js:1194
+#: src/webui/static/app/dvr.js:1197
 msgid "Digital Video Recorder"
 msgstr "节目录制"
 
-#: src/webui/static/app/dvr.js:1024
+#: src/webui/static/app/dvr.js:1027
 msgid "Digital Video Recorder Profile"
 msgstr "数字录像机配置"
 
-#: src/webui/static/app/dvr.js:1025
+#: src/webui/static/app/dvr.js:1028
 msgid "Digital Video Recorder Profiles"
 msgstr "数字录像机配置方案"
 
-#: src/webui/static/app/tvheadend.js:403
+#: src/webui/static/app/tvheadend.js:430
 msgid "Director"
 msgstr "导演"
 
-#: src/webui/static/app/dvr.js:724
+#: src/webui/static/app/dvr.js:727
 msgid "Disable grouping"
 msgstr "禁用分组"
 
@@ -681,11 +681,11 @@ msgstr "禁用"
 msgid "Discover SAT>IP servers"
 msgstr "发现 SAT>IP 服务器"
 
-#: src/webui/static/app/epgevent.js:190
+#: src/webui/static/app/epgevent.js:193
 msgid "Display dialog of related broadcasts"
 msgstr "显示相关广播的对话框"
 
-#: src/webui/static/app/epgevent.js:205
+#: src/webui/static/app/epgevent.js:208
 msgid "Display dialog showing alternative broadcasts"
 msgstr "显示备选广播的对话框"
 
@@ -693,72 +693,72 @@ msgstr "显示备选广播的对话框"
 msgid "Displaying {0} - {1} of {2}"
 msgstr "显示第 {0} - {1} 条，共 {2} 条"
 
-#: src/webui/static/app/dvr.js:540
+#: src/webui/static/app/dvr.js:543
 msgid "Do you really want to abort/unschedule the selection?"
 msgstr "确实要中止/取消计划所选内容吗？"
 
-#: src/webui/static/app/dvr.js:910
+#: src/webui/static/app/dvr.js:913
 msgid "Do you really want to delete the selected recordings?"
 msgstr "确实要删除所选录像吗？"
 
-#: src/webui/static/app/tvheadend.js:701
+#: src/webui/static/app/tvheadend.js:728
 msgid "Do you really want to delete the selection?"
 msgstr "确实要删除所选内容吗？"
 
-#: src/webui/static/app/dvr.js:524
+#: src/webui/static/app/dvr.js:527
 msgid "Do you really want to gracefully stop/unschedule the selection?"
 msgstr "确实要优雅地停止/取消计划所选内容吗？"
 
-#: src/webui/static/app/epg.js:559
+#: src/webui/static/app/epg.js:560
 msgid "Do you really want to gracefully stop/unschedule this recording?"
 msgstr "确实要优雅地停止/取消计划此录像吗？"
 
-#: src/webui/static/app/dvr.js:719
+#: src/webui/static/app/dvr.js:722
 msgid "Do you really want to remove the selected recordings from storage?"
 msgstr "确实要从存储中移除所选录像吗？"
 
-#: src/webui/static/app/epg.js:572
+#: src/webui/static/app/epg.js:573
 msgid "Do you really want to remove this recording?"
 msgstr "确实要移除此录像吗？"
 
-#: src/webui/static/app/dvr.js:556
+#: src/webui/static/app/dvr.js:559
 msgid ""
 "Do you really want to toggle the previously recorded state for the selected "
 "recordings?"
 msgstr "确实要切换所选录像的\"曾录制过\"状态吗？"
 
-#: src/webui/static/app/epg.js:1500 src/webui/static/app/epg.js:1512
-#: src/webui/static/app/epg.js:1515 src/webui/static/app/epg.js:1518
-#: src/webui/static/app/epg.js:1521
+#: src/webui/static/app/epg.js:1506 src/webui/static/app/epg.js:1518
+#: src/webui/static/app/epg.js:1521 src/webui/static/app/epg.js:1524
+#: src/webui/static/app/epg.js:1527
 msgid "Don't care"
 msgstr "不关心"
 
-#: src/webui/static/app/dvr.js:664 src/webui/static/app/dvr.js:849
+#: src/webui/static/app/dvr.js:667 src/webui/static/app/dvr.js:852
 msgid "Download"
 msgstr "下载"
 
-#: src/webui/static/app/dvr.js:662 src/webui/static/app/dvr.js:847
+#: src/webui/static/app/dvr.js:665 src/webui/static/app/dvr.js:850
 msgid "Download the selected recording"
 msgstr "下载所选录像"
 
-#: src/webui/static/app/status.js:761
+#: src/webui/static/app/status.js:778
 msgid "Drop (current) connections to Tvheadend."
 msgstr "断开到 Tvheadend 的（当前）连接。"
 
-#: src/webui/static/app/status.js:764
+#: src/webui/static/app/status.js:781
 msgid "Drop Connections"
 msgstr "断开连接"
 
-#: src/webui/static/app/status.js:760
+#: src/webui/static/app/status.js:777
 msgid "Drop all connections"
 msgstr "断开所有连接"
 
-#: src/webui/static/app/status.js:765
+#: src/webui/static/app/status.js:782
 msgid "Drop all current connections?"
 msgstr "断开所有当前连接吗？"
 
-#: src/webui/static/app/epg.js:246 src/webui/static/app/epg.js:833
-#: src/webui/static/app/epg.js:834 src/webui/static/app/epg.js:1536
+#: src/webui/static/app/epg.js:247 src/webui/static/app/epg.js:835
+#: src/webui/static/app/epg.js:836 src/webui/static/app/epg.js:1542
 #: src/webui/static/app/dvr.js:94
 msgid "Duration"
 msgstr "时长"
@@ -791,37 +791,37 @@ msgstr "EPG 抓取器名称"
 msgid "EPG Update"
 msgstr "EPG 更新"
 
-#: src/webui/static/app/idnode.js:1321 src/webui/static/app/idnode.js:1959
+#: src/webui/static/app/idnode.js:1332 src/webui/static/app/idnode.js:1970
 msgid "Edit"
 msgstr "编辑"
 
-#: src/webui/static/app/idnode.js:1957
+#: src/webui/static/app/idnode.js:1968
 msgid "Edit selected entry"
 msgstr "编辑所选条目"
 
-#: src/webui/static/app/idnode.js:1358 src/webui/static/app/idnode.js:1973
+#: src/webui/static/app/idnode.js:1369 src/webui/static/app/idnode.js:1984
 msgid "Edit {0}"
 msgstr "编辑 {0}"
 
-#: src/webui/static/app/idnode.js:1355
+#: src/webui/static/app/idnode.js:1366
 msgid "Edit {0} ({1} entries)"
 msgstr "编辑 {0}（{1} 个条目）"
 
-#: src/webui/static/app/epg.js:1366
+#: src/webui/static/app/epg.js:1368
 msgid "Electronic Program Guide"
 msgstr "电子节目指南"
 
-#: src/webui/static/app/tvheadend.js:1540
+#: src/webui/static/app/tvheadend.js:1557
 msgid "Enable debug output"
 msgstr "启用调试输出"
 
-#: src/webui/static/app/dvr.js:724 src/webui/static/app/dvr.js:733
+#: src/webui/static/app/dvr.js:727 src/webui/static/app/dvr.js:736
 msgid "Enable grouping"
 msgstr "启用分组"
 
-#: src/webui/static/app/epg.js:242 src/webui/static/app/epg.js:825
-#: src/webui/static/app/epg.js:826 src/webui/static/app/epgevent.js:126
-#: src/webui/static/app/epgevent.js:127
+#: src/webui/static/app/epg.js:243 src/webui/static/app/epg.js:827
+#: src/webui/static/app/epg.js:828 src/webui/static/app/epgevent.js:128
+#: src/webui/static/app/epgevent.js:129
 msgid "End Time"
 msgstr "结束时间"
 
@@ -829,20 +829,20 @@ msgstr "结束时间"
 msgid "Enter Filter Text..."
 msgstr "输入过滤文本..."
 
-#: src/webui/static/app/epg.js:808 src/webui/static/app/epg.js:809
-#: src/webui/static/app/epgevent.js:111 src/webui/static/app/epgevent.js:112
+#: src/webui/static/app/epg.js:810 src/webui/static/app/epg.js:811
+#: src/webui/static/app/epgevent.js:112 src/webui/static/app/epgevent.js:113
 msgid "Episode"
 msgstr "剧集"
 
-#: src/webui/static/app/tvheadend.js:611
+#: src/webui/static/app/tvheadend.js:638
 msgid "Error"
 msgstr "错误"
 
-#: src/webui/static/app/status.js:186
+#: src/webui/static/app/status.js:195
 msgid "Errors"
 msgstr "错误"
 
-#: src/webui/static/app/epg.js:1373 src/webui/static/app/epgevent.js:156
+#: src/webui/static/app/epg.js:1375 src/webui/static/app/epgevent.js:159
 msgid "Events"
 msgstr "事件列表"
 
@@ -850,23 +850,23 @@ msgstr "事件列表"
 msgid "Every day"
 msgstr "每天"
 
-#: src/webui/static/app/idnode.js:607 src/webui/static/app/idnode.js:628
+#: src/webui/static/app/idnode.js:617 src/webui/static/app/idnode.js:638
 msgid "Expert"
 msgstr "专家"
 
-#: src/webui/static/app/idnode.js:1059
+#: src/webui/static/app/idnode.js:1070
 msgid "Expert Settings"
 msgstr "专家 设置"
 
-#: src/webui/static/app/epg.js:800 src/webui/static/app/epgevent.js:103
+#: src/webui/static/app/epg.js:802 src/webui/static/app/epgevent.js:104
 msgid "Extra text"
 msgstr "额外文本"
 
-#: src/webui/static/app/epg.js:801 src/webui/static/app/epgevent.js:104
+#: src/webui/static/app/epg.js:803 src/webui/static/app/epgevent.js:105
 msgid "Extra text: subtitle or summary or description"
 msgstr "额外文本：副标题、摘要或描述"
 
-#: src/webui/static/app/epg.js:295
+#: src/webui/static/app/epg.js:296
 msgid "FHDTV"
 msgstr "FHDTV"
 
@@ -874,11 +874,11 @@ msgstr "FHDTV"
 msgid "Failed"
 msgstr "失败"
 
-#: src/webui/static/app/dvr.js:904
+#: src/webui/static/app/dvr.js:907
 msgid "Failed Recording"
 msgstr "失败录像"
 
-#: src/webui/static/app/dvr.js:905
+#: src/webui/static/app/dvr.js:908
 msgid "Failed Recordings"
 msgstr "失败的录像"
 
@@ -898,23 +898,23 @@ msgstr "文件 名称"
 msgid "File size"
 msgstr "文件大小"
 
-#: src/webui/static/app/epg.js:1053
+#: src/webui/static/app/epg.js:1055
 msgid "Filter category…"
 msgstr "过滤 category…"
 
-#: src/webui/static/app/epg.js:978
+#: src/webui/static/app/epg.js:980
 msgid "Filter channel…"
 msgstr "过滤 频道…"
 
-#: src/webui/static/app/epg.js:1104
+#: src/webui/static/app/epg.js:1106
 msgid "Filter content type…"
 msgstr "过滤 content 类型…"
 
-#: src/webui/static/app/epg.js:1125
+#: src/webui/static/app/epg.js:1127
 msgid "Filter duration…"
 msgstr "过滤 duration…"
 
-#: src/webui/static/app/epg.js:1013
+#: src/webui/static/app/epg.js:1015
 msgid "Filter tag…"
 msgstr "过滤 标签…"
 
@@ -922,11 +922,11 @@ msgstr "过滤 标签…"
 msgid "Filters"
 msgstr "过滤器"
 
-#: src/webui/static/app/epg.js:441 src/webui/static/app/dvr.js:185
+#: src/webui/static/app/epg.js:442 src/webui/static/app/dvr.js:185
 msgid "Find alternative showings for the DVR entry."
 msgstr "查找此录像条目的备选场次。"
 
-#: src/webui/static/app/epg.js:446 src/webui/static/app/dvr.js:190
+#: src/webui/static/app/epg.js:447 src/webui/static/app/dvr.js:190
 msgid "Find related showings for the DVR entry."
 msgstr "查找此录像条目的相关场次。"
 
@@ -934,15 +934,15 @@ msgstr "查找此录像条目的相关场次。"
 msgid "Finish"
 msgstr "完成"
 
-#: src/webui/static/app/dvr.js:781
+#: src/webui/static/app/dvr.js:784
 msgid "Finished Recording"
 msgstr "已完成录像"
 
-#: src/webui/static/app/dvr.js:782
+#: src/webui/static/app/dvr.js:785
 msgid "Finished Recordings"
 msgstr "已完成的录像"
 
-#: src/webui/static/app/epg.js:244 src/webui/static/app/dvr.js:92
+#: src/webui/static/app/epg.js:245 src/webui/static/app/dvr.js:92
 msgid "First Aired"
 msgstr "首播日期"
 
@@ -958,7 +958,7 @@ msgstr "强制扫描"
 msgid "Force new scan (all muxes) for selected networks"
 msgstr "对所选网络强制执行全新扫描（所有复用器）"
 
-#: src/webui/static/app/tvheadend.js:1425
+#: src/webui/static/app/tvheadend.js:1442
 msgid "Free"
 msgstr "可用"
 
@@ -970,43 +970,43 @@ msgstr "周五"
 msgid "Friday"
 msgstr "周五"
 
-#: src/webui/static/app/tvheadend.js:986
+#: src/webui/static/app/tvheadend.js:1003
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: src/webui/static/app/epg.js:1326 src/webui/static/app/epg.js:1502
+#: src/webui/static/app/epg.js:1328 src/webui/static/app/epg.js:1508
 msgid "Fulltext"
 msgstr "全文"
 
-#: src/webui/static/app/tvheadend.js:1117
+#: src/webui/static/app/tvheadend.js:1134
 msgid "General"
 msgstr "通用"
 
-#: src/webui/static/app/epg.js:1535
+#: src/webui/static/app/epg.js:1541
 msgid "Genre"
 msgstr "分类"
 
-#: src/webui/static/app/tvheadend.js:1415
+#: src/webui/static/app/tvheadend.js:1432
 msgid "GiB"
 msgstr "GiB"
 
-#: src/webui/static/app/epg.js:998
+#: src/webui/static/app/epg.js:1000
 msgid "Go to next channel"
 msgstr "Go to 下一个 频道"
 
-#: src/webui/static/app/epg.js:459 src/webui/static/app/dvr.js:203
+#: src/webui/static/app/epg.js:460 src/webui/static/app/dvr.js:203
 msgid "Go to next event"
 msgstr "Go to 下一个 事件"
 
-#: src/webui/static/app/epg.js:992
+#: src/webui/static/app/epg.js:994
 msgid "Go to previous channel"
 msgstr "Go to 上一个 频道"
 
-#: src/webui/static/app/epg.js:453 src/webui/static/app/dvr.js:197
+#: src/webui/static/app/epg.js:454 src/webui/static/app/dvr.js:197
 msgid "Go to previous event"
 msgstr "Go to 上一个 事件"
 
-#: src/webui/static/app/idnode.js:1679
+#: src/webui/static/app/idnode.js:1690
 msgid "Grid Update"
 msgstr "网格 更新"
 
@@ -1014,7 +1014,7 @@ msgstr "网格 更新"
 msgid "Group By This Field"
 msgstr "Group By This 字段"
 
-#: src/webui/static/app/epg.js:297
+#: src/webui/static/app/epg.js:298
 msgid "HDTV"
 msgstr "HDTV"
 
@@ -1022,19 +1022,19 @@ msgstr "HDTV"
 msgid "HbbTv"
 msgstr "HbbTv"
 
-#: src/webui/static/app/idnode.js:1245 src/webui/static/app/idnode.js:2118
-#: src/webui/static/app/idnode.js:2525 src/webui/static/app/idnode.js:2971
-#: src/webui/static/app/epg.js:1350 src/webui/static/app/status.js:220
-#: src/webui/static/app/status.js:555 src/webui/static/app/status.js:778
+#: src/webui/static/app/idnode.js:1256 src/webui/static/app/idnode.js:2129
+#: src/webui/static/app/idnode.js:2536 src/webui/static/app/idnode.js:2982
+#: src/webui/static/app/epg.js:1352 src/webui/static/app/status.js:229
+#: src/webui/static/app/status.js:566 src/webui/static/app/status.js:795
 #: src/webui/static/app/servicemapper.js:53
 msgid "Help"
 msgstr "帮助"
 
-#: src/webui/static/app/idnode.js:2021
+#: src/webui/static/app/idnode.js:2032
 msgid "Hide"
 msgstr "隐藏"
 
-#: src/webui/static/app/idnode.js:2469
+#: src/webui/static/app/idnode.js:2480
 msgid "Hide passwords"
 msgstr "隐藏 密码"
 
@@ -1062,11 +1062,11 @@ msgstr "已忽略"
 msgid "Image Cache"
 msgstr "图像缓存"
 
-#: src/webui/static/app/status.js:926
+#: src/webui/static/app/status.js:943
 msgid "In"
 msgstr "输入"
 
-#: src/webui/static/app/idnode.js:2004
+#: src/webui/static/app/idnode.js:2015
 msgid "Inactive services"
 msgstr "不活跃 服务"
 
@@ -1074,11 +1074,11 @@ msgstr "不活跃 服务"
 msgid "Index"
 msgstr "索引"
 
-#: src/webui/static/app/status.js:402 src/webui/static/app/status.js:1014
+#: src/webui/static/app/status.js:411 src/webui/static/app/status.js:1031
 msgid "Input"
 msgstr "输入"
 
-#: src/webui/static/app/status.js:193
+#: src/webui/static/app/status.js:202
 msgid "Input (kb/s)"
 msgstr "输入 (kb/s)"
 
@@ -1086,11 +1086,11 @@ msgstr "输入 (kb/s)"
 msgid "Invalid JSON from comet"
 msgstr "来自 comet 的无效 JSON"
 
-#: src/webui/static/app/idnode.js:2140
+#: src/webui/static/app/idnode.js:2151
 msgid "Item"
 msgstr "项目"
 
-#: src/webui/static/app/idnode.js:2140
+#: src/webui/static/app/idnode.js:2151
 msgid "Items"
 msgstr "项目"
 
@@ -1118,11 +1118,11 @@ msgstr "6月"
 msgid "June"
 msgstr "六月"
 
-#: src/webui/static/app/epg.js:265 src/webui/static/app/dvr.js:118
+#: src/webui/static/app/epg.js:266 src/webui/static/app/dvr.js:118
 msgid "Keywords"
 msgstr "关键词"
 
-#: src/webui/static/app/tvheadend.js:1419
+#: src/webui/static/app/tvheadend.js:1436
 msgid "KiB"
 msgstr "KiB"
 
@@ -1130,7 +1130,7 @@ msgstr "KiB"
 msgid "Language"
 msgstr "语言"
 
-#: src/webui/static/app/tvheadend.js:491
+#: src/webui/static/app/tvheadend.js:518
 msgid "Last Help Pages"
 msgstr "最后 帮助 页面"
 
@@ -1138,7 +1138,7 @@ msgstr "最后 帮助 页面"
 msgid "Last Page"
 msgstr "最后 页面"
 
-#: src/webui/static/app/epg.js:307
+#: src/webui/static/app/epg.js:308
 msgid "Lines"
 msgstr "行数"
 
@@ -1150,27 +1150,27 @@ msgstr "链接"
 msgid "Listing Subsystems"
 msgstr "列出于系统"
 
-#: src/webui/static/app/tvheadend.js:942
+#: src/webui/static/app/tvheadend.js:963
 msgid "Live TV Player"
 msgstr "直播电视播放器"
 
-#: src/webui/static/app/tvheadend.js:724
+#: src/webui/static/app/tvheadend.js:751
 msgid "Loading, please wait..."
 msgstr "加载中，请稍候..."
 
 #: src/webui/static/app/i18n-post.js:5 src/webui/static/app/i18n-post.js:17
-#: src/webui/static/app/i18n-post.js:197 src/webui/static/app/tvheadend.js:879
-#: src/webui/static/app/tvheadend.js:918
+#: src/webui/static/app/i18n-post.js:197 src/webui/static/app/tvheadend.js:906
+#: src/webui/static/app/tvheadend.js:946
 msgid "Loading..."
 msgstr "加载中..."
 
-#: src/webui/static/app/epg.js:969 src/webui/static/app/epg.js:1004
-#: src/webui/static/app/epg.js:1044 src/webui/static/app/epg.js:1095
-#: src/webui/static/app/epg.js:1116
+#: src/webui/static/app/epg.js:971 src/webui/static/app/epg.js:1006
+#: src/webui/static/app/epg.js:1046 src/webui/static/app/epg.js:1097
+#: src/webui/static/app/epg.js:1118
 msgid "Loading…"
 msgstr "加载中…"
 
-#: src/webui/static/app/tvheadend.js:1396
+#: src/webui/static/app/tvheadend.js:1413
 msgid "Logged in as"
 msgstr "已登录为"
 
@@ -1178,45 +1178,45 @@ msgstr "已登录为"
 msgid "Look for new SAT>IP servers"
 msgstr "Look for 新建 SAT>IP servers"
 
-#: src/webui/static/app/mpegts.js:340
+#: src/webui/static/app/mpegts.js:346
 msgid "Maintenance"
 msgstr "维护"
 
-#: src/webui/static/app/mpegts.js:338
+#: src/webui/static/app/mpegts.js:344
 msgid "Maintenance operations"
 msgstr "维护操作"
 
-#: src/webui/static/app/mpegts.js:306
+#: src/webui/static/app/mpegts.js:312
 msgid "Map All"
 msgstr "映射全部"
 
-#: src/webui/static/app/mpegts.js:304
+#: src/webui/static/app/mpegts.js:310
 msgid "Map Selected"
 msgstr "Map 已选中"
 
-#: src/webui/static/app/mpegts.js:285 src/webui/static/app/chconf.js:147
+#: src/webui/static/app/mpegts.js:291 src/webui/static/app/chconf.js:147
 msgid "Map all services"
 msgstr "映射所有服务"
 
-#: src/webui/static/app/mpegts.js:283 src/webui/static/app/chconf.js:145
+#: src/webui/static/app/mpegts.js:289 src/webui/static/app/chconf.js:145
 msgid "Map all services to channels"
 msgstr "Map all 服务 to 频道"
 
-#: src/webui/static/app/mpegts.js:279 src/webui/static/app/chconf.js:141
+#: src/webui/static/app/mpegts.js:285 src/webui/static/app/chconf.js:141
 msgid "Map selected services"
 msgstr "Map 已选中 服务"
 
-#: src/webui/static/app/mpegts.js:277 src/webui/static/app/chconf.js:139
+#: src/webui/static/app/mpegts.js:283 src/webui/static/app/chconf.js:139
 msgid "Map selected services to channels"
 msgstr "Map 已选中 服务 to 频道"
 
-#: src/webui/static/app/mpegts.js:290 src/webui/static/app/chconf.js:158
+#: src/webui/static/app/mpegts.js:296 src/webui/static/app/chconf.js:158
 #: src/webui/static/app/servicemapper.js:120
 #: src/webui/static/app/servicemapper.js:136
 msgid "Map services"
 msgstr "映射服务"
 
-#: src/webui/static/app/mpegts.js:288 src/webui/static/app/chconf.js:156
+#: src/webui/static/app/mpegts.js:294 src/webui/static/app/chconf.js:156
 #: src/webui/static/app/servicemapper.js:117
 #: src/webui/static/app/servicemapper.js:133
 msgid "Map services to channels"
@@ -1234,11 +1234,11 @@ msgstr "3月"
 msgid "March"
 msgstr "三月"
 
-#: src/webui/static/app/dvr.js:696
+#: src/webui/static/app/dvr.js:699
 msgid "Mark the selected recording as failed"
 msgstr "Mark the 已选中 录像 as failed"
 
-#: src/webui/static/app/dvr.js:881
+#: src/webui/static/app/dvr.js:884
 msgid "Mark the selected recording as finished"
 msgstr "Mark the 已选中 录像 as finished"
 
@@ -1258,15 +1258,15 @@ msgstr "Memory 信息 条目"
 msgid "Memory Information Entry"
 msgstr "Memory 信息 条目"
 
-#: src/webui/static/app/epg.js:1326 src/webui/static/app/epg.js:1505
+#: src/webui/static/app/epg.js:1328 src/webui/static/app/epg.js:1511
 msgid "Mergetext"
 msgstr "合并文本"
 
-#: src/webui/static/app/tvheadend.js:700
+#: src/webui/static/app/tvheadend.js:727
 msgid "Message"
 msgstr "消息"
 
-#: src/webui/static/app/tvheadend.js:1417
+#: src/webui/static/app/tvheadend.js:1434
 msgid "MiB"
 msgstr "MiB"
 
@@ -1278,11 +1278,11 @@ msgstr "周一"
 msgid "Monday"
 msgstr "周一"
 
-#: src/webui/static/app/idnode.js:1928 src/webui/static/app/idnode.js:2441
+#: src/webui/static/app/idnode.js:1939 src/webui/static/app/idnode.js:2452
 msgid "Move Down"
 msgstr "下移"
 
-#: src/webui/static/app/idnode.js:1903 src/webui/static/app/idnode.js:2420
+#: src/webui/static/app/idnode.js:1914 src/webui/static/app/idnode.js:2431
 msgid "Move Up"
 msgstr "上移"
 
@@ -1294,27 +1294,27 @@ msgstr "Move 频道 one 编号 down"
 msgid "Move channel one number up"
 msgstr "Move 频道 one 编号 up"
 
-#: src/webui/static/app/idnode.js:1926
+#: src/webui/static/app/idnode.js:1937
 msgid "Move selected entries down"
 msgstr "Move 已选中 条目 down"
 
-#: src/webui/static/app/idnode.js:1901
+#: src/webui/static/app/idnode.js:1912
 msgid "Move selected entries up"
 msgstr "Move 已选中 条目 up"
 
-#: src/webui/static/app/idnode.js:2439
+#: src/webui/static/app/idnode.js:2450
 msgid "Move selected entry down"
 msgstr "Move 已选中 条目 down"
 
-#: src/webui/static/app/idnode.js:2418
+#: src/webui/static/app/idnode.js:2429
 msgid "Move selected entry up"
 msgstr "Move 已选中 条目 up"
 
-#: src/webui/static/app/dvr.js:698
+#: src/webui/static/app/dvr.js:701
 msgid "Move to failed"
 msgstr "移至失败"
 
-#: src/webui/static/app/dvr.js:883
+#: src/webui/static/app/dvr.js:886
 msgid "Move to finished"
 msgstr "移至已完成"
 
@@ -1322,11 +1322,11 @@ msgstr "移至已完成"
 msgid "Mux"
 msgstr "复用器"
 
-#: src/webui/static/app/mpegts.js:425 src/webui/static/app/mpegts.js:433
+#: src/webui/static/app/mpegts.js:431 src/webui/static/app/mpegts.js:439
 msgid "Mux Scheduler"
 msgstr "复用器调度器"
 
-#: src/webui/static/app/mpegts.js:426
+#: src/webui/static/app/mpegts.js:432
 msgid "Mux Schedulers"
 msgstr "复用器调度器"
 
@@ -1347,11 +1347,11 @@ msgstr "网络"
 msgid "Networks"
 msgstr "网络"
 
-#: src/webui/static/app/epg.js:1326 src/webui/static/app/epg.js:1508
+#: src/webui/static/app/epg.js:1328 src/webui/static/app/epg.js:1514
 msgid "New only"
 msgstr "仅新的"
 
-#: src/webui/static/app/epg.js:299
+#: src/webui/static/app/epg.js:300
 msgid "New#EPG"
 msgstr "新建#EPG"
 
@@ -1375,21 +1375,21 @@ msgstr "无数据 to 显示"
 msgid "No days"
 msgstr "无天数"
 
-#: src/webui/static/app/tvheadend.js:1399
+#: src/webui/static/app/tvheadend.js:1416
 msgid "No verified access"
 msgstr "No verified 访问"
 
 #. / {0} title (lowercase), {1} title
-#: src/webui/static/app/tvheadend.js:737
+#: src/webui/static/app/tvheadend.js:764
 msgid "No {0} to display"
 msgstr "No {0} to 显示"
 
-#: src/webui/static/app/idnode.js:2006 src/webui/static/app/mpegts.js:213
+#: src/webui/static/app/idnode.js:2017 src/webui/static/app/mpegts.js:213
 #: src/webui/static/app/mpegts.js:223
 msgid "None"
 msgstr "无"
 
-#: src/webui/static/app/tvheadend.js:620
+#: src/webui/static/app/tvheadend.js:647
 msgid "Not Available"
 msgstr "Not 可用"
 
@@ -1405,11 +1405,11 @@ msgstr "11月"
 msgid "November"
 msgstr "十一月"
 
-#: src/webui/static/app/epg.js:936
+#: src/webui/static/app/epg.js:938
 msgid "Now"
 msgstr "当前"
 
-#: src/webui/static/app/epg.js:841 src/webui/static/app/epg.js:842
+#: src/webui/static/app/epg.js:843 src/webui/static/app/epg.js:844
 msgid "Number"
 msgstr "编号"
 
@@ -1449,15 +1449,15 @@ msgstr "Other 流 过滤"
 msgid "Other Stream Filters"
 msgstr "其他流过滤器"
 
-#: src/webui/static/app/status.js:927
+#: src/webui/static/app/status.js:944
 msgid "Out"
 msgstr "输出"
 
-#: src/webui/static/app/status.js:202
+#: src/webui/static/app/status.js:211
 msgid "Output (kb/s)"
 msgstr "输出 (kb/s)"
 
-#: src/webui/static/app/status.js:458
+#: src/webui/static/app/status.js:469
 msgid "PER"
 msgstr "PER"
 
@@ -1465,7 +1465,7 @@ msgstr "PER"
 msgid "PID"
 msgstr "PID"
 
-#: src/webui/static/app/status.js:162 src/webui/static/app/status.js:427
+#: src/webui/static/app/status.js:170 src/webui/static/app/status.js:438
 msgid "PID list"
 msgstr "PID 列表"
 
@@ -1473,12 +1473,12 @@ msgstr "PID 列表"
 msgid "Page"
 msgstr "页面"
 
-#: src/webui/static/app/idnode.js:2556 src/webui/static/app/idnode.js:2742
-#: src/webui/static/app/epg.js:315
+#: src/webui/static/app/idnode.js:2567 src/webui/static/app/idnode.js:2753
+#: src/webui/static/app/epg.js:316
 msgid "Parameters"
 msgstr "参数"
 
-#: src/webui/static/app/epg.js:277 src/webui/static/app/epg.js:873
+#: src/webui/static/app/epg.js:278 src/webui/static/app/epg.js:875
 #: src/webui/static/app/dvr.js:126
 msgid "Parental Rating"
 msgstr "家长控制评分"
@@ -1491,33 +1491,33 @@ msgstr "密码"
 msgid "Passwords"
 msgstr "密码"
 
-#: src/webui/static/app/tvheadend.js:971
+#: src/webui/static/app/tvheadend.js:988
 msgid "Pause"
 msgstr "暂停"
 
-#: src/webui/static/app/tvheadend.js:748
+#: src/webui/static/app/tvheadend.js:775
 msgid "Per page"
 msgstr "Per 页面"
 
 #: src/webui/static/app/mpegts.js:121 src/webui/static/app/mpegts.js:122
-#: src/webui/static/app/mpegts.js:397 src/webui/static/app/mpegts.js:398
+#: src/webui/static/app/mpegts.js:403 src/webui/static/app/mpegts.js:404
 #: src/webui/static/app/chconf.js:245 src/webui/static/app/chconf.js:246
-#: src/webui/static/app/epg.js:367 src/webui/static/app/dvr.js:816
-#: src/webui/static/app/dvr.js:817 src/webui/static/app/dvr.js:936
-#: src/webui/static/app/dvr.js:937 src/webui/static/app/tvheadend.js:860
-#: src/webui/static/app/tvheadend.js:954
+#: src/webui/static/app/epg.js:368 src/webui/static/app/dvr.js:819
+#: src/webui/static/app/dvr.js:820 src/webui/static/app/dvr.js:939
+#: src/webui/static/app/dvr.js:940 src/webui/static/app/tvheadend.js:887
+#: src/webui/static/app/tvheadend.js:975
 msgid "Play"
 msgstr "播放"
 
-#: src/webui/static/tv.js:468
+#: src/webui/static/tv.js:474
 msgid "Play Selected Channel"
 msgstr "播放选择的频道"
 
-#: src/webui/static/app/epg.js:366
+#: src/webui/static/app/epg.js:367
 msgid "Play this program"
 msgstr "播放此节目"
 
-#: src/webui/static/app/tvheadend.js:860
+#: src/webui/static/app/tvheadend.js:887
 msgid "Play this stream"
 msgstr "播放串流"
 
@@ -1525,11 +1525,11 @@ msgstr "播放串流"
 msgid "Please Wait..."
 msgstr "请等待..."
 
-#: src/webui/static/app/tvheadend.js:613
+#: src/webui/static/app/tvheadend.js:640
 msgid "Please check Tvheadend is running and try again."
 msgstr "请检查Tvheadend是否在运行."
 
-#: src/webui/static/app/tvheadend.js:623
+#: src/webui/static/app/tvheadend.js:650
 msgid ""
 "Please take a look at the other Help pages (Table of Contents), if you still"
 " can't find what you're "
@@ -1537,7 +1537,7 @@ msgstr ""
 "Please take a look at the other 帮助 页面 (表格 of Contents), if you still can't "
 "查找 what you're "
 
-#: src/webui/static/app/tvheadend.js:827
+#: src/webui/static/app/tvheadend.js:854
 msgid "Premiere"
 msgstr "首映"
 
@@ -1553,31 +1553,31 @@ msgstr "上一个 Month (Control+Left)"
 msgid "Previous Page"
 msgstr "上一个 页面"
 
-#: src/webui/static/app/tvheadend.js:845
+#: src/webui/static/app/tvheadend.js:872
 msgid "Previous day"
 msgstr "前一天"
 
-#: src/webui/static/app/dvr.js:550
+#: src/webui/static/app/dvr.js:553
 msgid "Previously recorded"
 msgstr "曾录制过"
 
-#: src/webui/static/app/status.js:137
+#: src/webui/static/app/status.js:143
 msgid "Profile"
 msgstr "配置方案"
 
-#: src/webui/static/app/dvr.js:1026
+#: src/webui/static/app/dvr.js:1029
 msgid "Profile Name"
 msgstr "配置方案 名称"
 
-#: src/webui/static/app/epg.js:761 src/webui/static/app/epg.js:762
+#: src/webui/static/app/epg.js:763 src/webui/static/app/epg.js:764
 msgid "Progress"
 msgstr "进度"
 
-#: src/webui/static/app/status.js:752
+#: src/webui/static/app/status.js:768
 msgid "Proxy Address"
 msgstr "代理地址"
 
-#: src/webui/static/app/epg.js:872
+#: src/webui/static/app/epg.js:874
 msgid "Rating"
 msgstr "评分"
 
@@ -1593,8 +1593,8 @@ msgstr "评分标签"
 msgid "Re-fetch images"
 msgstr "重新抓取图像"
 
-#: src/webui/static/app/dvr.js:683 src/webui/static/app/dvr.js:868
-#: src/webui/static/app/dvr.js:966
+#: src/webui/static/app/dvr.js:686 src/webui/static/app/dvr.js:871
+#: src/webui/static/app/dvr.js:969
 msgid "Re-record"
 msgstr "重新录制"
 
@@ -1606,7 +1606,7 @@ msgstr "重新运行内部 EPG 抓取器"
 msgid "Re-run all internal EPG grabbers to import EPG data now"
 msgstr "Re-run all internal EPG 抓取器 to import EPG 数据 now"
 
-#: src/webui/static/app/idnode.js:1061
+#: src/webui/static/app/idnode.js:1072
 msgid "Read-only Info"
 msgstr "只读信息"
 
@@ -1618,19 +1618,19 @@ msgstr "已重新连接到 Tvheadend"
 msgid "Reconnecting to Tvheadend..."
 msgstr "正在重新连接 Tvheadend..."
 
-#: src/webui/static/app/epg.js:427
+#: src/webui/static/app/epg.js:428
 msgid "Record"
 msgstr "录制"
 
-#: src/webui/static/app/epg.js:434
+#: src/webui/static/app/epg.js:435
 msgid "Record series"
 msgstr "录制 系列"
 
-#: src/webui/static/app/epg.js:426
+#: src/webui/static/app/epg.js:427
 msgid "Record this program now"
 msgstr "录制 this 节目 now"
 
-#: src/webui/static/app/dvr.js:829 src/webui/static/app/tvheadend.js:1203
+#: src/webui/static/app/dvr.js:832 src/webui/static/app/tvheadend.js:1220
 msgid "Recording"
 msgstr "录像"
 
@@ -1638,7 +1638,7 @@ msgstr "录像"
 msgid "Recording details"
 msgstr "录像 详情"
 
-#: src/webui/static/app/dvr.js:829
+#: src/webui/static/app/dvr.js:832
 msgid "Recordings"
 msgstr "录像"
 
@@ -1646,23 +1646,23 @@ msgstr "录像"
 msgid "Refresh"
 msgstr "刷新"
 
-#: src/webui/static/app/epgevent.js:146
+#: src/webui/static/app/epgevent.js:149
 msgid "Related Showings"
 msgstr "相关场次"
 
-#: src/webui/static/app/epgevent.js:192
+#: src/webui/static/app/epgevent.js:195
 msgid "Related broadcasts"
 msgstr "相关广播"
 
-#: src/webui/static/app/dvr.js:713
+#: src/webui/static/app/dvr.js:716
 msgid "Remove"
 msgstr "移除"
 
-#: src/webui/static/app/mpegts.js:335
+#: src/webui/static/app/mpegts.js:341
 msgid "Remove all unseen services (7 days+)"
 msgstr "移除 all unseen 服务 (7 days+)"
 
-#: src/webui/static/app/mpegts.js:327
+#: src/webui/static/app/mpegts.js:333
 msgid ""
 "Remove old services marked as missing in PAT/SDT which were not detected "
 "more than 7 days (last seen column)"
@@ -1670,29 +1670,29 @@ msgstr ""
 "移除 旧 服务 marked as missing in PAT/SDT which were not detected more than 7 "
 "days (最后 seen 列)"
 
-#: src/webui/static/app/mpegts.js:333
+#: src/webui/static/app/mpegts.js:339
 msgid ""
 "Remove old services which were not detected more than 7 days (last seen "
 "column)"
 msgstr "移除 旧 服务 which were not detected more than 7 days (最后 seen 列)"
 
-#: src/webui/static/app/dvr.js:711
+#: src/webui/static/app/dvr.js:714
 msgid "Remove the selected recording from storage"
 msgstr "移除 the 已选中 录像 from storage"
 
-#: src/webui/static/app/mpegts.js:329
+#: src/webui/static/app/mpegts.js:335
 msgid "Remove unseen services (PAT/SDT) (7 days+)"
 msgstr "移除 unseen 服务 (PAT/SDT) (7 days+)"
 
-#: src/webui/static/app/dvr.js:984
+#: src/webui/static/app/dvr.js:987
 msgid "Removed Recording"
 msgstr "已移除 录像"
 
-#: src/webui/static/app/dvr.js:985
+#: src/webui/static/app/dvr.js:988
 msgid "Removed Recordings"
 msgstr "已移除的录像"
 
-#: src/webui/static/app/epg.js:301
+#: src/webui/static/app/epg.js:302
 msgid "Repeat#EPG"
 msgstr "重复#EPG"
 
@@ -1704,7 +1704,7 @@ msgstr "Rescan the 复用器 for 更改 to the 频道包."
 msgid "Reset (clear) the selected icon URLs"
 msgstr "重置 (clear) the 已选中 图标 URLs"
 
-#: src/webui/static/app/epg.js:1332
+#: src/webui/static/app/epg.js:1334
 msgid "Reset All"
 msgstr "重置全部"
 
@@ -1712,7 +1712,7 @@ msgstr "重置全部"
 msgid "Reset Icon"
 msgstr "重置 图标"
 
-#: src/webui/static/app/epg.js:1334
+#: src/webui/static/app/epg.js:1336
 msgid "Reset all filters (show all)"
 msgstr "重置全部 过滤器 (显示 all)"
 
@@ -1732,8 +1732,8 @@ msgstr "Restore the 调试 subsystems to their initial state."
 msgid "Restore the trace subsystems to their initial state."
 msgstr "将追踪子系统恢复到初始状态。"
 
-#: src/webui/static/app/idnode.js:1842 src/webui/static/app/idnode.js:2353
-#: src/webui/static/app/idnode.js:2900
+#: src/webui/static/app/idnode.js:1853 src/webui/static/app/idnode.js:2364
+#: src/webui/static/app/idnode.js:2911
 msgid "Revert pending changes (marked with red border)"
 msgstr "Revert pending 更改 (marked with red border)"
 
@@ -1741,11 +1741,11 @@ msgstr "Revert pending 更改 (marked with red border)"
 msgid "SAT>IP Server"
 msgstr "SAT>IP 服务端"
 
-#: src/webui/static/app/status.js:492
+#: src/webui/static/app/status.js:503
 msgid "SNR"
 msgstr "信噪比"
 
-#: src/webui/static/app/tvheadend.js:829
+#: src/webui/static/app/tvheadend.js:856
 msgid "Same day"
 msgstr "同一天"
 
@@ -1757,8 +1757,8 @@ msgstr "周六"
 msgid "Saturday"
 msgstr "周六"
 
-#: src/webui/static/app/idnode.js:1153 src/webui/static/app/idnode.js:1817
-#: src/webui/static/app/idnode.js:2333 src/webui/static/app/idnode.js:2881
+#: src/webui/static/app/idnode.js:1164 src/webui/static/app/idnode.js:1828
+#: src/webui/static/app/idnode.js:2344 src/webui/static/app/idnode.js:2892
 msgid "Save"
 msgstr "保存"
 
@@ -1766,8 +1766,8 @@ msgstr "保存"
 msgid "Save & Next"
 msgstr "保存 & 下一个"
 
-#: src/webui/static/app/idnode.js:1815 src/webui/static/app/idnode.js:2331
-#: src/webui/static/app/idnode.js:2879
+#: src/webui/static/app/idnode.js:1826 src/webui/static/app/idnode.js:2342
+#: src/webui/static/app/idnode.js:2890
 msgid "Save pending changes (marked with red border)"
 msgstr "保存 pending 更改 (marked with red border)"
 
@@ -1779,7 +1779,7 @@ msgstr "已计划 开始 时间"
 msgid "Scheduled Stop Time"
 msgstr "已计划 停止 时间"
 
-#: src/webui/static/app/epg.js:950
+#: src/webui/static/app/epg.js:952
 msgid "Search title…"
 msgstr "搜索 标题…"
 
@@ -1791,11 +1791,11 @@ msgstr "章节"
 msgid "Select Subsystems"
 msgstr "选择 Subsystems"
 
-#: src/webui/static/app/tvheadend.js:886
+#: src/webui/static/app/tvheadend.js:913
 msgid "Select channel..."
 msgstr "选择 频道..."
 
-#: src/webui/static/app/tvheadend.js:924
+#: src/webui/static/app/tvheadend.js:952
 msgid "Select stream profile..."
 msgstr "选择 流 配置方案..."
 
@@ -1803,11 +1803,11 @@ msgstr "选择 流 配置方案..."
 msgid "Select trace/debug options from a list of subsystems."
 msgstr "选择 trace/调试 选项 from a 列表 of subsystems."
 
-#: src/webui/static/app/idnode.js:478 src/webui/static/app/idnode.js:727
+#: src/webui/static/app/idnode.js:486 src/webui/static/app/idnode.js:737
 msgid "Select {0} ..."
 msgstr "选择 {0} ..."
 
-#: src/webui/static/app/idnode.js:461 src/webui/static/app/idnode.js:702
+#: src/webui/static/app/idnode.js:469 src/webui/static/app/idnode.js:712
 msgid "Selected"
 msgstr "已选中"
 
@@ -1819,15 +1819,15 @@ msgstr "9月"
 msgid "September"
 msgstr "九月"
 
-#: src/webui/static/app/status.js:740
+#: src/webui/static/app/status.js:755
 msgid "Server Address"
 msgstr "服务器 地址"
 
-#: src/webui/static/app/status.js:746
+#: src/webui/static/app/status.js:762
 msgid "Server Port"
 msgstr "服务器 端口"
 
-#: src/webui/static/app/mpegts.js:387 src/webui/static/app/status.js:130
+#: src/webui/static/app/mpegts.js:393 src/webui/static/app/status.js:135
 msgid "Service"
 msgstr "服务"
 
@@ -1836,15 +1836,15 @@ msgstr "服务"
 msgid "Service Mapper"
 msgstr "服务映射器"
 
-#: src/webui/static/app/mpegts.js:254
+#: src/webui/static/app/mpegts.js:260
 msgid "Service details for"
 msgstr "服务 详情 for"
 
-#: src/webui/static/app/mpegts.js:388
+#: src/webui/static/app/mpegts.js:394
 msgid "Services"
 msgstr "服务列表"
 
-#: src/webui/static/app/idnode.js:1005
+#: src/webui/static/app/idnode.js:1016
 msgid "Settings"
 msgstr "设置"
 
@@ -1852,15 +1852,15 @@ msgstr "设置"
 msgid "Show in Groups"
 msgstr "显示 in Groups"
 
-#: src/webui/static/app/idnode.js:2463
+#: src/webui/static/app/idnode.js:2474
 msgid "Show or hide passwords"
 msgstr "显示 or 隐藏 密码"
 
-#: src/webui/static/app/idnode.js:2465 src/webui/static/app/idnode.js:2469
+#: src/webui/static/app/idnode.js:2476 src/webui/static/app/idnode.js:2480
 msgid "Show passwords"
 msgstr "显示 密码"
 
-#: src/webui/static/app/status.js:512
+#: src/webui/static/app/status.js:523
 msgid "Signal Strength"
 msgstr "信号 强度"
 
@@ -1872,25 +1872,25 @@ msgstr "升序排列"
 msgid "Sort Descending"
 msgstr "降序排列"
 
-#: src/webui/static/app/epg.js:269
+#: src/webui/static/app/epg.js:270
 msgid "Star Rating"
 msgstr "星级评分"
 
-#: src/webui/static/app/tvheadend.js:402
+#: src/webui/static/app/tvheadend.js:429
 msgid "Starring"
 msgstr "主演"
 
-#: src/webui/static/app/epg.js:864 src/webui/static/app/epg.js:865
+#: src/webui/static/app/epg.js:866 src/webui/static/app/epg.js:867
 msgid "Stars"
 msgstr "星级"
 
-#: src/webui/static/app/status.js:144
+#: src/webui/static/app/status.js:151
 msgid "Start"
 msgstr "开始"
 
-#: src/webui/static/app/epg.js:240 src/webui/static/app/epg.js:816
-#: src/webui/static/app/epg.js:817 src/webui/static/app/epgevent.js:118
-#: src/webui/static/app/epgevent.js:119
+#: src/webui/static/app/epg.js:241 src/webui/static/app/epg.js:818
+#: src/webui/static/app/epg.js:819 src/webui/static/app/epgevent.js:120
+#: src/webui/static/app/epgevent.js:121
 msgid "Start Time"
 msgstr "开始时间"
 
@@ -1902,40 +1902,40 @@ msgstr "开始 initial 配置 向导"
 msgid "Start wizard"
 msgstr "启动向导"
 
-#: src/webui/static/app/status.js:727
+#: src/webui/static/app/status.js:741
 msgid "Started"
 msgstr "已启动"
 
-#: src/webui/static/app/status.js:155
+#: src/webui/static/app/status.js:162
 msgid "State"
 msgstr "状态"
 
-#: src/webui/static/app/dvr.js:128 src/webui/static/app/status.js:826
+#: src/webui/static/app/dvr.js:128 src/webui/static/app/status.js:843
 msgid "Status"
 msgstr "状态"
 
-#: src/webui/static/app/dvr.js:518 src/webui/static/app/tvheadend.js:978
+#: src/webui/static/app/dvr.js:521 src/webui/static/app/tvheadend.js:995
 msgid "Stop"
 msgstr "停止"
 
-#: src/webui/static/app/epg.js:394
+#: src/webui/static/app/epg.js:395
 msgid "Stop recording"
 msgstr "停止录制"
 
-#: src/webui/static/app/epg.js:393
+#: src/webui/static/app/epg.js:394
 msgid "Stop recording of this program"
 msgstr "停止 录像 of this 节目"
 
-#: src/webui/static/app/dvr.js:516
+#: src/webui/static/app/dvr.js:519
 msgid "Stop the selected recording"
 msgstr "停止 the 已选中 录像"
 
-#: src/webui/static/app/tvheadend.js:1422
+#: src/webui/static/app/tvheadend.js:1439
 msgid "Storage space"
 msgstr "存储空间"
 
-#: src/webui/static/app/status.js:408 src/webui/static/app/status.js:595
-#: src/webui/static/app/tvheadend.js:1187
+#: src/webui/static/app/status.js:418 src/webui/static/app/status.js:606
+#: src/webui/static/app/tvheadend.js:1204
 msgid "Stream"
 msgstr "流"
 
@@ -1955,15 +1955,15 @@ msgstr "流 配置方案 名称"
 msgid "Stream Profiles"
 msgstr "流配置"
 
-#: src/webui/static/app/status.js:734
+#: src/webui/static/app/status.js:748
 msgid "Streaming"
 msgstr "流媒体"
 
-#: src/webui/static/app/status.js:414
+#: src/webui/static/app/status.js:425
 msgid "Subs No."
 msgstr "订阅编号"
 
-#: src/webui/static/app/status.js:258
+#: src/webui/static/app/status.js:267
 msgid "Subscriptions"
 msgstr "订阅"
 
@@ -1979,7 +1979,7 @@ msgstr "副标题 流 过滤"
 msgid "Subtitle Stream Filters"
 msgstr "字幕流过滤器"
 
-#: src/webui/static/app/epg.js:311
+#: src/webui/static/app/epg.js:312
 msgid "Subtitled#EPG"
 msgstr "字幕#EPG"
 
@@ -1999,7 +1999,7 @@ msgstr "交换编号"
 msgid "Swap the numbers for the two selected channels"
 msgstr "Swap the 编号 for the two 已选中 频道"
 
-#: src/webui/static/app/status.js:711
+#: src/webui/static/app/status.js:724
 msgid "TCP"
 msgstr "TCP"
 
@@ -2007,7 +2007,7 @@ msgstr "TCP"
 msgid "TV adapters"
 msgstr "电视 适配器"
 
-#: src/webui/static/app/epg.js:1534
+#: src/webui/static/app/epg.js:1540
 msgid "Tag"
 msgstr "标签"
 
@@ -2019,7 +2019,7 @@ msgstr "Teletext 流 过滤"
 msgid "Teletext Stream Filters"
 msgstr "图文电视流过滤器"
 
-#: src/webui/static/app/dvr.js:911
+#: src/webui/static/app/dvr.js:914
 msgid "The associated file will be removed from storage."
 msgstr "The associated 文件 will be 已移除 from storage."
 
@@ -2043,7 +2043,7 @@ msgstr "The maximum 值 for this 字段 is {0}"
 msgid "The minimum length for this field is {0}"
 msgstr "The minimum length for this 字段 is {0}"
 
-#: src/webui/static/app/idnode.js:1474
+#: src/webui/static/app/idnode.js:1485
 msgid "The selected entry is the original!"
 msgstr "The 已选中 条目 is the original!"
 
@@ -2067,11 +2067,11 @@ msgstr ""
 "There seems to be a problem with the 直播 更新 feed from Tvheadend. Trying to "
 "reconnect..."
 
-#: src/webui/static/app/tvheadend.js:612
+#: src/webui/static/app/tvheadend.js:639
 msgid "There was a problem displaying the Help!"
 msgstr "There was a problem displaying the 帮助!"
 
-#: src/webui/static/app/tvheadend.js:621
+#: src/webui/static/app/tvheadend.js:648
 msgid ""
 "There's no documentation available, or there was a problem loading the page.\n"
 "\n"
@@ -2095,7 +2095,7 @@ msgstr "This 日期 is before the minimum 日期"
 msgid "This field is required"
 msgstr "This 字段 is 必需"
 
-#: src/webui/static/app/epg.js:1529
+#: src/webui/static/app/epg.js:1535
 msgid ""
 "This will create an automatic rule that continuously scans the EPG for "
 "programs to record that match this query"
@@ -2115,11 +2115,11 @@ msgstr "周四"
 msgid "Time Scheduler"
 msgstr "时间调度器"
 
-#: src/webui/static/app/dvr.js:1139
+#: src/webui/static/app/dvr.js:1142
 msgid "Timer"
 msgstr "定时器"
 
-#: src/webui/static/app/dvr.js:1140
+#: src/webui/static/app/dvr.js:1143
 msgid "Timers"
 msgstr "定时器"
 
@@ -2127,9 +2127,9 @@ msgstr "定时器"
 msgid "Timeshift"
 msgstr "时移"
 
-#: src/webui/static/app/epg.js:785 src/webui/static/app/epg.js:786
-#: src/webui/static/app/epg.js:1532 src/webui/static/app/epgevent.js:96
-#: src/webui/static/app/epgevent.js:97 src/webui/static/app/status.js:109
+#: src/webui/static/app/epg.js:787 src/webui/static/app/epg.js:788
+#: src/webui/static/app/epg.js:1538 src/webui/static/app/epgevent.js:96
+#: src/webui/static/app/epgevent.js:97 src/webui/static/app/status.js:111
 msgid "Title"
 msgstr "标题"
 
@@ -2137,20 +2137,20 @@ msgstr "标题"
 msgid "Today"
 msgstr "今天"
 
-#: src/webui/static/app/tvheadend.js:996
+#: src/webui/static/app/tvheadend.js:1013
 msgid "Toggle mute"
 msgstr "切换静音"
 
-#: src/webui/static/app/dvr.js:681 src/webui/static/app/dvr.js:866
-#: src/webui/static/app/dvr.js:964
+#: src/webui/static/app/dvr.js:684 src/webui/static/app/dvr.js:869
+#: src/webui/static/app/dvr.js:967
 msgid "Toggle re-record functionality"
 msgstr "Toggle re-录制 functionality"
 
-#: src/webui/static/app/dvr.js:548
+#: src/webui/static/app/dvr.js:551
 msgid "Toggle the previously recorded state."
 msgstr "切换「曾录制过」状态。"
 
-#: src/webui/static/app/tvheadend.js:1425
+#: src/webui/static/app/tvheadend.js:1442
 msgid "Total"
 msgstr "总计"
 
@@ -2158,7 +2158,7 @@ msgstr "总计"
 msgid "Trace"
 msgstr "追踪"
 
-#: src/webui/static/app/status.js:471
+#: src/webui/static/app/status.js:482
 msgid "Transport Errors"
 msgstr "传输 Errors"
 
@@ -2178,25 +2178,25 @@ msgstr "周二"
 msgid "Tune to the over-the-air EPG muxes to grab new events now"
 msgstr "Tune to the over-the-air EPG 复用器 to grab 新建 事件 now"
 
-#: src/webui/static/app/tvheadend.js:1517
+#: src/webui/static/app/tvheadend.js:1534
 msgid "Tvheadend Web-Panel"
 msgstr "Tvheadend Web-面板"
 
-#: src/webui/static/app/tvheadend.js:1536
+#: src/webui/static/app/tvheadend.js:1553
 msgid "Tvheadend log"
 msgstr "Tvheadend 日志"
 
 #: src/webui/static/app/caclient.js:49 src/webui/static/app/profile.js:64
 #: src/webui/static/app/mpegts.js:74 src/webui/static/app/mpegts.js:167
-#: src/webui/static/app/status.js:686
+#: src/webui/static/app/status.js:697
 msgid "Type"
 msgstr "类型"
 
-#: src/webui/static/app/status.js:714
+#: src/webui/static/app/status.js:727
 msgid "UDP"
 msgstr "UDP"
 
-#: src/webui/static/app/epg.js:293
+#: src/webui/static/app/epg.js:294
 msgid "UHDTV"
 msgstr "UHDTV"
 
@@ -2204,36 +2204,36 @@ msgstr "UHDTV"
 msgid "Unable to obtain wizard page!"
 msgstr "Unable to obtain 向导 页面!"
 
-#: src/webui/static/app/status.js:465
+#: src/webui/static/app/status.js:476
 msgid "Uncorrected Blocks"
 msgstr "未纠正块"
 
-#: src/webui/static/app/idnode.js:1844 src/webui/static/app/idnode.js:2355
-#: src/webui/static/app/idnode.js:2902
+#: src/webui/static/app/idnode.js:1855 src/webui/static/app/idnode.js:2366
+#: src/webui/static/app/idnode.js:2913
 msgid "Undo"
 msgstr "撤销"
 
-#: src/webui/static/app/status.js:505 src/webui/static/app/status.js:525
+#: src/webui/static/app/status.js:516 src/webui/static/app/status.js:536
 msgid "Unknown"
 msgstr "未知"
 
-#: src/webui/static/app/dvr.js:583
+#: src/webui/static/app/dvr.js:586
 msgid "Upcoming / Current Recordings"
 msgstr "即将到来/当前的录像"
 
-#: src/webui/static/app/dvr.js:582
+#: src/webui/static/app/dvr.js:585
 msgid "Upcoming Recording"
 msgstr "Upcoming 录像"
 
-#: src/webui/static/app/tvheadend.js:1425
+#: src/webui/static/app/tvheadend.js:1442
 msgid "Used by tvheadend"
 msgstr "被 tvheadend 使用"
 
-#: src/webui/static/app/status.js:102 src/webui/static/app/status.js:721
+#: src/webui/static/app/status.js:103 src/webui/static/app/status.js:734
 msgid "Username"
 msgstr "用户名"
 
-#: src/webui/static/app/tvheadend.js:1133
+#: src/webui/static/app/tvheadend.js:1150
 msgid "Users"
 msgstr "用户列表"
 
@@ -2245,31 +2245,31 @@ msgstr "视频 流 过滤"
 msgid "Video Stream Filters"
 msgstr "视频流过滤器"
 
-#: src/webui/static/app/idnode.js:1246 src/webui/static/app/idnode.js:2119
-#: src/webui/static/app/idnode.js:2526 src/webui/static/app/idnode.js:2972
-#: src/webui/static/app/epg.js:1351 src/webui/static/app/epg.js:1353
-#: src/webui/static/app/status.js:221 src/webui/static/app/status.js:556
-#: src/webui/static/app/status.js:779 src/webui/static/app/servicemapper.js:54
+#: src/webui/static/app/idnode.js:1257 src/webui/static/app/idnode.js:2130
+#: src/webui/static/app/idnode.js:2537 src/webui/static/app/idnode.js:2983
+#: src/webui/static/app/epg.js:1353 src/webui/static/app/epg.js:1355
+#: src/webui/static/app/status.js:230 src/webui/static/app/status.js:567
+#: src/webui/static/app/status.js:796 src/webui/static/app/servicemapper.js:54
 msgid "View help docs."
 msgstr "查看 帮助 docs."
 
-#: src/webui/static/app/idnode.js:636
+#: src/webui/static/app/idnode.js:646
 msgid "View level"
 msgstr "视图级别"
 
-#: src/webui/static/app/idnode.js:639
+#: src/webui/static/app/idnode.js:649
 msgid "View level: "
 msgstr "视图级别: "
 
-#: src/webui/static/app/tvheadend.js:1005
+#: src/webui/static/app/tvheadend.js:1022
 msgid "Volume"
 msgstr "音量"
 
-#: src/webui/static/app/epg.js:612 src/webui/static/app/epg.js:1339
+#: src/webui/static/app/epg.js:613 src/webui/static/app/epg.js:1341
 msgid "Watch TV"
 msgstr "观看电视"
 
-#: src/webui/static/app/epg.js:1341
+#: src/webui/static/app/epg.js:1343
 msgid "Watch live TV in a new browser window."
 msgstr "Watch 直播 电视 in a 新建 browser 窗口."
 
@@ -2281,15 +2281,15 @@ msgstr "周三"
 msgid "Wednesday"
 msgstr "周三"
 
-#: src/webui/static/app/status.js:420
+#: src/webui/static/app/status.js:431
 msgid "Weight"
 msgstr "权重"
 
-#: src/webui/static/app/dvr.js:731
+#: src/webui/static/app/dvr.js:734
 msgid "When enabled, group the recordings by the selected column."
 msgstr "When 已启用, group the 录像 by the 已选中 列."
 
-#: src/webui/static/app/epg.js:303
+#: src/webui/static/app/epg.js:304
 msgid "Widescreen"
 msgstr "宽屏"
 
@@ -2301,7 +2301,7 @@ msgstr "将被跳过"
 msgid "Wizard - page \"{0}\" not found"
 msgstr "向导 - 页面 \"{0}\" not found"
 
-#: src/webui/static/app/tvheadend.js:404
+#: src/webui/static/app/tvheadend.js:431
 msgid "Writer"
 msgstr "作家"
 
@@ -2309,7 +2309,7 @@ msgstr "作家"
 msgid "Yes"
 msgstr "是"
 
-#: src/webui/static/app/idnode.js:488 src/webui/static/app/idnode.js:867
+#: src/webui/static/app/idnode.js:498 src/webui/static/app/idnode.js:878
 msgid "You must provide a value - use octal chmod notation, e.g. 0664"
 msgstr "You must provide a 值 - use octal chmod notation, e.g. 0664"
 
@@ -2321,7 +2321,7 @@ msgstr "You must 选择 at least one 项目 in this group"
 msgid "You must select one item in this group"
 msgstr "You must 选择 one 项目 in this group"
 
-#: src/webui/static/app/status.js:172 src/webui/static/app/status.js:437
+#: src/webui/static/app/status.js:180 src/webui/static/app/status.js:448
 msgid "all"
 msgstr "全部"
 
@@ -2346,19 +2346,19 @@ msgstr ""
 "A|gi|hi|gia|hia|g|H#TimeField"
 
 #: src/webui/static/app/idnode.js:381 src/webui/static/app/idnode.js:382
-#: src/webui/static/app/epg.js:715 src/webui/static/app/epg.js:717
+#: src/webui/static/app/epg.js:716 src/webui/static/app/epg.js:718
 msgid "hrs"
 msgstr "小时"
 
-#: src/webui/static/app/tvheadend.js:1400
+#: src/webui/static/app/tvheadend.js:1417
 msgid "login"
 msgstr "登录"
 
-#: src/webui/static/app/tvheadend.js:1397
+#: src/webui/static/app/tvheadend.js:1414
 msgid "logout"
 msgstr "退出登录"
 
-#: src/webui/static/app/tvheadend.js:624
+#: src/webui/static/app/tvheadend.js:651
 msgid ""
 "looking for please see the "
 "[documentation](http://docs.tvheadend.org/documentation) "
@@ -2389,8 +2389,8 @@ msgid "m/d/y#DatePicker"
 msgstr "m/d/y#DatePicker"
 
 #: src/webui/static/app/idnode.js:382 src/webui/static/app/idnode.js:384
-#: src/webui/static/app/epg.js:246 src/webui/static/app/epg.js:717
-#: src/webui/static/app/epg.js:720 src/webui/static/app/dvr.js:94
+#: src/webui/static/app/epg.js:247 src/webui/static/app/epg.js:718
+#: src/webui/static/app/epg.js:721 src/webui/static/app/dvr.js:94
 msgid "min"
 msgstr "分钟"
 
@@ -2398,7 +2398,7 @@ msgstr "分钟"
 msgid "of {0}"
 msgstr "共 {0}"
 
-#: src/webui/static/app/tvheadend.js:625
+#: src/webui/static/app/tvheadend.js:652
 msgid ""
 "or join the [IRC channel on "
 "libera](https://web.libera.chat/?nick=tvhhelp|?#hts)."
@@ -2430,6 +2430,6 @@ msgid "{0} selected row{1}"
 msgstr "{0} 已选中 行{1}"
 
 #. / {0} start, {1} end, {2} total, {3} title
-#: src/webui/static/app/tvheadend.js:735
+#: src/webui/static/app/tvheadend.js:762
 msgid "{3} {0} - {1} of {2}"
 msgstr "{3} {0} - 第 {1} 条 / 共 {2} 条"
