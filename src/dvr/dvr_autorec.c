@@ -1442,7 +1442,7 @@ const idclass_t dvr_autorec_entry_class = {
     {
       .type     = PT_U32,
       .id       = "maxsched",
-      .name     = N_("Maximum schedules limit (0=default)"),
+      .name     = N_("Maximum schedule limit (0=default)"),
       .desc     = N_("The maximum number of recording entries this rule "
                      "can create."),
       .off      = offsetof(dvr_autorec_entry_t, dae_max_sched_count),

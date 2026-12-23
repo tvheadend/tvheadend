@@ -170,7 +170,7 @@ const idclass_t iptv_mux_class =
       .id       = "use_libav",
       .name     = N_("Use A/V library"),
       .desc     = N_("The input stream is remuxed with A/V library (libav or"
-                     " or ffmpeg) to the MPEG-TS format which is accepted by"
+                     " ffmpeg) to the MPEG-TS format which is accepted by"
                      " Tvheadend."),
       .list     = iptv_mux_libav_enum,
       .off      = offsetof(iptv_mux_t, mm_iptv_libav),

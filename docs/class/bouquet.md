@@ -6,7 +6,7 @@
 
 Bouquets are broadcaster-defined groupings and orders of channels.
 
-!['Bouqets' Tab](static/img/doc/channel/bouquet_tab.png)
+!['Bouquets' Tab](static/img/doc/channel/bouquet_tab.png)
 
 To use bouquets, make sure to add and scan all available muxes using the
 predefined muxes or manual configuration.

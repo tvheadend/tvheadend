@@ -351,7 +351,7 @@ dvr_config_storage_check(dvr_config_t *cfg)
   tvhwarn(LS_DVR,
           "Output directory for video recording is not yet configured "
           "for DVR configuration \"%s\". "
-          "Defaulting to to \"%s\". "
+          "Defaulting to \"%s\". "
           "This can be changed from the web user interface.",
           cfg->dvr_config_name, cfg->dvr_storage);
 }
@@ -1513,7 +1513,7 @@ const idclass_t dvr_config_class = {
     {
       .type     = PT_U32,
       .id       = "autorec-maxsched",
-      .name     = N_("Autorec maximum schedules limit (0=unlimited)"),
+      .name     = N_("Autorec maximum schedule limit (0=unlimited)"),
       .desc     = N_("The maximum number of recordings that can be scheduled."),
       .off      = offsetof(dvr_config_t, dvr_autorec_max_sched_count),
       .opts     = PO_ADVANCED,

@@ -17,7 +17,7 @@ Rating labels can be sourced from the OTA EPG grabber or from the XMLTV grabber.
 
 # DVB OTA
 
-Ratings from the OTA EPG do not contain rating text like 'PG', instead, a combination of country code and age is transmitted, eg: AUS + 8.  It is the responsibility of the receiver unit to decode this combination and determine the rating text to display.
+Ratings from the OTA EPG do not contain rating text like 'PG', instead, a combination of country code and age is transmitted, e.g. AUS + 8.  It is the responsibility of the receiver unit to decode this combination and determine the rating text to display.
 
 When the rating labels module encounters a new country and age combination, it will create a placeholder entry in the rating labels table as follows:
 

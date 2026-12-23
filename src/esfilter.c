@@ -668,7 +668,7 @@ const idclass_t esfilter_class_video = {
       .id       = "sindex",
       .name     = N_("Stream index"),
       .desc     = N_("The logical stream index to compare. Note that "
-                     "this index is computed using all filters."
+                     "this index is computed using all filters. "
                      "Example: If filter is set to AC3 audio type and "
                      "the language to 'eng' and there are two AC3 "
                      "'eng' streams in the service, the first stream "
@@ -764,7 +764,7 @@ const idclass_t esfilter_class_audio = {
       .id       = "sindex",
       .name     = N_("Stream index"),
       .desc     = N_("The logical stream index to compare. Note that "
-                     "this index is computed using all filters."
+                     "this index is computed using all filters. "
                      "Example: If filter is set to AC3 audio type and "
                      "the language to 'eng' and there are two AC3 "
                      "'eng' streams in the service, the first stream "
@@ -860,7 +860,7 @@ const idclass_t esfilter_class_teletext = {
       .id       = "sindex",
       .name     = N_("Stream index"),
       .desc     = N_("The logical stream index to compare. Note that "
-                     "this index is computed using all filters."
+                     "this index is computed using all filters. "
                      "Example: If filter is set to AC3 audio type and "
                      "the language to 'eng' and there are two AC3 "
                      "'eng' streams in the service, the first stream "
@@ -955,7 +955,7 @@ const idclass_t esfilter_class_subtit = {
       .id       = "sindex",
       .name     = N_("Stream index"),
       .desc     = N_("The logical stream index to compare. Note that "
-                     "this index is computed using all filters."
+                     "this index is computed using all filters. "
                      "Example: If filter is set to AC3 audio type and "
                      "the language to 'eng' and there are two AC3 "
                      "'eng' streams in the service, the first stream "
@@ -1063,7 +1063,7 @@ const idclass_t esfilter_class_ca = {
       .id       = "sindex",
       .name     = N_("Stream index"),
       .desc     = N_("The logical stream index to compare. Note that "
-                     "this index is computed using all filters."
+                     "this index is computed using all filters. "
                      "Example: If filter is set to AC3 audio type and "
                      "the language to 'eng' and there are two AC3 "
                      "'eng' streams in the service, the first stream "
