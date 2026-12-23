@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 02:09+0000\n"
+"POT-Creation-Date: 2026-12-23 11:51+0000\n"
 "PO-Revision-Date: 2023-12-11 10:56+0000\n"
 "Last-Translator: mrCabez, 2026\n"
 "Language-Team: Italian (https://app.transifex.com/tvheadend/teams/43381/it/)\n"
@@ -48,7 +48,7 @@ msgstr "# Servizi"
 msgid "# tune repeats"
 msgstr "# ripetizioni sintonia"
 
-#: src/dvr/dvr_config.c:742
+#: src/dvr/dvr_config.c:745
 msgid "(Default profile)"
 msgstr "(Profilo predefinito)"
 
@@ -68,15 +68,15 @@ msgstr ""
 "0 dà la codifica più veloce ma di qualità inferiore, 10 la qualità più alta "
 "ma la codifica più lenta [0-10]."
 
-#: src/input/mpegts/satip/satip.c:240
+#: src/input/mpegts/satip/satip.c:241
 msgid "0.20"
 msgstr "0.20"
 
-#: src/input/mpegts/satip/satip.c:239
+#: src/input/mpegts/satip/satip.c:240
 msgid "0.25"
 msgstr "0.25"
 
-#: src/input/mpegts/satip/satip.c:238
+#: src/input/mpegts/satip/satip.c:239
 msgid "0.35"
 msgstr "0.35"
 
@@ -84,31 +84,31 @@ msgstr "0.35"
 msgid "1"
 msgstr "1"
 
-#: src/dvr/dvr_db.c:3802 src/dvr/dvr_db.c:3826 src/dvr/dvr_config.c:779
-#: src/dvr/dvr_config.c:824 src/dvr/dvr_config.c:843
+#: src/dvr/dvr_db.c:3802 src/dvr/dvr_db.c:3826 src/dvr/dvr_config.c:782
+#: src/dvr/dvr_config.c:827 src/dvr/dvr_config.c:846
 msgid "1 day"
 msgstr "1 giorno"
 
-#: src/dvr/dvr_config.c:819
+#: src/dvr/dvr_config.c:822
 msgid "1 hour"
 msgstr "1 ora"
 
-#: src/dvr/dvr_config.c:816
+#: src/dvr/dvr_config.c:819
 msgid "1 minute"
 msgstr "1 minuto"
 
-#: src/dvr/dvr_db.c:3808 src/dvr/dvr_db.c:3832 src/dvr/dvr_config.c:785
-#: src/dvr/dvr_config.c:831 src/dvr/dvr_config.c:849
+#: src/dvr/dvr_db.c:3808 src/dvr/dvr_db.c:3832 src/dvr/dvr_config.c:788
+#: src/dvr/dvr_config.c:834 src/dvr/dvr_config.c:852
 msgid "1 month"
 msgstr "1 mese"
 
-#: src/dvr/dvr_db.c:3805 src/dvr/dvr_db.c:3829 src/dvr/dvr_config.c:782
-#: src/dvr/dvr_config.c:828 src/dvr/dvr_config.c:846
+#: src/dvr/dvr_db.c:3805 src/dvr/dvr_db.c:3829 src/dvr/dvr_config.c:785
+#: src/dvr/dvr_config.c:831 src/dvr/dvr_config.c:849
 msgid "1 week"
 msgstr "1 settimana"
 
-#: src/dvr/dvr_db.c:3812 src/dvr/dvr_db.c:3836 src/dvr/dvr_config.c:789
-#: src/dvr/dvr_config.c:853
+#: src/dvr/dvr_db.c:3812 src/dvr/dvr_db.c:3836 src/dvr/dvr_config.c:792
+#: src/dvr/dvr_config.c:856
 msgid "1 year"
 msgstr "1 anno"
 
@@ -120,7 +120,7 @@ msgstr "1ª lingua"
 msgid "10"
 msgstr "10"
 
-#: src/dvr/dvr_config.c:817
+#: src/dvr/dvr_config.c:820
 msgid "10 minutes"
 msgstr "10 minuti"
 
@@ -132,7 +132,7 @@ msgstr "11"
 msgid "12"
 msgstr "12"
 
-#: src/dvr/dvr_config.c:823
+#: src/dvr/dvr_config.c:826
 msgid "12 hours"
 msgstr "12 ore"
 
@@ -160,30 +160,30 @@ msgstr "16356 byte"
 msgid "2"
 msgstr "2"
 
-#: src/dvr/dvr_config.c:825
+#: src/dvr/dvr_config.c:828
 msgid "2 days"
 msgstr "2 giorni"
 
-#: src/dvr/dvr_config.c:820
+#: src/dvr/dvr_config.c:823
 msgid "2 hours"
 msgstr "2 ore"
 
-#: src/dvr/dvr_db.c:3809 src/dvr/dvr_db.c:3833 src/dvr/dvr_config.c:786
-#: src/dvr/dvr_config.c:832 src/dvr/dvr_config.c:850
+#: src/dvr/dvr_db.c:3809 src/dvr/dvr_db.c:3833 src/dvr/dvr_config.c:789
+#: src/dvr/dvr_config.c:835 src/dvr/dvr_config.c:853
 msgid "2 months"
 msgstr "2 mesi"
 
-#: src/dvr/dvr_db.c:3806 src/dvr/dvr_db.c:3830 src/dvr/dvr_config.c:783
-#: src/dvr/dvr_config.c:829 src/dvr/dvr_config.c:847
+#: src/dvr/dvr_db.c:3806 src/dvr/dvr_db.c:3830 src/dvr/dvr_config.c:786
+#: src/dvr/dvr_config.c:832 src/dvr/dvr_config.c:850
 msgid "2 weeks"
 msgstr "2 settimane"
 
-#: src/dvr/dvr_db.c:3813 src/dvr/dvr_db.c:3837 src/dvr/dvr_config.c:790
-#: src/dvr/dvr_config.c:854
+#: src/dvr/dvr_db.c:3813 src/dvr/dvr_db.c:3837 src/dvr/dvr_config.c:793
+#: src/dvr/dvr_config.c:857
 msgid "2 years"
 msgstr "2 anni"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:796
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:798
 msgid "2-Port switch (universal LNB)"
 msgstr "Commutatore a 2 porte (LNB universale)"
 
@@ -231,23 +231,23 @@ msgstr "2632 byte"
 msgid "3"
 msgstr "3"
 
-#: src/dvr/dvr_db.c:3803 src/dvr/dvr_db.c:3827 src/dvr/dvr_config.c:780
-#: src/dvr/dvr_config.c:826 src/dvr/dvr_config.c:844
+#: src/dvr/dvr_db.c:3803 src/dvr/dvr_db.c:3827 src/dvr/dvr_config.c:783
+#: src/dvr/dvr_config.c:829 src/dvr/dvr_config.c:847
 msgid "3 days"
 msgstr "3 giorni"
 
-#: src/dvr/dvr_db.c:3810 src/dvr/dvr_db.c:3834 src/dvr/dvr_config.c:787
-#: src/dvr/dvr_config.c:833 src/dvr/dvr_config.c:851
+#: src/dvr/dvr_db.c:3810 src/dvr/dvr_db.c:3834 src/dvr/dvr_config.c:790
+#: src/dvr/dvr_config.c:836 src/dvr/dvr_config.c:854
 msgid "3 months"
 msgstr "3 mesi"
 
-#: src/dvr/dvr_db.c:3807 src/dvr/dvr_db.c:3831 src/dvr/dvr_config.c:784
-#: src/dvr/dvr_config.c:830 src/dvr/dvr_config.c:848
+#: src/dvr/dvr_db.c:3807 src/dvr/dvr_db.c:3831 src/dvr/dvr_config.c:787
+#: src/dvr/dvr_config.c:833 src/dvr/dvr_config.c:851
 msgid "3 weeks"
 msgstr "3 settimane"
 
-#: src/dvr/dvr_db.c:3814 src/dvr/dvr_db.c:3838 src/dvr/dvr_config.c:791
-#: src/dvr/dvr_config.c:855
+#: src/dvr/dvr_db.c:3814 src/dvr/dvr_db.c:3838 src/dvr/dvr_config.c:794
+#: src/dvr/dvr_config.c:858
 msgid "3 years"
 msgstr "3 anni"
 
@@ -255,7 +255,7 @@ msgstr "3 anni"
 msgid "3. Language"
 msgstr "3ª lingua"
 
-#: src/dvr/dvr_config.c:818
+#: src/dvr/dvr_config.c:821
 msgid "30 minutes"
 msgstr "30 minuti"
 
@@ -267,11 +267,11 @@ msgstr "32712 byte"
 msgid "4"
 msgstr "4"
 
-#: src/dvr/dvr_config.c:821
-msgid "4 hour"
-msgstr "4 ore"
+#: src/dvr/dvr_config.c:824
+msgid "4 hours"
+msgstr ""
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:803
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:805
 msgid "4-Port switch (universal LNB)"
 msgstr "Commutatore a 4 porte (LNB universale)"
 
@@ -279,8 +279,8 @@ msgstr "Commutatore a 4 porte (LNB universale)"
 msgid "5"
 msgstr "5"
 
-#: src/dvr/dvr_db.c:3804 src/dvr/dvr_db.c:3828 src/dvr/dvr_config.c:781
-#: src/dvr/dvr_config.c:827 src/dvr/dvr_config.c:845
+#: src/dvr/dvr_db.c:3804 src/dvr/dvr_db.c:3828 src/dvr/dvr_config.c:784
+#: src/dvr/dvr_config.c:830 src/dvr/dvr_config.c:848
 msgid "5 days"
 msgstr "5 giorni"
 
@@ -292,8 +292,8 @@ msgstr "5264 byte"
 msgid "6"
 msgstr "6"
 
-#: src/dvr/dvr_db.c:3811 src/dvr/dvr_db.c:3835 src/dvr/dvr_config.c:788
-#: src/dvr/dvr_config.c:852
+#: src/dvr/dvr_db.c:3811 src/dvr/dvr_db.c:3835 src/dvr/dvr_config.c:791
+#: src/dvr/dvr_config.c:855
 msgid "6 months"
 msgstr "6 mesi"
 
@@ -313,15 +313,15 @@ msgstr "7896 byte"
 msgid "8"
 msgstr "8"
 
-#: src/dvr/dvr_config.c:822
-msgid "8 hour"
-msgstr "8 ore"
+#: src/dvr/dvr_config.c:825
+msgid "8 hours"
+msgstr ""
 
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:79
 msgid "9"
 msgstr "9"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:369
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:371
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:95
 msgid "A"
 msgstr "A"
@@ -332,11 +332,11 @@ msgstr ""
 "Un'etichetta dei canali (cioè un gruppo di canali) a cui si applica questa "
 "regola."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:683
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:685
 msgid "A delay before CAPMT after CAPMT query command (ms)."
 msgstr "Ritardo prima del CAPMT dopo il comando di richiesta CAPMT (ms)."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:674
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:676
 msgid "A delay between CAPMT commands (in ms)."
 msgstr "Ritardo tra i comandi CAPMT (in ms)."
 
@@ -348,7 +348,7 @@ msgstr ""
 "Elenco dei CAID consentiti (in esadecimale, separati da virgole). Es. "
 "'0D00,0F00,0100'."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:407
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:409
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:57
 msgid "AA"
 msgstr "AA"
@@ -361,7 +361,7 @@ msgstr "AAC"
 msgid "AAC audio"
 msgstr "Audio AAC"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:419
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:421
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:58
 msgid "AB"
 msgstr "AB"
@@ -530,7 +530,7 @@ msgstr "Accetta l'ID di trasporto anche se è zero."
 msgid "Accept zero value for TSID"
 msgstr "Accetta il valore zero per il TSID"
 
-#: src/access.c:1513
+#: src/access.c:1741
 msgid "Access"
 msgstr "Accesso"
 
@@ -538,7 +538,7 @@ msgstr "Accesso"
 msgid "Access (ACL)"
 msgstr "Accesso (ACL)"
 
-#: src/wizard.c:469
+#: src/wizard.c:521
 msgid "Access Control"
 msgstr "Controllo dell'accesso"
 
@@ -548,14 +548,14 @@ msgid "Action"
 msgstr "Azione"
 
 #: src/input/mpegts/mpegts_input.c:232
-#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:152
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:257
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1540
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1737
-#: src/input/mpegts/satip/satip.c:260
-#: src/input/mpegts/satip/satip_satconf.c:347
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:199
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:624
+#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:154
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:259
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1543
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1741
+#: src/input/mpegts/satip/satip.c:262
+#: src/input/mpegts/satip/satip_satconf.c:349
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:201
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:626
 msgid "Active"
 msgstr "Attivo"
 
@@ -600,7 +600,7 @@ msgstr ""
 msgid "Additional arguments to pass to the grabber."
 msgstr "Argomenti aggiuntivi da passare all'estrattore."
 
-#: src/dvr/dvr_config.c:1188
+#: src/dvr/dvr_config.c:1191
 msgid ""
 "Additional command line options when fetching artwork for new recordings."
 msgstr ""
@@ -611,7 +611,7 @@ msgstr ""
 msgid "Additional service names found in EPG data."
 msgstr "Nomi aggiuntivi del servizio trovati nei dati EPG."
 
-#: src/dvr/dvr_config.c:1579
+#: src/dvr/dvr_config.c:1582
 msgid ""
 "Additional time (in seconds) in which to get the tuner ready for recording. "
 "This is useful for those with tuners that take some time to tune and/or send"
@@ -621,19 +621,19 @@ msgstr ""
 "registrazione. È utile per i sintonizzatori che impiegano un po' a "
 "sintonizzarsi e/o che all'inizio inviano dati non validi. "
 
-#: src/access.c:1923
+#: src/access.c:2151
 msgid "Admin"
 msgstr "Amministrazione"
 
-#: src/wizard.c:435
+#: src/wizard.c:487
 msgid "Admin password"
 msgstr "Password amministratore"
 
-#: src/wizard.c:424
+#: src/wizard.c:476
 msgid "Admin username"
 msgstr "Nome utente amministratore"
 
-#: src/wizard.c:401
+#: src/wizard.c:453
 msgid "Administrator login"
 msgstr "Accesso amministratore"
 
@@ -641,11 +641,11 @@ msgstr "Accesso amministratore"
 msgid "Adult movie"
 msgstr "Film per adulti"
 
-#: src/access.c:1489 src/access.c:1633 src/config.c:2160
+#: src/access.c:1717 src/access.c:1861 src/config.c:2160
 msgid "Advanced"
 msgstr "Avanzato"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:824
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:826
 msgid "Advanced (non-universal LNBs, rotors, etc.)"
 msgstr "Avanzato (LNB non-universali, rotori, ecc.)"
 
@@ -659,11 +659,9 @@ msgstr "Avventura"
 
 #: src/satip/server.c:794
 msgid ""
-"Advertise only NAT address and port in RTSP commands,even for local "
+"Advertise only NAT address and port in RTSP commands, even for local "
 "connections."
 msgstr ""
-"Annuncia solo l'indirizzo e la porta NAT nei comandi RTSP, anche per le "
-"connessioni locali."
 
 #: src/epg.c:2223
 msgid "Advertisement / Shopping"
@@ -685,14 +683,14 @@ msgstr "Fascia d'età"
 msgid "Age to use in the EPG parental rating field."
 msgstr "Età da usare nel campo della classificazione per età dell'EPG."
 
-#: src/access.c:1437 src/access.c:1449 src/access.c:1526
+#: src/access.c:1665 src/access.c:1677 src/access.c:1754
 #: src/input/mpegts/satip/satip_frontend.c:357
 #: src/input/mpegts/satip/satip_frontend.c:465
 #: src/input/mpegts/satip/satip_frontend.c:562
 msgid "All"
 msgstr "Tutti"
 
-#: src/access.c:1425
+#: src/access.c:1653
 msgid "All (Streaming plus DVR)"
 msgstr "Tutto (Streaming e DVR)"
 
@@ -700,7 +698,7 @@ msgstr "Tutto (Streaming e DVR)"
 msgid "All CAIDs"
 msgstr "Tutti i CAID"
 
-#: src/dvr/dvr_config.c:1424
+#: src/dvr/dvr_config.c:1427
 msgid ""
 "All characters that could possibly cause problems for filenaming will be "
 "replaced with an underscore. See Help for details."
@@ -712,31 +710,31 @@ msgstr ""
 msgid "All lower-case"
 msgstr "Tutto minuscolo"
 
-#: src/dvr/dvr_autorec.c:1040 src/dvr/dvr_config.c:884
+#: src/dvr/dvr_autorec.c:1040 src/dvr/dvr_config.c:887
 msgid "All: Record if EPG/XMLTV indicates it is a unique programme"
 msgstr "Tutte: registra se l'EPG/XMLTV indica che è un programma unico"
 
-#: src/dvr/dvr_autorec.c:1046 src/dvr/dvr_config.c:890
+#: src/dvr/dvr_autorec.c:1046 src/dvr/dvr_config.c:893
 msgid "All: Record if different description"
 msgstr "Tutte: registra se la descrizione è diversa"
 
-#: src/dvr/dvr_autorec.c:1042 src/dvr/dvr_config.c:886
+#: src/dvr/dvr_autorec.c:1042 src/dvr/dvr_config.c:889
 msgid "All: Record if different episode number"
 msgstr "Tutte: registra se il numero dell'episodio è diverso"
 
-#: src/dvr/dvr_autorec.c:1044 src/dvr/dvr_config.c:888
+#: src/dvr/dvr_autorec.c:1044 src/dvr/dvr_config.c:891
 msgid "All: Record if different subtitle"
 msgstr "Tutte: registra se il sottotitolo è diverso"
 
-#: src/dvr/dvr_autorec.c:1052 src/dvr/dvr_config.c:896
+#: src/dvr/dvr_autorec.c:1052 src/dvr/dvr_config.c:899
 msgid "All: Record once per day"
 msgstr "Tutte: registra una volta al giorno"
 
-#: src/dvr/dvr_autorec.c:1048 src/dvr/dvr_config.c:892
+#: src/dvr/dvr_autorec.c:1048 src/dvr/dvr_config.c:895
 msgid "All: Record once per month"
 msgstr "Tutte: registra una volta al mese"
 
-#: src/dvr/dvr_autorec.c:1050 src/dvr/dvr_config.c:894
+#: src/dvr/dvr_autorec.c:1050 src/dvr/dvr_config.c:897
 msgid "All: Record once per week"
 msgstr "Tutte: registra una volta alla settimana"
 
@@ -756,7 +754,7 @@ msgstr ""
 "Consenti il ridimensionamento in ingrandimento e riduzione, solo "
 "ingrandimento o solo riduzione"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:640
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:642
 msgid "Allow high bitrate mode (CI+ CAMs only)."
 msgstr "Consenti la modalità ad alto bitrate (solo CAM CI+)."
 
@@ -777,14 +775,9 @@ msgstr ""
 msgid ""
 "Allow the initial scan tuning on this device (scan when Tvheadend starts or "
 "when a new multiplex is added automatically). At least one tuner or input "
-"should have this settings turned on. See also 'Skip Startup Scan' in the "
+"should have this setting turned on. See also 'Skip Startup Scan' in the "
 "network settings for further details."
 msgstr ""
-"Consenti la sintonia per la scansione iniziale su questo dispositivo "
-"(scansione all'avvio di Tvheadend o quando viene aggiunto automaticamente un"
-" nuovo multiplex). Almeno un sintonizzatore o ingresso deve avere questa "
-"impostazione attiva. Per maggiori dettagli vedi anche 'Salta la scansione "
-"all'avvio' nelle impostazioni della rete."
 
 #: src/timeshift.c:243
 msgid ""
@@ -796,25 +789,25 @@ msgstr ""
 " spazio sul disco. Attenzione: abilitando questa opzione il sistema potrebbe"
 " rallentare o bloccarsi del tutto!"
 
-#: src/access.c:1924
+#: src/access.c:2152
 msgid "Allow/Disallow access to the 'Configuration' tab."
 msgstr "Consenti/nega l'accesso alla scheda 'Configurazione'."
 
-#: src/access.c:1916
+#: src/access.c:2144
 msgid ""
 "Allow/Disallow web interface access (this  includes access to the EPG)."
 msgstr ""
 "Consenti/nega l'accesso all'interfaccia web (compreso l'accesso all'EPG)."
 
-#: src/access.c:1904
+#: src/access.c:2132
 msgid "Allowed DVR profiles. This limits the profiles the user has access to."
 msgstr "Profili DVR consentiti. Limita i profili a cui l'utente ha accesso."
 
-#: src/wizard.c:414
+#: src/wizard.c:466
 msgid "Allowed network"
 msgstr "Rete consentita"
 
-#: src/access.c:1768
+#: src/access.c:1996
 msgid "Allowed networks"
 msgstr "Reti consentite"
 
@@ -831,15 +824,15 @@ msgstr "Percorso PID alternativo"
 msgid "Alternate configuration path"
 msgstr "Percorso di configurazione alternativo"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:755
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:757
 msgid "Altitude (in meters)."
 msgstr "Altitudine (in metri)."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:754
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:756
 msgid "Altitude (meters)"
 msgstr "Altitudine (metri)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:290
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:292
 msgid ""
 "Always send the whole DiseqC sequence including LNB setup (voltage, tone). "
 "If this is not checked, only changed settings are sent, which may cause "
@@ -851,7 +844,7 @@ msgstr ""
 "cambiate, il che può causare problemi con alcuni driver. Se la sintonia non "
 "è affidabile, prova ad attivare questa opzione."
 
-#: src/channels.c:431
+#: src/channels.c:442
 msgid "Always use the name defined by the network."
 msgstr "Usa sempre il nome definito dalla rete."
 
@@ -881,7 +874,7 @@ msgstr "Animali"
 msgid "Anonymize"
 msgstr "Anonimizza"
 
-#: src/access.c:1892
+#: src/access.c:2120
 msgid "Anonymize HTSP access"
 msgstr "Anonimizza accesso HTSP"
 
@@ -929,24 +922,18 @@ msgstr "Arte / Cultura (senza musica)"
 msgid "Arts magazines"
 msgstr "Rubriche d'arte"
 
-#: src/dvr/dvr_config.c:986
+#: src/dvr/dvr_config.c:989
 msgid "Artwork Settings"
 msgstr "Impostazioni delle immagini"
 
-#: src/dvr/dvr_config.c:1173
+#: src/dvr/dvr_config.c:1176
 msgid ""
 "Artwork fetching requires broadcasts to have good quality information that "
 "uniquely identifies them, such as year, season and episode. Without this "
 "information, lookups will frequently fail or return incorrect artwork. The "
-"default is to only lookup fanart for broadcasts that have high quality "
+"default is to only look up fanart for broadcasts that have high quality "
 "identifiable information."
 msgstr ""
-"Per scaricare le immagini servono informazioni di buona qualità che "
-"identifichino in modo univoco la trasmissione, come anno, stagione ed "
-"episodio. Senza queste informazioni le ricerche spesso non riescono o "
-"restituiscono immagini sbagliate. Per impostazione predefinita si cercano le"
-" fanart solo per le trasmissioni con informazioni di identificazione di alta"
-" qualità."
 
 #: src/input/mpegts/mpegts_input.c:338
 msgid "Associate this device with one or more networks."
@@ -996,7 +983,7 @@ msgstr "Tipo di autenticazione"
 msgid "Authority"
 msgstr "Autorità"
 
-#: src/access.c:1510 src/satip/server.c:622 src/input/mpegts/satip/satip.c:237
+#: src/access.c:1738 src/satip/server.c:622 src/input/mpegts/satip/satip.c:238
 #: src/descrambler/capmt.c:2820
 msgid "Auto"
 msgstr "Automatico"
@@ -1030,13 +1017,13 @@ msgstr "Registrazione a tempo automatica"
 msgid "Auto-Detected"
 msgstr "Rilevato automaticamente"
 
-#: src/bouquet.c:1221
-msgid "Auto-Map to channels"
-msgstr "Auto-Mappatura sui canali"
-
 #: src/input/mpegts/mpegts_network.c:243
 msgid "Auto-map EPG source on new channels"
 msgstr "Mappa automaticamente la sorgente EPG sui nuovi canali"
+
+#: src/bouquet.c:1221
+msgid "Auto-map to channels"
+msgstr ""
 
 #: src/service.c:180
 msgid "Automatic checking"
@@ -1046,11 +1033,11 @@ msgstr "Controllo automatico"
 msgid "Automatic recording caption."
 msgstr "Didascalia della registrazione automatica."
 
-#: src/htsp_server.c:2393 src/htsp_server.c:2429
+#: src/htsp_server.c:2395 src/htsp_server.c:2431
 msgid "Automatic schedule entry not found"
 msgstr "Voce di programmazione automatica non trovata"
 
-#: src/htsp_server.c:2504 src/htsp_server.c:2539
+#: src/htsp_server.c:2506 src/htsp_server.c:2541
 msgid "Automatic time scheduler entry not found"
 msgstr "Voce del pianificatore a tempo automatico non trovata"
 
@@ -1058,11 +1045,11 @@ msgstr "Voce del pianificatore a tempo automatico non trovata"
 msgid "Automatically clear input error counters"
 msgstr "Azzera automaticamente i contatori degli errori in ingresso"
 
-#: src/dvr/dvr_config.c:1065
+#: src/dvr/dvr_config.c:1068
 msgid "Automatically delete played recordings"
 msgstr "Cancella automaticamente le registrazioni riprodotte"
 
-#: src/channels.c:483
+#: src/channels.c:494
 msgid ""
 "Automatically link EPG data to the channel (using the channel name for "
 "matching). If you turn this option off, only the OTA EPG grabber will be "
@@ -1073,11 +1060,11 @@ msgstr ""
 "usato solo l'estrattore EPG OTA, a meno che tu non abbia impostato "
 "espressamente una sorgente EPG diversa."
 
-#: src/channels.c:482
+#: src/channels.c:493
 msgid "Automatically map EPG source"
 msgstr "Mappa automaticamente la sorgente EPG"
 
-#: src/wizard.c:1116
+#: src/wizard.c:1168
 msgid "Automatically map all available services to channels."
 msgstr "Mappa automaticamente tutti i servizi disponibili in canali."
 
@@ -1085,7 +1072,7 @@ msgstr "Mappa automaticamente tutti i servizi disponibili in canali."
 msgid "Automatically map channels defined within the bouquet."
 msgstr "Mappa automaticamente i canali definiti nel pacchetto."
 
-#: src/channels.c:430
+#: src/channels.c:441
 msgid "Automatically name from network"
 msgstr "Nomina automaticamente dalla rete"
 
@@ -1123,11 +1110,11 @@ msgstr ""
 "fornitori EPG abilitati. Nota: può causare modifiche indesiderate ai numeri "
 "dei canali già definiti."
 
-#: src/dvr/dvr_config.c:1503
+#: src/dvr/dvr_config.c:1506
 msgid "Autorec maximum count (0=unlimited)"
 msgstr "Conteggio massimo per auto-registrazione (0=illimitato)"
 
-#: src/dvr/dvr_config.c:1513
+#: src/dvr/dvr_config.c:1516
 msgid "Autorec maximum schedules limit (0=unlimited)"
 msgstr "Limite massimo pianificazioni per auto-registrazione (0=illimitato)"
 
@@ -1140,17 +1127,17 @@ msgstr "Avahi"
 msgid "Average bitrate (ABR) mode."
 msgstr "Modalità bitrate medio (ABR)."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:381
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:383
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:96
 msgid "B"
 msgstr "B"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:431
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:433
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:59
 msgid "BA"
 msgstr "BA"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:443
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:445
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:60
 msgid "BB"
 msgstr "BB"
@@ -1163,7 +1150,7 @@ msgstr ""
 msgid "Bad"
 msgstr "Cattivo"
 
-#: src/htsp_server.c:1598
+#: src/htsp_server.c:1600
 msgid "Bad request"
 msgstr "Richiesta non valida"
 
@@ -1184,12 +1171,12 @@ msgstr "Tabelle SI DVB di base (PAT, CAT, PMT, SDT ecc.)"
 msgid "Based on software from"
 msgstr "Basato su software da"
 
-#: src/access.c:1438 src/access.c:1450 src/access.c:1488 src/access.c:1628
-#: src/access.c:1671 src/config.c:2159
+#: src/access.c:1666 src/access.c:1678 src/access.c:1716 src/access.c:1856
+#: src/access.c:1899 src/config.c:2159
 msgid "Basic"
 msgstr "Semplice"
 
-#: src/access.c:1439
+#: src/access.c:1667
 msgid "Basic Alternative (No Hash)"
 msgstr "Basic alternativa (senza hash)"
 
@@ -1204,7 +1191,7 @@ msgstr ""
 "rete del gateway predefinito; oppure scrivi qui un indirizzo IP locale "
 "valido)."
 
-#: src/input/mpegts/satip/satip.c:383
+#: src/input/mpegts/satip/satip.c:385
 msgid "Bind to specific local IP address."
 msgstr "Collega a un indirizzo IP locale specifico."
 
@@ -1238,7 +1225,7 @@ msgstr "Deinterlacciamento bob"
 msgid "Bonjour"
 msgstr "Bonjour"
 
-#: src/input/mpegts/satip/satip.c:506
+#: src/input/mpegts/satip/satip.c:508
 msgid "Boot ID"
 msgstr "ID di avvio"
 
@@ -1250,7 +1237,7 @@ msgstr "Sia plain sia digest"
 msgid "Bouquet"
 msgstr "Pacchetto"
 
-#: src/channels.c:577
+#: src/channels.c:588
 msgid "Bouquet (auto)"
 msgstr "Pacchetto (automatico)"
 
@@ -1311,7 +1298,7 @@ msgstr "Client CA (decodifica)"
 msgid "CA ID"
 msgstr "ID CA"
 
-#: src/descrambler/caclient.c:201
+#: src/descrambler/caclient.c:202
 #, c-format
 msgid "CA client %i"
 msgstr "Client CA %i"
@@ -1340,7 +1327,7 @@ msgstr "Selezione del CAID"
 msgid "CAM can decode multiple channels"
 msgstr "La CAM può decodificare più canali"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:708
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:710
 msgid "CAM slot number."
 msgstr "Numero dello slot della CAM."
 
@@ -1352,11 +1339,11 @@ msgstr "CAPMT (Linux Network DVBAPI)"
 msgid "CAPMT CA Client"
 msgstr "Client CA CAPMT"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:673
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:675
 msgid "CAPMT interval (ms)"
 msgstr "Intervallo CAPMT (ms)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:682
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:684
 msgid "CAPMT query interval (ms)"
 msgstr "Intervallo richiesta CAPMT (ms)"
 
@@ -1444,7 +1431,7 @@ msgstr "Rete CableCARD"
 msgid "CableCARD multiplex"
 msgstr "Multiplex CableCARD"
 
-#: src/dvr/dvr_config.c:1283
+#: src/dvr/dvr_config.c:1286
 msgid "Cache scheme"
 msgstr "Schema della cache"
 
@@ -1480,7 +1467,7 @@ msgstr "Categoria "
 msgid "Category Code XPath"
 msgstr "XPath del codice di categoria"
 
-#: src/access.c:1778
+#: src/access.c:2006
 msgid "Change parameters"
 msgstr "Parametri modificabili"
 
@@ -1490,8 +1477,8 @@ msgstr "Parametri modificabili"
 msgid "Channel"
 msgstr "Canale"
 
-#: src/htsp_server.c:1790 src/htsp_server.c:1832 src/htsp_server.c:1921
-#: src/htsp_server.c:2080 src/htsp_server.c:2674 src/htsp_server.c:2677
+#: src/htsp_server.c:1792 src/htsp_server.c:1834 src/htsp_server.c:1923
+#: src/htsp_server.c:2082 src/htsp_server.c:2676 src/htsp_server.c:2679
 msgid "Channel does not exist"
 msgstr "Canale non esistente"
 
@@ -1539,7 +1526,7 @@ msgstr "Nome del canale con i numeri"
 msgid "Channel name with sources"
 msgstr "Nome del canale con le sorgenti"
 
-#: src/htsp_server.c:2619
+#: src/htsp_server.c:2621
 msgid "Channel not found"
 msgstr "Canale non trovato"
 
@@ -1555,7 +1542,7 @@ msgstr "Numero del canale come definito nei dati EPG."
 msgid "Channel number offset"
 msgstr "Scostamento del numero del canale"
 
-#: src/access.c:1539
+#: src/access.c:1767
 msgid "Channel number range"
 msgstr "Intervallo dei numeri dei canali"
 
@@ -1571,7 +1558,7 @@ msgstr "Numeri dei canali da"
 msgid "Channel tag"
 msgstr "Etichetta del canale"
 
-#: src/htsp_server.c:1929
+#: src/htsp_server.c:1931
 msgid "Channel tag does not exist"
 msgstr "L'etichetta del canale non esiste"
 
@@ -1579,11 +1566,11 @@ msgstr "L'etichetta del canale non esiste"
 msgid "Channel tag reference"
 msgstr "Riferimento dell'etichetta di canale"
 
-#: src/access.c:1544 src/access.c:1978 src/input/mpegts/iptv/iptv_mux.c:266
+#: src/access.c:1772 src/access.c:2206 src/input/mpegts/iptv/iptv_mux.c:266
 msgid "Channel tags"
 msgstr "Etichette dei canali"
 
-#: src/access.c:1979
+#: src/access.c:2207
 msgid "Channel tags the user is allowed access to/excluded from."
 msgstr "Etichette dei canali a cui l'utente ha accesso o da cui è escluso."
 
@@ -1603,11 +1590,11 @@ msgstr "Canali"
 msgid "Channels / EPG - Bouquets"
 msgstr "Canali / EPG - Pacchetti"
 
-#: src/channels.c:1764
+#: src/channels.c:1775
 msgid "Channels / EPG - Channel Tags"
 msgstr "Canali / EPG - Etichette dei canali"
 
-#: src/channels.c:410
+#: src/channels.c:420
 msgid "Channels / EPG - Channels"
 msgstr "Canali / EPG - Canali"
 
@@ -1627,12 +1614,12 @@ msgstr "Canali / EPG - Moduli dell'estrattore EPG"
 msgid "Channels EPG data is used by."
 msgstr "Canali che usano questi dati EPG."
 
-#: src/dvr/dvr_config.c:1258 src/input/mpegts/mpegts_network.c:314
+#: src/dvr/dvr_config.c:1261 src/input/mpegts/mpegts_network.c:314
 #: src/input/mpegts/mpegts_mux.c:647 src/input/mpegts/mpegts_service.c:278
 msgid "Character set"
 msgstr "Set di caratteri"
 
-#: src/dvr/dvr_config.c:1446
+#: src/dvr/dvr_config.c:1449
 msgid ""
 "Characters not supported in Windows filenames (e.g. for an SMB/CIFS share) "
 "will be stripped out or converted."
@@ -1670,7 +1657,7 @@ msgstr ""
 msgid "Check the descrambling status after this timeout."
 msgstr "Verifica lo stato della decodifica dopo questo timeout."
 
-#: src/input/mpegts/satip/satip.c:405
+#: src/input/mpegts/satip/satip.c:407
 msgid "Check tuner-number in signal-status messages"
 msgstr ""
 "Verifica il numero del sintonizzatore nei messaggi di stato del segnale"
@@ -1688,7 +1675,7 @@ msgstr "Programmi per bambini / ragazzi"
 msgid "Cinema"
 msgstr "Cinema"
 
-#: src/esfilter.c:606 src/profile.c:305 src/descrambler/caclient.c:285
+#: src/esfilter.c:606 src/profile.c:305 src/descrambler/caclient.c:287
 msgid "Class"
 msgstr "Classe"
 
@@ -1708,7 +1695,7 @@ msgstr "Privo di effetti"
 msgid "Client"
 msgstr "Client"
 
-#: src/descrambler/caclient.c:310
+#: src/descrambler/caclient.c:312
 msgid "Client name"
 msgstr "Nome del client"
 
@@ -1716,7 +1703,7 @@ msgstr "Nome del client"
 msgid "Client node ID. Leave field empty to generate a random ID."
 msgstr "ID del nodo client. Lascia vuoto per generare un ID casuale."
 
-#: src/dvr/dvr_config.c:1111
+#: src/dvr/dvr_config.c:1114
 msgid "Clone scheduled entry on error"
 msgstr "Clona la voce programmata su errore"
 
@@ -1783,16 +1770,16 @@ msgstr ""
 msgid "Command time (ms) (10-300)"
 msgstr "Tempo di comando (ms) (10-300)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:764
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:766
 msgid "Command to move the dish with an external command."
 msgstr "Comando esterno per muovere la parabola."
 
-#: src/access.c:2009 src/access.c:2355 src/access.c:2494 src/channels.c:1843
+#: src/access.c:2237 src/access.c:2583 src/access.c:2722 src/channels.c:1855
 #: src/esfilter.c:714 src/esfilter.c:810 src/esfilter.c:906
 #: src/esfilter.c:1001 src/esfilter.c:1109 src/esfilter.c:1192
 #: src/profile.c:344 src/bouquet.c:1338 src/epggrab/channel.c:908
 #: src/dvr/dvr_db.c:5104 src/dvr/dvr_autorec.c:1491 src/dvr/dvr_timerec.c:679
-#: src/dvr/dvr_config.c:1200 src/descrambler/caclient.c:319
+#: src/dvr/dvr_config.c:1203 src/descrambler/caclient.c:321
 msgid "Comment"
 msgstr "Commento"
 
@@ -1800,7 +1787,7 @@ msgstr "Commento"
 msgid "Commercial break"
 msgstr "Interruzione pubblicitaria"
 
-#: src/dvr/dvr_config.c:1535
+#: src/dvr/dvr_config.c:1538
 msgid ""
 "Commercials will be dropped from the recordings. Commercial detection works "
 "using EITp/f (EPG running state) and for the Swedish channel TV4 (using "
@@ -1839,7 +1826,7 @@ msgid "Compression level (0-12), -1 means ffmpeg default"
 msgstr ""
 "Livello di compressione (0-12), -1 significa il valore predefinito di ffmpeg"
 
-#: src/input/mpegts/satip/satip_satconf.c:396
+#: src/input/mpegts/satip/satip_satconf.c:398
 msgid "Concurrent input limit per network group for satellite SAT>IP tuners."
 msgstr ""
 "Limite di ingressi contemporanei per gruppo di rete per i sintonizzatori "
@@ -1849,7 +1836,7 @@ msgstr ""
 msgid "Conditional Access (for advanced view level)"
 msgstr "Accesso condizionato (per il livello vista avanzato)"
 
-#: src/descrambler/caclient.c:265
+#: src/descrambler/caclient.c:267
 msgid "Conditional Access Client"
 msgstr "Client di accesso condizionato"
 
@@ -1906,26 +1893,20 @@ msgstr "Configurazione - Cache delle immagini"
 msgid "Configuration - SAT>IP Server"
 msgstr "Configurazione - Server SAT>IP"
 
-#: src/input/mpegts/satip/satip.c:514
+#: src/input/mpegts/satip/satip.c:516
 msgid "Configuration ID"
 msgstr "ID di configurazione"
 
 #: src/epggrab/module.c:278
 msgid ""
 "Configuration containing regular expressions to use for scraping additional "
-"information from the broadcast guide.This option does not access or retrieve"
-" details from the Internet.This can be left blank to use the default or set "
-"to one of the Tvheadend configurations from the epggrab/eit/scrape directory"
-" such as \"uk\" (without the quotes)."
+"information from the broadcast guide. This option does not access or "
+"retrieve details from the Internet. This can be left blank to use the "
+"default or set to one of the Tvheadend configurations from the "
+"epggrab/eit/scrape directory such as \"uk\" (without the quotes)."
 msgstr ""
-"Configurazione con le espressioni regolari da usare per estrarre "
-"informazioni aggiuntive dalla guida trasmessa. Questa opzione non accede a "
-"Internet e non scarica dati da Internet. Lascia vuoto per usare la "
-"configurazione predefinita, oppure indica una delle configurazioni di "
-"Tvheadend della directory epggrab/eit/scrape, ad esempio \"uk\" (senza "
-"virgolette)."
 
-#: src/dvr/dvr_config.c:1007
+#: src/dvr/dvr_config.c:1010
 msgid "Configuration name"
 msgstr "Nome della configurazione"
 
@@ -1937,11 +1918,11 @@ msgstr "Versione della configurazione"
 msgid "Connection Settings"
 msgstr "Impostazioni di connessione"
 
-#: src/access.c:1930
+#: src/access.c:2158
 msgid "Connection limit type"
 msgstr "Tipo di limite della connessione"
 
-#: src/access.c:1559
+#: src/access.c:1787
 msgid "Connection limits"
 msgstr "Limiti delle connessioni"
 
@@ -2001,7 +1982,7 @@ msgstr "Continua se la decodifica non riesce"
 msgid "Continue recording for x minutes after scheduled stop time"
 msgstr "Continua a registrare per x minuti dopo l'orario di fine programmato"
 
-#: src/channels.c:535 src/dvr/dvr_db.c:4645 src/dvr/dvr_config.c:1101
+#: src/channels.c:546 src/dvr/dvr_db.c:4645 src/dvr/dvr_config.c:1104
 msgid "Continue recording for x minutes after scheduled stop time."
 msgstr "Continua a registrare per x minuti dopo l'orario di fine programmato."
 
@@ -2049,7 +2030,7 @@ msgstr "Crea le etichette SDTV/HDTV/Radio."
 msgid "Create a bouquet with all services in the network."
 msgstr "Crea un pacchetto con tutti i servizi della rete."
 
-#: src/dvr/dvr_config.c:1310
+#: src/dvr/dvr_config.c:1313
 msgid ""
 "Create a directory per channel when storing recordings. If both this and the"
 " 'directory per day' checkbox is enabled, the date-directory will be the "
@@ -2059,7 +2040,7 @@ msgstr ""
 "anche la casella 'cartella per giorno', la cartella della data conterrà "
 "quella del canale."
 
-#: src/dvr/dvr_config.c:1322
+#: src/dvr/dvr_config.c:1325
 msgid ""
 "Create a directory per title when storing recordings. If the day/channel "
 "directory checkboxes are also enabled, those directories will be parents of "
@@ -2069,7 +2050,7 @@ msgstr ""
 "abilitate anche le caselle delle cartelle per giorno/canale, quelle cartelle"
 " conterranno questa."
 
-#: src/dvr/dvr_config.c:1298
+#: src/dvr/dvr_config.c:1301
 msgid ""
 "Create a new directory per day in the recording system path. Folders will "
 "only be created when something is recorded. The format of the directory will"
@@ -2083,11 +2064,11 @@ msgstr ""
 msgid "Create a provider name tag."
 msgstr "Crea un'etichetta con il nome del fornitore."
 
-#: src/wizard.c:1134
+#: src/wizard.c:1186
 msgid "Create and associate a network tag to created channels."
 msgstr "Crea un'etichetta della rete e associala ai canali creati."
 
-#: src/wizard.c:1125
+#: src/wizard.c:1177
 msgid "Create and associate a provider tag to created channels."
 msgstr "Crea un'etichetta del fornitore e associala ai canali creati."
 
@@ -2103,11 +2084,11 @@ msgstr "Crea pacchetto"
 msgid "Create bouquet tag"
 msgstr "Crea l'etichetta del pacchetto"
 
-#: src/dvr/dvr_config.c:1239
+#: src/dvr/dvr_config.c:1242
 msgid "Create directories using these permissions."
 msgstr "Crea le cartelle con questi permessi."
 
-#: src/dvr/dvr_config.c:1249
+#: src/dvr/dvr_config.c:1252
 msgid "Create files using these permissions."
 msgstr "Crea i file con questi permessi."
 
@@ -2119,7 +2100,7 @@ msgstr "Crea le etichette con il nome della rete"
 msgid "Create network name tags (set by provider)."
 msgstr "Crea le etichette con il nome della rete (impostato dal fornitore)."
 
-#: src/wizard.c:1133
+#: src/wizard.c:1185
 msgid "Create network tags"
 msgstr "Crea le etichette delle reti"
 
@@ -2127,15 +2108,15 @@ msgstr "Crea le etichette delle reti"
 msgid "Create provider name tags"
 msgstr "Crea le etichette con il nome del fornitore"
 
-#: src/wizard.c:1124
+#: src/wizard.c:1176
 msgid "Create provider tags"
 msgstr "Crea le etichette dei fornitori"
 
-#: src/dvr/dvr_config.c:1468
+#: src/dvr/dvr_config.c:1471
 msgid "Create scene markers"
 msgstr "Crea marcatori di scena"
 
-#: src/dvr/dvr_config.c:1469
+#: src/dvr/dvr_config.c:1472
 msgid ""
 "Create scene markers in recordings based on the EPG start/stop times when "
 "available."
@@ -2147,7 +2128,7 @@ msgstr ""
 msgid "Create tags"
 msgstr "Crea le etichette"
 
-#: src/dvr/dvr_config.c:1458
+#: src/dvr/dvr_config.c:1461
 msgid ""
 "Create tags in recordings using media containers that support metadata (if "
 "possible)."
@@ -2179,7 +2160,7 @@ msgstr "Crediti, ad esempio il cast"
 msgid "Credits: "
 msgstr "Crediti: "
 
-#: src/tvhlog.c:105 src/input/mpegts/mpegts_mux_sched.c:154
+#: src/tvhlog.c:105 src/input/mpegts/mpegts_mux_sched.c:156
 msgid "Cron"
 msgstr "Cron"
 
@@ -2199,7 +2180,7 @@ msgstr "Cultura (senza musica)"
 msgid "Culture magazines"
 msgstr "Rubriche culturali"
 
-#: src/input/mpegts/satip/satip.c:427
+#: src/input/mpegts/satip/satip.c:429
 msgid "Current RTSP port."
 msgstr "Porta RTSP attuale."
 
@@ -2215,7 +2196,7 @@ msgstr "Numero attuale di oggetti."
 msgid "Current object size."
 msgstr "Dimensione attuale dell'oggetto."
 
-#: src/input/mpegts/satip/satip.c:459
+#: src/input/mpegts/satip/satip.c:461
 msgid "Current tuner configuration."
 msgstr "Configurazione attuale del sintonizzatore."
 
@@ -2301,7 +2282,7 @@ msgstr "Tabelle EPG DVB"
 msgid "DVB Inputs - Multiplex"
 msgstr "Ingressi DVB - Multiplex"
 
-#: src/input/mpegts/mpegts_mux_sched.c:128
+#: src/input/mpegts/mpegts_mux_sched.c:130
 msgid "DVB Inputs - Mux Schedulers"
 msgstr "Ingressi DVB - Pianificatori mux"
 
@@ -2357,7 +2338,7 @@ msgstr "DVB-S"
 msgid "DVB-S Network"
 msgstr "Rete DVB-S"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:248
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:250
 msgid "DVB-S Satellite Configuration"
 msgstr "Configurazione satellite DVB-S"
 
@@ -2385,7 +2366,7 @@ msgstr "Multiplex DVB-T"
 msgid "DVB-T2"
 msgstr "DVB-T2"
 
-#: src/access.c:1427
+#: src/access.c:1655
 msgid "DVR"
 msgstr "DVR"
 
@@ -2393,7 +2374,7 @@ msgstr "DVR"
 msgid "DVR - Auto-recording (Autorecs)"
 msgstr "DVR - Auto-registrazione (auto-registrazioni)"
 
-#: src/dvr/dvr_config.c:945
+#: src/dvr/dvr_config.c:948
 msgid "DVR - Profiles"
 msgstr "DVR - Profili"
 
@@ -2410,15 +2391,15 @@ msgstr "Inotify DVR"
 msgid "DVR configuration"
 msgstr "Configurazione DVR"
 
-#: src/access.c:1903
+#: src/access.c:2131
 msgid "DVR configuration profiles"
 msgstr "Profili di configurazione DVR"
 
-#: src/access.c:1549
+#: src/access.c:1777
 msgid "DVR configurations"
 msgstr "Configurazioni DVR"
 
-#: src/htsp_server.c:2181
+#: src/htsp_server.c:2183
 msgid "DVR entry not found"
 msgstr "Voce DVR non trovata"
 
@@ -2454,15 +2435,15 @@ msgstr "Prevalenza DVR: non importante"
 msgid "DVR profile to use/used for the recording."
 msgstr "Profilo DVR da usare/usato per la registrazione."
 
-#: src/htsp_server.c:2627 src/htsp_server.c:2990
+#: src/htsp_server.c:2629 src/htsp_server.c:2992
 msgid "DVR schedule does not exist"
 msgstr "La programmazione DVR non esiste"
 
-#: src/htsp_server.c:2998
+#: src/htsp_server.c:3000
 msgid "DVR schedule does not have a file yet"
 msgstr "La programmazione DVR non ha ancora un file"
 
-#: src/htsp_server.c:2575
+#: src/htsp_server.c:2577
 msgid "DVR schedule not found"
 msgstr "Programmazione DVR non trovata"
 
@@ -2494,11 +2475,11 @@ msgstr "DVR-Future/attuali"
 msgid "Dance"
 msgstr "Danza"
 
-#: src/access.c:1512
+#: src/access.c:1740
 msgid "Dark"
 msgstr "Scuro"
 
-#: src/dvr/dvr_config.c:1132
+#: src/dvr/dvr_config.c:1135
 msgid "Data error threshold for failed recordings (0=off)"
 msgstr ""
 "Soglia di errori nei dati per le registrazioni fallite (0=disattivata)"
@@ -2545,7 +2526,7 @@ msgstr "Giorni della settimana a cui si applica la regola."
 msgid "Days of week"
 msgstr "Giorni della settimana"
 
-#: src/dvr/dvr_config.c:1044
+#: src/dvr/dvr_config.c:1047
 msgid ""
 "Days to retain information about recordings. Once this period is exceeded, "
 "duplicate detection will not be possible."
@@ -2581,7 +2562,7 @@ msgstr "Tracciatura di debug (basso livello)"
 msgid "Debugging"
 msgstr "Debugging"
 
-#: src/access.c:1487 src/access.c:1499 src/config.c:2129 src/profile.c:334
+#: src/access.c:1715 src/access.c:1727 src/config.c:2129 src/profile.c:334
 #: src/dvr/dvr_db.c:3787 src/transcoding/codec/profile_video_class.c:59
 msgid "Default"
 msgstr "Predefinito"
@@ -2607,7 +2588,7 @@ msgstr "Lingua predefinita"
 msgid "Default language(s)"
 msgstr "Lingua/e predefinita/e"
 
-#: src/access.c:1813
+#: src/access.c:2041
 msgid "Default language."
 msgstr "Lingua predefinita."
 
@@ -2623,11 +2604,11 @@ msgstr "Priorità predefinita"
 msgid "Default server config"
 msgstr "Configurazione predefinita del server"
 
-#: src/access.c:1594 src/access.c:1830 src/config.c:2463
+#: src/access.c:1822 src/access.c:2058 src/config.c:2463
 msgid "Default tab"
 msgstr "Scheda predefinita"
 
-#: src/access.c:1791
+#: src/access.c:2019
 msgid "Default user interface level."
 msgstr "Livello predefinito dell'interfaccia utente."
 
@@ -2635,7 +2616,7 @@ msgstr "Livello predefinito dell'interfaccia utente."
 msgid "Default view level"
 msgstr "Livello vista predefinito"
 
-#: src/input/mpegts/satip/satip_satconf.c:405
+#: src/input/mpegts/satip/satip_satconf.c:407
 msgid ""
 "Define network group to limit network usage (value 1-1000). All SAT>IP "
 "positions in the same group must have identical network limit, otherwise the"
@@ -2706,16 +2687,16 @@ msgstr "Descrizione"
 msgid "Detective"
 msgstr "Poliziesco"
 
-#: src/input/mpegts/satip/satip.c:522
+#: src/input/mpegts/satip/satip.c:524
 msgid "Device ID"
 msgstr "ID del dispositivo"
 
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:234
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:236
 msgid "Device model"
 msgstr "Modello del dispositivo"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:159
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:699
+#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:161
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:701
 msgid "Device path"
 msgstr "Percorso del dispositivo"
 
@@ -2726,16 +2707,11 @@ msgstr "Percorso del dispositivo in sysfs"
 #: src/config.c:2828
 msgid ""
 "Differentiated Services Code Point / Type of Service: Set the service class "
-"Tvheadend sends with each packet. Depending on the option selected this "
-"tells your router the prority in which to give packets sent from Tvheadend, "
-"this option does not usually need changing. See "
+"Tvheadend sends with each packet. Depending on the option selected, this "
+"tells your router the priority to assign to packets sent from Tvheadend. "
+"This option does not usually need changing. See "
 "https://en.wikipedia.org/wiki/Differentiated_services for more information. "
 msgstr ""
-"Differentiated Services Code Point / Type of Service: imposta la classe di "
-"servizio che Tvheadend invia con ogni pacchetto. A seconda dell'opzione "
-"scelta, indica al router la priorità da dare ai pacchetti inviati da "
-"Tvheadend; di solito non è necessario modificarla. Per maggiori informazioni"
-" vedi https://en.wikipedia.org/wiki/Differentiated_services. "
 
 #: src/config.c:2192
 msgid "Digest"
@@ -2773,7 +2749,7 @@ msgstr ""
 "nella configurazione DVR e mette tutte le registrazioni di questa voce nella"
 " sottocartella specificata"
 
-#: src/dvr/dvr_config.c:1238
+#: src/dvr/dvr_config.c:1241
 msgid "Directory permissions (octal, e.g. 0775)"
 msgstr "Permessi della cartella (ottale, per es. 0775)"
 
@@ -2823,7 +2799,7 @@ msgstr "Disabilita tutte le verifiche sui controlli d'accesso"
 msgid "Disable debug on stderr"
 msgstr "Disabilita debug su stderr"
 
-#: src/input/mpegts/satip/satip.c:398
+#: src/input/mpegts/satip/satip.c:400
 msgid "Disable device/firmware-specific workarounds"
 msgstr "Disabilita tutti gli espedienti specifici a dispositivo/firmware"
 
@@ -2853,11 +2829,11 @@ msgstr ""
 msgid "Discussion"
 msgstr "Dibattito"
 
-#: src/tvhlog.c:166 src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1729
+#: src/tvhlog.c:166 src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1733
 msgid "DiseqC"
 msgstr "DiseqC"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:275
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:277
 msgid "DiseqC repeats"
 msgstr "Ripetizioni DiseqC"
 
@@ -2874,15 +2850,13 @@ msgid "Do not send X_SATIPM3U information in the XML description to clients."
 msgstr ""
 "Non inviare ai client l'informazione X_SATIPM3U nella descrizione XML."
 
-#: src/access.c:1893
+#: src/access.c:2121
 msgid ""
-"Do not send any stream specific information to the HTSP client like signal "
-"strength, input source etc."
+"Do not send any stream-specific information to the HTSP client, like signal "
+"strength, input source, etc."
 msgstr ""
-"Non inviare al client HTSP informazioni specifiche dello stream come "
-"intensità del segnale, sorgente d'ingresso ecc."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:232
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:233
 msgid "Do not set"
 msgstr "Non impostare"
 
@@ -2904,20 +2878,18 @@ msgstr ""
 "decifrato da un client CA che normalmente dovrebbe riuscirci."
 
 #: src/main.c:889
-msgid "Don't backup configuration tree at upgrade"
+msgid "Don't back up configuration tree at upgrade"
 msgstr ""
-"Non effettuare copia di riserva dell'albero di configurazione nei passaggi "
-"di versione"
 
-#: src/dvr/dvr_config.c:1415
+#: src/dvr/dvr_config.c:1418
 msgid "Don't include the title in the filename."
 msgstr "Non includere il titolo nel nome del file."
 
-#: src/dvr/dvr_config.c:1414
+#: src/dvr/dvr_config.c:1417
 msgid "Don't include title in filename"
 msgstr "Non includere il titolo nel nome del file"
 
-#: src/dvr/dvr_config.c:768
+#: src/dvr/dvr_config.c:771
 msgid "Don't keep"
 msgstr "Non mantenere"
 
@@ -2953,7 +2925,7 @@ msgstr "Drammatico"
 msgid "Drop \"fe=\" parameter"
 msgstr "Elimina il parametro \"fe=\""
 
-#: src/dvr/dvr_autorec.c:1403 src/dvr/dvr_config.c:1522
+#: src/dvr/dvr_autorec.c:1403 src/dvr/dvr_config.c:1525
 msgid "Duplicate handling"
 msgstr "Gestione dei duplicati"
 
@@ -3045,15 +3017,15 @@ msgstr "Scansione EPG"
 msgid "EPG scan time-out in seconds (30-7200)"
 msgstr "Timeout della scansione EPG in secondi (30-7200)"
 
-#: src/channels.c:507
+#: src/channels.c:518
 msgid "EPG source"
 msgstr "Sorgente EPG"
 
-#: src/config.c:2529 src/dvr/dvr_config.c:1478
+#: src/config.c:2529 src/dvr/dvr_config.c:1481
 msgid "EPG update window"
 msgstr "Finestra di aggiornamento EPG"
 
-#: src/dvr/dvr_config.c:978
+#: src/dvr/dvr_config.c:981
 msgid "EPG/Autorec Settings"
 msgstr "Impostazioni EPG/auto-registrazione"
 
@@ -3094,7 +3066,7 @@ msgstr "Filtro dello stream elementare"
 msgid "Elementary stream filter"
 msgstr "Filtro dello stream elementare"
 
-#: src/access.c:2246 src/input/mpegts/mpegts_mux.c:484
+#: src/access.c:2474 src/input/mpegts/mpegts_mux.c:484
 #: src/transcoding/codec/profile_video_class.c:84
 msgid "Enable"
 msgstr "Abilita"
@@ -3135,7 +3107,7 @@ msgstr "Abilita debug su file"
 msgid "Enable debug to syslog"
 msgstr "Abilita debug su syslog"
 
-#: src/access.c:1968
+#: src/access.c:2196
 msgid ""
 "Enable exclusion of user-config defined channel tags. This will prevent the "
 "user from accessing channels associated with the tags selected (below)."
@@ -3144,7 +3116,7 @@ msgstr ""
 "configurazione dell'utente. L'utente non potrà accedere ai canali associati "
 "alle etichette selezionate (sotto)."
 
-#: src/input/mpegts/satip/satip.c:353
+#: src/input/mpegts/satip/satip.c:355
 msgid ""
 "Enable if the SAT>IP box requests plts=on parameter in the SETUP RTSP "
 "command for DVB-S2 muxes."
@@ -3152,7 +3124,7 @@ msgstr ""
 "Abilita se il dispositivo SAT>IP richiede il parametro plts=on nel comando "
 "RTSP SETUP per i mux DVB-S2."
 
-#: src/input/mpegts/satip/satip.c:374
+#: src/input/mpegts/satip/satip.c:376
 msgid ""
 "Enable if the SAT>IP box requires pids=21 parameter in the SETUP RTSP "
 "command"
@@ -3160,7 +3132,7 @@ msgstr ""
 "Abilita se il dispositivo SAT>IP richiede il parametro pids=21 nel comando "
 "RTSP SETUP"
 
-#: src/input/mpegts/satip/satip.c:363
+#: src/input/mpegts/satip/satip.c:365
 msgid ""
 "Enable if the SAT>IP box requires ro= parameter in the SETUP RTSP command "
 "for DVB-S2 muxes."
@@ -3168,11 +3140,11 @@ msgstr ""
 "Abilita se il dispositivo SAT>IP richiede il parametro ro= nel comando RTSP "
 "SETUP per i mux DVB-S2."
 
-#: src/input/mpegts/satip/satip.c:333
+#: src/input/mpegts/satip/satip.c:335
 msgid "Enable if the SAT>IP box supports the addpids/delpids commands."
 msgstr "Abilita se il dispositivo SAT>IP supporta i comandi addpids/delpids."
 
-#: src/input/mpegts/satip/satip.c:342
+#: src/input/mpegts/satip/satip.c:344
 msgid ""
 "Enable if the SAT>IP box supports the frontend identifier. This allows the "
 "auto-tuner allocation, but it might cause trouble for boxes with different "
@@ -3183,15 +3155,15 @@ msgstr ""
 "problemi con i dispositivi i cui sintonizzatori hanno collegamenti di "
 "ricezione diversi, come gli ingressi satellitari."
 
-#: src/input/mpegts/satip/satip.c:289
+#: src/input/mpegts/satip/satip.c:291
 msgid "Enable or disable fast input switching."
 msgstr "Abilita o disabilita la commutazione veloce dell'ingresso."
 
-#: src/input/mpegts/satip/satip.c:297
+#: src/input/mpegts/satip/satip.c:299
 msgid "Enable or disable full mux mode."
 msgstr "Abilita o disabilita la modalità full mux."
 
-#: src/input/mpegts/satip/satip_satconf.c:355
+#: src/input/mpegts/satip/satip_satconf.c:357
 msgid "Enable or disable this configuration."
 msgstr "Abilita o disabilita questa configurazione."
 
@@ -3202,8 +3174,8 @@ msgstr ""
 "dispositivo d'ingresso."
 
 #: src/config.c:2485
-msgid "Enable parser for kodi label formatting"
-msgstr "Abilita l'analisi della formattazione delle etichette di Kodi"
+msgid "Enable parser for Kodi label formatting"
+msgstr ""
 
 #: src/tvhlog.c:862
 msgid "Enable syslog"
@@ -3268,7 +3240,7 @@ msgstr ""
 "Abilita, disabilita o ignora il mux. Quando il mux è impostato su Ignora, "
 "tutti i servizi rilevati vengono rimossi."
 
-#: src/descrambler/caclient.c:303
+#: src/descrambler/caclient.c:305
 msgid "Enable/Disable CA client."
 msgstr "Abilita/disabilita il client CA."
 
@@ -3288,7 +3260,7 @@ msgstr ""
 "Abilita/disabilita la scheda CA (accessi condizionati) per il livello vista "
 "avanzato. Normalmente è visibile solo al livello esperto."
 
-#: src/access.c:1754
+#: src/access.c:1982
 msgid "Enable/Disable the entry."
 msgstr "Abilita/disabilita la voce."
 
@@ -3347,7 +3319,7 @@ msgstr ""
 "Abilita/disabilita la modalità di risparmio energetico (se supportata dal "
 "dispositivo)."
 
-#: src/profile.c:325 src/dvr/dvr_config.c:997
+#: src/profile.c:325 src/dvr/dvr_config.c:1000
 msgid "Enable/disable profile."
 msgstr "Abilita/disabilita il profilo."
 
@@ -3400,16 +3372,16 @@ msgstr ""
 msgid "Enable/disable the bouquet."
 msgstr "Abilita/disabilita il pacchetto."
 
-#: src/channels.c:422
+#: src/channels.c:433
 msgid "Enable/disable the channel."
 msgstr "Abilita/disabilita il canale."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:632
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:634
 msgid "Enable/disable the device."
 msgstr "Abilita/disabilita il dispositivo."
 
-#: src/access.c:2301 src/access.c:2478 src/dvr/dvr_db.c:4584
-#: src/dvr/dvr_timerec.c:537 src/input/mpegts/mpegts_mux_sched.c:139
+#: src/access.c:2529 src/access.c:2706 src/dvr/dvr_db.c:4584
+#: src/dvr/dvr_timerec.c:537 src/input/mpegts/mpegts_mux_sched.c:141
 msgid "Enable/disable the entry."
 msgstr "Abilita/disabilita la voce."
 
@@ -3421,7 +3393,7 @@ msgstr "Abilita/disabilita l'estrattore."
 msgid "Enable/disable the rating label."
 msgstr "Abilita/disabilita l'etichetta di classificazione."
 
-#: src/channels.c:1776
+#: src/channels.c:1788
 msgid "Enable/disable the tag."
 msgstr "Abilita/disabilita l'etichetta."
 
@@ -3429,18 +3401,18 @@ msgstr "Abilita/disabilita l'etichetta."
 msgid "Enable/disable tuner/adapter."
 msgstr "Abilita/disabilita il sintonizzatore/adattatore."
 
-#: src/access.c:1753 src/access.c:2300 src/access.c:2477 src/channels.c:400
-#: src/channels.c:421 src/channels.c:1775 src/service.c:172
+#: src/access.c:1981 src/access.c:2528 src/access.c:2705 src/channels.c:400
+#: src/channels.c:432 src/channels.c:1787 src/service.c:172
 #: src/imagecache.c:96 src/esfilter.c:620 src/profile.c:324 src/bouquet.c:1212
 #: src/ratinglabels.c:634 src/epggrab/module.c:171 src/epggrab/channel.c:784
 #: src/dvr/dvr_db.c:4583 src/dvr/dvr_autorec.c:1148 src/dvr/dvr_timerec.c:536
-#: src/dvr/dvr_config.c:996 src/descrambler/caclient.c:302
+#: src/dvr/dvr_config.c:999 src/descrambler/caclient.c:304
 #: src/input/mpegts/mpegts_input.c:239 src/input/mpegts/mpegts_network.c:191
-#: src/input/mpegts/mpegts_mux.c:535 src/input/mpegts/mpegts_mux_sched.c:138
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1547
-#: src/input/mpegts/satip/satip_satconf.c:354 src/timeshift.c:206
+#: src/input/mpegts/mpegts_mux.c:535 src/input/mpegts/mpegts_mux_sched.c:140
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1550
+#: src/input/mpegts/satip/satip_satconf.c:356 src/timeshift.c:206
 #: src/transcoding/codec/profile_class.c:301
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:631
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:633
 msgid "Enabled"
 msgstr "Abilitato"
 
@@ -3452,19 +3424,19 @@ msgstr "Complessità dell'algoritmo di codifica"
 msgid "Encrypted"
 msgstr "Cifrato"
 
-#: src/htsp_server.c:912
+#: src/htsp_server.c:914
 msgid "Encrypted service"
 msgstr "Servizio cifrato"
 
-#: src/wizard.c:455
+#: src/wizard.c:507
 msgid "Enter a non-admin user password."
 msgstr "Inserisci la password di un utente non amministratore."
 
-#: src/wizard.c:446
+#: src/wizard.c:498
 msgid "Enter a non-admin user username."
 msgstr "Inserisci il nome utente di un utente non amministratore."
 
-#: src/wizard.c:415
+#: src/wizard.c:467
 msgid ""
 "Enter allowed network prefix(es). You can enter a comma-separated list of "
 "prefixes here."
@@ -3472,11 +3444,11 @@ msgstr ""
 "Inserisci i prefissi di rete consentiti. Puoi inserire un elenco di prefissi"
 " separati da virgole."
 
-#: src/wizard.c:436
+#: src/wizard.c:488
 msgid "Enter an administrator password."
 msgstr "Inserisci una password di amministratore."
 
-#: src/wizard.c:425
+#: src/wizard.c:477
 msgid ""
 "Enter an administrator username. Note: do not use the same username as the "
 "superuser backdoor account."
@@ -3494,11 +3466,9 @@ msgstr ""
 
 #: src/tvhlog.c:905
 msgid ""
-"Enter comma-separated list of subsystems you want to get traces for (e.g "
+"Enter comma-separated list of subsystems you want to get traces for (e.g. "
 "linuxdvb,subscription,mpegts)."
 msgstr ""
-"Inserisci l'elenco, separato da virgole, dei sottosistemi di cui vuoi la "
-"tracciatura (es. linuxdvb,subscription,mpegts)."
 
 #: src/satip/server.c:774
 msgid ""
@@ -3510,11 +3480,9 @@ msgstr ""
 
 #: src/satip/server.c:784
 msgid ""
-"Enter external PORT if behind Forwarding redirection.(0 = use the same local"
-" port)."
+"Enter external PORT if behind Forwarding redirection. (0 = use the same "
+"local port)."
 msgstr ""
-"Inserisci la PORTA esterna se sei dietro un reindirizzamento (port "
-"forwarding) (0 = usa la stessa porta locale)."
 
 #: src/tvhlog.c:853
 msgid ""
@@ -3594,7 +3562,7 @@ msgstr "Chiave pari"
 msgid "Even key."
 msgstr "Chiave pari."
 
-#: src/htsp_server.c:1810 src/htsp_server.c:1835
+#: src/htsp_server.c:1812 src/htsp_server.c:1837
 msgid "Event does not exist"
 msgstr "L'evento non esiste"
 
@@ -3602,7 +3570,7 @@ msgstr "L'evento non esiste"
 msgid "Every day"
 msgstr "Ogni giorno"
 
-#: src/access.c:1967
+#: src/access.c:2195
 msgid "Exclude channel tags"
 msgstr "Escludi le etichette dei canali"
 
@@ -3614,7 +3582,7 @@ msgstr "Spedizioni"
 msgid "Experimental film"
 msgstr "Film sperimentali"
 
-#: src/access.c:1490 src/config.c:2161
+#: src/access.c:1718 src/config.c:2161
 msgid "Expert"
 msgstr "Esperto"
 
@@ -3678,7 +3646,7 @@ msgstr "URL esterno del pacchetto."
 msgid "External position"
 msgstr "Posizione esterna"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:763
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:765
 msgid "External rotor command"
 msgstr "Comando del rotore esterno"
 
@@ -3706,7 +3674,7 @@ msgstr "Tempo di termine supplementare"
 msgid "Extra text"
 msgstr "Testo aggiuntivo"
 
-#: src/dvr/dvr_config.c:1578
+#: src/dvr/dvr_config.c:1581
 msgid "Extra warming up time (seconds)"
 msgstr "Tempo aggiuntivo di preparazione (secondi)"
 
@@ -3714,7 +3682,7 @@ msgstr "Tempo aggiuntivo di preparazione (secondi)"
 msgid "FAIL"
 msgstr "FALLITA"
 
-#: src/input/mpegts/satip/satip.c:341
+#: src/input/mpegts/satip/satip.c:343
 msgid "FE supported"
 msgstr "FE supportato"
 
@@ -3753,11 +3721,11 @@ msgstr "Tematiche fattuali"
 msgid "Failed"
 msgstr "Fallito"
 
-#: src/htsp_server.c:3010
+#: src/htsp_server.c:3012
 msgid "Failed to open image"
 msgstr "Impossibile aprire l'immagine"
 
-#: src/access.c:1691
+#: src/access.c:1919
 msgid "Failed view"
 msgstr "Vista fallite"
 
@@ -3777,7 +3745,7 @@ msgstr "Fantasy"
 msgid "Fashion"
 msgstr "Moda"
 
-#: src/input/mpegts/satip/satip.c:288
+#: src/input/mpegts/satip/satip.c:290
 msgid "Fast input switch"
 msgstr "Commutazione veloce dell'ingresso"
 
@@ -3785,7 +3753,7 @@ msgstr "Commutazione veloce dell'ingresso"
 msgid "Fastscan DVB"
 msgstr "Fastscan DVB"
 
-#: src/dvr/dvr_config.c:1162
+#: src/dvr/dvr_config.c:1165
 msgid ""
 "Fetch additional artwork from installed providers. Tvheadend has a 'tmdb' "
 "and `tvdb' provider which require you to specify your authorized key in the "
@@ -3795,11 +3763,11 @@ msgstr ""
 "fornitori 'tmdb' e `tvdb', che richiedono di indicare la tua chiave "
 "autorizzata nelle opzioni sotto."
 
-#: src/dvr/dvr_config.c:1161
+#: src/dvr/dvr_config.c:1164
 msgid "Fetch artwork for new recordings."
 msgstr "Scarica le immagini per le nuove registrazioni."
 
-#: src/dvr/dvr_config.c:1172
+#: src/dvr/dvr_config.c:1175
 msgid "Fetch artwork for unidentifiable broadcasts."
 msgstr "Scarica le immagini per le trasmissioni non identificabili."
 
@@ -3819,7 +3787,7 @@ msgstr "Nome del file dell'icona di questa classificazione."
 msgid "File not created"
 msgstr "File non creato"
 
-#: src/dvr/dvr_config.c:1248
+#: src/dvr/dvr_config.c:1251
 msgid "File permissions (octal, e.g. 0664)"
 msgstr "Permessi del file (ottale, per es. 0664)"
 
@@ -3843,11 +3811,11 @@ msgstr "Nome del file (con il percorso)"
 msgid "Filename used by the entry."
 msgstr "Nome del file usato dalla voce."
 
-#: src/dvr/dvr_config.c:967
+#: src/dvr/dvr_config.c:970
 msgid "Filename/Tagging Settings"
 msgstr "Impostazioni del nome del file/dei tag"
 
-#: src/dvr/dvr_config.c:959
+#: src/dvr/dvr_config.c:962
 msgid "Filesystem Settings"
 msgstr "Impostazioni del filesystem"
 
@@ -3867,7 +3835,7 @@ msgstr "Filtro"
 msgid "Fine arts"
 msgstr "Belle arti"
 
-#: src/wizard.c:1222 src/dvr/dvr_db.c:662
+#: src/wizard.c:1274 src/dvr/dvr_db.c:662
 msgid "Finished"
 msgstr "Terminato"
 
@@ -3907,22 +3875,22 @@ msgstr "Folcloristico"
 msgid "Football"
 msgstr "Calcio"
 
-#: src/dvr/dvr_config.c:1144
+#: src/dvr/dvr_config.c:1147
 msgid "For autorecs, attempt to find better time slots"
 msgstr "Per le auto-registrazioni, cerca fasce orarie migliori"
 
 #: src/input/mpegts/iptv/iptv_mux.c:291
-msgid "For example: 12610500. This frequency is 12610.5Mhz or 12.6105Ghz."
-msgstr "Ad esempio: 12610500. Questa frequenza è 12610,5 MHz o 12,6105 GHz."
+msgid "For example: 12610500. This frequency is 12610.5MHz or 12.6105GHz."
+msgstr ""
 
 #: src/input/mpegts/mpegts_mux_dvb.c:546 src/input/mpegts/mpegts_mux_dvb.c:554
 #: src/input/mpegts/iptv/iptv_mux.c:283
-msgid "For example: 312000000. This frequency is 312Mhz."
-msgstr "Ad esempio: 312000000. Questa frequenza è 312 MHz."
+msgid "For example: 312000000. This frequency is 312MHz."
+msgstr ""
 
 #: src/input/mpegts/iptv/iptv_mux.c:275
-msgid "For example: 658000000. This frequency is 658Mhz."
-msgstr "Ad esempio: 658000000. Questa frequenza è 658 MHz."
+msgid "For example: 658000000. This frequency is 658MHz."
+msgstr ""
 
 #: src/input/mpegts/mpegts_mux.c:495
 msgid "Force (auto)"
@@ -3936,7 +3904,7 @@ msgstr "Forza ID CA (per es. 0x2600)"
 msgid "Force RTSP announcement of the external (NAT) ip:port"
 msgstr "Forza l'annuncio RTSP di ip:porta esterni (NAT)"
 
-#: src/input/mpegts/satip/satip.c:416
+#: src/input/mpegts/satip/satip.c:418
 #: src/input/mpegts/satip/satip_frontend.c:341
 msgid ""
 "Force all network connections to this tuner to be made over the specified IP"
@@ -3971,7 +3939,7 @@ msgstr "Forza l'estrazione EPG iniziale all'avvio (estrattori interni)"
 msgid "Force old status"
 msgstr "Forza vecchio stato"
 
-#: src/input/mpegts/satip/satip.c:352
+#: src/input/mpegts/satip/satip.c:354
 msgid "Force pilot for DVB-S2"
 msgstr "Forza pilot per DVB-S2"
 
@@ -4029,8 +3997,8 @@ msgstr ""
 "RTP); il numero dispari successivo (+1) verrà usato come porta RTCP."
 
 #: src/input/mpegts/mpegts_service.c:308
-msgid "Force usage of entered CA ID on this service."
-msgstr "Forza l'uso dell'ID CA indicato su questo servizio."
+msgid "Force usage of the entered CA ID on this service."
+msgstr ""
 
 #: src/streaming.c:453
 msgid "Forced OK"
@@ -4040,8 +4008,8 @@ msgstr "OK forzato"
 msgid "Foreign countries"
 msgstr "Paesi stranieri"
 
-#: src/dvr/dvr_db.c:3816 src/dvr/dvr_db.c:3840 src/dvr/dvr_config.c:793
-#: src/dvr/dvr_config.c:857
+#: src/dvr/dvr_db.c:3816 src/dvr/dvr_db.c:3840 src/dvr/dvr_config.c:796
+#: src/dvr/dvr_config.c:860
 msgid "Forever"
 msgstr "Per sempre"
 
@@ -4049,23 +4017,23 @@ msgstr "Per sempre"
 msgid "Fork and run as daemon"
 msgstr "Separa ed esegui come demone"
 
-#: src/access.c:1999
+#: src/access.c:2227
 msgid "Format for htsp output"
 msgstr "Formato per l'uscita htsp"
 
-#: src/access.c:1989
+#: src/access.c:2217
 msgid "Format for xmltv output"
 msgstr "Formato per l'uscita xmltv"
 
-#: src/dvr/dvr_config.c:1270
+#: src/dvr/dvr_config.c:1273
 msgid "Format string/Pathname specification"
 msgstr "Stringa di formato/specifica del percorso"
 
-#: src/wizard.c:1031
+#: src/wizard.c:1083
 msgid "Found muxes"
 msgstr "Mux trovati"
 
-#: src/wizard.c:1040
+#: src/wizard.c:1092
 msgid "Found services"
 msgstr "Servizi trovati"
 
@@ -4095,16 +4063,16 @@ msgstr ""
 msgid "Free subscription weight"
 msgstr "Peso di sottoscrizione per sintonizzatore libero"
 
-#: src/dvr/dvr_config.c:1201
+#: src/dvr/dvr_config.c:1204
 msgid "Free-form field, enter whatever you like here."
 msgstr "Campo libero, inserisci quello che vuoi."
 
-#: src/access.c:2010 src/access.c:2356 src/access.c:2493 src/channels.c:1844
+#: src/access.c:2238 src/access.c:2584 src/access.c:2721 src/channels.c:1856
 #: src/dvr/dvr_db.c:5105 src/dvr/dvr_autorec.c:1492 src/dvr/dvr_timerec.c:680
 msgid "Free-form text field, enter whatever you like here."
 msgstr "Campo di testo libero, inserisci quello che vuoi."
 
-#: src/bouquet.c:1339 src/epggrab/channel.c:909 src/descrambler/caclient.c:320
+#: src/bouquet.c:1339 src/epggrab/channel.c:909 src/descrambler/caclient.c:322
 msgid "Free-form text field, enter whatever you like."
 msgstr "Campo di testo libero, inserisci quello che vuoi."
 
@@ -4126,8 +4094,8 @@ msgstr "Campo di testo libero. Inserisci quello che vuoi."
 msgid "Frequency (Hz)"
 msgstr "Frequenza (Hz)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:536
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:600
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:538
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:602
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:174
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:232
 msgid "Frequency (MHz)"
@@ -4141,8 +4109,8 @@ msgstr "Frequenza (kHz)"
 msgid "Fri"
 msgstr "Ven"
 
-#: src/input/mpegts/satip/satip.c:442
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:227
+#: src/input/mpegts/satip/satip.c:444
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:229
 msgid "Friendly name"
 msgstr "Nome descrittivo"
 
@@ -4156,15 +4124,15 @@ msgstr "Numero del frontend"
 msgid "Frontend path"
 msgstr "Percorso del frontend"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:289
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:291
 msgid "Full DiseqC"
 msgstr "DiseqC completo"
 
-#: src/input/mpegts/satip/satip.c:296
+#: src/input/mpegts/satip/satip.c:298
 msgid "Full mux RX mode supported"
 msgstr "Modalità full mux RX supportata"
 
-#: src/channels.c:1817
+#: src/channels.c:1829
 msgid ""
 "Full path to an icon used to depict the tag. This can be a TV network "
 "logotype, etc."
@@ -4208,8 +4176,8 @@ msgstr "Raccogli statistiche sui tempi di esecuzione del codice"
 #: src/tvhlog.c:835 src/epggrab.c:367 src/profile.c:296 src/profile.c:1344
 #: src/profile.c:1590 src/profile.c:1825 src/profile.c:2502
 #: src/satip/server.c:657 src/epggrab/module/xmltv.c:1665
-#: src/epggrab/module/xmltv.c:1768 src/dvr/dvr_config.c:955
-#: src/descrambler/caclient.c:276 src/transcoding/codec/profile_class.c:232
+#: src/epggrab/module/xmltv.c:1768 src/dvr/dvr_config.c:958
+#: src/descrambler/caclient.c:278 src/transcoding/codec/profile_class.c:232
 #: src/descrambler/cclient.c:1357 src/descrambler/dvbcam.c:848
 msgid "General Settings"
 msgstr "Impostazioni generali"
@@ -4305,7 +4273,7 @@ msgstr "Indirizzo IP dell'HDHomerun"
 msgid "HEVC - H.265"
 msgstr "HEVC - H.265"
 
-#: src/access.c:1638 src/access.c:1676
+#: src/access.c:1866 src/access.c:1904
 msgid "HTSP"
 msgstr "HTSP"
 
@@ -4329,7 +4297,7 @@ msgstr "Profilo dello stream HTSP"
 msgid "HTSP Subscription"
 msgstr "Sottoscrizione HTSP"
 
-#: src/access.c:1589
+#: src/access.c:1817
 msgid "HTSP output format"
 msgstr "Formato di uscita HTSP"
 
@@ -4367,11 +4335,8 @@ msgstr "Artigianato"
 #: src/epggrab/module/eit.c:1805
 msgid ""
 "Handle the running state (EITp/f) immediately. Usually, keep this off. It "
-"might increase the recordings accuracy on very slow systems."
+"might increase the recording accuracy on very slow systems."
 msgstr ""
-"Gestisci subito lo stato di esecuzione (EITp/f). Di solito va lasciato "
-"disattivato. Può aumentare la precisione delle registrazioni sui sistemi "
-"molto lenti."
 
 #: src/transcoding/codec/profile_video_class.c:291
 msgid "Hardware acceleration"
@@ -4408,7 +4373,7 @@ msgstr "Gerarchia"
 msgid "High"
 msgstr "Alto"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:639
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:641
 msgid "High bitrate mode (CI+ CAMs only)"
 msgstr "Modalità ad alto bitrate (solo CAM CI+)"
 
@@ -4416,15 +4381,15 @@ msgstr "Modalità ad alto bitrate (solo CAM CI+)"
 msgid "High frequency offset"
 msgstr "Scostamento della frequenza alta"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:234
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:235
 msgid "Higher"
 msgstr "Più alta"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:314
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:316
 msgid "Higher LNB voltage"
 msgstr "Tensione LNB più alta"
 
-#: src/access.c:1960
+#: src/access.c:2188
 msgid "Highest channel number the user can access."
 msgstr "Numero di canale più alto a cui l'utente può accedere."
 
@@ -4460,7 +4425,7 @@ msgstr ""
 msgid "How frequently the upstream provider is checked for changes."
 msgstr "Ogni quanto verificare se il fornitore di origine ha delle modifiche."
 
-#: src/dvr/dvr_config.c:1523
+#: src/dvr/dvr_config.c:1526
 msgid "How to handle duplicate recordings."
 msgstr "Come gestire le registrazioni duplicate."
 
@@ -4477,7 +4442,7 @@ msgstr ""
 msgid "ID"
 msgstr "ID"
 
-#: src/wizard.c:822
+#: src/wizard.c:874
 msgid "ID of the network."
 msgstr "ID della rete."
 
@@ -4493,8 +4458,8 @@ msgstr "INATTIVO IN ATTESA"
 msgid "IGNORE"
 msgstr "IGNORATO"
 
-#: src/input/mpegts/satip/satip.c:415
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:213
+#: src/input/mpegts/satip/satip.c:417
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:215
 msgid "IP address"
 msgstr "Indirizzo IP"
 
@@ -4508,7 +4473,7 @@ msgstr ""
 "un container e vuoi ricevere lo stream da un HDHomerun senza abilitare la "
 "rete dell'host per il container."
 
-#: src/access.c:2435
+#: src/access.c:2663
 msgid "IP blocking"
 msgstr "Blocco IP"
 
@@ -4544,8 +4509,8 @@ msgid "IPTV PCR"
 msgstr "PCR IPTV"
 
 #: src/tvhlog.c:164
-msgid "IPTV Subcription"
-msgstr "Sottoscrizione IPTV"
+msgid "IPTV Subscription"
+msgstr ""
 
 #: src/input/mpegts/iptv/iptv.c:123
 msgid "IPTV input"
@@ -4599,11 +4564,11 @@ msgstr "ISI (ID Stream)"
 msgid "Icon"
 msgstr "Icona"
 
-#: src/channels.c:1816
+#: src/channels.c:1828
 msgid "Icon (full URL)"
 msgstr "Icona (URL completo)"
 
-#: src/channels.c:473 src/channels.c:1826 src/ratinglabels.c:694
+#: src/channels.c:484 src/channels.c:1838 src/ratinglabels.c:694
 #: src/input/mpegts/iptv/iptv_mux.c:222
 msgid "Icon URL"
 msgstr "URL dell'Icona"
@@ -4616,7 +4581,7 @@ msgstr "URL di base icone"
 msgid "Icon base URL."
 msgstr "URL di base delle icone."
 
-#: src/channels.c:1834
+#: src/channels.c:1846
 msgid "Icon has title"
 msgstr "Icona ha un titolo"
 
@@ -4644,7 +4609,7 @@ msgstr ""
 "Se l'XPath SeriesLink non viene trovato, usa il metodo standard di TVH per "
 "creare un SeriesLink."
 
-#: src/dvr/dvr_config.c:1133
+#: src/dvr/dvr_config.c:1136
 msgid ""
 "If a completed recording has this many or more data errors, mark it as "
 "failed. Set to 0 to disable this check."
@@ -4660,7 +4625,7 @@ msgstr ""
 "Se l'XPath EpisodeLink non viene trovato, usa il metodo standard di TVH per "
 "creare un EpisodeLink."
 
-#: src/dvr/dvr_config.c:1112
+#: src/dvr/dvr_config.c:1115
 msgid ""
 "If an error occurs clone the scheduled entry and try to record again (if "
 "possible)."
@@ -4705,16 +4670,11 @@ msgid ""
 "If merge same name is enabled then merge services with the same name into "
 "one channel but using fuzzy logic such as ignoring whitespace, case and some"
 " channel suffixes such as HD. So 'Channel 5+1', 'Channel 5 +1', 'Channel "
-"5+1HD' and 'Channel 5 +1HD' would all merge in to the same channel. The "
-"exact name chosen depends on the order the channels are mapped."
+"5+1HD' and 'Channel 5 +1HD' would all merge into the same channel. The exact"
+" name chosen depends on the order the channels are mapped."
 msgstr ""
-"Se è abilitata l'unione per nome uguale, unisce in un solo canale i servizi "
-"con lo stesso nome usando una logica approssimata, che ignora spazi, "
-"maiuscole/minuscole e alcuni suffissi come HD. Così 'Channel 5+1', 'Channel "
-"5 +1', 'Channel 5+1HD' e 'Channel 5 +1HD' verrebbero uniti nello stesso "
-"canale. Il nome scelto dipende dall'ordine in cui i canali vengono mappati."
 
-#: src/dvr/dvr_config.c:1123
+#: src/dvr/dvr_config.c:1126
 msgid ""
 "If more than x errors occur during a recording schedule a re-record (if "
 "possible)."
@@ -4747,7 +4707,7 @@ msgstr ""
 "modificherai il controllo d'accesso dall'interno\n"
 "dell'interfaccia web di Tvheadend."
 
-#: src/channels.c:1835
+#: src/channels.c:1847
 msgid ""
 "If set, presentation of the tag icon will not superimpose the tag name on "
 "top of the icon."
@@ -4768,14 +4728,11 @@ msgstr ""
 #: src/profile.c:433
 msgid ""
 "If something fails, try to switch to a different service on another network."
-" Do not try to iterate through all inputs/tuners which are capable to "
-"receive the service."
+" Do not try to iterate through all inputs/tuners which are capable of "
+"receiving the service."
 msgstr ""
-"Se qualcosa non funziona, prova a passare a un servizio diverso su un'altra "
-"rete, senza provare tutti gli ingressi/sintonizzatori in grado di ricevere "
-"il servizio."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:691
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:693
 msgid ""
 "If the DiseqC switch is located before the rotor (i.e. tuner - switch - "
 "rotor), enable this."
@@ -4794,15 +4751,10 @@ msgstr ""
 #: src/input/mpegts/mpegts_input.c:313
 msgid ""
 "If the subscription weight for the input is below the specified threshold, "
-"the tuner is handled as free (according the priority settings). Otherwise, "
-"the next tuner (without any subscriptions) is used. Set this value to 10, if"
-" you are willing to override scan and epggrab subscriptions."
+"the tuner is handled as free (according to the priority settings). "
+"Otherwise, the next tuner (without any subscriptions) is used. Set this "
+"value to 10, if you are willing to override scan and epggrab subscriptions."
 msgstr ""
-"Se il peso della sottoscrizione dell'ingresso è sotto la soglia indicata, il"
-" sintonizzatore viene considerato libero (secondo le impostazioni di "
-"priorità). Altrimenti viene usato il sintonizzatore successivo (senza "
-"sottoscrizioni). Imposta 10 se vuoi poter sostituire le sottoscrizioni di "
-"scansione e di estrazione EPG."
 
 #: src/input/mpegts/mpegts_mux.c:482
 msgid "Ignore"
@@ -4854,7 +4806,7 @@ msgstr "Ignora i numeri di canale del fornitore"
 msgid "Image Cache"
 msgstr "Cache delle immagini"
 
-#: src/dvr/dvr_config.c:815
+#: src/dvr/dvr_config.c:818
 msgid "Immediately"
 msgstr "Subito"
 
@@ -4873,19 +4825,19 @@ msgstr ""
 msgid "Important"
 msgstr "Importante"
 
-#: src/dvr/dvr_config.c:1361
+#: src/dvr/dvr_config.c:1364
 msgid "Include channel name in filename"
 msgstr "Includi il nome del canale nel nome del file"
 
-#: src/dvr/dvr_config.c:1372
+#: src/dvr/dvr_config.c:1375
 msgid "Include date in filename"
 msgstr "Includi la data nel nome del file"
 
-#: src/dvr/dvr_config.c:1394
+#: src/dvr/dvr_config.c:1397
 msgid "Include episode in filename"
 msgstr "Includi l'episodio nel nome del file"
 
-#: src/dvr/dvr_config.c:1404
+#: src/dvr/dvr_config.c:1407
 msgid "Include subtitle in filename"
 msgstr "Includi il sottotitolo nel nome del file"
 
@@ -4901,7 +4853,7 @@ msgstr ""
 "Includi il televideo nel buffer di timeshift. Abilitarlo può causare "
 "problemi con alcuni servizi in cui il DTS del televideo non è valido."
 
-#: src/dvr/dvr_config.c:1373
+#: src/dvr/dvr_config.c:1376
 msgid ""
 "Include the date for the recording in the event title. This applies to both "
 "the title stored in the file and to the filename itself."
@@ -4909,11 +4861,11 @@ msgstr ""
 "Includi la data della registrazione nel titolo dell'evento. Vale sia per il "
 "titolo salvato nel file sia per il nome del file."
 
-#: src/dvr/dvr_config.c:1405
+#: src/dvr/dvr_config.c:1408
 msgid "Include the episode subtitle in the title (if available)."
 msgstr "Includi il sottotitolo dell'episodio nel titolo (se disponibile)."
 
-#: src/dvr/dvr_config.c:1362
+#: src/dvr/dvr_config.c:1365
 msgid ""
 "Include the name of the channel in the event title. This applies to both the"
 " title stored in the file and to the filename itself."
@@ -4921,11 +4873,11 @@ msgstr ""
 "Includi il nome del canale nel titolo dell'evento. Vale sia per il titolo "
 "salvato nel file sia per il nome del file."
 
-#: src/dvr/dvr_config.c:1395
+#: src/dvr/dvr_config.c:1398
 msgid "Include the season and episode in the title (if available)."
 msgstr "Includi stagione ed episodio nel titolo (se disponibili)."
 
-#: src/dvr/dvr_config.c:1384
+#: src/dvr/dvr_config.c:1387
 msgid ""
 "Include the time for the recording in the event title. This applies to both "
 "the title stored in the file and to the filename itself."
@@ -4933,11 +4885,11 @@ msgstr ""
 "Includi l'orario della registrazione nel titolo dell'evento. Vale sia per il"
 " titolo salvato nel file sia per il nome del file."
 
-#: src/dvr/dvr_config.c:1383
+#: src/dvr/dvr_config.c:1386
 msgid "Include time in filename"
 msgstr "Includi l'orario nel nome del file"
 
-#: src/access.c:1746 src/esfilter.c:613 src/descrambler/caclient.c:294
+#: src/access.c:1974 src/esfilter.c:613 src/descrambler/caclient.c:296
 msgid "Index"
 msgstr "Indice"
 
@@ -4987,7 +4939,7 @@ msgstr "Tipo di applicazione previsto."
 msgid "Interface"
 msgstr "Interfaccia"
 
-#: src/channels.c:1798 src/epggrab/module.c:55
+#: src/channels.c:1810 src/epggrab/module.c:55
 msgid "Internal"
 msgstr "Interno"
 
@@ -4999,7 +4951,7 @@ msgstr "Estrattore EPG interno"
 msgid "Internal Grabber Settings"
 msgstr "Impostazioni degli estrattori interni"
 
-#: src/htsp_server.c:2006
+#: src/htsp_server.c:2008
 msgid "Internal error"
 msgstr "Errore interno"
 
@@ -5011,7 +4963,7 @@ msgstr "Intervista"
 msgid "Invalid"
 msgstr "Non valido"
 
-#: src/htsp_server.c:2002
+#: src/htsp_server.c:2004
 msgid "Invalid EPG object request"
 msgstr "Richiesta di oggetto EPG non valida"
 
@@ -5020,25 +4972,25 @@ msgstr "Richiesta di oggetto EPG non valida"
 msgid "Invalid adapter number '%s'\n"
 msgstr "Adattatore numero '%s' non valido\n"
 
-#: src/htsp_server.c:1500 src/htsp_server.c:1503 src/htsp_server.c:1788
-#: src/htsp_server.c:1806 src/htsp_server.c:1906 src/htsp_server.c:1992
-#: src/htsp_server.c:2117 src/htsp_server.c:2176 src/htsp_server.c:2343
-#: src/htsp_server.c:2390 src/htsp_server.c:2426 src/htsp_server.c:2455
-#: src/htsp_server.c:2501 src/htsp_server.c:2536 src/htsp_server.c:2572
-#: src/htsp_server.c:2634 src/htsp_server.c:2670 src/htsp_server.c:2679
-#: src/htsp_server.c:2784 src/htsp_server.c:2813 src/htsp_server.c:2842
-#: src/htsp_server.c:2864 src/htsp_server.c:2884 src/htsp_server.c:2886
-#: src/htsp_server.c:2913 src/htsp_server.c:2941 src/htsp_server.c:2980
-#: src/htsp_server.c:3518
+#: src/htsp_server.c:1502 src/htsp_server.c:1505 src/htsp_server.c:1790
+#: src/htsp_server.c:1808 src/htsp_server.c:1908 src/htsp_server.c:1994
+#: src/htsp_server.c:2119 src/htsp_server.c:2178 src/htsp_server.c:2345
+#: src/htsp_server.c:2392 src/htsp_server.c:2428 src/htsp_server.c:2457
+#: src/htsp_server.c:2503 src/htsp_server.c:2538 src/htsp_server.c:2574
+#: src/htsp_server.c:2636 src/htsp_server.c:2672 src/htsp_server.c:2681
+#: src/htsp_server.c:2786 src/htsp_server.c:2815 src/htsp_server.c:2844
+#: src/htsp_server.c:2866 src/htsp_server.c:2886 src/htsp_server.c:2888
+#: src/htsp_server.c:2915 src/htsp_server.c:2943 src/htsp_server.c:2982
+#: src/htsp_server.c:3526
 msgid "Invalid arguments"
 msgstr "Argomenti non validi"
 
-#: src/htsp_server.c:3032 src/htsp_server.c:3083 src/htsp_server.c:3119
-#: src/htsp_server.c:3147
+#: src/htsp_server.c:3034 src/htsp_server.c:3091 src/htsp_server.c:3127
+#: src/htsp_server.c:3155
 msgid "Invalid file"
 msgstr "File non valido"
 
-#: src/htsp_server.c:3035 src/htsp_server.c:3150 src/htsp_server.c:3160
+#: src/htsp_server.c:3037 src/htsp_server.c:3158 src/htsp_server.c:3168
 msgid "Invalid parameters"
 msgstr "Parametri non validi"
 
@@ -5076,13 +5028,10 @@ msgstr ""
 #: src/timeshift.c:287
 msgid ""
 "Keep timeshift buffers in RAM only. With this option enabled, the amount of "
-"rewind time is limited by how much RAM TVHeadend is allowed."
+"rewind time is limited by how much RAM Tvheadend is allowed."
 msgstr ""
-"Mantieni i buffer di timeshift solo in RAM. Con questa opzione abilitata, il"
-" tempo di riavvolgimento è limitato dalla quantità di RAM consentita a "
-"TVHeadend."
 
-#: src/dvr/dvr_config.c:1219
+#: src/dvr/dvr_config.c:1222
 msgid "Keep x amount of storage space free."
 msgstr "Mantieni libera questa quantità di spazio su disco."
 
@@ -5158,7 +5107,7 @@ msgstr "LNA (amplificatore a basso rumore)"
 msgid "LNB"
 msgstr "LNB"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1578
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1581
 msgid "LNB type"
 msgstr "Tipo LNB"
 
@@ -5171,7 +5120,7 @@ msgstr "LNB: %s"
 msgid "Label"
 msgstr "Etichetta"
 
-#: src/access.c:1564 src/access.c:1812 src/esfilter.c:649 src/esfilter.c:744
+#: src/access.c:1792 src/access.c:2040 src/esfilter.c:649 src/esfilter.c:744
 #: src/esfilter.c:840 src/esfilter.c:935 src/esfilter.c:1139 src/wizard.c:197
 msgid "Language"
 msgstr "Lingua"
@@ -5275,15 +5224,15 @@ msgstr "Livello C: interleaving temporale"
 msgid "Leisure hobbies"
 msgstr "Passatempi per il tempo libero"
 
-#: src/access.c:1511
+#: src/access.c:1739
 msgid "Light"
 msgstr "Chiaro"
 
-#: src/channels.c:495
+#: src/channels.c:506
 msgid "Limit EPG (days)"
 msgstr "Limita l'EPG (giorni)"
 
-#: src/channels.c:496
+#: src/channels.c:507
 msgid ""
 "Limit EPG data to specified days to reduce the memory consumption. The zero "
 "value means unlimited EPG."
@@ -5295,7 +5244,7 @@ msgstr ""
 msgid "Limit audio tracks"
 msgstr "Limita le tracce audio"
 
-#: src/access.c:1940
+#: src/access.c:2168
 msgid "Limit connections"
 msgstr "Limite delle connessioni"
 
@@ -5317,7 +5266,7 @@ msgstr "Limita la scansione solo a questo ID di rete."
 msgid "Linked input"
 msgstr "Ingresso collegato"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:617
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:619
 msgid "Linux DVB CA"
 msgstr "CA DVB Linux"
 
@@ -5333,7 +5282,7 @@ msgstr "Frontend DVB Linux"
 msgid "LinuxDVB Input"
 msgstr "Ingresso LinuxDVB"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:143
+#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:145
 msgid "LinuxDVB adapter"
 msgstr "Adattatore LinuxDVB"
 
@@ -5341,7 +5290,7 @@ msgstr "Adattatore LinuxDVB"
 msgid "LinuxDVB network"
 msgstr "Rete LinuxDVB"
 
-#: src/access.c:1769
+#: src/access.c:1997
 msgid "List of allowed IPv4 or IPv6 hosts or networks (comma-separated)."
 msgstr ""
 "Elenco degli host o delle reti IPv4 o IPv6 consentiti (separati da virgole)."
@@ -5374,7 +5323,7 @@ msgstr "Indirizzo IP locale"
 msgid "Local Socket Port Number"
 msgstr "Numero di porta del socket locale"
 
-#: src/input/mpegts/satip/satip.c:382
+#: src/input/mpegts/satip/satip.c:384
 msgid "Local bind IP address"
 msgstr "Indirizzo IP di collegamento locale"
 
@@ -5386,43 +5335,43 @@ msgstr "Minore locale del canale"
 msgid "Local channel number"
 msgstr "Numero locale del canale"
 
-#: src/input/mpegts/satip/satip.c:554
+#: src/input/mpegts/satip/satip.c:556
 msgid "Local discovery IP address"
 msgstr "Indirizzo IP locale per il rilevamento"
 
-#: src/dvr/dvr_autorec.c:1060 src/dvr/dvr_config.c:904
+#: src/dvr/dvr_autorec.c:1060 src/dvr/dvr_config.c:907
 msgid "Local: Record if different description"
 msgstr "Locale: registra se la descrizione è diversa"
 
-#: src/dvr/dvr_autorec.c:1054 src/dvr/dvr_config.c:898
+#: src/dvr/dvr_autorec.c:1054 src/dvr/dvr_config.c:901
 msgid "Local: Record if different episode number"
 msgstr "Locale: registra se il numero dell'episodio è diverso"
 
-#: src/dvr/dvr_autorec.c:1058 src/dvr/dvr_config.c:902
+#: src/dvr/dvr_autorec.c:1058 src/dvr/dvr_config.c:905
 msgid "Local: Record if different subtitle"
 msgstr "Locale: registra se il sottotitolo è diverso"
 
-#: src/dvr/dvr_autorec.c:1056 src/dvr/dvr_config.c:900
+#: src/dvr/dvr_autorec.c:1056 src/dvr/dvr_config.c:903
 msgid "Local: Record if different title"
 msgstr "Locale: registra se il titolo è diverso"
 
-#: src/dvr/dvr_autorec.c:1066 src/dvr/dvr_config.c:910
+#: src/dvr/dvr_autorec.c:1066 src/dvr/dvr_config.c:913
 msgid "Local: Record once per day"
 msgstr "Locale: registra una volta al giorno"
 
-#: src/dvr/dvr_autorec.c:1062 src/dvr/dvr_config.c:906
+#: src/dvr/dvr_autorec.c:1062 src/dvr/dvr_config.c:909
 msgid "Local: Record once per month"
 msgstr "Locale: registra una volta al mese"
 
-#: src/dvr/dvr_autorec.c:1064 src/dvr/dvr_config.c:908
+#: src/dvr/dvr_autorec.c:1064 src/dvr/dvr_config.c:911
 msgid "Local: Record once per week"
 msgstr "Locale: registra una volta alla settimana"
 
-#: src/input/mpegts/satip/satip.c:538
+#: src/input/mpegts/satip/satip.c:540
 msgid "Location"
 msgstr "Indirizzo (URL) della descrizione"
 
-#: src/input/mpegts/satip/satip.c:539
+#: src/input/mpegts/satip/satip.c:541
 msgid "Location details of the SAT>IP Server."
 msgstr "Indirizzo (URL) della descrizione del server SAT>IP."
 
@@ -5475,7 +5424,7 @@ msgstr "Basso"
 msgid "Low frequency offset"
 msgstr "Scostamento della frequenza bassa"
 
-#: src/access.c:1951
+#: src/access.c:2179
 msgid "Lowest channel number the user can access."
 msgstr "Numero di canale più basso a cui l'utente può accedere."
 
@@ -5524,8 +5473,8 @@ msgid "MPEG-TS Parser"
 msgstr "Analizzatore MPEG-TS"
 
 #: src/profile.c:1341
-msgid "MPEG-TS Pass-thru/built-in"
-msgstr "Pass-thru/built-in MPEG-TS"
+msgid "MPEG-TS Pass-through/built-in"
+msgstr ""
 
 #: src/profile.c:1587
 msgid "MPEG-TS Spawn/built-in"
@@ -5559,35 +5508,35 @@ msgstr "Rubriche"
 msgid "Main"
 msgstr "Principale"
 
-#: src/dvr/dvr_config.c:1218
+#: src/dvr/dvr_config.c:1221
 msgid "Maintain free storage space in MiB"
 msgstr "Spazio libero da mantenere su disco, in MiB"
 
-#: src/dvr/dvr_config.c:1228
+#: src/dvr/dvr_config.c:1231
 msgid "Maintain used storage space in MiB (0=disabled)"
 msgstr "Spazio occupato da mantenere su disco, in MiB (0=disabilitato)"
 
-#: src/dvr/dvr_db.c:3839 src/dvr/dvr_config.c:792
+#: src/dvr/dvr_db.c:3839 src/dvr/dvr_config.c:795
 msgid "Maintained space"
 msgstr "Spazio mantenuto"
 
-#: src/dvr/dvr_config.c:1309
+#: src/dvr/dvr_config.c:1312
 msgid "Make subdirectories per channel"
 msgstr "Crea sottocartelle per canale"
 
-#: src/dvr/dvr_config.c:1297
+#: src/dvr/dvr_config.c:1300
 msgid "Make subdirectories per day"
 msgstr "Crea sottocartelle per giorno"
 
-#: src/dvr/dvr_config.c:1321
+#: src/dvr/dvr_config.c:1324
 msgid "Make subdirectories per title"
 msgstr "Crea sottocartelle per titolo"
 
-#: src/access.c:1686
+#: src/access.c:1914
 msgid "Manage all"
 msgstr "Gestisci tutto"
 
-#: src/access.c:2335
+#: src/access.c:2563
 msgid "Manage persistent authentication for HTTP streaming."
 msgstr "Gestisci l'autenticazione persistente per lo streaming HTTP."
 
@@ -5597,38 +5546,35 @@ msgstr "Selezione manuale"
 
 #: src/input/mpegts/iptv/iptv_mux.c:146
 msgid ""
-"Manually setup a retransmission URL for Multicast streams. For RTSP streams "
-"this URL is automatically setup if this value is not set."
+"Manually set up a retransmission URL for Multicast streams. For RTSP streams"
+" this URL is automatically set up if this value is not set."
 msgstr ""
-"Imposta manualmente un URL di ritrasmissione per gli stream multicast. Per "
-"gli stream RTSP, se questo valore non è impostato, l'URL viene impostato "
-"automaticamente."
 
-#: src/input/mpegts/satip/satip.c:466
+#: src/input/mpegts/satip/satip.c:468
 msgid "Manufacturer"
 msgstr "Produttore"
 
-#: src/input/mpegts/satip/satip.c:474
+#: src/input/mpegts/satip/satip.c:476
 msgid "Manufacturer URL"
 msgstr "URL del produttore"
 
-#: src/input/mpegts/satip/satip.c:499
+#: src/input/mpegts/satip/satip.c:501
 msgid "Manufacturer's model number."
 msgstr "Numero del modello del produttore."
 
-#: src/input/mpegts/satip/satip.c:483
+#: src/input/mpegts/satip/satip.c:485
 msgid "Manufacturer's product description."
 msgstr "Descrizione del prodotto del produttore."
 
-#: src/input/mpegts/satip/satip.c:475
+#: src/input/mpegts/satip/satip.c:477
 msgid "Manufacturer's product information page for the device."
 msgstr "Pagina informativa del produttore sul dispositivo."
 
-#: src/input/mpegts/satip/satip.c:491
+#: src/input/mpegts/satip/satip.c:493
 msgid "Manufacturer's product name."
 msgstr "Nome del prodotto del produttore."
 
-#: src/wizard.c:1115
+#: src/wizard.c:1167
 msgid "Map all services"
 msgstr "Mappa tutti i servizi"
 
@@ -5695,7 +5641,7 @@ msgstr "Sessioni massime"
 msgid "Max User connections"
 msgstr "Connessioni massime per utente"
 
-#: src/access.c:1959
+#: src/access.c:2187
 msgid "Maximal channel number"
 msgstr "Numero massimo del canale"
 
@@ -5704,7 +5650,7 @@ msgid "Maximum # input streams"
 msgstr "Numero massimo di stream in ingresso"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:144
-#: src/input/mpegts/satip/satip.c:314
+#: src/input/mpegts/satip/satip.c:316
 msgid "Maximum PIDs"
 msgstr "Numero massimo di PID"
 
@@ -5720,7 +5666,7 @@ msgstr ""
 "Differenza massima consentita tra gli orari di inizio quando l'evento EPG "
 "viene modificato (in secondi)."
 
-#: src/dvr/dvr_config.c:1479
+#: src/dvr/dvr_config.c:1482
 msgid ""
 "Maximum allowed difference between event start time when the EPG event is "
 "changed in seconds."
@@ -5744,14 +5690,14 @@ msgstr "Durata massima"
 msgid "Maximum input bandwidth."
 msgstr "Ampiezza di banda massima in ingresso."
 
-#: src/input/mpegts/satip/satip.c:324
+#: src/input/mpegts/satip/satip.c:326
 msgid ""
 "Maximum length in characters for the command setting PIDs to the SAT>IP box."
 msgstr ""
 "Lunghezza massima in caratteri del comando che imposta i PID sul dispositivo"
 " SAT>IP."
 
-#: src/input/mpegts/satip/satip.c:323
+#: src/input/mpegts/satip/satip.c:325
 msgid "Maximum length of PIDs"
 msgstr "Massima lunghezza dei PID"
 
@@ -5807,7 +5753,7 @@ msgstr "Unisci in un solo canale i servizi con lo stesso nome."
 msgid "Merge-text"
 msgstr "Testo unito"
 
-#: src/htsp_server.c:3514
+#: src/htsp_server.c:3522
 msgid "Method not found"
 msgstr "Metodo non trovato"
 
@@ -5819,7 +5765,7 @@ msgstr "Tipo MIME"
 msgid "Mime type string (for example 'video/mp2t')."
 msgstr "Stringa del tipo MIME (ad esempio 'video/mp2t')."
 
-#: src/access.c:1950
+#: src/access.c:2178
 msgid "Minimal channel number"
 msgstr "Numero minimo del canale"
 
@@ -5827,7 +5773,7 @@ msgstr "Numero minimo del canale"
 msgid "Minimum duration"
 msgstr "Durata minima"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:711
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:713
 msgid "Minimum rotor time (seconds)"
 msgstr "Tempo minimo del rotore (secondi)"
 
@@ -5840,7 +5786,7 @@ msgid "Minimum year"
 msgstr "Anno minimo"
 
 #: src/tvhlog.c:843 src/config.c:2311 src/satip/server.c:673
-#: src/dvr/dvr_config.c:982
+#: src/dvr/dvr_config.c:985
 msgid "Miscellaneous Settings"
 msgstr "Impostazioni varie"
 
@@ -5864,15 +5810,15 @@ msgstr ""
 "Suggerimento: MADI e MCDI di solito danno i risultati più fluidi, "
 "soprattutto con l'uscita a frequenza dei campi."
 
-#: src/input/mpegts/satip/satip.c:482
+#: src/input/mpegts/satip/satip.c:484
 msgid "Model description"
 msgstr "Descrizione del modello"
 
-#: src/input/mpegts/satip/satip.c:490
+#: src/input/mpegts/satip/satip.c:492
 msgid "Model name"
 msgstr "Nome del modello"
 
-#: src/input/mpegts/satip/satip.c:498
+#: src/input/mpegts/satip/satip.c:500
 msgid "Model number"
 msgstr "Numero del modello"
 
@@ -5908,11 +5854,11 @@ msgstr "Deinterlacciamento adattivo al movimento (MADI)"
 msgid "Motion Compensated Deinterlacing (MCDI)"
 msgstr "Deinterlacciamento a compensazione del movimento (MCDI)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:773
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:775
 msgid "Motor rate (in milliseconds/deg)."
 msgstr "Velocità del motore (in millisecondi/grado)."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:772
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:774
 msgid "Motor rate (milliseconds/deg)"
 msgstr "Velocità del motore (ms/grado)"
 
@@ -5967,7 +5913,7 @@ msgid "Musical"
 msgstr "Musical"
 
 #: src/input/mpegts/mpegts_service.c:154
-#: src/input/mpegts/mpegts_mux_sched.c:146
+#: src/input/mpegts/mpegts_mux_sched.c:148
 msgid "Mux"
 msgstr "Mux"
 
@@ -6010,13 +5956,13 @@ msgstr "NESSUNO"
 msgid "NVENC"
 msgstr "NVENC"
 
-#: src/channels.c:439 src/channels.c:1791 src/bouquet.c:1268
+#: src/channels.c:450 src/channels.c:1803 src/bouquet.c:1268
 #: src/memoryinfo.c:46 src/epggrab/module.c:152 src/epggrab/channel.c:697
 #: src/epggrab/channel.c:839 src/dvr/dvr_autorec.c:1156
 #: src/dvr/dvr_timerec.c:544 src/input/mpegts/mpegts_input.c:272
 #: src/input/mpegts/mpegts_mux.c:585
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1553
-#: src/input/mpegts/satip/satip_satconf.c:361
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1556
+#: src/input/mpegts/satip/satip_satconf.c:363
 #: src/transcoding/codec/profile_class.c:257
 msgid "Name"
 msgstr "Nome"
@@ -6037,7 +5983,7 @@ msgstr "Nome dell'oggetto."
 msgid "Name of the bouquet."
 msgstr "Nome del pacchetto."
 
-#: src/descrambler/caclient.c:311
+#: src/descrambler/caclient.c:313
 msgid "Name of the client."
 msgstr "Nome del client."
 
@@ -6049,27 +5995,25 @@ msgstr "Nome della voce."
 msgid "Name of the module used to grab EPG data."
 msgstr "Nome del modulo usato per estrarre i dati EPG."
 
-#: src/channels.c:508
+#: src/channels.c:519
 msgid ""
 "Name of the module, grabber or channel that should be used to update this "
-"channels EPG info."
+"channel's EPG info."
 msgstr ""
-"Nome del modulo, dell'estrattore o del canale da usare per aggiornare le "
-"informazioni EPG di questo canale."
 
-#: src/wizard.c:814 src/input/mpegts/mpegts_network.c:200
+#: src/wizard.c:866 src/input/mpegts/mpegts_network.c:200
 msgid "Name of the network."
 msgstr "Nome della rete."
 
-#: src/dvr/dvr_config.c:1008
+#: src/dvr/dvr_config.c:1011
 msgid "Name of the profile."
 msgstr "Nome del profilo."
 
-#: src/channels.c:1792
+#: src/channels.c:1804
 msgid "Name of the tag."
 msgstr "Nome dell'etichetta."
 
-#: src/wizard.c:571 src/wizard.c:579
+#: src/wizard.c:623 src/wizard.c:631
 msgid "Name of the tuner."
 msgstr "Nome del sintonizzatore."
 
@@ -6093,31 +6037,31 @@ msgstr "Scienze naturali"
 msgid "Nature"
 msgstr "Natura"
 
-#: src/wizard.c:789 src/wizard.c:813 src/input/mpegts/mpegts_mux.c:569
+#: src/wizard.c:841 src/wizard.c:865 src/input/mpegts/mpegts_mux.c:569
 #: src/input/mpegts/mpegts_service.c:146
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:206
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:208
 msgid "Network"
 msgstr "Rete"
 
-#: src/wizard.c:563
+#: src/wizard.c:615
 msgid "Network "
 msgstr "Rete "
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:555
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:619
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:557
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:621
 msgid "Network A"
 msgstr "Rete A"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:567
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:631
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:569
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:633
 msgid "Network B"
 msgstr "Rete B"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:643
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:645
 msgid "Network C"
 msgstr "Rete C"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:655
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:657
 msgid "Network D"
 msgstr "Rete D"
 
@@ -6129,7 +6073,7 @@ msgstr "ID di rete (limitare scansione)"
 msgid "Network UUID"
 msgstr "UUID della rete"
 
-#: src/wizard.c:397
+#: src/wizard.c:449
 msgid "Network access"
 msgstr "Accesso dalla rete"
 
@@ -6137,47 +6081,47 @@ msgstr "Accesso dalla rete"
 msgid "Network discovery"
 msgstr "Rilevamento della rete"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:370
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:556
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:620
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:372
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:558
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:622
 msgid "Network for port A."
 msgstr "Rete per la porta A."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:408
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:410
 msgid "Network for port AA."
 msgstr "Rete per la porta AA."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:420
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:422
 msgid "Network for port AB."
 msgstr "Rete per la porta AB."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:382
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:568
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:632
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:384
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:570
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:634
 msgid "Network for port B."
 msgstr "Rete per la porta B."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:432
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:434
 msgid "Network for port BA."
 msgstr "Rete per la porta BA."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:444
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:446
 msgid "Network for port BB."
 msgstr "Rete per la porta BB."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:644
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:646
 msgid "Network for port C."
 msgstr "Rete per la porta C."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:656
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:658
 msgid "Network for port D."
 msgstr "Rete per la porta D."
 
-#: src/input/mpegts/satip/satip_satconf.c:404
+#: src/input/mpegts/satip/satip_satconf.c:406
 msgid "Network group"
 msgstr "Gruppo di rete"
 
-#: src/input/mpegts/satip/satip_satconf.c:395
+#: src/input/mpegts/satip/satip_satconf.c:397
 msgid "Network limit per group"
 msgstr "Limite di rete per gruppo"
 
@@ -6185,7 +6129,7 @@ msgstr "Limite di rete per gruppo"
 msgid "Network name"
 msgstr "Nome della rete"
 
-#: src/access.c:2484
+#: src/access.c:2712
 msgid "Network prefix"
 msgstr "Prefisso della rete"
 
@@ -6193,20 +6137,20 @@ msgstr "Prefisso della rete"
 msgid "Network settings"
 msgstr "Impostazioni della rete"
 
-#: src/wizard.c:586 src/input/mpegts/satip/satip_frontend.c:373
+#: src/wizard.c:638 src/input/mpegts/satip/satip_frontend.c:373
 #: src/input/mpegts/satip/satip_frontend.c:578
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:241
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:243
 msgid "Network type"
 msgstr "Tipo della rete"
 
 #: src/input/mpegts/mpegts_input.c:337
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:343
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1568
-#: src/input/mpegts/satip/satip_satconf.c:415
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:345
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1571
+#: src/input/mpegts/satip/satip_satconf.c:417
 msgid "Networks"
 msgstr "Reti"
 
-#: src/dvr/dvr_config.c:814
+#: src/dvr/dvr_config.c:817
 msgid "Never"
 msgstr "Mai"
 
@@ -6252,7 +6196,7 @@ msgstr "Rubrica di attualità"
 msgid "Next tune delay in ms (0-2000)"
 msgstr "Ritardo prossima sintonia in ms (0-2000)"
 
-#: src/access.c:1500
+#: src/access.c:1728
 msgid "No"
 msgstr "No"
 
@@ -6334,11 +6278,11 @@ msgid "None"
 msgstr "Nessuno"
 
 #: src/profile.c:257 src/dvr/dvr_db.c:3790
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:233
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:234
 msgid "Normal"
 msgstr "Normale"
 
-#: src/input/mpegts/satip/satip.c:305
+#: src/input/mpegts/satip/satip.c:307
 msgid ""
 "Not all SAT>IP servers use the same signal scaling. Change this setting if "
 "the signal level displayed within Tvheadend looks too low."
@@ -6351,7 +6295,7 @@ msgstr ""
 msgid "Not enough disk space"
 msgstr "Spazio su disco insufficiente"
 
-#: src/htsp_server.c:3051
+#: src/htsp_server.c:3059
 msgid "Not enough memory"
 msgstr "Memoria insufficiente"
 
@@ -6363,7 +6307,7 @@ msgstr "Non collegato"
 msgid "Not set"
 msgstr "Non impostato"
 
-#: src/dvr/dvr_config.c:866
+#: src/dvr/dvr_config.c:869
 msgid "Not set (none or channel configuration)"
 msgstr "Non impostato (nessuno o configurazione di canale)"
 
@@ -6371,11 +6315,11 @@ msgstr "Non impostato (nessuno o configurazione di canale)"
 msgid "Not set (use channel or DVR configuration)"
 msgstr "Non impostato (usa configurazione di canale o DVR)"
 
-#: src/channels.c:451 src/epggrab/channel.c:692 src/epggrab/channel.c:857
+#: src/channels.c:462 src/epggrab/channel.c:692 src/epggrab/channel.c:857
 msgid "Number"
 msgstr "Numero"
 
-#: src/dvr/dvr_config.c:1055
+#: src/dvr/dvr_config.c:1058
 msgid "Number of days to keep recorded files."
 msgstr "Numero di giorni per cui conservare i file registrati."
 
@@ -6406,7 +6350,7 @@ msgstr ""
 msgid "Number of errors that occurred during recording."
 msgstr "Numero di errori verificatisi durante la registrazione."
 
-#: src/dvr/dvr_config.c:1066
+#: src/dvr/dvr_config.c:1069
 msgid ""
 "Number of minutes after playback has finished before file should be "
 "automatically removed (unless its retention is 'forever'). Note that some "
@@ -6420,11 +6364,11 @@ msgstr ""
 "viene segnata come riprodotta quando il client ha messo in cache i dati, che"
 " può succedere prima che il programma sia stato visto fino alla fine."
 
-#: src/wizard.c:1032
+#: src/wizard.c:1084
 msgid "Number of muxes found."
 msgstr "Numero di mux trovati."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:276
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:278
 msgid ""
 "Number of repeats for the DiseqC commands (default is zero - no DiseqC "
 "repeats). Note: this represents the number of repeats, not the number of "
@@ -6448,7 +6392,7 @@ msgstr ""
 "richieste; quindi 0 significa 'invia una volta, non ripetere', 1 significa "
 "'invia due volte: una volta più una ripetizione', ecc."
 
-#: src/input/mpegts/satip/satip_satconf.c:378
+#: src/input/mpegts/satip/satip_satconf.c:380
 msgid "Number of seconds to wait before timing out."
 msgstr "Numero di secondi da attendere prima del timeout."
 
@@ -6513,21 +6457,13 @@ msgstr "Impostazioni dell'estrattore OTA (over-the-air)"
 #: src/epggrab/module/xmltv.c:1518
 msgid ""
 "Obtain list of credits (actors, etc.), keywords and extra information from "
-"the xml tags (if available). Some xmltv providers supply a list of actors "
+"the XML tags (if available). Some xmltv providers supply a list of actors "
 "and additional keywords to describe programmes. This option will retrieve "
 "this additional information. This can be very detailed (20+ actors per "
 "movie) and will take a lot of memory and resources on this box, and will "
 "pass this information to your client machines and GUI too, using memory and "
 "resources on those boxes too. Do not enable on low-spec machines."
 msgstr ""
-"Ottieni dai tag xml (se presenti) l'elenco dei crediti (attori ecc.), le "
-"parole chiave e le informazioni aggiuntive. Alcuni fornitori xmltv "
-"forniscono un elenco di attori e parole chiave aggiuntive per descrivere i "
-"programmi: questa opzione recupera queste informazioni. Possono essere molto"
-" dettagliate (oltre 20 attori per film) e richiedere molta memoria e risorse"
-" su questa macchina; inoltre vengono passate ai client e all'interfaccia "
-"grafica, consumando memoria e risorse anche lì. Non abilitarla su macchine "
-"poco potenti."
 
 #: src/descrambler/constcw.c:375 src/descrambler/constcw.c:448
 #: src/descrambler/constcw.c:521 src/descrambler/constcw.c:594
@@ -6559,7 +6495,7 @@ msgstr "OSCam meno recente"
 msgid "On"
 msgstr "Acceso"
 
-#: src/dvr/dvr_db.c:3815 src/dvr/dvr_config.c:856
+#: src/dvr/dvr_db.c:3815 src/dvr/dvr_config.c:859
 msgid "On file removal"
 msgstr "Su rimozione del file"
 
@@ -6571,7 +6507,7 @@ msgstr "Su richiesta (senza il primo riavvolgimento)"
 msgid "Once per auto channel"
 msgstr "Una volta per canale automatico"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:265
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:267
 msgid ""
 "One tune request (setup) is sent before the DiseqC sequence (voltage, tone "
 "settings). Some linux drivers require this procedure."
@@ -6595,7 +6531,7 @@ msgstr ""
 msgid "Only admin can watch the realtime log."
 msgstr "Solo l'amministratore può vedere il registro in tempo reale."
 
-#: src/channels.c:1807
+#: src/channels.c:1819
 msgid ""
 "Only allow users with this tag (or those with no tags at all) set in access "
 "configuration to use the tag."
@@ -6660,11 +6596,11 @@ msgstr "Opzioni usate durante l'aggiornamento dei canali."
 msgid "Orbital position"
 msgstr "Posizione orbitale"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:682
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:684
 msgid "Orbital positions"
 msgstr "Posizioni orbitali"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:683
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:685
 msgid "Orbital positions."
 msgstr "Posizioni orbitali."
 
@@ -6755,28 +6691,28 @@ msgstr "IN ATTESA"
 msgid "PID"
 msgstr "PID"
 
-#: src/input/mpegts/satip/satip.c:373
+#: src/input/mpegts/satip/satip.c:375
 msgid "PIDs 21 in setup"
 msgstr "PID 21 nell'impostazione"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:545
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:609
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:547
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:611
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:181
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:239
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:655
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:657
 msgid "PIN"
 msgstr "PIN"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:664
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:666
 msgid "PIN inquiry match string"
 msgstr "Stringa corrispondente alla richiesta PIN"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:665
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:667
 msgid "PIN inquiry match string."
 msgstr "Stringa di corrispondenza della richiesta PIN."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:546
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:610
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:548
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:612
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:182
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:240
 msgid "PIN."
@@ -6810,17 +6746,12 @@ msgstr "Protocollo PROXY e X-Forwarded-For"
 
 #: src/config.c:2661
 msgid ""
-"PROXY protocol is an extension for support incoming TCP connections from a "
+"PROXY protocol is an extension to support incoming TCP connections from a "
 "remote server (like a firewall) sending the original IP address of the "
-"client. The HTTP header 'X-Forwarded-For' do the same with HTTP connections."
-" Both enable tunneled connections.This option should be disabled for "
-"standard usage."
+"client. The HTTP header 'X-Forwarded-For' does the same with HTTP "
+"connections. Both enable tunneled connections. This option should be "
+"disabled for standard usage."
 msgstr ""
-"Il protocollo PROXY è un'estensione che supporta le connessioni TCP in "
-"arrivo da un server remoto (come un firewall) che invia l'indirizzo IP "
-"originale del client. L'intestazione HTTP 'X-Forwarded-For' fa lo stesso con"
-" le connessioni HTTP. Entrambi abilitano le connessioni in tunnel. Per l'uso"
-" normale questa opzione deve essere disabilitata."
 
 #: src/config.c:2854
 msgid "Packet backlog"
@@ -6872,22 +6803,22 @@ msgstr ""
 " Tvheadend)."
 
 #: src/tvhlog.c:133
-msgid "Pass-thru muxer"
-msgstr "Muxer pass-thru"
+msgid "Pass-through muxer"
+msgstr "Muxer pass-through"
 
 #: src/tvhlog.c:123
 msgid "Passthrough Muxer SI Tables"
 msgstr "Tabelle SI del muxer passthrough"
 
-#: src/access.c:2316 src/wizard.c:454 src/descrambler/cclient.c:1387
+#: src/access.c:2544 src/wizard.c:506 src/descrambler/cclient.c:1387
 msgid "Password"
 msgstr "Password"
 
-#: src/access.c:2317
+#: src/access.c:2545
 msgid "Password for the entry."
 msgstr "Password della voce."
 
-#: src/access.c:2325
+#: src/access.c:2553
 msgid "Password2"
 msgstr "Password2"
 
@@ -6907,11 +6838,8 @@ msgstr ""
 msgid ""
 "Path to an icon for this channel. This can be named however you wish, as "
 "either a local (file://) or remote (http://) image. See Help for more "
-"infomation."
+"information."
 msgstr ""
-"Percorso di un'icona per questo canale. Può avere qualsiasi nome ed essere "
-"un'immagine locale (file://) o remota (http://). Per maggiori informazioni "
-"vedi l'aiuto."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:105
 msgid "Path to the frontend used by the device."
@@ -6933,12 +6861,12 @@ msgstr ""
 "Percorso in cui salvare i dati del timeshift. Se non specificato, è "
 "CONF_DIR/timeshift/buffer."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:160
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:700
+#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:162
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:702
 msgid "Path used by the device."
 msgstr "Percorso usato dal dispositivo."
 
-#: src/dvr/dvr_config.c:1209
+#: src/dvr/dvr_config.c:1212
 msgid ""
 "Path where the recordings are stored. If components of the path do not "
 "exist, Tvheadend will try to create them."
@@ -6971,15 +6899,15 @@ msgstr ""
 msgid "Periodically save EPG to disk (hours)"
 msgstr "Salvataggio periodico dell'EPG su disco (ore)"
 
-#: src/access.c:2334
+#: src/access.c:2562
 msgid "Persistent authentication"
 msgstr "Autenticazione persistente"
 
-#: src/access.c:2346
+#: src/access.c:2574
 msgid "Persistent authentication code"
 msgstr "Codice di autenticazione persistente"
 
-#: src/access.c:1800
+#: src/access.c:2028
 msgid "Persistent user interface level"
 msgstr "Livello dell'interfaccia utente persistente"
 
@@ -7019,15 +6947,10 @@ msgstr "Plain (non sicura)"
 #, c-format
 msgid ""
 "Please, follow %s link and cancel the next authorization to correctly clear "
-"the cached browser credentals (login and password cache). Then click to the "
-"'Default login' (anonymous access) or 'New login' link in the error page to "
-"reauthenticate."
+"the cached browser credentials (login and password cache). Then click to the"
+" 'Default login' (anonymous access) or 'New login' link in the error page to"
+" reauthenticate."
 msgstr ""
-"Segui il link %s e annulla la successiva richiesta di autorizzazione per "
-"cancellare correttamente le credenziali memorizzate nel browser (cache di "
-"nome utente e password). Poi, nella pagina di errore, clicca sul link "
-"'Accesso predefinito' (accesso anonimo) o 'Nuovo accesso' per autenticarti "
-"di nuovo."
 
 #: src/input/mpegts/mpegts_mux_dvb.c:485
 msgid "Polarization"
@@ -7067,7 +6990,7 @@ msgstr "Impostazioni delle porte"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:189
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:247
-#: src/input/mpegts/satip/satip_satconf.c:386
+#: src/input/mpegts/satip/satip_satconf.c:388
 msgid "Position"
 msgstr "Posizione"
 
@@ -7076,7 +6999,7 @@ msgstr "Posizione"
 msgid "Position ID."
 msgstr "ID della posizione."
 
-#: src/input/mpegts/satip/satip_satconf.c:387
+#: src/input/mpegts/satip/satip_satconf.c:389
 msgid "Position of the input."
 msgstr "Posizione dell'ingresso."
 
@@ -7084,15 +7007,15 @@ msgstr "Posizione dell'ingresso."
 msgid "Position to send to the external command"
 msgstr "Posizione da inviare al comando esterno"
 
-#: src/dvr/dvr_config.c:1558
+#: src/dvr/dvr_config.c:1561
 msgid "Post-processor command"
 msgstr "Comando di post-processamento"
 
-#: src/channels.c:534 src/dvr/dvr_db.c:4644 src/dvr/dvr_config.c:1100
+#: src/channels.c:545 src/dvr/dvr_db.c:4644 src/dvr/dvr_config.c:1103
 msgid "Post-recording padding"
 msgstr "Riempimento post-registrazione"
 
-#: src/dvr/dvr_config.c:1568
+#: src/dvr/dvr_config.c:1571
 msgid "Post-remove command"
 msgstr "Comando di post-rimozione"
 
@@ -7111,7 +7034,7 @@ msgstr "Risparmio energetico"
 msgid "Power up time (ms) (10-500)"
 msgstr "Tempo di accensione (ms) (10-500)"
 
-#: src/wizard.c:803 src/input/mpegts/mpegts_network_dvb.c:247
+#: src/wizard.c:855 src/input/mpegts/mpegts_network_dvb.c:247
 #: src/input/mpegts/mpegts_network_dvb.c:270
 #: src/input/mpegts/mpegts_network_dvb.c:293
 #: src/input/mpegts/mpegts_network_dvb.c:326
@@ -7124,11 +7047,11 @@ msgstr "Tempo di accensione (ms) (10-500)"
 msgid "Pre-defined muxes"
 msgstr "Mux predefiniti"
 
-#: src/dvr/dvr_config.c:1547
+#: src/dvr/dvr_config.c:1550
 msgid "Pre-processor command"
 msgstr "Comando di pre-elaborazione"
 
-#: src/channels.c:519 src/dvr/dvr_db.c:4616 src/dvr/dvr_config.c:1084
+#: src/channels.c:530 src/dvr/dvr_db.c:4616 src/dvr/dvr_config.c:1087
 msgid "Pre-recording padding"
 msgstr "Riempimento pre-registrazione"
 
@@ -7136,7 +7059,7 @@ msgstr "Riempimento pre-registrazione"
 msgid "Pre-school children's programs"
 msgstr "Programmi per bambini in età prescolare"
 
-#: src/wizard.c:968
+#: src/wizard.c:1020
 msgid "Predefined Muxes"
 msgstr "Mux predefiniti"
 
@@ -7162,11 +7085,11 @@ msgstr "Tipo video preferito del servizio"
 msgid "Prepend to Description"
 msgstr "Aggiungi all'inizio della descrizione"
 
-#: src/input/mpegts/satip/satip.c:530
+#: src/input/mpegts/satip/satip.c:532
 msgid "Presentation"
 msgstr "Presentazione"
 
-#: src/input/mpegts/satip/satip.c:531
+#: src/input/mpegts/satip/satip.c:533
 msgid "Presentation details."
 msgstr "Dettagli di presentazione."
 
@@ -7179,13 +7102,11 @@ msgstr "Preset"
 msgid "Press"
 msgstr "Stampa"
 
-#: src/access.c:1801
+#: src/access.c:2029
 msgid ""
 "Prevent the user from overriding the default user interface level setting "
-"and removes the view level drop-dowm from the interface."
+"and removes the view level drop-down from the interface."
 msgstr ""
-"Impedisce all'utente di cambiare il livello predefinito dell'interfaccia "
-"utente e rimuove dall'interfaccia il menu a discesa del livello vista."
 
 #: src/config.c:2403
 msgid ""
@@ -7200,10 +7121,10 @@ msgid "Previously recorded"
 msgstr "Già registrato"
 
 #: src/epggrab/module.c:179 src/dvr/dvr_db.c:4802 src/dvr/dvr_autorec.c:1390
-#: src/dvr/dvr_timerec.c:617 src/dvr/dvr_config.c:1031
+#: src/dvr/dvr_timerec.c:617 src/dvr/dvr_config.c:1034
 #: src/input/mpegts/mpegts_input.c:248
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1560
-#: src/input/mpegts/satip/satip_satconf.c:369 src/input/mpegts/iptv/iptv.c:844
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1563
+#: src/input/mpegts/satip/satip_satconf.c:371 src/input/mpegts/iptv/iptv.c:844
 #: src/input/mpegts/iptv/iptv_mux.c:114
 msgid "Priority"
 msgstr "Priorità"
@@ -7212,7 +7133,7 @@ msgstr "Priorità"
 msgid "Priority (-10..10)"
 msgstr "Priorità (-10..10)"
 
-#: src/dvr/dvr_config.c:1032
+#: src/dvr/dvr_config.c:1035
 msgid ""
 "Priority of the entry, higher-priority entries will take precedence and "
 "cancel lower-priority events."
@@ -7230,7 +7151,7 @@ msgstr ""
 "precedenza e annullano gli eventi con priorità più bassa. Il valore 'Non "
 "impostato' eredita le impostazioni dalla configurazione DVR assegnata."
 
-#: src/channels.c:1806
+#: src/channels.c:1818
 msgid "Private"
 msgstr "Privato"
 
@@ -7318,7 +7239,7 @@ msgstr ""
 msgid "Programme still image."
 msgstr ""
 
-#: src/wizard.c:782
+#: src/wizard.c:834
 msgid "Progress"
 msgstr "Avanzamento"
 
@@ -7403,7 +7324,7 @@ msgstr "Payload RTP su TCP"
 msgid "RTP over UDP"
 msgstr "RTP su UDP"
 
-#: src/input/mpegts/satip/satip.c:278
+#: src/input/mpegts/satip/satip.c:280
 msgid "RTP/AVP/TCP transport supported"
 msgstr "Trasporto RTP/AVP/TCP supportato"
 
@@ -7419,7 +7340,7 @@ msgstr "Porta UDP RTSP massima"
 msgid "RTSP UDP minimum port"
 msgstr "Porta UDP RTSP minima"
 
-#: src/input/mpegts/satip/satip.c:426
+#: src/input/mpegts/satip/satip.c:428
 msgid "RTSP port"
 msgstr "Porta RTSP"
 
@@ -7500,7 +7421,7 @@ msgstr "Ri-registrazione%s%s"
 msgid "Re-try period (hours)"
 msgstr "Periodo di riprova (ore)"
 
-#: src/htsp_server.c:3058
+#: src/htsp_server.c:3066
 msgid "Read error"
 msgstr "Errore di lettura"
 
@@ -7516,7 +7437,7 @@ msgstr ""
 msgid "Realm name"
 msgstr "Nome del realm"
 
-#: src/dvr/dvr_autorec.c:1038 src/dvr/dvr_config.c:882
+#: src/dvr/dvr_autorec.c:1038 src/dvr/dvr_config.c:885
 msgid "Record all"
 msgstr "Registra tutto"
 
@@ -7524,7 +7445,7 @@ msgstr "Registra tutto"
 msgid "Record on these days only."
 msgstr "Registra solo in questi giorni."
 
-#: src/dvr/dvr_config.c:1054
+#: src/dvr/dvr_config.c:1057
 msgid "Recorded file(s) retention period"
 msgstr "Periodo di conservazione dei file registrati"
 
@@ -7532,7 +7453,7 @@ msgstr "Periodo di conservazione dei file registrati"
 msgid "Recording file size."
 msgstr "Dimensione del file della registrazione."
 
-#: src/dvr/dvr_config.c:1043
+#: src/dvr/dvr_config.c:1046
 msgid "Recording info retention period"
 msgstr "Periodo di conservazione delle informazioni sulla registrazione"
 
@@ -7548,7 +7469,7 @@ msgstr "Rifiuta"
 msgid "Reject exact match"
 msgstr "Rifiuta la corrispondenza esatta"
 
-#: src/channels.c:1827
+#: src/channels.c:1839
 msgid "Relative path to the imagecache copy of the icon."
 msgstr "Percorso relativo della copia dell'icona nella cache delle immagini."
 
@@ -7568,7 +7489,7 @@ msgstr "Celebrità"
 msgid "Remove HTTP arguments"
 msgstr "Rimuovi argomenti HTTP"
 
-#: src/dvr/dvr_config.c:1423
+#: src/dvr/dvr_config.c:1426
 msgid "Remove all unsafe characters from filename"
 msgstr "Rimuovi tutti i caratteri non sicuri dal nome del file"
 
@@ -7604,19 +7525,19 @@ msgstr ""
 "Sostituisci il transport stream completo con i soli PID degli intervalli "
 "0x00-0x02,0x10-0x1F,0x1FFB."
 
-#: src/dvr/dvr_config.c:1435
+#: src/dvr/dvr_config.c:1438
 msgid "Replace whitespace in title with '-'"
 msgstr "Rimpiazza gli spazi nel titolo con '-'"
 
-#: src/dvr/dvr_config.c:1436
+#: src/dvr/dvr_config.c:1439
 msgid "Replaces all whitespace in the title with '-'."
 msgstr "Sostituisce tutti gli spazi del titolo con '-'."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:647
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:649
 msgid "Reply to CAM PIN inquiries"
 msgstr "Risposta alle richieste PIN CAM"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:648
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:650
 msgid "Reply to PIN inquiries."
 msgstr "Rispondi alle richieste PIN."
 
@@ -7632,7 +7553,7 @@ msgstr "Replica di"
 msgid "Reserved"
 msgstr "Riservato"
 
-#: src/access.c:2252
+#: src/access.c:2480
 msgid "Reset"
 msgstr "Reimposta"
 
@@ -7640,7 +7561,7 @@ msgstr "Reimposta"
 msgid "Respawn (pipe)"
 msgstr "Riavvio (pipe)"
 
-#: src/input/mpegts/mpegts_mux_sched.c:171
+#: src/input/mpegts/mpegts_mux_sched.c:173
 msgid "Restart"
 msgstr "Riavvia"
 
@@ -7656,18 +7577,16 @@ msgstr ""
 "Riavvia lo streaming in caso di errore. È utile per il DVR, perché una "
 "registrazione non venga interrotta se si verifica un errore."
 
-#: src/input/mpegts/mpegts_mux_sched.c:172
+#: src/input/mpegts/mpegts_mux_sched.c:174
 msgid ""
-"Restart when the subscription is overriden (in then timeout time window)."
+"Restart when the subscription is overridden (in the timeout time window)."
 msgstr ""
-"Riavvia quando la sottoscrizione viene sostituita (entro l'intervallo del "
-"timeout)."
 
 #: src/satip/server.c:960
 msgid "Restrict \"pids=all\""
 msgstr "Limita \"pids=all\""
 
-#: src/access.c:1931
+#: src/access.c:2159
 msgid "Restrict connections to this type."
 msgstr "Limita le connessioni a questo tipo."
 
@@ -7679,7 +7598,7 @@ msgstr "Modalità registro limitata (non amministratore)"
 msgid "Retransmission URL"
 msgstr "URL di ritrasmissione"
 
-#: src/channels.c:588
+#: src/channels.c:599
 msgid "Reuse EPG from"
 msgstr "Riutilizza EPG da"
 
@@ -7687,7 +7606,7 @@ msgstr "Riutilizza EPG da"
 msgid "Reuse HTTP connection"
 msgstr ""
 
-#: src/channels.c:589
+#: src/channels.c:600
 msgid "Reuse the EPG from another channel."
 msgstr "Riutilizza l'EPG di un altro canale."
 
@@ -7800,7 +7719,7 @@ msgstr ""
 "solito 1). Zero significa nessuna riscrittura; gli ID originali di rete e "
 "transport stream MPEG-TS vengono mantenuti"
 
-#: src/access.c:1534
+#: src/access.c:1762
 msgid "Rights"
 msgstr "Diritti"
 
@@ -7816,11 +7735,11 @@ msgstr "Rolloff"
 msgid "Romance"
 msgstr "Sentimentale"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:699
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:701
 msgid "Rotor initialization time (seconds)"
 msgstr "Tempo di inizializzazione del rotore (secondi)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1596
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1599
 msgid "Rotor type"
 msgstr "Tipo di rotore"
 
@@ -7845,15 +7764,11 @@ msgstr "In esecuzione"
 msgid "Running state immediately"
 msgstr "Stato di esecuzione immediato"
 
-#: src/input/mpegts/satip/satip_frontend.c:253
-msgid "SAT->IP frontend number."
-msgstr "Numero del frontend SAT->IP."
-
 #: src/input/mpegts/satip/satip_frontend.c:601
 msgid "SAT>IP ATSC-T Frontend"
 msgstr "Frontend SAT>IP ATSC-T"
 
-#: src/tvhlog.c:169 src/input/mpegts/satip/satip.c:251
+#: src/tvhlog.c:169 src/input/mpegts/satip/satip.c:253
 msgid "SAT>IP Client"
 msgstr "Client SAT>IP"
 
@@ -7881,7 +7796,7 @@ msgstr ""
 "Numero di porta SAT>IP RTSP per il server\n"
 "(predefinito: -1 = disabilitato, 0 = webconfig, porta standard è 554)"
 
-#: src/input/mpegts/satip/satip_satconf.c:338
+#: src/input/mpegts/satip/satip_satconf.c:340
 msgid "SAT>IP Satellite Configuration"
 msgstr "Configurazione satellite SAT>IP"
 
@@ -7893,19 +7808,23 @@ msgstr "Server SAT>IP"
 msgid "SAT>IP Server SI Tables"
 msgstr "Tabelle SI del server SAT>IP"
 
+#: src/input/mpegts/satip/satip_frontend.c:253
+msgid "SAT>IP frontend number."
+msgstr ""
+
 #: src/input/mpegts/mpegts_network.c:305
 msgid "SAT>IP source number"
 msgstr "Numero sorgente SAT>IP"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:526
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:590
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:528
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:592
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:166
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:224
 msgid "SCR (ID)"
 msgstr "SCR (ID)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:527
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:591
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:529
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:593
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:167
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:225
 msgid "SCR (Satellite Channel Router) ID."
@@ -7991,7 +7910,7 @@ msgstr "Campioni al secondo."
 msgid "Sat"
 msgstr "Sab"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1530
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1533
 msgid "Satconf"
 msgstr "Satconf"
 
@@ -8095,11 +8014,11 @@ msgstr "Stato della scansione"
 msgid "Scanfile"
 msgstr "File di scansione"
 
-#: src/wizard.c:1053
+#: src/wizard.c:1105
 msgid "Scanning"
 msgstr "Scansione"
 
-#: src/input/mpegts/mpegts_mux_sched.c:155
+#: src/input/mpegts/mpegts_mux_sched.c:157
 msgid "Schedule frequency (in cron format)."
 msgstr "Frequenza della pianificazione (in formato cron)."
 
@@ -8175,15 +8094,15 @@ msgstr "Estrai crediti e informazioni aggiuntive"
 msgid "Scraper configuration to use"
 msgstr "Configurazione di estrazione da usare"
 
-#: src/dvr/dvr_config.c:1559
+#: src/dvr/dvr_config.c:1562
 msgid "Script/program to run when a recording completes."
 msgstr "Script/programma da eseguire quando una registrazione termina."
 
-#: src/dvr/dvr_config.c:1569
+#: src/dvr/dvr_config.c:1572
 msgid "Script/program to run when a recording gets removed."
 msgstr "Script/programma da eseguire quando una registrazione viene rimossa."
 
-#: src/dvr/dvr_config.c:1548
+#: src/dvr/dvr_config.c:1551
 msgid ""
 "Script/program to run when a recording starts (service is subscribed but no "
 "filename available)."
@@ -8200,7 +8119,7 @@ msgstr "Stagione"
 msgid "Season %d"
 msgstr "Stagione %d"
 
-#: src/htsp_server.c:3170
+#: src/htsp_server.c:3178
 msgid "Seek error"
 msgstr "Errore di posizionamento"
 
@@ -8216,7 +8135,7 @@ msgstr ""
 "all'inizio della descrizione. Se la descrizione è vuota, tutte e tre le "
 "azioni la sostituiscono."
 
-#: src/wizard.c:587
+#: src/wizard.c:639
 msgid "Select an available network type for this tuner."
 msgstr "Seleziona un tipo di rete disponibile per questo sintonizzatore."
 
@@ -8358,11 +8277,11 @@ msgstr "Servizi da mappare / selezionati."
 msgid "Selection method for CAID."
 msgstr "Metodo di selezione del CAID."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:692
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:694
 msgid "Send CAPMT OK query before descrambling."
 msgstr "Invia la richiesta CAPMT OK prima della decodifica."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:691
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:693
 msgid "Send CAPMT query"
 msgstr "Invia richiesta CAPMT"
 
@@ -8383,7 +8302,7 @@ msgstr ""
 "l'inizio del frame sia segnalato nello stream). Può causare problemi con "
 "alcuni client / riproduttori."
 
-#: src/input/mpegts/satip/satip.c:362
+#: src/input/mpegts/satip/satip.c:364
 msgid "Send rolloff settings for DVB-S2"
 msgstr "Invia le impostazioni di rolloff per DVB-S2"
 
@@ -8395,7 +8314,7 @@ msgstr ""
 "Invia il comando RTSP PLAY completo dopo il comando RTSP SETUP completo. Il "
 "firmware di alcuni dispositivi lo richiede per inviare uno stream MPEG-TS."
 
-#: src/input/mpegts/satip/satip.c:450
+#: src/input/mpegts/satip/satip.c:452
 msgid "Serial number"
 msgstr "Numero seriale"
 
@@ -8423,7 +8342,7 @@ msgstr "Serio"
 msgid "Serious music"
 msgstr "Musica colta"
 
-#: src/input/mpegts/satip/satip.c:546
+#: src/input/mpegts/satip/satip.c:548
 msgid "Server"
 msgstr "Server"
 
@@ -8439,7 +8358,7 @@ msgstr "UUID del server"
 msgid "Server connectivity"
 msgstr "Connettività del server"
 
-#: src/input/mpegts/satip/satip.c:547
+#: src/input/mpegts/satip/satip.c:549
 msgid "Server details."
 msgstr "Dettagli server."
 
@@ -8464,7 +8383,7 @@ msgstr "ID del servizio"
 msgid "Service Mapper"
 msgstr "Mappatore dei servizi"
 
-#: src/wizard.c:1145
+#: src/wizard.c:1197
 msgid "Service Mapping"
 msgstr "Mappatura dei servizi"
 
@@ -8521,12 +8440,12 @@ msgstr ""
 "Sostituzione del tipo di servizio. Questo valore sostituisce il tipo di "
 "servizio fornito dallo stream."
 
-#: src/channels.c:556 src/service_mapper.c:599 src/bouquet.c:1312
+#: src/channels.c:567 src/service_mapper.c:599 src/bouquet.c:1312
 #: src/bouquet.c:1330 src/input/mpegts/mpegts_mux.c:658
 msgid "Services"
 msgstr "Servizi"
 
-#: src/channels.c:557
+#: src/channels.c:568
 msgid "Services associated with the channel."
 msgstr "Servizi associati al canale."
 
@@ -8538,7 +8457,7 @@ msgstr "Servizi rilevati"
 msgid "Set as default profile."
 msgstr "Imposta come profilo predefinito."
 
-#: src/access.c:1831
+#: src/access.c:2059
 msgid "Set the default start-up tab.  'EPG' is the default tab."
 msgstr ""
 "Imposta la scheda iniziale predefinita.  'EPG' è la scheda predefinita."
@@ -8549,7 +8468,7 @@ msgstr ""
 "Imposta la scheda iniziale predefinita.  'EPG' è la scheda predefinita di "
 "sistema."
 
-#: src/input/mpegts/satip/satip_satconf.c:362
+#: src/input/mpegts/satip/satip_satconf.c:364
 msgid "Set the display name."
 msgstr "Imposta il nome visualizzato."
 
@@ -8557,7 +8476,7 @@ msgstr "Imposta il nome visualizzato."
 msgid "Set the encoding preset (cf. x264 --fullhelp)."
 msgstr "Imposta il preset di codifica (cfr. x264 --fullhelp)."
 
-#: src/input/mpegts/satip/satip.c:315
+#: src/input/mpegts/satip/satip.c:317
 msgid "Set the maxiumum packet identifiers your SAT>IP server supports."
 msgstr ""
 "Imposta il numero massimo di identificativi di pacchetto (PID) supportati "
@@ -8573,23 +8492,19 @@ msgid "Set the number of threads for IPTV to split load across more CPUs."
 msgstr ""
 "Imposta il numero di thread IPTV per distribuire il carico su più CPU."
 
-#: src/input/mpegts/satip/satip_satconf.c:370
+#: src/input/mpegts/satip/satip_satconf.c:372
 msgid "Set the priority of this configuration."
 msgstr "Imposta la priorità di questa configurazione."
 
 #: src/epggrab/module/eit.c:1795
 msgid ""
-"Set the short EIT destription to given target (subtitle, summary or both)."
+"Set the short EIT description to given target (subtitle, summary or both)."
 msgstr ""
-"Assegna la descrizione breve EIT al campo indicato (sottotitolo, riassunto o"
-" entrambi)."
 
 #: src/transcoding/codec/codecs/libs/libx26x.c:98
 #: src/transcoding/codec/codecs/libs/libvpx.c:143
-msgid "Sets the Group of Pictures (GOP) size in frame (default 0 is 3 sec.)"
+msgid "Sets the Group of Pictures (GOP) size in frames (default 0 is 3 sec.)"
 msgstr ""
-"Imposta la dimensione del GOP (Group of Pictures) in frame (il valore "
-"predefinito 0 corrisponde a 3 sec.)"
 
 #: src/tvhlog.c:102
 msgid "Settings"
@@ -8667,23 +8582,23 @@ msgstr "Moltiplicatore del segnale"
 msgid "Signal quality too poor"
 msgstr "Qualità del segnale troppo bassa"
 
-#: src/input/mpegts/satip/satip.c:304
+#: src/input/mpegts/satip/satip.c:306
 msgid "Signal scale (240 or 100)"
 msgstr "Scala di segnale (240 o 100)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:720
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:722
 msgid "Site latitude"
 msgstr "Latitudine del sito"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:721
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:723
 msgid "Site latitude."
 msgstr "Latitudine del sito."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:728
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:730
 msgid "Site longitude"
 msgstr "Longitudine del sito"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:729
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:731
 msgid "Site longitude."
 msgstr "Longitudine del sito."
 
@@ -8695,7 +8610,7 @@ msgstr "Dimensione"
 msgid "Skip Sub-title matches Title"
 msgstr "Salta il sottotitolo uguale al titolo"
 
-#: src/input/mpegts/satip/satip.c:390
+#: src/input/mpegts/satip/satip.c:392
 msgid "Skip TS packets (0-200)"
 msgstr "Salta pacchetti TS (0-200)"
 
@@ -8706,7 +8621,7 @@ msgstr ""
 "Salta il controllo del TSID. Per i fornitori che usano ID di transport "
 "stream non validi."
 
-#: src/dvr/dvr_config.c:1534
+#: src/dvr/dvr_config.c:1537
 msgid "Skip commercials"
 msgstr "Salta la pubblicità"
 
@@ -8728,7 +8643,7 @@ msgstr ""
 msgid "Skip startup scan"
 msgstr "Salta la scansione all'avvio"
 
-#: src/input/mpegts/satip/satip.c:391
+#: src/input/mpegts/satip/satip.c:393
 msgid "Skip x number of transport packets."
 msgstr "Salta x pacchetti di trasporto."
 
@@ -8740,11 +8655,11 @@ msgstr "Voce secondaria"
 msgid "Slave entry."
 msgstr "Voce secondaria."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:707
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:709
 msgid "Slot number"
 msgstr "Numero dello slot"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:715
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:717
 msgid "Slot state"
 msgstr "Stato dello slot"
 
@@ -8774,7 +8689,7 @@ msgstr "Avvertenza sociale"
 msgid "Socket or IP Address (when in TCP mode)."
 msgstr "Socket o indirizzo IP (in modalità TCP)."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:315
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:317
 msgid ""
 "Some DVB devices have an optional ioctl that allows changing between normal "
 "voltage for LNB (13V/18V) to a higher voltage mode (usually, 14V/19V), meant"
@@ -8786,7 +8701,7 @@ msgstr ""
 " 14V/19V), per compensare la perdita di tensione sui cavi lunghi. Senza di "
 "essa non è possibile commutare correttamente la polarizzazione."
 
-#: src/dvr/dvr_config.c:1189
+#: src/dvr/dvr_config.c:1192
 msgid ""
 "Some artwork providers require additional arguments such as '--tmdb-key "
 "my_key_from_website'. These can be specified here. See Help for full "
@@ -8826,11 +8741,11 @@ msgstr ""
 "xmltv continuano a essere convertite in generi e ai client vengono forniti "
 "entrambi."
 
-#: src/channels.c:1783
+#: src/channels.c:1795
 msgid "Sort index"
 msgstr "Indice di ordinamento"
 
-#: src/channels.c:1784
+#: src/channels.c:1796
 msgid "Sort index."
 msgstr "Indice di ordinamento."
 
@@ -8862,11 +8777,11 @@ msgstr "Codec dei sottotitoli di origine"
 msgid "Source video codec"
 msgstr "Codec video di origine"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:736
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:738
 msgid "Southern hemisphere (latitude direction)"
 msgstr "Emisfero meridionale (direzione della latitudine)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:737
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:739
 msgid "Southern hemisphere (latitude direction)."
 msgstr "Emisfero meridionale (direzione della latitudine)."
 
@@ -8920,15 +8835,15 @@ msgstr "Specifica l'indirizzo di ascolto del server SAT>IP"
 msgid "Specify extra htsp port"
 msgstr "Specifica la porta supplementare htsp"
 
-#: src/access.c:2000
+#: src/access.c:2228
 msgid "Specify format for htsp output."
 msgstr "Specifica il formato per l'uscita htsp."
 
-#: src/access.c:1990
+#: src/access.c:2218
 msgid "Specify format for xmltv output."
 msgstr "Specifica il formato per l'uscita xmltv."
 
-#: src/access.c:1779
+#: src/access.c:2007
 msgid "Specify the parameters to be changed. See Help for details."
 msgstr "Specifica i parametri da modificare. Per i dettagli vedi l'aiuto."
 
@@ -8976,7 +8891,7 @@ msgstr "Inizia dopo"
 msgid "Start before"
 msgstr "Inizia prima"
 
-#: src/channels.c:520
+#: src/channels.c:531
 msgid ""
 "Start recording earlier than the EPG/timer defined start time by x minutes, "
 "for example if a program is to start at 13:00 and you set a padding of 5 "
@@ -9002,7 +8917,7 @@ msgstr ""
 msgid "Start recording earlier than the defined start time by x minutes."
 msgstr "Inizia a registrare x minuti prima dell'orario di inizio definito."
 
-#: src/dvr/dvr_config.c:1085
+#: src/dvr/dvr_config.c:1088
 msgid ""
 "Start recording earlier than the defined start time by x minutes: for "
 "example, if a program is to start at 13:00 and you set a padding of 5 "
@@ -9040,7 +8955,7 @@ msgstr ""
 " porta 9983, il sintonizzatore 1 la porta 9984, il sintonizzatore 2 la porta"
 " 9985 e il sintonizzatore 3 la porta 9986."
 
-#: src/dvr/dvr_db.c:5071 src/descrambler/caclient.c:327
+#: src/dvr/dvr_db.c:5071 src/descrambler/caclient.c:329
 msgid "Status"
 msgstr "Stato"
 
@@ -9076,7 +8991,7 @@ msgstr "Termine"
 msgid "Stop time"
 msgstr "Orario di termine"
 
-#: src/dvr/dvr_config.c:1208 src/timeshift.c:224
+#: src/dvr/dvr_config.c:1211 src/timeshift.c:224
 msgid "Storage path"
 msgstr "Percorso di memorizzazione"
 
@@ -9129,11 +9044,11 @@ msgstr "Indice dello stream"
 msgid "Stream index (starts with zero)."
 msgstr "Indice dello stream (parte da zero)."
 
-#: src/dvr/dvr_config.c:1018
+#: src/dvr/dvr_config.c:1021
 msgid "Stream profile"
 msgstr "Profilo dello stream"
 
-#: src/htsp_server.c:2727
+#: src/htsp_server.c:2729
 msgid "Stream setup error"
 msgstr "Errore di impostazione dello stream"
 
@@ -9142,7 +9057,7 @@ msgstr "Errore di impostazione dello stream"
 msgid "Stream type"
 msgstr "Tipo dello stream"
 
-#: src/access.c:1426 src/access.c:1850
+#: src/access.c:1654 src/access.c:2078
 msgid "Streaming"
 msgstr "Streaming"
 
@@ -9150,38 +9065,35 @@ msgstr "Streaming"
 msgid "Streaming Profile"
 msgstr "Profilo di streaming"
 
-#: src/access.c:1851
+#: src/access.c:2079
 msgid ""
 "Streaming flags, allow/disallow HTTP streaming, advanced HTTP streaming "
-"(e.g, direct service or mux links), HTSP protocol streaming (e.g, Kodi (via "
-"pvr.hts) or Movian."
+"(e.g. direct service or mux links), HTSP protocol streaming (e.g. Kodi (via "
+"pvr.hts) or Movian)."
 msgstr ""
-"Opzioni di streaming: consenti/nega lo streaming HTTP, lo streaming HTTP "
-"avanzato (es. link diretti a servizi o mux), lo streaming con il protocollo "
-"HTSP (es. Kodi (tramite pvr.hts) o Movian."
 
 #: src/input/mpegts/mpegts_input.c:259 src/input/mpegts/iptv/iptv.c:856
 #: src/input/mpegts/iptv/iptv_mux.c:122
 msgid "Streaming priority"
 msgstr "Priorità di streaming"
 
-#: src/access.c:1554 src/access.c:1864
+#: src/access.c:1782 src/access.c:2092
 msgid "Streaming profiles"
 msgstr "Profili di streaming"
 
-#: src/dvr/dvr_config.c:963
+#: src/dvr/dvr_config.c:966
 msgid "Subdirectory Settings"
 msgstr "Impostazioni delle sottocartelle"
 
-#: src/dvr/dvr_config.c:1333
+#: src/dvr/dvr_config.c:1336
 msgid "Subdirectory for tvmovies for $q format specifier"
 msgstr "Sottocartella dei film TV per lo specificatore di formato $q"
 
-#: src/dvr/dvr_config.c:1347
+#: src/dvr/dvr_config.c:1350
 msgid "Subdirectory for tvshows for $q format specifier"
 msgstr "Sottocartella delle serie TV per lo specificatore di formato $q"
 
-#: src/dvr/dvr_config.c:1334
+#: src/dvr/dvr_config.c:1337
 msgid ""
 "Subdirectory to use for tvmovies when using the $q specifier. This can "
 "contain any alphanumeric characters (A-Za-z0-9). Other characters may be "
@@ -9191,7 +9103,7 @@ msgstr ""
 "qualsiasi carattere alfanumerico (A-Za-z0-9). Altri caratteri possono essere"
 " supportati a seconda del sistema operativo e del filesystem."
 
-#: src/dvr/dvr_config.c:1348
+#: src/dvr/dvr_config.c:1351
 msgid ""
 "Subdirectory to use for tvshows when using the $q specifier. This can "
 "contain any alphanumeric characters (A-Za-z0-9). Other characters may be "
@@ -9209,8 +9121,8 @@ msgstr "Sottoscrivi un servizio in modo permanente"
 msgid "Subscription"
 msgstr "Sottoscrizione"
 
-#: src/htsp_server.c:2822 src/htsp_server.c:2849 src/htsp_server.c:2893
-#: src/htsp_server.c:2920 src/htsp_server.c:2948
+#: src/htsp_server.c:2824 src/htsp_server.c:2851 src/htsp_server.c:2895
+#: src/htsp_server.c:2922 src/htsp_server.c:2950
 msgid "Subscription does not exist"
 msgstr "La sottoscrizione non esiste"
 
@@ -9270,7 +9182,7 @@ msgstr "Riassunto del programma (se presente)."
 msgid "Sun"
 msgstr "Dom"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:690
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:692
 msgid "Switch before rotor"
 msgstr "Commutatore prima del rotore"
 
@@ -9278,7 +9190,7 @@ msgstr "Commutatore prima del rotore"
 msgid "Switch frequency offset"
 msgstr "Frequenza di commutazione"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:303
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:305
 msgid ""
 "Switch off the power to the LNB when idle. Note: this may cause interference"
 " with other devices when the LNB is powered back up. 'Power save' setting "
@@ -9292,7 +9204,7 @@ msgstr ""
 msgid "Switch to another service"
 msgstr "Passa a un altro servizio"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1587
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1590
 msgid "Switch type"
 msgstr "Tipo del commutatore"
 
@@ -9306,15 +9218,15 @@ msgstr "Commutatore: %s"
 msgid "Symbol rate (Sym/s)"
 msgstr "Symbol rate (Sym/s)"
 
-#: src/dvr/dvr_config.c:769
+#: src/dvr/dvr_config.c:772
 msgid "Sync"
 msgstr "Sincronizza"
 
-#: src/dvr/dvr_config.c:770
+#: src/dvr/dvr_config.c:773
 msgid "Sync + Don't keep"
 msgstr "Sincronizza + Non mantenere"
 
-#: src/dvr/dvr_config.c:767
+#: src/dvr/dvr_config.c:770
 msgid "System"
 msgstr "Sistema"
 
@@ -9398,11 +9310,11 @@ msgstr "Adattatori TV - Frontend SAT>IP DVB-S secondario"
 msgid "TV Adapters - SAT>IP DVB-T Frontend"
 msgstr "Adattatori TV - Frontend SAT>IP DVB-T"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:402
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:404
 msgid "TV Adapters - SatConfig - 4-Port"
 msgstr "Adattatori TV - SatConfig - 4 porte"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:676
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:678
 msgid "TV Adapters - SatConfig - Advanced"
 msgstr "Adattatori TV - SatConfig - Avanzata"
 
@@ -9414,11 +9326,11 @@ msgstr "Adattatori TV - SatConfig - Rotore DiseqC"
 msgid "TV Adapters - SatConfig - DiseqC Switch"
 msgstr "Adattatori TV - SatConfig - Commutatore DiseqC"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:521
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:523
 msgid "TV Adapters - SatConfig - EN50494/UniCable I"
 msgstr "Adattatori TV - SatConfig - EN50494/UniCable I"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:585
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:587
 msgid "TV Adapters - SatConfig - EN50607/UniCable II"
 msgstr "Adattatori TV - SatConfig - EN50607/UniCable II"
 
@@ -9430,7 +9342,7 @@ msgstr "Adattatori TV - SatConfig - Rotore esterno"
 msgid "TV Adapters - SatConfig - GOTOX Rotor"
 msgstr "Adattatori TV - SatConfig - Rotore GOTOX"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:364
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:366
 msgid "TV Adapters - SatConfig - Tone Burst/2 Port"
 msgstr "Adattatori TV - SatConfig - Tone burst/2 porte"
 
@@ -9438,7 +9350,7 @@ msgstr "Adattatori TV - SatConfig - Tone burst/2 porte"
 msgid "TV Adapters - SatConfig - USALS Rotor"
 msgstr "Adattatori TV - SatConfig - Rotore USALS"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:338
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:340
 msgid "TV Adapters - SatConfig - Universal LNB (Simple)"
 msgstr "Adattatori TV - SatConfig - LNB universale (semplice)"
 
@@ -9446,15 +9358,15 @@ msgstr "Adattatori TV - SatConfig - LNB universale (semplice)"
 msgid "TVHDHomeRun Client"
 msgstr "Client TVHDHomeRun"
 
-#: src/dvr/dvr_config.c:1457
+#: src/dvr/dvr_config.c:1460
 msgid "Tag files with metadata"
 msgstr "Etichetta i file con i metadati"
 
-#: src/channels.c:567
+#: src/channels.c:578
 msgid "Tags"
 msgstr "Etichette"
 
-#: src/channels.c:568
+#: src/channels.c:579
 msgid "Tags linked/to link to the channel."
 msgstr "Etichette collegate/da collegare al canale."
 
@@ -9504,7 +9416,7 @@ msgstr "Per questo filtro è disponibile solo il tipo di stream CA."
 msgid "The CAID to compare. Leave blank to apply to all IDs."
 msgstr "Il CAID da confrontare. Lascia vuoto per applicare a tutti gli ID."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:716
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:718
 msgid "The CAM slot status."
 msgstr "Lo stato dello slot della CAM."
 
@@ -9568,7 +9480,7 @@ msgstr "Per questo filtro è disponibile solo il tipo di stream MPEGTS."
 msgid "The OpenTV channel number as set by the provider."
 msgstr "Il numero di canale OpenTV impostato dal fornitore."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:656
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:658
 msgid "The PIN to use."
 msgstr "Il PIN da utilizzare."
 
@@ -9588,11 +9500,11 @@ msgstr ""
 "L'identificativo di pacchetto (PID) dell'accesso condizionato preferito. "
 "Usato per decifrare gli stream cifrati."
 
-#: src/input/mpegts/satip/satip.c:443
+#: src/input/mpegts/satip/satip.c:445
 msgid "The SAT>IP server's name."
 msgstr "Il nome del server SAT>IP."
 
-#: src/input/mpegts/satip/satip.c:435
+#: src/input/mpegts/satip/satip.c:437
 msgid "The SAT>IP server's universally unique identifier."
 msgstr "L'identificativo univoco universale (UUID) del server SAT>IP."
 
@@ -9600,7 +9512,7 @@ msgstr "L'identificativo univoco universale (UUID) del server SAT>IP."
 msgid "The SAT>IP source number."
 msgstr "Il numero di sorgente SAT>IP."
 
-#: src/input/mpegts/satip/satip.c:555
+#: src/input/mpegts/satip/satip.c:557
 msgid "The SAT>IP's discovered IP address."
 msgstr "L'indirizzo IP rilevato del dispositivo SAT>IP."
 
@@ -9612,7 +9524,7 @@ msgstr ""
 "Il livello SNR riportato dal driver viene moltiplicato per questo valore e "
 "diviso per 100."
 
-#: src/channels.c:464
+#: src/channels.c:475
 msgid ""
 "The URL to the icon to use/used for the channel. The local files are "
 "referred using file:/// URLs."
@@ -9682,11 +9594,11 @@ msgstr ""
 " ma tieni presente che la sintonia potrebbe non riuscire, perché alcuni "
 "driver non gestiscono bene l'impostazione AUTO."
 
-#: src/channels.c:578
+#: src/channels.c:589
 msgid "The bouquet the channel is associated with."
 msgstr "Il pacchetto a cui è associato il canale."
 
-#: src/dvr/dvr_config.c:1284
+#: src/dvr/dvr_config.c:1287
 msgid ""
 "The cache scheme to use/used to store recordings. Leave as \"system\" unless"
 " you have a special use case for one of the others. See Help for details."
@@ -9698,18 +9610,12 @@ msgstr ""
 #: src/dvr/dvr_autorec.c:1120
 msgid ""
 "The category of the program to look for. The xmltv providers often supply "
-"detailed categories such as Sitcom, Movie, Track/field, etc. This let you "
+"detailed categories such as Sitcom, Movie, Track/field, etc. This lets you "
 "select from categories for current programmes. It is then combined (AND) "
 "with other fields to limit to programmes that match all categories. If this "
 "selection list is empty then it means your provider does not supply "
 "programme categories."
 msgstr ""
-"La categoria del programma da cercare. I fornitori xmltv spesso forniscono "
-"categorie dettagliate come Sitcom, Film, Atletica ecc. Qui puoi scegliere "
-"tra le categorie dei programmi attuali; la scelta viene poi combinata (AND) "
-"con gli altri campi per limitare la ricerca ai programmi che corrispondono a"
-" tutte le categorie. Se l'elenco è vuoto, il tuo fornitore non fornisce le "
-"categorie dei programmi."
 
 #: src/dvr/dvr_db.c:4672
 msgid "The channel name the entry will record from."
@@ -9753,7 +9659,7 @@ msgstr ""
 "cambiarlo, a meno che i nomi dei canali e i dati EPG non appaiano "
 "illeggibili."
 
-#: src/access.c:2347
+#: src/access.c:2575
 msgid "The code which may be used for HTTP streaming."
 msgstr "Il codice che può essere usato per lo streaming HTTP."
 
@@ -9773,11 +9679,11 @@ msgstr "L'anno del copyright del programma."
 msgid "The create time of the entry describing the recording."
 msgstr "L'orario di creazione della voce che descrive la registrazione."
 
-#: src/input/mpegts/satip/satip.c:507
+#: src/input/mpegts/satip/satip.c:509
 msgid "The current boot ID."
 msgstr "L'ID di avvio attuale."
 
-#: src/input/mpegts/satip/satip.c:515
+#: src/input/mpegts/satip/satip.c:517
 msgid "The current configuration ID."
 msgstr "L'ID della configurazione attuale."
 
@@ -9841,7 +9747,7 @@ msgstr "Il sistema di trasmissione usato dal tuo fornitore."
 msgid "The demux path used by the device."
 msgstr "Il percorso demux usato dal dispositivo."
 
-#: src/input/mpegts/satip/satip.c:523
+#: src/input/mpegts/satip/satip.c:525
 msgid "The device ID."
 msgstr "L'ID del dispositivo."
 
@@ -9849,7 +9755,7 @@ msgstr "L'ID del dispositivo."
 msgid "The device path in sysfs filesystem (/sys)."
 msgstr "Il percorso del dispositivo nel filesystem sysfs (/sys)."
 
-#: src/input/mpegts/satip/satip.c:451
+#: src/input/mpegts/satip/satip.c:453
 msgid "The device's serial number."
 msgstr "Il numero di serie del dispositivo."
 
@@ -9938,7 +9844,7 @@ msgstr ""
 "La modulazione gerarchica usata dal mux. Di solito non è necessario "
 "modificarla."
 
-#: src/channels.c:474
+#: src/channels.c:485
 msgid "The imagecache path to the icon to use/used for the channel."
 msgstr ""
 "Il percorso nella cache delle immagini dell'icona da usare/usata per il "
@@ -9954,7 +9860,13 @@ msgstr ""
 msgid "The input path used by the device."
 msgstr "Il percorso d'ingresso usato dal dispositivo."
 
-#: src/input/mpegts/iptv/iptv.c:816 src/input/mpegts/iptv/iptv_mux.c:172
+#: src/input/mpegts/iptv/iptv.c:816
+msgid ""
+"The input stream is remuxed with A/V library (libav or ffmpeg) to the MPEG-"
+"TS format which is accepted by Tvheadend."
+msgstr ""
+
+#: src/input/mpegts/iptv/iptv_mux.c:172
 msgid ""
 "The input stream is remuxed with A/V library (libav or or ffmpeg) to the "
 "MPEG-TS format which is accepted by Tvheadend."
@@ -10031,7 +9943,7 @@ msgstr "Il numero di segmenti del livello C."
 msgid "The layer C time interleaving."
 msgstr "L'interleaving temporale del livello C."
 
-#: src/input/mpegts/mpegts_mux_sched.c:164
+#: src/input/mpegts/mpegts_mux_sched.c:166
 msgid "The length of time (in seconds) to play the mux (1 hour = 3600)."
 msgstr "La durata (in secondi) per cui sintonizzare il mux (1 ora = 3600)."
 
@@ -10060,7 +9972,7 @@ msgstr ""
 "audio AC3 e sulla lingua 'eng' e il servizio ha due stream AC3 'eng', il "
 "primo stream si può indicare con il numero 1 e il secondo con il numero 2."
 
-#: src/input/mpegts/satip/satip.c:467
+#: src/input/mpegts/satip/satip.c:469
 msgid "The manufacturer of the SAT>IP server."
 msgstr "Il produttore del server SAT>IP."
 
@@ -10084,11 +9996,9 @@ msgstr ""
 
 #: src/epggrab.c:517
 msgid ""
-"The maximum amount of time a grabber is allowed scan a mux for data (in "
+"The maximum amount of time a grabber is allowed to scan a mux for data (in "
 "seconds)."
 msgstr ""
-"Il tempo massimo (in secondi) per cui un estrattore può scansionare un mux "
-"alla ricerca di dati."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:251
 msgid ""
@@ -10122,7 +10032,7 @@ msgstr ""
 msgid "The maximum number of active RTSP sessions (if 0 no limit)."
 msgstr "Il numero massimo di sessioni RTSP attive (0 = nessun limite)."
 
-#: src/dvr/dvr_config.c:1504
+#: src/dvr/dvr_config.c:1507
 msgid "The maximum number of entries that can be matched."
 msgstr "Il numero massimo di voci che possono corrispondere."
 
@@ -10135,7 +10045,7 @@ msgid "The maximum number of recording entries this rule can create."
 msgstr ""
 "Il numero massimo di voci di registrazione che questa regola può creare."
 
-#: src/dvr/dvr_config.c:1514
+#: src/dvr/dvr_config.c:1517
 msgid "The maximum number of recordings that can be scheduled."
 msgstr "Il numero massimo di registrazioni che possono essere programmate."
 
@@ -10163,7 +10073,7 @@ msgstr ""
 "La durata minima di un evento corrispondente: in altre parole, vengono "
 "selezionati solo i programmi che durano almeno questo."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:712
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:714
 msgid "The minimum delay after the rotor movement command is sent."
 msgstr "Il ritardo minimo dopo l'invio del comando di movimento del rotore."
 
@@ -10193,7 +10103,7 @@ msgstr "La modulazione usata sul mux."
 msgid "The mux the service is on."
 msgstr "Il mux su cui si trova il servizio."
 
-#: src/input/mpegts/mpegts_mux_sched.c:147
+#: src/input/mpegts/mpegts_mux_sched.c:149
 msgid "The mux to play when the entry is triggered."
 msgstr "Il mux da sintonizzare quando la voce si attiva."
 
@@ -10205,25 +10115,23 @@ msgstr "L'identificativo univoco universale (UUID) del mux."
 msgid "The name (or frequency) the mux is on."
 msgstr "Il nome (o la frequenza) del mux."
 
-#: src/channels.c:440
+#: src/channels.c:451
 msgid ""
-"The name given to/of the channel (This is how it'll appear in your EPG.)"
-msgstr "Il nome assegnato al canale (è il nome che comparirà nell'EPG)."
+"The name given to/of the channel (This is how it'll appear in your EPG)."
+msgstr ""
 
 #: src/profile.c:315
 msgid "The name of the profile."
 msgstr "Il nome del profilo."
 
 #: src/dvr/dvr_autorec.c:1157
-msgid "The name of the the rule."
-msgstr "Il nome della regola."
-
-#: src/access.c:2485
-msgid ""
-"The network prefix(es) to block, e.g.192.168.2.0/24 (comma-separated list)."
+msgid "The name of the rule."
 msgstr ""
-"I prefissi di rete da bloccare, es. 192.168.2.0/24 (elenco separato da "
-"virgole)."
+
+#: src/access.c:2713
+msgid ""
+"The network prefix(es) to block, e.g. 192.168.2.0/24 (comma-separated list)."
+msgstr ""
 
 #: src/input/mpegts/mpegts_mux.c:570
 msgid "The network the mux is on."
@@ -10245,11 +10153,11 @@ msgstr ""
 msgid "The network's service ID"
 msgstr "L'ID del servizio della rete"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:344
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:346
 msgid "The networks assigned to the device."
 msgstr "Le reti assegnate al dispositivo."
 
-#: src/input/mpegts/satip/satip_satconf.c:416
+#: src/input/mpegts/satip/satip_satconf.c:418
 msgid "The networks using this configuration."
 msgstr "Le reti che usano questa configurazione."
 
@@ -10262,8 +10170,8 @@ msgid "The number of ATSC-C (Cable/AnnexB) tuners to export."
 msgstr "Il numero di sintonizzatori ATSC-C (cavo/Annex B) da esportare."
 
 #: src/satip/server.c:887
-msgid "The number of ATSC-T (Terresterial) tuners to export."
-msgstr "Il numero di sintonizzatori ATSC-T (terrestri) da esportare."
+msgid "The number of ATSC-T (Terrestrial) tuners to export."
+msgstr ""
 
 #: src/satip/server.c:871
 msgid "The number of DVB-C (Cable) tuners to export."
@@ -10282,16 +10190,16 @@ msgid "The number of DVB-S2 (Satellite) tuners to export."
 msgstr "Il numero di sintonizzatori DVB-S2 (satellite) da esportare."
 
 #: src/satip/server.c:855
-msgid "The number of DVB-T (Terresterial) tuners to export."
-msgstr "Il numero di sintonizzatori DVB-T (terrestri) da esportare."
+msgid "The number of DVB-T (Terrestrial) tuners to export."
+msgstr ""
 
 #: src/satip/server.c:863
-msgid "The number of DVB-T2 (Terresterial) tuners to export."
-msgstr "Il numero di sintonizzatori DVB-T2 (terrestri) da esportare."
+msgid "The number of DVB-T2 (Terrestrial) tuners to export."
+msgstr ""
 
 #: src/satip/server.c:903
-msgid "The number of ISDB-T (Terresterial) tuners to export."
-msgstr "Il numero di sintonizzatori ISDB-T (terrestri) da esportare."
+msgid "The number of ISDB-T (Terrestrial) tuners to export."
+msgstr ""
 
 #: src/config.c:2845
 msgid ""
@@ -10301,7 +10209,7 @@ msgstr ""
 "Il numero di pacchetti MPEG-TS che Tvheadend mette nel buffer in caso di "
 "ritardo nella ricezione delle chiavi CA. "
 
-#: src/access.c:1941
+#: src/access.c:2169
 msgid "The number of allowed connections this user can make to the server."
 msgstr "Il numero di connessioni al server consentite a questo utente."
 
@@ -10375,7 +10283,7 @@ msgstr "Il set di caratteri della playlist."
 msgid "The polarization used on the mux."
 msgstr "La polarizzazione usata sul mux."
 
-#: src/channels.c:452
+#: src/channels.c:463
 msgid ""
 "The position the channel will appear on your EPG. This is not used by "
 "Tvheadend internally, but rather intended to be used by HTSP clients for "
@@ -10480,15 +10388,12 @@ msgstr ""
 msgid "The server name for 'Server:' HTTP headers."
 msgstr "Il nome del server per le intestazioni HTTP 'Server:'."
 
-#: src/input/mpegts/satip/satip.c:279
+#: src/input/mpegts/satip/satip.c:281
 msgid ""
-"The server suports the Interlaved TCP transfer mode (embedded data in the "
+"The server supports the Interleaved TCP transfer mode (embedded data in the "
 "RTSP session). Selecting this option enables this mode in all tuners by "
 "default."
 msgstr ""
-"Il server supporta la modalità di trasferimento TCP interleaved (dati "
-"incorporati nella sessione RTSP). Selezionando questa opzione, la modalità "
-"viene abilitata per impostazione predefinita su tutti i sintonizzatori."
 
 #: src/descrambler/constcw.c:574
 msgid "The service ID"
@@ -10577,19 +10482,19 @@ msgstr "L'orario di inizio della registrazione."
 msgid "The stream ID used for the mux."
 msgstr "L'ID dello stream usato per il mux."
 
-#: src/dvr/dvr_config.c:1019
+#: src/dvr/dvr_config.c:1022
 msgid "The stream profile the DVR profile will use for recordings."
 msgstr ""
 "Il profilo dello stream che il profilo DVR userà per le registrazioni."
 
-#: src/access.c:1865
+#: src/access.c:2093
 msgid ""
 "The streaming profile to use/used. If not set, the default will be used."
 msgstr ""
 "Il profilo di streaming da usare/usato. Se non è impostato, viene usato "
 "quello predefinito."
 
-#: src/dvr/dvr_config.c:1271
+#: src/dvr/dvr_config.c:1274
 msgid ""
 "The string allows you to manually specify the full path generation using "
 "predefined modifiers. See Help for full details."
@@ -10617,11 +10522,8 @@ msgstr "Il symbol rate."
 #: src/imagecache.c:126
 msgid ""
 "The time in days after the cached URL will be removed. The time starts when "
-"the URL was lastly requested. Zero means unlimited cache (not recommended)."
+"the URL was last requested. Zero means unlimited cache (not recommended)."
 msgstr ""
-"Il tempo in giorni dopo cui l'URL nella cache viene rimosso, a partire "
-"dall'ultima richiesta dell'URL. Zero significa cache illimitata "
-"(sconsigliato)."
 
 #: src/dvr/dvr_db.c:4637
 msgid "The time the entry stops/stopped being recorded."
@@ -10690,8 +10592,8 @@ msgstr ""
 "priorità normale. Per i dettagli vedi l'aiuto."
 
 #: src/config.c:2809
-msgid "The user agent string for the build-in HTTP client."
-msgstr "La stringa user agent del client HTTP integrato."
+msgid "The user agent string for the built-in HTTP client."
+msgstr ""
 
 #: src/dvr/dvr_db.c:4876 src/dvr/dvr_autorec.c:1482 src/dvr/dvr_timerec.c:670
 msgid ""
@@ -10710,11 +10612,11 @@ msgstr ""
 msgid "The video stream types the filter should apply to."
 msgstr "I tipi di stream video a cui applicare il filtro."
 
-#: src/access.c:1574 src/config.c:2358
+#: src/access.c:1802 src/config.c:2358
 msgid "Theme"
 msgstr "Tema"
 
-#: src/input/mpegts/satip/satip.c:406
+#: src/input/mpegts/satip/satip.c:408
 msgid ""
 "This is a workaround for some tuners that mess up the numbers of tuners. "
 "Turn this off when you are not seeing signal strength on all tuners but only"
@@ -10844,11 +10746,11 @@ msgstr "Orario di fine della registrazione (previsto/effettivo)."
 msgid "Time when the program was first aired"
 msgstr "Data della prima messa in onda del programma"
 
-#: src/input/mpegts/satip/satip_satconf.c:377
+#: src/input/mpegts/satip/satip_satconf.c:379
 msgid "Timeout (seconds)"
 msgstr "Timeout (secondi)"
 
-#: src/input/mpegts/mpegts_mux_sched.c:163
+#: src/input/mpegts/mpegts_mux_sched.c:165
 msgid "Timeout (secs)"
 msgstr "Timeout (sec)"
 
@@ -10921,7 +10823,7 @@ msgstr "Numero totale di mux trovati su questa rete."
 msgid "Total number of services found on this network."
 msgstr "Numero totale di servizi trovati su questa rete."
 
-#: src/wizard.c:1041
+#: src/wizard.c:1093
 msgid "Total number of services found."
 msgstr "Numero totale di servizi trovati."
 
@@ -11009,7 +10911,7 @@ msgstr "Modalità di trasporto"
 msgid "Transport stream ID"
 msgstr "ID dello stream di trasporto"
 
-#: src/dvr/dvr_config.c:1122
+#: src/dvr/dvr_config.c:1125
 msgid "Try re-scheduling recording if more errors than (0=off)"
 msgstr ""
 "Prova a riprogrammare la registrazione se gli errori superano "
@@ -11017,11 +10919,9 @@ msgstr ""
 
 #: src/epggrab/module/xmltv.c:1513
 msgid ""
-"Try to obtain channel numbers from the display-name xml tag. If the first "
-"word is number, it is used as the channel number."
+"Try to obtain channel numbers from the display-name XML tag. If the first "
+"word is a number, it is used as the channel number."
 msgstr ""
-"Prova a ricavare i numeri dei canali dal tag xml display-name. Se la prima "
-"parola è un numero, viene usata come numero del canale."
 
 #: src/dvr/dvr_autorec.c:917
 msgid "Tue"
@@ -11033,7 +10933,7 @@ msgstr "Mar"
 msgid "Tune"
 msgstr "Ottimizzazione (tune)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:264
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:266
 msgid "Tune before DiseqC"
 msgstr "Sintonizza prima di DiseqC"
 
@@ -11045,11 +10945,11 @@ msgstr "Ottimizza i parametri di codifica (cfr. x264 --fullhelp)."
 msgid "Tune the encoding to a specific scenario."
 msgstr "Ottimizza la codifica per uno scenario specifico."
 
-#: src/wizard.c:570
+#: src/wizard.c:622
 msgid "Tuner"
 msgstr "Sintonizzatore"
 
-#: src/wizard.c:673
+#: src/wizard.c:725
 msgid "Tuner and Network"
 msgstr "Sintonizzatore e rete"
 
@@ -11057,11 +10957,11 @@ msgstr "Sintonizzatore e rete"
 msgid "Tuner bind IP address"
 msgstr "Indirizzo IP di collegamento del sintonizzatore"
 
-#: src/input/mpegts/satip/satip.c:267 src/input/mpegts/satip/satip.c:458
+#: src/input/mpegts/satip/satip.c:269 src/input/mpegts/satip/satip.c:460
 msgid "Tuner configuration"
 msgstr "Configurazione del sintonizzatore"
 
-#: src/input/mpegts/satip/satip.c:268
+#: src/input/mpegts/satip/satip.c:270
 msgid "Tuner configuration."
 msgstr "Configurazione del sintonizzatore."
 
@@ -11069,7 +10969,7 @@ msgstr "Configurazione del sintonizzatore."
 msgid "Tuning failed"
 msgstr "Sintonia fallita"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:302
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:304
 msgid "Turn off LNB when idle"
 msgstr "Spegni LNB quando inattivo"
 
@@ -11109,7 +11009,7 @@ msgstr "UHD: ultra high definition"
 msgid "UPnP Protocol"
 msgstr "Protocollo UPnP"
 
-#: src/tvhlog.c:98 src/wizard.c:829 src/dvr/dvr_db.c:5055
+#: src/tvhlog.c:98 src/wizard.c:881 src/dvr/dvr_db.c:5055
 #: src/input/mpegts/iptv/iptv.c:952 src/input/mpegts/iptv/iptv_mux.c:130
 msgid "URL"
 msgstr "URL"
@@ -11118,7 +11018,7 @@ msgstr "URL"
 msgid "URL for comparison"
 msgstr "URL per il confronto"
 
-#: src/wizard.c:830
+#: src/wizard.c:882
 msgid "URL of the M3U playlist."
 msgstr "URL della playlist M3U."
 
@@ -11286,28 +11186,28 @@ msgstr "UTC-10"
 msgid "UTC-11"
 msgstr "UTC-11"
 
-#: src/tvhlog.c:96 src/input/mpegts/satip/satip.c:434
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:220
+#: src/tvhlog.c:96 src/input/mpegts/satip/satip.c:436
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:222
 msgid "UUID"
 msgstr "UUID"
 
-#: src/htsp_server.c:1653
+#: src/htsp_server.c:1655
 msgid "Unable to get system UTC time"
 msgstr "Impossibile ottenere l'ora UTC di sistema"
 
-#: src/htsp_server.c:1646
+#: src/htsp_server.c:1648
 msgid "Unable to get system local time"
 msgstr "Impossibile ottenere l'ora locale di sistema"
 
-#: src/htsp_server.c:1643
+#: src/htsp_server.c:1645
 msgid "Unable to get system time"
 msgstr "Impossibile ottenere l'ora di sistema"
 
-#: src/htsp_server.c:778
+#: src/htsp_server.c:780
 msgid "Unable to open file"
 msgstr "Impossibile aprire il file"
 
-#: src/htsp_server.c:1621
+#: src/htsp_server.c:1623
 msgid "Unable to stat path"
 msgstr "Impossibile leggere le informazioni del percorso"
 
@@ -11327,7 +11227,7 @@ msgstr "Unicable (EN50494)"
 msgid "Unicable I (EN50494)"
 msgstr "Unicable I (EN50494)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:810
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:812
 msgid "Unicable I switch (universal LNB)"
 msgstr "Commutatore Unicable I (LNB universale)"
 
@@ -11335,11 +11235,11 @@ msgstr "Commutatore Unicable I (LNB universale)"
 msgid "Unicable II (EN50607)"
 msgstr "Unicable II (EN50607)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:817
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:819
 msgid "Unicable II switch (universal LNB)"
 msgstr "Commutatore Unicable II (LNB universale)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1605
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1608
 msgid "Unicable type"
 msgstr "Tipo unicable"
 
@@ -11351,7 +11251,7 @@ msgstr "Non importante"
 msgid "Unique Event ID XPath"
 msgstr "XPath dell'ID univoco dell'evento"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:789
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:791
 msgid "Universal LNB only"
 msgstr "Solo LNB universale"
 
@@ -11364,11 +11264,11 @@ msgid "Universally unique identifier. Read only."
 msgstr "Identificativo univoco universale (UUID). Sola lettura."
 
 #: src/epggrab/module.c:57 src/dvr/dvr_rec.c:454 src/dvr/dvr_timerec.c:84
-#: src/dvr/dvr_config.c:766
+#: src/dvr/dvr_config.c:769
 msgid "Unknown"
 msgstr "Sconosciuto"
 
-#: src/htsp_server.c:3014
+#: src/htsp_server.c:3016
 msgid "Unknown file"
 msgstr "File sconosciuto"
 
@@ -11423,7 +11323,7 @@ msgstr "Aggiorna nome del canale"
 msgid "Update channel number"
 msgstr "Aggiorna numero del canale"
 
-#: src/dvr/dvr_config.c:874
+#: src/dvr/dvr_config.c:877
 msgid "Update disabled"
 msgstr "Aggiornamento disabilitato"
 
@@ -11443,15 +11343,12 @@ msgstr "Aggiornato"
 msgid "Updates from one mux (EMM)"
 msgstr "Aggiornamenti da un solo mux (EMM)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:700
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:702
 msgid ""
 "Upon start, Tvheadend doesn't know the last rotor position. This value "
-"defines the initial rotor movement. TVHeadend waits the specified time when "
+"defines the initial rotor movement. Tvheadend waits the specified time when "
 "the first movement is requested."
 msgstr ""
-"All'avvio Tvheadend non conosce l'ultima posizione del rotore. Questo valore"
-" definisce il movimento iniziale del rotore: TVHeadend attende il tempo "
-"indicato quando viene richiesto il primo movimento."
 
 #: src/main.c:565
 #, c-format
@@ -11474,7 +11371,7 @@ msgstr "Usa il rilevamento AC-3."
 msgid "Use DVR configuration"
 msgstr "Usa la configurazione DVR"
 
-#: src/channels.c:544 src/dvr/dvr_config.c:1491
+#: src/channels.c:555 src/dvr/dvr_config.c:1494
 msgid ""
 "Use EITp/f to decide event start/stop. This is also known as \"Accurate "
 "Recording\". See Help for details."
@@ -11482,7 +11379,7 @@ msgstr ""
 "Usa EITp/f per stabilire l'inizio e la fine dell'evento. È noto anche come "
 "\"registrazione accurata\". Per i dettagli vedi l'aiuto."
 
-#: src/channels.c:543 src/dvr/dvr_config.c:1490
+#: src/channels.c:554 src/dvr/dvr_config.c:1493
 msgid "Use EPG running state"
 msgstr "Utilizza lo stato di esecuzione EPG"
 
@@ -11490,7 +11387,7 @@ msgstr "Utilizza lo stato di esecuzione EPG"
 msgid "Use WEBM format."
 msgstr "Usa il formato WEBM."
 
-#: src/dvr/dvr_config.c:1445
+#: src/dvr/dvr_config.c:1448
 msgid "Use Windows-compatible filenames"
 msgstr "Utilizza nomi di file compatibili con Windows"
 
@@ -11610,7 +11507,7 @@ msgstr "Usa l'originale"
 msgid "Use service IDs as channel numbers"
 msgstr "Utilizza gli identificativi del servizio come numeri di canale"
 
-#: src/channels.c:1799
+#: src/channels.c:1811
 msgid "Use tag internally (don't expose to clients)."
 msgstr "Usa l'etichetta internamente (non mostrarla ai client)."
 
@@ -11618,16 +11515,16 @@ msgstr "Usa l'etichetta internamente (non mostrarla ai client)."
 msgid "Use the provider's service IDs as channel numbers."
 msgstr "Usa gli ID di servizio del fornitore come numeri dei canali."
 
-#: src/dvr/dvr_config.c:1259
+#: src/dvr/dvr_config.c:1262
 msgid "Use this character set when setting filenames."
 msgstr "Usa questo set di caratteri per i nomi dei file."
 
-#: src/dvr/dvr_config.c:1229
+#: src/dvr/dvr_config.c:1232
 msgid "Use x amount of storage space."
 msgstr "Usa questa quantità di spazio su disco."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:537
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:601
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:539
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:603
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:175
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:233
 msgid "User Band Frequency (in MHz)."
@@ -11637,24 +11534,24 @@ msgstr "Frequenza della banda utente (in MHz)."
 msgid "User access error"
 msgstr "Errore di accesso dell'utente"
 
-#: src/htsp_server.c:1849 src/htsp_server.c:1954 src/htsp_server.c:2078
-#: src/htsp_server.c:2186 src/htsp_server.c:2358 src/htsp_server.c:2396
-#: src/htsp_server.c:2406 src/htsp_server.c:2432 src/htsp_server.c:2470
-#: src/htsp_server.c:2507 src/htsp_server.c:2517 src/htsp_server.c:2542
-#: src/htsp_server.c:2578 src/htsp_server.c:2621 src/htsp_server.c:2629
-#: src/htsp_server.c:2682 src/htsp_server.c:2993
+#: src/htsp_server.c:1851 src/htsp_server.c:1956 src/htsp_server.c:2080
+#: src/htsp_server.c:2188 src/htsp_server.c:2360 src/htsp_server.c:2398
+#: src/htsp_server.c:2408 src/htsp_server.c:2434 src/htsp_server.c:2472
+#: src/htsp_server.c:2509 src/htsp_server.c:2519 src/htsp_server.c:2544
+#: src/htsp_server.c:2580 src/htsp_server.c:2623 src/htsp_server.c:2631
+#: src/htsp_server.c:2684 src/htsp_server.c:2995
 msgid "User does not have access"
 msgstr "L'utente non ha accesso"
 
-#: src/htsp_server.c:2221
+#: src/htsp_server.c:2223
 msgid "User does not have access to channel"
 msgstr "L'utente non ha accesso al canale"
 
-#: src/channels.c:463
+#: src/channels.c:474
 msgid "User icon"
 msgstr "Icona dell'utente"
 
-#: src/access.c:1579 src/access.c:1790
+#: src/access.c:1807 src/access.c:2018
 msgid "User interface level"
 msgstr "Livello dell'interfaccia utente"
 
@@ -11662,7 +11559,7 @@ msgstr "Livello dell'interfaccia utente"
 msgid "User limit reached"
 msgstr "Limite dell'utente raggiunto"
 
-#: src/wizard.c:405
+#: src/wizard.c:457
 msgid "User login"
 msgstr "Accesso utente"
 
@@ -11670,16 +11567,16 @@ msgstr "Accesso utente"
 msgid "User request"
 msgstr "Richiesta dell'utente"
 
-#: src/access.c:1761 src/access.c:2308 src/wizard.c:445
+#: src/access.c:1989 src/access.c:2536 src/wizard.c:497
 #: src/descrambler/cclient.c:1378
 msgid "Username"
 msgstr "Nome utente"
 
-#: src/access.c:1762
+#: src/access.c:1990
 msgid "Username for the entry (login username)."
 msgstr "Nome utente della voce (nome utente di accesso)."
 
-#: src/access.c:2309
+#: src/access.c:2537
 msgid ""
 "Username of the entry (this should match a username from within the \"Access"
 " Entries\" tab)."
@@ -11687,15 +11584,15 @@ msgstr ""
 "Nome utente della voce (deve corrispondere a un nome utente della scheda "
 "\"Voci d'accesso\")."
 
-#: src/access.c:1733
+#: src/access.c:1961
 msgid "Users - Access Entries"
 msgstr "Utenti - Voci d'accesso"
 
-#: src/access.c:2466
+#: src/access.c:2694
 msgid "Users - IP Blocking"
 msgstr "Utenti - Blocco IP"
 
-#: src/access.c:2289
+#: src/access.c:2517
 msgid "Users - Passwords"
 msgstr "Utenti - Password"
 
@@ -11757,11 +11654,11 @@ msgstr "Profilo codec video"
 msgid "Video pixel format."
 msgstr "Formato dei pixel del video."
 
-#: src/access.c:1878
+#: src/access.c:2106
 msgid "Video recorder"
 msgstr "Registratore video"
 
-#: src/access.c:1879
+#: src/access.c:2107
 msgid ""
 "Video recorder flags, allow/disallow access to video recorder functionality "
 "(including Autorecs), allow/disallow users to view other DVR entries, "
@@ -11773,7 +11670,7 @@ msgstr ""
 " vedere le voci DVR altrui, consenti/nega agli utenti di gestire le voci DVR"
 " di altri utenti (rimuovere, modificare) ecc."
 
-#: src/access.c:1681
+#: src/access.c:1909
 msgid "View all"
 msgstr "Visualizza tutto"
 
@@ -11862,23 +11759,23 @@ msgstr "Impostazioni dell'interfaccia web"
 msgid "Web User Interface"
 msgstr "Interfaccia utente web"
 
-#: src/access.c:1915 src/wizard.c:184
+#: src/access.c:2143 src/wizard.c:184
 msgid "Web interface"
 msgstr "Interfaccia web"
 
-#: src/access.c:1569 src/access.c:1821
+#: src/access.c:1797 src/access.c:2049
 msgid "Web interface language"
 msgstr "Lingua dell'interfaccia web"
 
-#: src/access.c:1822
+#: src/access.c:2050
 msgid "Web interface language."
 msgstr "Lingua dell'interfaccia web."
 
-#: src/access.c:1840
+#: src/access.c:2068
 msgid "Web interface theme."
 msgstr "Tema dell'interfaccia web."
 
-#: src/access.c:1839
+#: src/access.c:2067
 msgid "Web theme"
 msgstr "Tema web"
 
@@ -11894,11 +11791,11 @@ msgstr "Benvenuto"
 msgid "Western"
 msgstr "Western"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:745
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:747
 msgid "Western hemisphere (latitude direction)"
 msgstr "Emisfero occidentale (direzione della latitudine)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:746
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:748
 msgid "Western hemisphere (latitude direction)."
 msgstr "Emisfero occidentale (direzione della latitudine)."
 
@@ -11969,7 +11866,7 @@ msgstr ""
 "dei mux non è necessario e può causare problemi con SAT>IP (numero limitato "
 "di filtri PID)."
 
-#: src/dvr/dvr_config.c:1145
+#: src/dvr/dvr_config.c:1148
 msgid ""
 "When scheduling an autorec, this option attempts to schedule at the earliest"
 " time and on the 'best' channel (such as channel with the most failover "
@@ -12039,13 +11936,10 @@ msgstr ""
 
 #: src/config.c:2787
 msgid ""
-"When using RTSP IPTV, this correspond to the minimum port bind on the client"
-" (this server), sent to the server. This is especially useful when using "
-"firewalls and NAT or containers."
+"When using RTSP IPTV, this corresponds to the minimum port bind on the "
+"client (this server), sent to the server. This is especially useful when "
+"using firewalls and NAT or containers."
 msgstr ""
-"Con l'IPTV RTSP, corrisponde alla porta minima aperta sul client (questo "
-"server) e comunicata al server. È utile soprattutto con firewall e NAT o con"
-" i container."
 
 #: src/input/mpegts/mpegts_service.c:245
 msgid ""
@@ -12070,7 +11964,7 @@ msgstr ""
 "RAM\" rimuove il segmento più vecchio del buffer invece di sostituirlo "
 "completamente. Nota: può ridurre il tempo di riavvolgimento."
 
-#: src/access.c:2016 src/access.c:2362 src/input/mpegts/mpegts_network.c:365
+#: src/access.c:2244 src/access.c:2590 src/input/mpegts/mpegts_network.c:365
 msgid "Wizard"
 msgstr "Wizard"
 
@@ -12123,7 +12017,7 @@ msgstr ""
 msgid "XMLTV EPG Import"
 msgstr "Importazione EPG XMLTV"
 
-#: src/access.c:1584
+#: src/access.c:1812
 msgid "XMLTV output format"
 msgstr "Formato di uscita XMLTV"
 
@@ -12131,7 +12025,7 @@ msgstr "Formato di uscita XMLTV"
 msgid "XPath Settings"
 msgstr "Impostazioni XPath"
 
-#: src/access.c:1501
+#: src/access.c:1729
 msgid "Yes"
 msgstr "Sì"
 
@@ -12139,7 +12033,7 @@ msgstr "Sì"
 msgid "aac"
 msgstr "aac"
 
-#: src/input/mpegts/satip/satip.c:332
+#: src/input/mpegts/satip/satip.c:334
 msgid "addpids/delpids supported"
 msgstr "addpids/delpids supportati"
 
@@ -12167,7 +12061,7 @@ msgstr "best"
 msgid "constrained: Use constrained VBR"
 msgstr "constrained: usa il VBR vincolato"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:579
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:580
 msgid "disabled"
 msgstr "disabilitato"
 
@@ -12248,19 +12142,19 @@ msgstr "minuto"
 msgid "mins"
 msgstr "minuti"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:76
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:77
 msgid "module connected"
 msgstr "modulo connesso"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:75
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:76
 msgid "module init"
 msgstr "modulo in inizializzazione"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:74
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:75
 msgid "module present"
 msgstr "modulo presente"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:77
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:78
 msgid "module ready"
 msgstr "modulo pronto"
 
@@ -12317,12 +12211,12 @@ msgstr "imposta il preset di x265."
 msgid "set the x265 tune parameter."
 msgstr "imposta il parametro tune di x265."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:72
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:73
 msgid "slot disabled"
 msgstr "slot disabilitato"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:73
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:579
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:74
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:580
 msgid "slot empty"
 msgstr "slot vuoto"
 
@@ -12338,7 +12232,7 @@ msgstr "per coprire i costi di gestione del progetto."
 msgid "tsfile input (mux file)"
 msgstr "ingresso tsfile (file mux)"
 
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:191
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:193
 msgid "tvhdhomerun client"
 msgstr "Client tvhdhomerun"
 
