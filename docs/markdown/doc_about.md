@@ -14,4 +14,4 @@ For more information regarding the project, please see:
 
 [Project website](https://tvheadend.org)
 
-[Project docmentation](https://docs.tvheadend.org/documentation)
+[Project documentation](https://docs.tvheadend.org/documentation)
