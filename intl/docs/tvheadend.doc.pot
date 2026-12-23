@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 11:51+0000\n"
+"POT-Creation-Date: 2026-12-23 15:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -136,7 +136,7 @@ msgid "'Access Entries' Tab"
 msgstr ""
 
 #: src/docs_inc.c:3029
-msgid "'Bouqets' Tab"
+msgid "'Bouquets' Tab"
 msgstr ""
 
 #: src/docs_inc.c:3067
@@ -3588,7 +3588,7 @@ msgstr ""
 #: src/docs_inc.c:6374
 msgid ""
 "If you confirm this dialog, the default administrator account will be "
-"removed. Please then the use credentials you defined through this wizard."
+"removed. Please then use the credentials you defined through this wizard."
 msgstr ""
 
 #: src/docs_inc.c:812
@@ -5247,7 +5247,7 @@ msgstr ""
 #: src/docs_inc.c:4516
 msgid ""
 "Ratings from the OTA EPG do not contain rating text like 'PG', instead, a "
-"combination of country code and age is transmitted, eg: AUS + 8. It is the "
+"combination of country code and age is transmitted, e.g. AUS + 8. It is the "
 "responsibility of the receiver unit to decode this combination and determine "
 "the rating text to display."
 msgstr ""
@@ -5642,8 +5642,8 @@ msgstr ""
 
 #: src/docs_inc.c:1538
 msgid ""
-"Saves pending changes but doesn't close the dialog, so you can more entries "
-"without having to fill in the fields again."
+"Saves pending changes but doesn't close the dialog, so you can add more "
+"entries without having to fill in the fields again."
 msgstr ""
 
 #: src/docs_inc.c:3721
