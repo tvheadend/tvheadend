@@ -1,0 +1,62 @@
+# American spellings that support/check_english.py reports, with the British
+# spelling to use instead.
+#
+# "authoriz* authoris*" also matches longer words such as "authorization".
+# A text after the two words is shown when the right spelling depends on the
+# meaning.
+
+analyz* analys*
+anonymiz* anonymis*
+apologiz* apologis*
+authoriz* authoris*
+behavior* behaviour*
+canceled cancelled
+canceling cancelling
+catalog catalogue
+catalogs catalogues
+categoriz* categoris*
+center* centre*
+centraliz* centralis*
+color* colour*
+customiz* customis*
+defense defence
+favor* favour*
+finaliz* finalis*
+fulfill fulfil
+gray* grey*
+honor* honour*
+initializ* initialis*
+internationaliz* internationalis*
+labeled labelled
+labeling labelling
+localiz* localis*
+maximiz* maximis*
+minimiz* minimis*
+modeled modelled
+modeling modelling
+neighbor* neighbour*
+normaliz* normalis*
+optimiz* optimis*
+organiz* organis*
+polariz* polaris*
+prioritiz* prioritis*
+randomiz* randomis*
+recogniz* recognis*
+reorganiz* reorganis*
+serializ* serialis*
+signaled signalled
+signaling signalling
+standardiz* standardis*
+summariz* summaris*
+synchroniz* synchronis*
+thru through
+traveled travelled
+utiliz* utilis*
+visualiz* visualis*
+
+license licence for the noun, the verb is "license"
+licenses licences for the noun, the verb is "license"
+meter metre for the unit of length, a measuring device is a "meter"
+meters metres for the unit of length, a measuring device is a "meter"
+program programme for a broadcast, software and MPEG programs are a "program"
+programs programmes for a broadcast, software and MPEG programs are a "program"
