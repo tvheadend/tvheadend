@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 02:09+0000\n"
+"POT-Creation-Date: 2026-12-23 11:51+0000\n"
 "PO-Revision-Date: 2023-12-11 10:56+0000\n"
 "Last-Translator: gitciu8080, 2026\n"
 "Language-Team: Chinese (https://app.transifex.com/tvheadend/teams/43381/zh/)\n"
@@ -52,7 +52,7 @@ msgstr "# 服務"
 msgid "# tune repeats"
 msgstr "调谐重试次数"
 
-#: src/dvr/dvr_config.c:742
+#: src/dvr/dvr_config.c:745
 msgid "(Default profile)"
 msgstr "(預設設定檔)"
 
@@ -70,15 +70,15 @@ msgid ""
 "quality but slowest encoding [0-10]."
 msgstr "[0-10]（0 代表最快速低质量编码，10代表最慢速高质量编码）"
 
-#: src/input/mpegts/satip/satip.c:240
+#: src/input/mpegts/satip/satip.c:241
 msgid "0.20"
 msgstr "0.20"
 
-#: src/input/mpegts/satip/satip.c:239
+#: src/input/mpegts/satip/satip.c:240
 msgid "0.25"
 msgstr "0.25"
 
-#: src/input/mpegts/satip/satip.c:238
+#: src/input/mpegts/satip/satip.c:239
 msgid "0.35"
 msgstr "0.35"
 
@@ -86,31 +86,31 @@ msgstr "0.35"
 msgid "1"
 msgstr "1"
 
-#: src/dvr/dvr_db.c:3802 src/dvr/dvr_db.c:3826 src/dvr/dvr_config.c:779
-#: src/dvr/dvr_config.c:824 src/dvr/dvr_config.c:843
+#: src/dvr/dvr_db.c:3802 src/dvr/dvr_db.c:3826 src/dvr/dvr_config.c:782
+#: src/dvr/dvr_config.c:827 src/dvr/dvr_config.c:846
 msgid "1 day"
 msgstr "1日"
 
-#: src/dvr/dvr_config.c:819
+#: src/dvr/dvr_config.c:822
 msgid "1 hour"
 msgstr "1 小时"
 
-#: src/dvr/dvr_config.c:816
+#: src/dvr/dvr_config.c:819
 msgid "1 minute"
 msgstr "1 分钟"
 
-#: src/dvr/dvr_db.c:3808 src/dvr/dvr_db.c:3832 src/dvr/dvr_config.c:785
-#: src/dvr/dvr_config.c:831 src/dvr/dvr_config.c:849
+#: src/dvr/dvr_db.c:3808 src/dvr/dvr_db.c:3832 src/dvr/dvr_config.c:788
+#: src/dvr/dvr_config.c:834 src/dvr/dvr_config.c:852
 msgid "1 month"
 msgstr "1月"
 
-#: src/dvr/dvr_db.c:3805 src/dvr/dvr_db.c:3829 src/dvr/dvr_config.c:782
-#: src/dvr/dvr_config.c:828 src/dvr/dvr_config.c:846
+#: src/dvr/dvr_db.c:3805 src/dvr/dvr_db.c:3829 src/dvr/dvr_config.c:785
+#: src/dvr/dvr_config.c:831 src/dvr/dvr_config.c:849
 msgid "1 week"
 msgstr "1"
 
-#: src/dvr/dvr_db.c:3812 src/dvr/dvr_db.c:3836 src/dvr/dvr_config.c:789
-#: src/dvr/dvr_config.c:853
+#: src/dvr/dvr_db.c:3812 src/dvr/dvr_db.c:3836 src/dvr/dvr_config.c:792
+#: src/dvr/dvr_config.c:856
 msgid "1 year"
 msgstr "1年"
 
@@ -122,7 +122,7 @@ msgstr "1. 语言"
 msgid "10"
 msgstr "10"
 
-#: src/dvr/dvr_config.c:817
+#: src/dvr/dvr_config.c:820
 msgid "10 minutes"
 msgstr "10 分钟"
 
@@ -134,7 +134,7 @@ msgstr "11"
 msgid "12"
 msgstr "12"
 
-#: src/dvr/dvr_config.c:823
+#: src/dvr/dvr_config.c:826
 msgid "12 hours"
 msgstr "12小时"
 
@@ -162,30 +162,30 @@ msgstr "16356 字节"
 msgid "2"
 msgstr "2"
 
-#: src/dvr/dvr_config.c:825
+#: src/dvr/dvr_config.c:828
 msgid "2 days"
 msgstr "2 天"
 
-#: src/dvr/dvr_config.c:820
+#: src/dvr/dvr_config.c:823
 msgid "2 hours"
 msgstr "2小时"
 
-#: src/dvr/dvr_db.c:3809 src/dvr/dvr_db.c:3833 src/dvr/dvr_config.c:786
-#: src/dvr/dvr_config.c:832 src/dvr/dvr_config.c:850
+#: src/dvr/dvr_db.c:3809 src/dvr/dvr_db.c:3833 src/dvr/dvr_config.c:789
+#: src/dvr/dvr_config.c:835 src/dvr/dvr_config.c:853
 msgid "2 months"
 msgstr "2月"
 
-#: src/dvr/dvr_db.c:3806 src/dvr/dvr_db.c:3830 src/dvr/dvr_config.c:783
-#: src/dvr/dvr_config.c:829 src/dvr/dvr_config.c:847
+#: src/dvr/dvr_db.c:3806 src/dvr/dvr_db.c:3830 src/dvr/dvr_config.c:786
+#: src/dvr/dvr_config.c:832 src/dvr/dvr_config.c:850
 msgid "2 weeks"
 msgstr "2週"
 
-#: src/dvr/dvr_db.c:3813 src/dvr/dvr_db.c:3837 src/dvr/dvr_config.c:790
-#: src/dvr/dvr_config.c:854
+#: src/dvr/dvr_db.c:3813 src/dvr/dvr_db.c:3837 src/dvr/dvr_config.c:793
+#: src/dvr/dvr_config.c:857
 msgid "2 years"
 msgstr "2年"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:796
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:798
 msgid "2-Port switch (universal LNB)"
 msgstr "2端口切换器（高频头）"
 
@@ -233,23 +233,23 @@ msgstr "2632 字节"
 msgid "3"
 msgstr "3"
 
-#: src/dvr/dvr_db.c:3803 src/dvr/dvr_db.c:3827 src/dvr/dvr_config.c:780
-#: src/dvr/dvr_config.c:826 src/dvr/dvr_config.c:844
+#: src/dvr/dvr_db.c:3803 src/dvr/dvr_db.c:3827 src/dvr/dvr_config.c:783
+#: src/dvr/dvr_config.c:829 src/dvr/dvr_config.c:847
 msgid "3 days"
 msgstr "3日"
 
-#: src/dvr/dvr_db.c:3810 src/dvr/dvr_db.c:3834 src/dvr/dvr_config.c:787
-#: src/dvr/dvr_config.c:833 src/dvr/dvr_config.c:851
+#: src/dvr/dvr_db.c:3810 src/dvr/dvr_db.c:3834 src/dvr/dvr_config.c:790
+#: src/dvr/dvr_config.c:836 src/dvr/dvr_config.c:854
 msgid "3 months"
 msgstr "3月"
 
-#: src/dvr/dvr_db.c:3807 src/dvr/dvr_db.c:3831 src/dvr/dvr_config.c:784
-#: src/dvr/dvr_config.c:830 src/dvr/dvr_config.c:848
+#: src/dvr/dvr_db.c:3807 src/dvr/dvr_db.c:3831 src/dvr/dvr_config.c:787
+#: src/dvr/dvr_config.c:833 src/dvr/dvr_config.c:851
 msgid "3 weeks"
 msgstr "3週"
 
-#: src/dvr/dvr_db.c:3814 src/dvr/dvr_db.c:3838 src/dvr/dvr_config.c:791
-#: src/dvr/dvr_config.c:855
+#: src/dvr/dvr_db.c:3814 src/dvr/dvr_db.c:3838 src/dvr/dvr_config.c:794
+#: src/dvr/dvr_config.c:858
 msgid "3 years"
 msgstr "3年"
 
@@ -257,7 +257,7 @@ msgstr "3年"
 msgid "3. Language"
 msgstr "3. 语言"
 
-#: src/dvr/dvr_config.c:818
+#: src/dvr/dvr_config.c:821
 msgid "30 minutes"
 msgstr "30 分钟"
 
@@ -269,11 +269,11 @@ msgstr "32712 字节"
 msgid "4"
 msgstr "4"
 
-#: src/dvr/dvr_config.c:821
-msgid "4 hour"
-msgstr "4 小时"
+#: src/dvr/dvr_config.c:824
+msgid "4 hours"
+msgstr ""
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:803
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:805
 msgid "4-Port switch (universal LNB)"
 msgstr "4端口切换开关（通用高频头）"
 
@@ -281,8 +281,8 @@ msgstr "4端口切换开关（通用高频头）"
 msgid "5"
 msgstr "5"
 
-#: src/dvr/dvr_db.c:3804 src/dvr/dvr_db.c:3828 src/dvr/dvr_config.c:781
-#: src/dvr/dvr_config.c:827 src/dvr/dvr_config.c:845
+#: src/dvr/dvr_db.c:3804 src/dvr/dvr_db.c:3828 src/dvr/dvr_config.c:784
+#: src/dvr/dvr_config.c:830 src/dvr/dvr_config.c:848
 msgid "5 days"
 msgstr "5日"
 
@@ -294,8 +294,8 @@ msgstr "5264 字节"
 msgid "6"
 msgstr "6"
 
-#: src/dvr/dvr_db.c:3811 src/dvr/dvr_db.c:3835 src/dvr/dvr_config.c:788
-#: src/dvr/dvr_config.c:852
+#: src/dvr/dvr_db.c:3811 src/dvr/dvr_db.c:3835 src/dvr/dvr_config.c:791
+#: src/dvr/dvr_config.c:855
 msgid "6 months"
 msgstr "6月"
 
@@ -315,15 +315,15 @@ msgstr "7896 字节"
 msgid "8"
 msgstr "8"
 
-#: src/dvr/dvr_config.c:822
-msgid "8 hour"
-msgstr "8 小时"
+#: src/dvr/dvr_config.c:825
+msgid "8 hours"
+msgstr ""
 
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:79
 msgid "9"
 msgstr "9"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:369
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:371
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:95
 msgid "A"
 msgstr "A"
@@ -332,11 +332,11 @@ msgstr "A"
 msgid "A channel tag (e.g. a group of channels) to which this rule applies."
 msgstr "A 频道 标签 (e.g. a group of 频道) to which this 规则 applies."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:683
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:685
 msgid "A delay before CAPMT after CAPMT query command (ms)."
 msgstr "CAPMT 查询命令后，CAPMT 前的延迟（毫秒）。"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:674
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:676
 msgid "A delay between CAPMT commands (in ms)."
 msgstr "CAPMT 命令之间的延迟（毫秒）。"
 
@@ -347,7 +347,7 @@ msgid ""
 msgstr ""
 "A 列表 of allowed CAID (hexa 格式, comma separated). E.g. '0D00,0F00,0100'."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:407
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:409
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:57
 msgid "AA"
 msgstr "AA"
@@ -360,7 +360,7 @@ msgstr "AAC"
 msgid "AAC audio"
 msgstr "AAC 音频"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:419
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:421
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:58
 msgid "AB"
 msgstr "AB"
@@ -529,7 +529,7 @@ msgstr "传输流 ID 为零时接受。"
 msgid "Accept zero value for TSID"
 msgstr "接受 TSID 零值"
 
-#: src/access.c:1513
+#: src/access.c:1741
 msgid "Access"
 msgstr "访问"
 
@@ -537,7 +537,7 @@ msgstr "访问"
 msgid "Access (ACL)"
 msgstr "访问控制 (ACL)"
 
-#: src/wizard.c:469
+#: src/wizard.c:521
 msgid "Access Control"
 msgstr "访问控制"
 
@@ -547,14 +547,14 @@ msgid "Action"
 msgstr "操作"
 
 #: src/input/mpegts/mpegts_input.c:232
-#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:152
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:257
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1540
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1737
-#: src/input/mpegts/satip/satip.c:260
-#: src/input/mpegts/satip/satip_satconf.c:347
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:199
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:624
+#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:154
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:259
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1543
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1741
+#: src/input/mpegts/satip/satip.c:262
+#: src/input/mpegts/satip/satip_satconf.c:349
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:201
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:626
 msgid "Active"
 msgstr "活动"
 
@@ -598,7 +598,7 @@ msgstr ""
 msgid "Additional arguments to pass to the grabber."
 msgstr "Additional arguments to pass to the 抓取器."
 
-#: src/dvr/dvr_config.c:1188
+#: src/dvr/dvr_config.c:1191
 msgid ""
 "Additional command line options when fetching artwork for new recordings."
 msgstr "Additional command line 选项 when fetching artwork for 新建 录像."
@@ -607,7 +607,7 @@ msgstr "Additional command line 选项 when fetching artwork for 新建 录像."
 msgid "Additional service names found in EPG data."
 msgstr "Additional 服务 names found in EPG 数据."
 
-#: src/dvr/dvr_config.c:1579
+#: src/dvr/dvr_config.c:1582
 msgid ""
 "Additional time (in seconds) in which to get the tuner ready for recording. "
 "This is useful for those with tuners that take some time to tune and/or send"
@@ -617,19 +617,19 @@ msgstr ""
 "for those with 调谐器 that take some 时间 to tune and/or send garbage 数据 at the "
 "beginning. "
 
-#: src/access.c:1923
+#: src/access.c:2151
 msgid "Admin"
 msgstr "管理员"
 
-#: src/wizard.c:435
+#: src/wizard.c:487
 msgid "Admin password"
 msgstr "管理员密码"
 
-#: src/wizard.c:424
+#: src/wizard.c:476
 msgid "Admin username"
 msgstr "管理员用户名"
 
-#: src/wizard.c:401
+#: src/wizard.c:453
 msgid "Administrator login"
 msgstr "管理员登录"
 
@@ -637,11 +637,11 @@ msgstr "管理员登录"
 msgid "Adult movie"
 msgstr "成人电影"
 
-#: src/access.c:1489 src/access.c:1633 src/config.c:2160
+#: src/access.c:1717 src/access.c:1861 src/config.c:2160
 msgid "Advanced"
 msgstr "高级"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:824
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:826
 msgid "Advanced (non-universal LNBs, rotors, etc.)"
 msgstr "高级 (non-universal LNBs, rotors, etc.)"
 
@@ -655,9 +655,9 @@ msgstr "冒险"
 
 #: src/satip/server.c:794
 msgid ""
-"Advertise only NAT address and port in RTSP commands,even for local "
+"Advertise only NAT address and port in RTSP commands, even for local "
 "connections."
-msgstr "Advertise only NAT 地址 and 端口 in RTSP commands,even for local 连接."
+msgstr ""
 
 #: src/epg.c:2223
 msgid "Advertisement / Shopping"
@@ -679,14 +679,14 @@ msgstr "年龄分级"
 msgid "Age to use in the EPG parental rating field."
 msgstr "Age to use in the EPG parental rating 字段."
 
-#: src/access.c:1437 src/access.c:1449 src/access.c:1526
+#: src/access.c:1665 src/access.c:1677 src/access.c:1754
 #: src/input/mpegts/satip/satip_frontend.c:357
 #: src/input/mpegts/satip/satip_frontend.c:465
 #: src/input/mpegts/satip/satip_frontend.c:562
 msgid "All"
 msgstr "全部"
 
-#: src/access.c:1425
+#: src/access.c:1653
 msgid "All (Streaming plus DVR)"
 msgstr "全部（流媒体与录像）"
 
@@ -694,7 +694,7 @@ msgstr "全部（流媒体与录像）"
 msgid "All CAIDs"
 msgstr "所有 CAID"
 
-#: src/dvr/dvr_config.c:1424
+#: src/dvr/dvr_config.c:1427
 msgid ""
 "All characters that could possibly cause problems for filenaming will be "
 "replaced with an underscore. See Help for details."
@@ -706,31 +706,31 @@ msgstr ""
 msgid "All lower-case"
 msgstr "全部小写"
 
-#: src/dvr/dvr_autorec.c:1040 src/dvr/dvr_config.c:884
+#: src/dvr/dvr_autorec.c:1040 src/dvr/dvr_config.c:887
 msgid "All: Record if EPG/XMLTV indicates it is a unique programme"
 msgstr "All: 录制 if EPG/xmltv indicates it is a unique 节目"
 
-#: src/dvr/dvr_autorec.c:1046 src/dvr/dvr_config.c:890
+#: src/dvr/dvr_autorec.c:1046 src/dvr/dvr_config.c:893
 msgid "All: Record if different description"
 msgstr "All: 录制 if different 描述"
 
-#: src/dvr/dvr_autorec.c:1042 src/dvr/dvr_config.c:886
+#: src/dvr/dvr_autorec.c:1042 src/dvr/dvr_config.c:889
 msgid "All: Record if different episode number"
 msgstr "All: 录制 if different 剧集 编号"
 
-#: src/dvr/dvr_autorec.c:1044 src/dvr/dvr_config.c:888
+#: src/dvr/dvr_autorec.c:1044 src/dvr/dvr_config.c:891
 msgid "All: Record if different subtitle"
 msgstr "All: 录制 if different 副标题"
 
-#: src/dvr/dvr_autorec.c:1052 src/dvr/dvr_config.c:896
+#: src/dvr/dvr_autorec.c:1052 src/dvr/dvr_config.c:899
 msgid "All: Record once per day"
 msgstr "全部：每天录制一次"
 
-#: src/dvr/dvr_autorec.c:1048 src/dvr/dvr_config.c:892
+#: src/dvr/dvr_autorec.c:1048 src/dvr/dvr_config.c:895
 msgid "All: Record once per month"
 msgstr "全部：每月录制一次"
 
-#: src/dvr/dvr_autorec.c:1050 src/dvr/dvr_config.c:894
+#: src/dvr/dvr_autorec.c:1050 src/dvr/dvr_config.c:897
 msgid "All: Record once per week"
 msgstr "全部：每周录制一次"
 
@@ -746,7 +746,7 @@ msgstr "允许 all PID (no 过滤) when the 'Maximum PID' limit is reached."
 msgid "Allow control for scaling Up&Down, Up or Down"
 msgstr "允许 control for scaling Up&Down, Up or Down"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:640
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:642
 msgid "Allow high bitrate mode (CI+ CAMs only)."
 msgstr "允许高比特率模式（仅CI+ CAMs）。"
 
@@ -764,11 +764,9 @@ msgstr "允许所有时移缓冲区的总大小尽可能无限增长，直到存
 msgid ""
 "Allow the initial scan tuning on this device (scan when Tvheadend starts or "
 "when a new multiplex is added automatically). At least one tuner or input "
-"should have this settings turned on. See also 'Skip Startup Scan' in the "
+"should have this setting turned on. See also 'Skip Startup Scan' in the "
 "network settings for further details."
 msgstr ""
-"允许在此设备上进行初始扫描（在 Tvheadend "
-"启动时或有新的复用器被自动加入时进行扫描）。至少一个调谐器或输入应启用此设置。另请参阅网络设置中的“跳过初始扫描”。"
 
 #: src/timeshift.c:243
 msgid ""
@@ -777,24 +775,24 @@ msgid ""
 "down or crash completely!"
 msgstr "允许时间偏移缓冲区无限增长，直到存储介质空间不足为止。警告：启用此选项可能导致您的系统发生性能问题或完全崩溃！"
 
-#: src/access.c:1924
+#: src/access.c:2152
 msgid "Allow/Disallow access to the 'Configuration' tab."
 msgstr "允许或禁止访问“配置”选项卡。"
 
-#: src/access.c:1916
+#: src/access.c:2144
 msgid ""
 "Allow/Disallow web interface access (this  includes access to the EPG)."
 msgstr "允许或禁止访问 Web 界面（包括访问EPG数据）。"
 
-#: src/access.c:1904
+#: src/access.c:2132
 msgid "Allowed DVR profiles. This limits the profiles the user has access to."
 msgstr "允许的 DVR 配置文件。该设置限制用户有权访问的配置文件。"
 
-#: src/wizard.c:414
+#: src/wizard.c:466
 msgid "Allowed network"
 msgstr "允许的网络"
 
-#: src/access.c:1768
+#: src/access.c:1996
 msgid "Allowed networks"
 msgstr "允许的网络"
 
@@ -810,15 +808,15 @@ msgstr "自定义 PID 路径"
 msgid "Alternate configuration path"
 msgstr "自定义配置路径"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:755
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:757
 msgid "Altitude (in meters)."
 msgstr "海拔（以米为单位）。"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:754
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:756
 msgid "Altitude (meters)"
 msgstr "海拔（以米为单位）"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:290
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:292
 msgid ""
 "Always send the whole DiseqC sequence including LNB setup (voltage, tone). "
 "If this is not checked, only changed settings are sent, which may cause "
@@ -828,7 +826,7 @@ msgstr ""
 "始终发送包括 LNB 设置（电压，音调）在内的整个 DiseqC "
 "序列。如果未选中此选项，则仅发送有更改的设置，这可能会导致某些驱动程序出现问题。如果调谐不可靠，请尝试激活此选项。"
 
-#: src/channels.c:431
+#: src/channels.c:442
 msgid "Always use the name defined by the network."
 msgstr "始终使用该网络定义的名称。"
 
@@ -855,7 +853,7 @@ msgstr "动物"
 msgid "Anonymize"
 msgstr "匿名化"
 
-#: src/access.c:1892
+#: src/access.c:2120
 msgid "Anonymize HTSP access"
 msgstr "匿名化 HTSP 访问"
 
@@ -901,19 +899,18 @@ msgstr "艺术/文化（不含音乐）"
 msgid "Arts magazines"
 msgstr "艺术杂志"
 
-#: src/dvr/dvr_config.c:986
+#: src/dvr/dvr_config.c:989
 msgid "Artwork Settings"
 msgstr "封面图设置"
 
-#: src/dvr/dvr_config.c:1173
+#: src/dvr/dvr_config.c:1176
 msgid ""
 "Artwork fetching requires broadcasts to have good quality information that "
 "uniquely identifies them, such as year, season and episode. Without this "
 "information, lookups will frequently fail or return incorrect artwork. The "
-"default is to only lookup fanart for broadcasts that have high quality "
+"default is to only look up fanart for broadcasts that have high quality "
 "identifiable information."
 msgstr ""
-"获取剧集封面图需要广播节目具备能唯一标识其身份的高质量信息，例如年份、季数和集数。若缺少这些信息，查找操作往往会失败或返回错误的封面图。默认情况下，仅对具备高质量可识别信息的广播节目查找封面图。"
 
 #: src/input/mpegts/mpegts_input.c:338
 msgid "Associate this device with one or more networks."
@@ -963,7 +960,7 @@ msgstr "认证类型"
 msgid "Authority"
 msgstr "监管部门"
 
-#: src/access.c:1510 src/satip/server.c:622 src/input/mpegts/satip/satip.c:237
+#: src/access.c:1738 src/satip/server.c:622 src/input/mpegts/satip/satip.c:238
 #: src/descrambler/capmt.c:2820
 msgid "Auto"
 msgstr "自动"
@@ -997,13 +994,13 @@ msgstr "自动定时录制"
 msgid "Auto-Detected"
 msgstr "自动检测"
 
-#: src/bouquet.c:1221
-msgid "Auto-Map to channels"
-msgstr "自动映射到频道"
-
 #: src/input/mpegts/mpegts_network.c:243
 msgid "Auto-map EPG source on new channels"
 msgstr "为新频道自动映射 EPG 来源"
+
+#: src/bouquet.c:1221
+msgid "Auto-map to channels"
+msgstr ""
 
 #: src/service.c:180
 msgid "Automatic checking"
@@ -1013,11 +1010,11 @@ msgstr "自动检测"
 msgid "Automatic recording caption."
 msgstr "自动录制标题。"
 
-#: src/htsp_server.c:2393 src/htsp_server.c:2429
+#: src/htsp_server.c:2395 src/htsp_server.c:2431
 msgid "Automatic schedule entry not found"
 msgstr "自动 计划 条目 not found"
 
-#: src/htsp_server.c:2504 src/htsp_server.c:2539
+#: src/htsp_server.c:2506 src/htsp_server.c:2541
 msgid "Automatic time scheduler entry not found"
 msgstr "自动 时间 scheduler 条目 not found"
 
@@ -1025,11 +1022,11 @@ msgstr "自动 时间 scheduler 条目 not found"
 msgid "Automatically clear input error counters"
 msgstr "Automatically clear 输入 错误 counters"
 
-#: src/dvr/dvr_config.c:1065
+#: src/dvr/dvr_config.c:1068
 msgid "Automatically delete played recordings"
 msgstr "Automatically 删除 played 录像"
 
-#: src/channels.c:483
+#: src/channels.c:494
 msgid ""
 "Automatically link EPG data to the channel (using the channel name for "
 "matching). If you turn this option off, only the OTA EPG grabber will be "
@@ -1038,11 +1035,11 @@ msgstr ""
 "自动将 EPG 数据链接到频道（使用频道名称匹配）。如果关闭此选项，则除非您专门设置了另一个 EPG 来源，否则只有 OTA EPG "
 "采集器将用于该频道。"
 
-#: src/channels.c:482
+#: src/channels.c:493
 msgid "Automatically map EPG source"
 msgstr "自动映射 EPG 来源"
 
-#: src/wizard.c:1116
+#: src/wizard.c:1168
 msgid "Automatically map all available services to channels."
 msgstr "自动将所有可用服务映射到频道。"
 
@@ -1050,7 +1047,7 @@ msgstr "自动将所有可用服务映射到频道。"
 msgid "Automatically map channels defined within the bouquet."
 msgstr "自动映射由频道组定义的频道。"
 
-#: src/channels.c:430
+#: src/channels.c:441
 msgid "Automatically name from network"
 msgstr "从网络自动命名"
 
@@ -1079,11 +1076,11 @@ msgid ""
 "defined channel numbers."
 msgstr "使用启用的 EPG 提供程序提供的信息自动更新频道号。注意，这可能导致对已定义的频道号进行不必要的更改。"
 
-#: src/dvr/dvr_config.c:1503
+#: src/dvr/dvr_config.c:1506
 msgid "Autorec maximum count (0=unlimited)"
 msgstr "自动录制最大计数（0=无限制）"
 
-#: src/dvr/dvr_config.c:1513
+#: src/dvr/dvr_config.c:1516
 msgid "Autorec maximum schedules limit (0=unlimited)"
 msgstr "自动录制最大计划数限制（0=无限制）"
 
@@ -1096,17 +1093,17 @@ msgstr "Avahi"
 msgid "Average bitrate (ABR) mode."
 msgstr "平均比特率（ABR）模式。"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:381
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:383
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:96
 msgid "B"
 msgstr "B"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:431
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:433
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:59
 msgid "BA"
 msgstr "BA"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:443
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:445
 #: src/input/mpegts/linuxdvb/linuxdvb_switch.c:60
 msgid "BB"
 msgstr "BB"
@@ -1119,7 +1116,7 @@ msgstr ""
 msgid "Bad"
 msgstr "差"
 
-#: src/htsp_server.c:1598
+#: src/htsp_server.c:1600
 msgid "Bad request"
 msgstr "错误请求"
 
@@ -1140,12 +1137,12 @@ msgstr "基本 DVB SI 表（PAT,CAT,PMT,SDT等）"
 msgid "Based on software from"
 msgstr "基于软件"
 
-#: src/access.c:1438 src/access.c:1450 src/access.c:1488 src/access.c:1628
-#: src/access.c:1671 src/config.c:2159
+#: src/access.c:1666 src/access.c:1678 src/access.c:1716 src/access.c:1856
+#: src/access.c:1899 src/config.c:2159
 msgid "Basic"
 msgstr "基本"
 
-#: src/access.c:1439
+#: src/access.c:1667
 msgid "Basic Alternative (No Hash)"
 msgstr "基本替代方案（无哈希）"
 
@@ -1158,7 +1155,7 @@ msgstr ""
 "将传出的 RTP 数据包的 RTP 源地址绑定到特定的本地 IP 地址（留空 = 与监听 RTSP 的 IP 相同；0.0.0.0 = "
 "默认网关所在网络中的 IP；或者在此处填写有效的本地 IP 地址）。"
 
-#: src/input/mpegts/satip/satip.c:383
+#: src/input/mpegts/satip/satip.c:385
 msgid "Bind to specific local IP address."
 msgstr "绑定到指定的本地 IP 地址。"
 
@@ -1192,7 +1189,7 @@ msgstr "Bob 反交错"
 msgid "Bonjour"
 msgstr "Bonjour"
 
-#: src/input/mpegts/satip/satip.c:506
+#: src/input/mpegts/satip/satip.c:508
 msgid "Boot ID"
 msgstr "启动 ID"
 
@@ -1204,7 +1201,7 @@ msgstr "明文与摘要"
 msgid "Bouquet"
 msgstr "频道组"
 
-#: src/channels.c:577
+#: src/channels.c:588
 msgid "Bouquet (auto)"
 msgstr "频道组（自动）"
 
@@ -1262,7 +1259,7 @@ msgstr "CA（解扰）客户端"
 msgid "CA ID"
 msgstr "条件接收 ID"
 
-#: src/descrambler/caclient.c:201
+#: src/descrambler/caclient.c:202
 #, c-format
 msgid "CA client %i"
 msgstr "CA 客户端 %i"
@@ -1291,7 +1288,7 @@ msgstr "CAID 选择"
 msgid "CAM can decode multiple channels"
 msgstr "CAM 可解密多个频道"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:708
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:710
 msgid "CAM slot number."
 msgstr "CAM 插槽序号。"
 
@@ -1303,11 +1300,11 @@ msgstr "CAPMT (Linux Network DVBAPI)"
 msgid "CAPMT CA Client"
 msgstr "CAPMT CA 客户端"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:673
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:675
 msgid "CAPMT interval (ms)"
 msgstr "CAPMT 间隔（单位毫秒）"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:682
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:684
 msgid "CAPMT query interval (ms)"
 msgstr "CAPMT 查询间隔（毫秒）"
 
@@ -1395,7 +1392,7 @@ msgstr "CableCARD 网络"
 msgid "CableCARD multiplex"
 msgstr "CableCARD 复用"
 
-#: src/dvr/dvr_config.c:1283
+#: src/dvr/dvr_config.c:1286
 msgid "Cache scheme"
 msgstr "缓存方案"
 
@@ -1431,7 +1428,7 @@ msgstr "分类"
 msgid "Category Code XPath"
 msgstr "分类代码 XPath"
 
-#: src/access.c:1778
+#: src/access.c:2006
 msgid "Change parameters"
 msgstr "变更参数"
 
@@ -1441,8 +1438,8 @@ msgstr "变更参数"
 msgid "Channel"
 msgstr "频道"
 
-#: src/htsp_server.c:1790 src/htsp_server.c:1832 src/htsp_server.c:1921
-#: src/htsp_server.c:2080 src/htsp_server.c:2674 src/htsp_server.c:2677
+#: src/htsp_server.c:1792 src/htsp_server.c:1834 src/htsp_server.c:1923
+#: src/htsp_server.c:2082 src/htsp_server.c:2676 src/htsp_server.c:2679
 msgid "Channel does not exist"
 msgstr "频道不存在"
 
@@ -1490,7 +1487,7 @@ msgstr "含频道号的频道名"
 msgid "Channel name with sources"
 msgstr "含来源的频道名"
 
-#: src/htsp_server.c:2619
+#: src/htsp_server.c:2621
 msgid "Channel not found"
 msgstr "找不到频道"
 
@@ -1506,7 +1503,7 @@ msgstr "EPG 数据中定义的频道号。"
 msgid "Channel number offset"
 msgstr "频道号偏移量"
 
-#: src/access.c:1539
+#: src/access.c:1767
 msgid "Channel number range"
 msgstr "频道号范围"
 
@@ -1522,7 +1519,7 @@ msgstr "频道号来自"
 msgid "Channel tag"
 msgstr "频道标签"
 
-#: src/htsp_server.c:1929
+#: src/htsp_server.c:1931
 msgid "Channel tag does not exist"
 msgstr "频道标签不存在"
 
@@ -1530,11 +1527,11 @@ msgstr "频道标签不存在"
 msgid "Channel tag reference"
 msgstr "频道标签参考"
 
-#: src/access.c:1544 src/access.c:1978 src/input/mpegts/iptv/iptv_mux.c:266
+#: src/access.c:1772 src/access.c:2206 src/input/mpegts/iptv/iptv_mux.c:266
 msgid "Channel tags"
 msgstr "频道标签"
 
-#: src/access.c:1979
+#: src/access.c:2207
 msgid "Channel tags the user is allowed access to/excluded from."
 msgstr "允许/禁止用户访问的频道标签。"
 
@@ -1554,11 +1551,11 @@ msgstr "频道"
 msgid "Channels / EPG - Bouquets"
 msgstr "频道 "
 
-#: src/channels.c:1764
+#: src/channels.c:1775
 msgid "Channels / EPG - Channel Tags"
 msgstr "频道 / EPG - 频道标签"
 
-#: src/channels.c:410
+#: src/channels.c:420
 msgid "Channels / EPG - Channels"
 msgstr "频道 / EPG - 频道"
 
@@ -1578,12 +1575,12 @@ msgstr "频道 / EPG - EPG 采集器模块"
 msgid "Channels EPG data is used by."
 msgstr "使用此 EPG 数据的频道。"
 
-#: src/dvr/dvr_config.c:1258 src/input/mpegts/mpegts_network.c:314
+#: src/dvr/dvr_config.c:1261 src/input/mpegts/mpegts_network.c:314
 #: src/input/mpegts/mpegts_mux.c:647 src/input/mpegts/mpegts_service.c:278
 msgid "Character set"
 msgstr "字符集"
 
-#: src/dvr/dvr_config.c:1446
+#: src/dvr/dvr_config.c:1449
 msgid ""
 "Characters not supported in Windows filenames (e.g. for an SMB/CIFS share) "
 "will be stripped out or converted."
@@ -1614,7 +1611,7 @@ msgstr "检测服务的可用性。如启用，当前未在播出（或无法解
 msgid "Check the descrambling status after this timeout."
 msgstr "在超时后检查解扰状态。"
 
-#: src/input/mpegts/satip/satip.c:405
+#: src/input/mpegts/satip/satip.c:407
 msgid "Check tuner-number in signal-status messages"
 msgstr "检查信号状态信息中的调谐器数量。"
 
@@ -1631,7 +1628,7 @@ msgstr "儿童/青年节目"
 msgid "Cinema"
 msgstr "影院"
 
-#: src/esfilter.c:606 src/profile.c:305 src/descrambler/caclient.c:285
+#: src/esfilter.c:606 src/profile.c:305 src/descrambler/caclient.c:287
 msgid "Class"
 msgstr "类别"
 
@@ -1651,7 +1648,7 @@ msgstr "清晰音效"
 msgid "Client"
 msgstr "客户端"
 
-#: src/descrambler/caclient.c:310
+#: src/descrambler/caclient.c:312
 msgid "Client name"
 msgstr "客户端名称"
 
@@ -1659,7 +1656,7 @@ msgstr "客户端名称"
 msgid "Client node ID. Leave field empty to generate a random ID."
 msgstr "客户端节点 ID。留空可生成一个随机 ID。"
 
-#: src/dvr/dvr_config.c:1111
+#: src/dvr/dvr_config.c:1114
 msgid "Clone scheduled entry on error"
 msgstr "出错时克隆已预订的计划"
 
@@ -1724,16 +1721,16 @@ msgstr "用于运行任务的命令行，该任务从 stdin 接受 MPEG-TS 流�
 msgid "Command time (ms) (10-300)"
 msgstr "命令时长（10-300 ms）"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:764
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:766
 msgid "Command to move the dish with an external command."
 msgstr "用于通过外部命令移动卫星天线的命令。"
 
-#: src/access.c:2009 src/access.c:2355 src/access.c:2494 src/channels.c:1843
+#: src/access.c:2237 src/access.c:2583 src/access.c:2722 src/channels.c:1855
 #: src/esfilter.c:714 src/esfilter.c:810 src/esfilter.c:906
 #: src/esfilter.c:1001 src/esfilter.c:1109 src/esfilter.c:1192
 #: src/profile.c:344 src/bouquet.c:1338 src/epggrab/channel.c:908
 #: src/dvr/dvr_db.c:5104 src/dvr/dvr_autorec.c:1491 src/dvr/dvr_timerec.c:679
-#: src/dvr/dvr_config.c:1200 src/descrambler/caclient.c:319
+#: src/dvr/dvr_config.c:1203 src/descrambler/caclient.c:321
 msgid "Comment"
 msgstr "注释"
 
@@ -1741,7 +1738,7 @@ msgstr "注释"
 msgid "Commercial break"
 msgstr "插播广告"
 
-#: src/dvr/dvr_config.c:1535
+#: src/dvr/dvr_config.c:1538
 msgid ""
 "Commercials will be dropped from the recordings. Commercial detection works "
 "using EITp/f (EPG running state) and for the Swedish channel TV4 (using "
@@ -1776,7 +1773,7 @@ msgstr "压缩比"
 msgid "Compression level (0-12), -1 means ffmpeg default"
 msgstr "压缩级别（0-12），-1 为 FFmpeg 的默认值"
 
-#: src/input/mpegts/satip/satip_satconf.c:396
+#: src/input/mpegts/satip/satip_satconf.c:398
 msgid "Concurrent input limit per network group for satellite SAT>IP tuners."
 msgstr "卫星 SAT>IP 调谐器每个网络组的并发输入限制。"
 
@@ -1784,7 +1781,7 @@ msgstr "卫星 SAT>IP 调谐器每个网络组的并发输入限制。"
 msgid "Conditional Access (for advanced view level)"
 msgstr "条件接收（用于高级视图）"
 
-#: src/descrambler/caclient.c:265
+#: src/descrambler/caclient.c:267
 msgid "Conditional Access Client"
 msgstr "CA 客户端"
 
@@ -1841,22 +1838,20 @@ msgstr "设置 - 图片缓存"
 msgid "Configuration - SAT>IP Server"
 msgstr "设置 - SAT>IP 服务器"
 
-#: src/input/mpegts/satip/satip.c:514
+#: src/input/mpegts/satip/satip.c:516
 msgid "Configuration ID"
 msgstr "配置 ID"
 
 #: src/epggrab/module.c:278
 msgid ""
 "Configuration containing regular expressions to use for scraping additional "
-"information from the broadcast guide.This option does not access or retrieve"
-" details from the Internet.This can be left blank to use the default or set "
-"to one of the Tvheadend configurations from the epggrab/eit/scrape directory"
-" such as \"uk\" (without the quotes)."
+"information from the broadcast guide. This option does not access or "
+"retrieve details from the Internet. This can be left blank to use the "
+"default or set to one of the Tvheadend configurations from the "
+"epggrab/eit/scrape directory such as \"uk\" (without the quotes)."
 msgstr ""
-"包含正则表达式的配置，用于从 EPG 中抓取附加信息。此选项不会从互联网访问或获取详细信息。它可以留空以使用默认值，也可以设置为 "
-"epggrab/eit/ scrape 目录中的 Tvheadend 配置之一，例如“uk”（不带引号）。"
 
-#: src/dvr/dvr_config.c:1007
+#: src/dvr/dvr_config.c:1010
 msgid "Configuration name"
 msgstr "配置名称"
 
@@ -1868,11 +1863,11 @@ msgstr "配置版本"
 msgid "Connection Settings"
 msgstr "连接设置"
 
-#: src/access.c:1930
+#: src/access.c:2158
 msgid "Connection limit type"
 msgstr "连接限制类型"
 
-#: src/access.c:1559
+#: src/access.c:1787
 msgid "Connection limits"
 msgstr "连接限制"
 
@@ -1932,7 +1927,7 @@ msgstr "解扰失败时继续"
 msgid "Continue recording for x minutes after scheduled stop time"
 msgstr "在计划停止时间后继续录制 x 分钟"
 
-#: src/channels.c:535 src/dvr/dvr_db.c:4645 src/dvr/dvr_config.c:1101
+#: src/channels.c:546 src/dvr/dvr_db.c:4645 src/dvr/dvr_config.c:1104
 msgid "Continue recording for x minutes after scheduled stop time."
 msgstr "在计划停止时间后继续录制 x 分钟。"
 
@@ -1978,21 +1973,21 @@ msgstr "创建 SDTV/HDTV/Radio 标签。"
 msgid "Create a bouquet with all services in the network."
 msgstr "创建一个包括该网络所有服务的频道组。"
 
-#: src/dvr/dvr_config.c:1310
+#: src/dvr/dvr_config.c:1313
 msgid ""
 "Create a directory per channel when storing recordings. If both this and the"
 " 'directory per day' checkbox is enabled, the date-directory will be the "
 "parent of the per-channel directory."
 msgstr "在储存录像时为每个频道创建目录。如果此选项与“每天新建目录”都被选中，日期目录将作为频道目录的父目录。"
 
-#: src/dvr/dvr_config.c:1322
+#: src/dvr/dvr_config.c:1325
 msgid ""
 "Create a directory per title when storing recordings. If the day/channel "
 "directory checkboxes are also enabled, those directories will be parents of "
 "this directory."
 msgstr "在保存录像时为每个节目标题创建目录。如果日期、频道目录都被选中，这些目录将作为此目录的父目录。"
 
-#: src/dvr/dvr_config.c:1298
+#: src/dvr/dvr_config.c:1301
 msgid ""
 "Create a new directory per day in the recording system path. Folders will "
 "only be created when something is recorded. The format of the directory will"
@@ -2003,11 +1998,11 @@ msgstr "在录像系统路径中每天新建目录。只在有节目被录制时
 msgid "Create a provider name tag."
 msgstr "创建一个供应商的名称标签"
 
-#: src/wizard.c:1134
+#: src/wizard.c:1186
 msgid "Create and associate a network tag to created channels."
 msgstr "创建并关联一个网络标签到创建的频道。"
 
-#: src/wizard.c:1125
+#: src/wizard.c:1177
 msgid "Create and associate a provider tag to created channels."
 msgstr "创建并关联一个供应商标签到创建的频道。"
 
@@ -2023,11 +2018,11 @@ msgstr "创建频道组"
 msgid "Create bouquet tag"
 msgstr "创建频道组标签。"
 
-#: src/dvr/dvr_config.c:1239
+#: src/dvr/dvr_config.c:1242
 msgid "Create directories using these permissions."
 msgstr "使用这些权限创建目录。"
 
-#: src/dvr/dvr_config.c:1249
+#: src/dvr/dvr_config.c:1252
 msgid "Create files using these permissions."
 msgstr "使用这些权限创建文件。"
 
@@ -2039,7 +2034,7 @@ msgstr "创建网络名称标签"
 msgid "Create network name tags (set by provider)."
 msgstr "创建网络名称标签（由供应商设定的）。"
 
-#: src/wizard.c:1133
+#: src/wizard.c:1185
 msgid "Create network tags"
 msgstr "创建网络标签"
 
@@ -2047,15 +2042,15 @@ msgstr "创建网络标签"
 msgid "Create provider name tags"
 msgstr "创建供应商名称标签"
 
-#: src/wizard.c:1124
+#: src/wizard.c:1176
 msgid "Create provider tags"
 msgstr "创建供应商标签"
 
-#: src/dvr/dvr_config.c:1468
+#: src/dvr/dvr_config.c:1471
 msgid "Create scene markers"
 msgstr "创建场景标签"
 
-#: src/dvr/dvr_config.c:1469
+#: src/dvr/dvr_config.c:1472
 msgid ""
 "Create scene markers in recordings based on the EPG start/stop times when "
 "available."
@@ -2065,7 +2060,7 @@ msgstr "在可用时，根据 EPG 开始/停止时间在录像中创建场景标
 msgid "Create tags"
 msgstr "创建标签"
 
-#: src/dvr/dvr_config.c:1458
+#: src/dvr/dvr_config.c:1461
 msgid ""
 "Create tags in recordings using media containers that support metadata (if "
 "possible)."
@@ -2095,7 +2090,7 @@ msgstr "制作人员，如剧组成员等"
 msgid "Credits: "
 msgstr "制作人员："
 
-#: src/tvhlog.c:105 src/input/mpegts/mpegts_mux_sched.c:154
+#: src/tvhlog.c:105 src/input/mpegts/mpegts_mux_sched.c:156
 msgid "Cron"
 msgstr "计划任务"
 
@@ -2115,7 +2110,7 @@ msgstr "文化（不含音乐）"
 msgid "Culture magazines"
 msgstr "文化杂志"
 
-#: src/input/mpegts/satip/satip.c:427
+#: src/input/mpegts/satip/satip.c:429
 msgid "Current RTSP port."
 msgstr "当前 RTSP 端口。"
 
@@ -2131,7 +2126,7 @@ msgstr "当前目标数量。"
 msgid "Current object size."
 msgstr "当前对象大小"
 
-#: src/input/mpegts/satip/satip.c:459
+#: src/input/mpegts/satip/satip.c:461
 msgid "Current tuner configuration."
 msgstr "当前调谐器配置。"
 
@@ -2215,7 +2210,7 @@ msgstr "DVB EPG 表"
 msgid "DVB Inputs - Multiplex"
 msgstr "DVB 输入 - 复用"
 
-#: src/input/mpegts/mpegts_mux_sched.c:128
+#: src/input/mpegts/mpegts_mux_sched.c:130
 msgid "DVB Inputs - Mux Schedulers"
 msgstr "DVB 输入 - 复用器计划任务"
 
@@ -2271,7 +2266,7 @@ msgstr "DVB-S"
 msgid "DVB-S Network"
 msgstr "DVB-S 网络"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:248
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:250
 msgid "DVB-S Satellite Configuration"
 msgstr "DVB-S 卫星配置"
 
@@ -2299,7 +2294,7 @@ msgstr "DVB-T 复用"
 msgid "DVB-T2"
 msgstr "DVB-T2"
 
-#: src/access.c:1427
+#: src/access.c:1655
 msgid "DVR"
 msgstr "DVR"
 
@@ -2307,7 +2302,7 @@ msgstr "DVR"
 msgid "DVR - Auto-recording (Autorecs)"
 msgstr "DVR - 自动录制（Autorecs）"
 
-#: src/dvr/dvr_config.c:945
+#: src/dvr/dvr_config.c:948
 msgid "DVR - Profiles"
 msgstr "DVR - 配置文件"
 
@@ -2324,15 +2319,15 @@ msgstr "录像 Inotify"
 msgid "DVR configuration"
 msgstr "DVR 设置"
 
-#: src/access.c:1903
+#: src/access.c:2131
 msgid "DVR configuration profiles"
 msgstr "DVR "
 
-#: src/access.c:1549
+#: src/access.c:1777
 msgid "DVR configurations"
 msgstr "DVR 设置"
 
-#: src/htsp_server.c:2181
+#: src/htsp_server.c:2183
 msgid "DVR entry not found"
 msgstr "找不到 DVR 条目"
 
@@ -2368,15 +2363,15 @@ msgstr "DVR 覆盖：不重要"
 msgid "DVR profile to use/used for the recording."
 msgstr "录制所使用的 DVR 配置文件。"
 
-#: src/htsp_server.c:2627 src/htsp_server.c:2990
+#: src/htsp_server.c:2629 src/htsp_server.c:2992
 msgid "DVR schedule does not exist"
 msgstr "DVR 计划不存在"
 
-#: src/htsp_server.c:2998
+#: src/htsp_server.c:3000
 msgid "DVR schedule does not have a file yet"
 msgstr "DVR 计划暂无文件"
 
-#: src/htsp_server.c:2575
+#: src/htsp_server.c:2577
 msgid "DVR schedule not found"
 msgstr "找不到 DVR 计划"
 
@@ -2408,11 +2403,11 @@ msgstr "录像-即将/当前"
 msgid "Dance"
 msgstr "舞蹈"
 
-#: src/access.c:1512
+#: src/access.c:1740
 msgid "Dark"
 msgstr "深色"
 
-#: src/dvr/dvr_config.c:1132
+#: src/dvr/dvr_config.c:1135
 msgid "Data error threshold for failed recordings (0=off)"
 msgstr "数据 错误 threshold for failed 录像 (0=off)"
 
@@ -2456,7 +2451,7 @@ msgstr "规则应适用的星期几。"
 msgid "Days of week"
 msgstr "星期"
 
-#: src/dvr/dvr_config.c:1044
+#: src/dvr/dvr_config.c:1047
 msgid ""
 "Days to retain information about recordings. Once this period is exceeded, "
 "duplicate detection will not be possible."
@@ -2490,7 +2485,7 @@ msgstr "调试追踪（底层）"
 msgid "Debugging"
 msgstr "调试"
 
-#: src/access.c:1487 src/access.c:1499 src/config.c:2129 src/profile.c:334
+#: src/access.c:1715 src/access.c:1727 src/config.c:2129 src/profile.c:334
 #: src/dvr/dvr_db.c:3787 src/transcoding/codec/profile_video_class.c:59
 msgid "Default"
 msgstr "默认"
@@ -2515,7 +2510,7 @@ msgstr "默认语言"
 msgid "Default language(s)"
 msgstr "默认语言"
 
-#: src/access.c:1813
+#: src/access.c:2041
 msgid "Default language."
 msgstr "默认语言。"
 
@@ -2531,11 +2526,11 @@ msgstr "默认优先级"
 msgid "Default server config"
 msgstr "默认服务器配置"
 
-#: src/access.c:1594 src/access.c:1830 src/config.c:2463
+#: src/access.c:1822 src/access.c:2058 src/config.c:2463
 msgid "Default tab"
 msgstr "默认标签页"
 
-#: src/access.c:1791
+#: src/access.c:2019
 msgid "Default user interface level."
 msgstr "默认用户权限级别。"
 
@@ -2543,7 +2538,7 @@ msgstr "默认用户权限级别。"
 msgid "Default view level"
 msgstr "默认查看级别"
 
-#: src/input/mpegts/satip/satip_satconf.c:405
+#: src/input/mpegts/satip/satip_satconf.c:407
 msgid ""
 "Define network group to limit network usage (value 1-1000). All SAT>IP "
 "positions in the same group must have identical network limit, otherwise the"
@@ -2611,16 +2606,16 @@ msgstr "描述"
 msgid "Detective"
 msgstr "侦探"
 
-#: src/input/mpegts/satip/satip.c:522
+#: src/input/mpegts/satip/satip.c:524
 msgid "Device ID"
 msgstr "设备 ID"
 
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:234
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:236
 msgid "Device model"
 msgstr "设备型号"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:159
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:699
+#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:161
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:701
 msgid "Device path"
 msgstr "设备路径"
 
@@ -2631,14 +2626,11 @@ msgstr "sysfs 中的设备路径"
 #: src/config.c:2828
 msgid ""
 "Differentiated Services Code Point / Type of Service: Set the service class "
-"Tvheadend sends with each packet. Depending on the option selected this "
-"tells your router the prority in which to give packets sent from Tvheadend, "
-"this option does not usually need changing. See "
+"Tvheadend sends with each packet. Depending on the option selected, this "
+"tells your router the priority to assign to packets sent from Tvheadend. "
+"This option does not usually need changing. See "
 "https://en.wikipedia.org/wiki/Differentiated_services for more information. "
 msgstr ""
-"区分服务代码点/服务类型：设置 Tvheadend 随每个报文发送的服务分类。根据选择的选项，它告诉你的路由器从 Tvheadend "
-"发送数据包的优先级，这个选项通常不需要改变。更多信息请参见 "
-"https://en.wikipedia.org/wiki/Differentiated_services 。"
 
 #: src/config.c:2192
 msgid "Digest"
@@ -2670,7 +2662,7 @@ msgid ""
 "subdirectory"
 msgstr "目录覆盖。覆盖 DVR 设置中的子目录规则，并使用此条目将所有完成的录像存入指定的子目录。"
 
-#: src/dvr/dvr_config.c:1238
+#: src/dvr/dvr_config.c:1241
 msgid "Directory permissions (octal, e.g. 0775)"
 msgstr "目录权限（八进制，例：0775）"
 
@@ -2720,7 +2712,7 @@ msgstr "禁用所有访问控制检查"
 msgid "Disable debug on stderr"
 msgstr "禁用 stderr 上的调试信息"
 
-#: src/input/mpegts/satip/satip.c:398
+#: src/input/mpegts/satip/satip.c:400
 msgid "Disable device/firmware-specific workarounds"
 msgstr "禁用特定于设备/固件的修补"
 
@@ -2747,11 +2739,11 @@ msgstr "使用 NIT 表发现更多复用（如有）。"
 msgid "Discussion"
 msgstr "讨论"
 
-#: src/tvhlog.c:166 src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1729
+#: src/tvhlog.c:166 src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1733
 msgid "DiseqC"
 msgstr "DiSEqC"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:275
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:277
 msgid "DiseqC repeats"
 msgstr "DiseqC 重复次数"
 
@@ -2767,13 +2759,13 @@ msgstr "显示标题"
 msgid "Do not send X_SATIPM3U information in the XML description to clients."
 msgstr "不要将 XML 描述中的 X_SATIPM3U 信息发送到客户端。"
 
-#: src/access.c:1893
+#: src/access.c:2121
 msgid ""
-"Do not send any stream specific information to the HTSP client like signal "
-"strength, input source etc."
-msgstr "不要将任何特定于流的信息发送到 HTSP 客户端，如信号强度、输入源等。"
+"Do not send any stream-specific information to the HTSP client, like signal "
+"strength, input source, etc."
+msgstr ""
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:232
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:233
 msgid "Do not set"
 msgstr "不要设定"
 
@@ -2793,18 +2785,18 @@ msgid ""
 msgstr "不要当一个加密的流不能被通常应该能够解密的CA客户端解密时中止流。"
 
 #: src/main.c:889
-msgid "Don't backup configuration tree at upgrade"
-msgstr "不要在升级时备份配置树。"
+msgid "Don't back up configuration tree at upgrade"
+msgstr ""
 
-#: src/dvr/dvr_config.c:1415
+#: src/dvr/dvr_config.c:1418
 msgid "Don't include the title in the filename."
 msgstr "不要在文件名中包括节目标题。"
 
-#: src/dvr/dvr_config.c:1414
+#: src/dvr/dvr_config.c:1417
 msgid "Don't include title in filename"
 msgstr "不在文件名中包括标题"
 
-#: src/dvr/dvr_config.c:768
+#: src/dvr/dvr_config.c:771
 msgid "Don't keep"
 msgstr "不保持"
 
@@ -2840,7 +2832,7 @@ msgstr "戏剧"
 msgid "Drop \"fe=\" parameter"
 msgstr "丢弃 \"fe=\" 属性"
 
-#: src/dvr/dvr_autorec.c:1403 src/dvr/dvr_config.c:1522
+#: src/dvr/dvr_autorec.c:1403 src/dvr/dvr_config.c:1525
 msgid "Duplicate handling"
 msgstr "复制操作"
 
@@ -2932,15 +2924,15 @@ msgstr "EPG 扫描"
 msgid "EPG scan time-out in seconds (30-7200)"
 msgstr "EPG 扫描超时（30-7200 秒）"
 
-#: src/channels.c:507
+#: src/channels.c:518
 msgid "EPG source"
 msgstr "EPG 来源"
 
-#: src/config.c:2529 src/dvr/dvr_config.c:1478
+#: src/config.c:2529 src/dvr/dvr_config.c:1481
 msgid "EPG update window"
 msgstr "EPG 更新窗口"
 
-#: src/dvr/dvr_config.c:978
+#: src/dvr/dvr_config.c:981
 msgid "EPG/Autorec Settings"
 msgstr "EPG/自动录制设置"
 
@@ -2981,7 +2973,7 @@ msgstr "初级流过滤器"
 msgid "Elementary stream filter"
 msgstr "初级流过滤器"
 
-#: src/access.c:2246 src/input/mpegts/mpegts_mux.c:484
+#: src/access.c:2474 src/input/mpegts/mpegts_mux.c:484
 #: src/transcoding/codec/profile_video_class.c:84
 msgid "Enable"
 msgstr "启用"
@@ -3022,50 +3014,50 @@ msgstr "启用调试到文件"
 msgid "Enable debug to syslog"
 msgstr "启用调试到 syslog"
 
-#: src/access.c:1968
+#: src/access.c:2196
 msgid ""
 "Enable exclusion of user-config defined channel tags. This will prevent the "
 "user from accessing channels associated with the tags selected (below)."
 msgstr "启用排除用户配置的频道标签。这将阻止用户访问与所选标签（如下）相关的频道。"
 
-#: src/input/mpegts/satip/satip.c:353
+#: src/input/mpegts/satip/satip.c:355
 msgid ""
 "Enable if the SAT>IP box requests plts=on parameter in the SETUP RTSP "
 "command for DVB-S2 muxes."
 msgstr "当 SAT>IP 接收机对 DVB-S2 复用在 SETUP RTSP 命令中请求 plts=on 参数时启用。"
 
-#: src/input/mpegts/satip/satip.c:374
+#: src/input/mpegts/satip/satip.c:376
 msgid ""
 "Enable if the SAT>IP box requires pids=21 parameter in the SETUP RTSP "
 "command"
 msgstr "当 SAT>IP 接收机对 DVB-S2 复用在 SETUP RTSP 命令中请求 pids=21 参数时启用"
 
-#: src/input/mpegts/satip/satip.c:363
+#: src/input/mpegts/satip/satip.c:365
 msgid ""
 "Enable if the SAT>IP box requires ro= parameter in the SETUP RTSP command "
 "for DVB-S2 muxes."
 msgstr "当 SAT>IP 接收机对 DVB-S2 复用在 SETUP RTSP 命令中请求 ro= 参数时启用。"
 
-#: src/input/mpegts/satip/satip.c:333
+#: src/input/mpegts/satip/satip.c:335
 msgid "Enable if the SAT>IP box supports the addpids/delpids commands."
 msgstr "当 SAT>IP 接收机支持 addpids/delpids 命令时启用。"
 
-#: src/input/mpegts/satip/satip.c:342
+#: src/input/mpegts/satip/satip.c:344
 msgid ""
 "Enable if the SAT>IP box supports the frontend identifier. This allows the "
 "auto-tuner allocation, but it might cause trouble for boxes with different "
 "tuner reception connections like satellite inputs."
 msgstr "当 SAT>IP 接收机支持前端标识号时启用。这将允许自动调谐器分配，但可能会给具有不同调谐器接收连接（如卫星输入）的接收机带来问题。"
 
-#: src/input/mpegts/satip/satip.c:289
+#: src/input/mpegts/satip/satip.c:291
 msgid "Enable or disable fast input switching."
 msgstr "启用或禁用快速输入切换。"
 
-#: src/input/mpegts/satip/satip.c:297
+#: src/input/mpegts/satip/satip.c:299
 msgid "Enable or disable full mux mode."
 msgstr "启用或禁用全复用器模式。"
 
-#: src/input/mpegts/satip/satip_satconf.c:355
+#: src/input/mpegts/satip/satip_satconf.c:357
 msgid "Enable or disable this configuration."
 msgstr "启用或禁用该配置。"
 
@@ -3074,8 +3066,8 @@ msgid "Enable over-the-air program guide (EPG) scanning on this input device."
 msgstr "在此输入设备上启用 OTA 电子节目指南（EPG）扫描。"
 
 #: src/config.c:2485
-msgid "Enable parser for kodi label formatting"
-msgstr "启用 Kodi 标签格式解析器"
+msgid "Enable parser for Kodi label formatting"
+msgstr ""
 
 #: src/tvhlog.c:862
 msgid "Enable syslog"
@@ -3135,7 +3127,7 @@ msgstr ""
 "启用, 禁用 or 忽略 the 复用器. When the 复用器 is marked as 忽略, all discovered 服务 are "
 "已移除."
 
-#: src/descrambler/caclient.c:303
+#: src/descrambler/caclient.c:305
 msgid "Enable/Disable CA client."
 msgstr "启用/禁用条件接收客户端。"
 
@@ -3155,7 +3147,7 @@ msgstr ""
 "启用/禁用 the CAs (conditional accesses) 标签页 for the advanced 查看 级别. By 默认, it's"
 " visible only to the 专家 级别."
 
-#: src/access.c:1754
+#: src/access.c:1982
 msgid "Enable/Disable the entry."
 msgstr "启用/禁用条目。"
 
@@ -3207,7 +3199,7 @@ msgstr "启用/禁用导频音。"
 msgid "Enable/disable power save mode (if supported by the device)."
 msgstr "启用/禁用 power 保存 模式 (if 支持的 by the 设备)."
 
-#: src/profile.c:325 src/dvr/dvr_config.c:997
+#: src/profile.c:325 src/dvr/dvr_config.c:1000
 msgid "Enable/disable profile."
 msgstr "启用/禁用配置。"
 
@@ -3252,16 +3244,16 @@ msgstr ""
 msgid "Enable/disable the bouquet."
 msgstr "启用/禁用频道包。"
 
-#: src/channels.c:422
+#: src/channels.c:433
 msgid "Enable/disable the channel."
 msgstr "启用/禁用频道。"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:632
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:634
 msgid "Enable/disable the device."
 msgstr "启用/禁用设备。"
 
-#: src/access.c:2301 src/access.c:2478 src/dvr/dvr_db.c:4584
-#: src/dvr/dvr_timerec.c:537 src/input/mpegts/mpegts_mux_sched.c:139
+#: src/access.c:2529 src/access.c:2706 src/dvr/dvr_db.c:4584
+#: src/dvr/dvr_timerec.c:537 src/input/mpegts/mpegts_mux_sched.c:141
 msgid "Enable/disable the entry."
 msgstr "启用/禁用条目。"
 
@@ -3273,7 +3265,7 @@ msgstr "启用/禁用抓取器。"
 msgid "Enable/disable the rating label."
 msgstr "启用/禁用 the rating label."
 
-#: src/channels.c:1776
+#: src/channels.c:1788
 msgid "Enable/disable the tag."
 msgstr "启用/禁用标签。"
 
@@ -3281,18 +3273,18 @@ msgstr "启用/禁用标签。"
 msgid "Enable/disable tuner/adapter."
 msgstr "启用/禁用调谐器/适配器。"
 
-#: src/access.c:1753 src/access.c:2300 src/access.c:2477 src/channels.c:400
-#: src/channels.c:421 src/channels.c:1775 src/service.c:172
+#: src/access.c:1981 src/access.c:2528 src/access.c:2705 src/channels.c:400
+#: src/channels.c:432 src/channels.c:1787 src/service.c:172
 #: src/imagecache.c:96 src/esfilter.c:620 src/profile.c:324 src/bouquet.c:1212
 #: src/ratinglabels.c:634 src/epggrab/module.c:171 src/epggrab/channel.c:784
 #: src/dvr/dvr_db.c:4583 src/dvr/dvr_autorec.c:1148 src/dvr/dvr_timerec.c:536
-#: src/dvr/dvr_config.c:996 src/descrambler/caclient.c:302
+#: src/dvr/dvr_config.c:999 src/descrambler/caclient.c:304
 #: src/input/mpegts/mpegts_input.c:239 src/input/mpegts/mpegts_network.c:191
-#: src/input/mpegts/mpegts_mux.c:535 src/input/mpegts/mpegts_mux_sched.c:138
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1547
-#: src/input/mpegts/satip/satip_satconf.c:354 src/timeshift.c:206
+#: src/input/mpegts/mpegts_mux.c:535 src/input/mpegts/mpegts_mux_sched.c:140
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1550
+#: src/input/mpegts/satip/satip_satconf.c:356 src/timeshift.c:206
 #: src/transcoding/codec/profile_class.c:301
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:631
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:633
 msgid "Enabled"
 msgstr "已启用"
 
@@ -3304,19 +3296,19 @@ msgstr "编码算法复杂度"
 msgid "Encrypted"
 msgstr "已加密"
 
-#: src/htsp_server.c:912
+#: src/htsp_server.c:914
 msgid "Encrypted service"
 msgstr "加密服务"
 
-#: src/wizard.c:455
+#: src/wizard.c:507
 msgid "Enter a non-admin user password."
 msgstr "Enter a non-admin 用户 密码."
 
-#: src/wizard.c:446
+#: src/wizard.c:498
 msgid "Enter a non-admin user username."
 msgstr "Enter a non-admin 用户 username."
 
-#: src/wizard.c:415
+#: src/wizard.c:467
 msgid ""
 "Enter allowed network prefix(es). You can enter a comma-separated list of "
 "prefixes here."
@@ -3324,11 +3316,11 @@ msgstr ""
 "Enter allowed 网络 prefix(es). You can enter a comma-separated 列表 of prefixes "
 "here."
 
-#: src/wizard.c:436
+#: src/wizard.c:488
 msgid "Enter an administrator password."
 msgstr "Enter an administrator 密码."
 
-#: src/wizard.c:425
+#: src/wizard.c:477
 msgid ""
 "Enter an administrator username. Note: do not use the same username as the "
 "superuser backdoor account."
@@ -3346,11 +3338,9 @@ msgstr ""
 
 #: src/tvhlog.c:905
 msgid ""
-"Enter comma-separated list of subsystems you want to get traces for (e.g "
+"Enter comma-separated list of subsystems you want to get traces for (e.g. "
 "linuxdvb,subscription,mpegts)."
 msgstr ""
-"Enter comma-separated 列表 of subsystems you want to get traces for (e.g "
-"linuxdvb,订阅,mpegts)."
 
 #: src/satip/server.c:774
 msgid ""
@@ -3362,11 +3352,9 @@ msgstr ""
 
 #: src/satip/server.c:784
 msgid ""
-"Enter external PORT if behind Forwarding redirection.(0 = use the same local"
-" port)."
+"Enter external PORT if behind Forwarding redirection. (0 = use the same "
+"local port)."
 msgstr ""
-"Enter external 端口 if behind Forwarding redirection.(0 = use the same local "
-"端口)."
 
 #: src/tvhlog.c:853
 msgid ""
@@ -3445,7 +3433,7 @@ msgstr "偶数密钥"
 msgid "Even key."
 msgstr "偶数密钥。"
 
-#: src/htsp_server.c:1810 src/htsp_server.c:1835
+#: src/htsp_server.c:1812 src/htsp_server.c:1837
 msgid "Event does not exist"
 msgstr "事件 does not exist"
 
@@ -3453,7 +3441,7 @@ msgstr "事件 does not exist"
 msgid "Every day"
 msgstr "每天"
 
-#: src/access.c:1967
+#: src/access.c:2195
 msgid "Exclude channel tags"
 msgstr "排除频道标签"
 
@@ -3465,7 +3453,7 @@ msgstr "探险"
 msgid "Experimental film"
 msgstr "实验电影"
 
-#: src/access.c:1490 src/config.c:2161
+#: src/access.c:1718 src/config.c:2161
 msgid "Expert"
 msgstr "专家"
 
@@ -3529,7 +3517,7 @@ msgstr "External URL of the 频道包."
 msgid "External position"
 msgstr "外部位置"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:763
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:765
 msgid "External rotor command"
 msgstr "外部旋转器命令"
 
@@ -3557,7 +3545,7 @@ msgstr "Extra 停止 时间"
 msgid "Extra text"
 msgstr "Extra 文本"
 
-#: src/dvr/dvr_config.c:1578
+#: src/dvr/dvr_config.c:1581
 msgid "Extra warming up time (seconds)"
 msgstr "Extra warming up 时间 (seconds)"
 
@@ -3565,7 +3553,7 @@ msgstr "Extra warming up 时间 (seconds)"
 msgid "FAIL"
 msgstr "失败"
 
-#: src/input/mpegts/satip/satip.c:341
+#: src/input/mpegts/satip/satip.c:343
 msgid "FE supported"
 msgstr "FE 支持的"
 
@@ -3604,11 +3592,11 @@ msgstr "纪实主题"
 msgid "Failed"
 msgstr "失败"
 
-#: src/htsp_server.c:3010
+#: src/htsp_server.c:3012
 msgid "Failed to open image"
 msgstr "Failed to open 图像"
 
-#: src/access.c:1691
+#: src/access.c:1919
 msgid "Failed view"
 msgstr "Failed 查看"
 
@@ -3628,7 +3616,7 @@ msgstr "奇幻"
 msgid "Fashion"
 msgstr "时尚"
 
-#: src/input/mpegts/satip/satip.c:288
+#: src/input/mpegts/satip/satip.c:290
 msgid "Fast input switch"
 msgstr "Fast 输入 switch"
 
@@ -3636,7 +3624,7 @@ msgstr "Fast 输入 switch"
 msgid "Fastscan DVB"
 msgstr "快速扫描 DVB"
 
-#: src/dvr/dvr_config.c:1162
+#: src/dvr/dvr_config.c:1165
 msgid ""
 "Fetch additional artwork from installed providers. Tvheadend has a 'tmdb' "
 "and `tvdb' provider which require you to specify your authorized key in the "
@@ -3646,11 +3634,11 @@ msgstr ""
 "and `tvdb' provider which require you to specify your authorized key in the "
 "选项 below."
 
-#: src/dvr/dvr_config.c:1161
+#: src/dvr/dvr_config.c:1164
 msgid "Fetch artwork for new recordings."
 msgstr "Fetch artwork for 新建 录像."
 
-#: src/dvr/dvr_config.c:1172
+#: src/dvr/dvr_config.c:1175
 msgid "Fetch artwork for unidentifiable broadcasts."
 msgstr "获取无法识别广播的节目图片。"
 
@@ -3670,7 +3658,7 @@ msgstr "文件 名称 for this rating's 图标."
 msgid "File not created"
 msgstr "文件 not created"
 
-#: src/dvr/dvr_config.c:1248
+#: src/dvr/dvr_config.c:1251
 msgid "File permissions (octal, e.g. 0664)"
 msgstr "文件 permissions (octal, e.g. 0664)"
 
@@ -3694,11 +3682,11 @@ msgstr "Filename (including 路径)"
 msgid "Filename used by the entry."
 msgstr "Filename used by the 条目."
 
-#: src/dvr/dvr_config.c:967
+#: src/dvr/dvr_config.c:970
 msgid "Filename/Tagging Settings"
 msgstr "Filename/Tagging 设置"
 
-#: src/dvr/dvr_config.c:959
+#: src/dvr/dvr_config.c:962
 msgid "Filesystem Settings"
 msgstr "Filesystem 设置"
 
@@ -3718,7 +3706,7 @@ msgstr "过滤"
 msgid "Fine arts"
 msgstr "美术"
 
-#: src/wizard.c:1222 src/dvr/dvr_db.c:662
+#: src/wizard.c:1274 src/dvr/dvr_db.c:662
 msgid "Finished"
 msgstr "已完成"
 
@@ -3758,22 +3746,22 @@ msgstr "民俗"
 msgid "Football"
 msgstr "足球"
 
-#: src/dvr/dvr_config.c:1144
+#: src/dvr/dvr_config.c:1147
 msgid "For autorecs, attempt to find better time slots"
 msgstr "For autorecs, attempt to 查找 better 时间 slots"
 
 #: src/input/mpegts/iptv/iptv_mux.c:291
-msgid "For example: 12610500. This frequency is 12610.5Mhz or 12.6105Ghz."
-msgstr "For example: 12610500. This 频率 is 12610.5Mhz or 12.6105Ghz."
+msgid "For example: 12610500. This frequency is 12610.5MHz or 12.6105GHz."
+msgstr ""
 
 #: src/input/mpegts/mpegts_mux_dvb.c:546 src/input/mpegts/mpegts_mux_dvb.c:554
 #: src/input/mpegts/iptv/iptv_mux.c:283
-msgid "For example: 312000000. This frequency is 312Mhz."
-msgstr "For example: 312000000. This 频率 is 312Mhz."
+msgid "For example: 312000000. This frequency is 312MHz."
+msgstr ""
 
 #: src/input/mpegts/iptv/iptv_mux.c:275
-msgid "For example: 658000000. This frequency is 658Mhz."
-msgstr "For example: 658000000. This 频率 is 658Mhz."
+msgid "For example: 658000000. This frequency is 658MHz."
+msgstr ""
 
 #: src/input/mpegts/mpegts_mux.c:495
 msgid "Force (auto)"
@@ -3787,7 +3775,7 @@ msgstr "Force 条件接收 ID (e.g. 0x2600)"
 msgid "Force RTSP announcement of the external (NAT) ip:port"
 msgstr "Force RTSP announcement of the external (NAT) IP:端口"
 
-#: src/input/mpegts/satip/satip.c:416
+#: src/input/mpegts/satip/satip.c:418
 #: src/input/mpegts/satip/satip_frontend.c:341
 msgid ""
 "Force all network connections to this tuner to be made over the specified IP"
@@ -3821,7 +3809,7 @@ msgstr "Force initial EPG grab at 开始-up (internal 抓取器)"
 msgid "Force old status"
 msgstr "Force 旧 状态"
 
-#: src/input/mpegts/satip/satip.c:352
+#: src/input/mpegts/satip/satip.c:354
 msgid "Force pilot for DVB-S2"
 msgstr "强制 DVB-S2 导频"
 
@@ -3878,8 +3866,8 @@ msgstr ""
 "编号 (+1) will be used as the RTCP 端口."
 
 #: src/input/mpegts/mpegts_service.c:308
-msgid "Force usage of entered CA ID on this service."
-msgstr "Force usage of entered 条件接收 ID on this 服务."
+msgid "Force usage of the entered CA ID on this service."
+msgstr ""
 
 #: src/streaming.c:453
 msgid "Forced OK"
@@ -3889,8 +3877,8 @@ msgstr "强制确定"
 msgid "Foreign countries"
 msgstr "国外"
 
-#: src/dvr/dvr_db.c:3816 src/dvr/dvr_db.c:3840 src/dvr/dvr_config.c:793
-#: src/dvr/dvr_config.c:857
+#: src/dvr/dvr_db.c:3816 src/dvr/dvr_db.c:3840 src/dvr/dvr_config.c:796
+#: src/dvr/dvr_config.c:860
 msgid "Forever"
 msgstr "永久"
 
@@ -3898,23 +3886,23 @@ msgstr "永久"
 msgid "Fork and run as daemon"
 msgstr "Fork 并以守护进程运行"
 
-#: src/access.c:1999
+#: src/access.c:2227
 msgid "Format for htsp output"
 msgstr "格式 for HTSP 输出"
 
-#: src/access.c:1989
+#: src/access.c:2217
 msgid "Format for xmltv output"
 msgstr "格式 for xmltv 输出"
 
-#: src/dvr/dvr_config.c:1270
+#: src/dvr/dvr_config.c:1273
 msgid "Format string/Pathname specification"
 msgstr "格式 字符串/Pathname specification"
 
-#: src/wizard.c:1031
+#: src/wizard.c:1083
 msgid "Found muxes"
 msgstr "Found 复用器"
 
-#: src/wizard.c:1040
+#: src/wizard.c:1092
 msgid "Found services"
 msgstr "Found 服务"
 
@@ -3943,16 +3931,16 @@ msgstr ""
 msgid "Free subscription weight"
 msgstr "Free 订阅 weight"
 
-#: src/dvr/dvr_config.c:1201
+#: src/dvr/dvr_config.c:1204
 msgid "Free-form field, enter whatever you like here."
 msgstr "Free-form 字段, enter whatever you like here."
 
-#: src/access.c:2010 src/access.c:2356 src/access.c:2493 src/channels.c:1844
+#: src/access.c:2238 src/access.c:2584 src/access.c:2721 src/channels.c:1856
 #: src/dvr/dvr_db.c:5105 src/dvr/dvr_autorec.c:1492 src/dvr/dvr_timerec.c:680
 msgid "Free-form text field, enter whatever you like here."
 msgstr "Free-form 文本 字段, enter whatever you like here."
 
-#: src/bouquet.c:1339 src/epggrab/channel.c:909 src/descrambler/caclient.c:320
+#: src/bouquet.c:1339 src/epggrab/channel.c:909 src/descrambler/caclient.c:322
 msgid "Free-form text field, enter whatever you like."
 msgstr "Free-form 文本 字段, enter whatever you like."
 
@@ -3974,8 +3962,8 @@ msgstr "Free-格式 文本 字段. Enter whatever you like here."
 msgid "Frequency (Hz)"
 msgstr "频率 (Hz)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:536
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:600
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:538
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:602
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:174
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:232
 msgid "Frequency (MHz)"
@@ -3989,8 +3977,8 @@ msgstr "频率 (kHz)"
 msgid "Fri"
 msgstr "周五"
 
-#: src/input/mpegts/satip/satip.c:442
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:227
+#: src/input/mpegts/satip/satip.c:444
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:229
 msgid "Friendly name"
 msgstr "Friendly 名称"
 
@@ -4004,15 +3992,15 @@ msgstr "Frontend 编号"
 msgid "Frontend path"
 msgstr "Frontend 路径"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:289
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:291
 msgid "Full DiseqC"
 msgstr "Full DiSEqC"
 
-#: src/input/mpegts/satip/satip.c:296
+#: src/input/mpegts/satip/satip.c:298
 msgid "Full mux RX mode supported"
 msgstr "Full 复用器 RX 模式 支持的"
 
-#: src/channels.c:1817
+#: src/channels.c:1829
 msgid ""
 "Full path to an icon used to depict the tag. This can be a TV network "
 "logotype, etc."
@@ -4055,8 +4043,8 @@ msgstr "收集代码的时序统计"
 #: src/tvhlog.c:835 src/epggrab.c:367 src/profile.c:296 src/profile.c:1344
 #: src/profile.c:1590 src/profile.c:1825 src/profile.c:2502
 #: src/satip/server.c:657 src/epggrab/module/xmltv.c:1665
-#: src/epggrab/module/xmltv.c:1768 src/dvr/dvr_config.c:955
-#: src/descrambler/caclient.c:276 src/transcoding/codec/profile_class.c:232
+#: src/epggrab/module/xmltv.c:1768 src/dvr/dvr_config.c:958
+#: src/descrambler/caclient.c:278 src/transcoding/codec/profile_class.c:232
 #: src/descrambler/cclient.c:1357 src/descrambler/dvbcam.c:848
 msgid "General Settings"
 msgstr "General 设置"
@@ -4152,7 +4140,7 @@ msgstr "HDHomerun IP 地址"
 msgid "HEVC - H.265"
 msgstr "HEVC - H.265"
 
-#: src/access.c:1638 src/access.c:1676
+#: src/access.c:1866 src/access.c:1904
 msgid "HTSP"
 msgstr "HTSP"
 
@@ -4176,7 +4164,7 @@ msgstr "HTSP 流 配置方案"
 msgid "HTSP Subscription"
 msgstr "HTSP 订阅"
 
-#: src/access.c:1589
+#: src/access.c:1817
 msgid "HTSP output format"
 msgstr "HTSP 输出格式"
 
@@ -4213,10 +4201,8 @@ msgstr "手工艺"
 #: src/epggrab/module/eit.c:1805
 msgid ""
 "Handle the running state (EITp/f) immediately. Usually, keep this off. It "
-"might increase the recordings accuracy on very slow systems."
+"might increase the recording accuracy on very slow systems."
 msgstr ""
-"Handle the running state (EITp/f) immediately. Usually, 保留 this off. It "
-"might increase the 录像 accuracy on very slow systems."
 
 #: src/transcoding/codec/profile_video_class.c:291
 msgid "Hardware acceleration"
@@ -4252,7 +4238,7 @@ msgstr "层级"
 msgid "High"
 msgstr "高"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:639
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:641
 msgid "High bitrate mode (CI+ CAMs only)"
 msgstr "High 码率 模式 (CI+ CAMs only)"
 
@@ -4260,15 +4246,15 @@ msgstr "High 码率 模式 (CI+ CAMs only)"
 msgid "High frequency offset"
 msgstr "High 频率 offset"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:234
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:235
 msgid "Higher"
 msgstr "更高"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:314
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:316
 msgid "Higher LNB voltage"
 msgstr "Higher 高频头 voltage"
 
-#: src/access.c:1960
+#: src/access.c:2188
 msgid "Highest channel number the user can access."
 msgstr "Highest 频道 编号 the 用户 can 访问."
 
@@ -4303,7 +4289,7 @@ msgstr ""
 msgid "How frequently the upstream provider is checked for changes."
 msgstr "How frequently the upstream provider is checked for 更改."
 
-#: src/dvr/dvr_config.c:1523
+#: src/dvr/dvr_config.c:1526
 msgid "How to handle duplicate recordings."
 msgstr "How to handle duplicate 录像."
 
@@ -4319,7 +4305,7 @@ msgstr ""
 msgid "ID"
 msgstr "ID"
 
-#: src/wizard.c:822
+#: src/wizard.c:874
 msgid "ID of the network."
 msgstr "ID of the 网络."
 
@@ -4335,8 +4321,8 @@ msgstr "空闲等待"
 msgid "IGNORE"
 msgstr "IGNORE"
 
-#: src/input/mpegts/satip/satip.c:415
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:213
+#: src/input/mpegts/satip/satip.c:417
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:215
 msgid "IP address"
 msgstr "IP 地址"
 
@@ -4350,7 +4336,7 @@ msgstr ""
 "and you want to 流 from an HDHomerun without enabling 主机 networking for the "
 "容器."
 
-#: src/access.c:2435
+#: src/access.c:2663
 msgid "IP blocking"
 msgstr "IP 封锁"
 
@@ -4385,8 +4371,8 @@ msgid "IPTV PCR"
 msgstr "IPTV PCR"
 
 #: src/tvhlog.c:164
-msgid "IPTV Subcription"
-msgstr "IPTV 订阅"
+msgid "IPTV Subscription"
+msgstr ""
 
 #: src/input/mpegts/iptv/iptv.c:123
 msgid "IPTV input"
@@ -4440,11 +4426,11 @@ msgstr "ISI (流 ID)"
 msgid "Icon"
 msgstr "图标"
 
-#: src/channels.c:1816
+#: src/channels.c:1828
 msgid "Icon (full URL)"
 msgstr "图标 (full URL)"
 
-#: src/channels.c:473 src/channels.c:1826 src/ratinglabels.c:694
+#: src/channels.c:484 src/channels.c:1838 src/ratinglabels.c:694
 #: src/input/mpegts/iptv/iptv_mux.c:222
 msgid "Icon URL"
 msgstr "图标 URL"
@@ -4457,7 +4443,7 @@ msgstr "图标 base URL"
 msgid "Icon base URL."
 msgstr "图标 base URL."
 
-#: src/channels.c:1834
+#: src/channels.c:1846
 msgid "Icon has title"
 msgstr "图标 has 标题"
 
@@ -4483,7 +4469,7 @@ msgid ""
 " a SeriesLink."
 msgstr "如果未找到 SeriesLink XPath，则使用标准 TVH 方法创建 SeriesLink。"
 
-#: src/dvr/dvr_config.c:1133
+#: src/dvr/dvr_config.c:1136
 msgid ""
 "If a completed recording has this many or more data errors, mark it as "
 "failed. Set to 0 to disable this check."
@@ -4497,7 +4483,7 @@ msgid ""
 "creating an EpisodeLink."
 msgstr "如果未找到 EpisodeLink XPath，则使用标准 TVH 方法创建 EpisodeLink。"
 
-#: src/dvr/dvr_config.c:1112
+#: src/dvr/dvr_config.c:1115
 msgid ""
 "If an error occurs clone the scheduled entry and try to record again (if "
 "possible)."
@@ -4538,15 +4524,11 @@ msgid ""
 "If merge same name is enabled then merge services with the same name into "
 "one channel but using fuzzy logic such as ignoring whitespace, case and some"
 " channel suffixes such as HD. So 'Channel 5+1', 'Channel 5 +1', 'Channel "
-"5+1HD' and 'Channel 5 +1HD' would all merge in to the same channel. The "
-"exact name chosen depends on the order the channels are mapped."
+"5+1HD' and 'Channel 5 +1HD' would all merge into the same channel. The exact"
+" name chosen depends on the order the channels are mapped."
 msgstr ""
-"If merge same 名称 is 已启用 then merge 服务 with the same 名称 into one 频道 but using"
-" fuzzy logic such as ignoring whitespace, case and some 频道 suffixes such as "
-"HD. So '频道 5+1', '频道 5 +1', '频道 5+1HD' and '频道 5 +1HD' would all merge in to"
-" the same 频道. The exact 名称 chosen depends on the order the 频道 are mapped."
 
-#: src/dvr/dvr_config.c:1123
+#: src/dvr/dvr_config.c:1126
 msgid ""
 "If more than x errors occur during a recording schedule a re-record (if "
 "possible)."
@@ -4574,7 +4556,7 @@ msgstr ""
 "to your Tvheadend installation until you 创建 or 编辑\n"
 "the 访问 control from within the Tvheadend Web 界面."
 
-#: src/channels.c:1835
+#: src/channels.c:1847
 msgid ""
 "If set, presentation of the tag icon will not superimpose the tag name on "
 "top of the icon."
@@ -4595,13 +4577,11 @@ msgstr ""
 #: src/profile.c:433
 msgid ""
 "If something fails, try to switch to a different service on another network."
-" Do not try to iterate through all inputs/tuners which are capable to "
-"receive the service."
+" Do not try to iterate through all inputs/tuners which are capable of "
+"receiving the service."
 msgstr ""
-"If something fails, try to switch to a different 服务 on another 网络. Do not "
-"try to iterate through all 输入/调谐器 which are capable to receive the 服务."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:691
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:693
 msgid ""
 "If the DiseqC switch is located before the rotor (i.e. tuner - switch - "
 "rotor), enable this."
@@ -4620,14 +4600,10 @@ msgstr ""
 #: src/input/mpegts/mpegts_input.c:313
 msgid ""
 "If the subscription weight for the input is below the specified threshold, "
-"the tuner is handled as free (according the priority settings). Otherwise, "
-"the next tuner (without any subscriptions) is used. Set this value to 10, if"
-" you are willing to override scan and epggrab subscriptions."
+"the tuner is handled as free (according to the priority settings). "
+"Otherwise, the next tuner (without any subscriptions) is used. Set this "
+"value to 10, if you are willing to override scan and epggrab subscriptions."
 msgstr ""
-"If the 订阅 weight for the 输入 is below the specified threshold, the 调谐器 is "
-"handled as free (according the priority 设置). Otherwise, the 下一个 调谐器 (without"
-" any 订阅) is used. Set this 值 to 10, if you are willing to override 扫描 and "
-"epggrab 订阅."
 
 #: src/input/mpegts/mpegts_mux.c:482
 msgid "Ignore"
@@ -4676,7 +4652,7 @@ msgstr "忽略 provider's 频道 编号"
 msgid "Image Cache"
 msgstr "图像缓存"
 
-#: src/dvr/dvr_config.c:815
+#: src/dvr/dvr_config.c:818
 msgid "Immediately"
 msgstr "立即"
 
@@ -4695,19 +4671,19 @@ msgstr ""
 msgid "Important"
 msgstr "重要"
 
-#: src/dvr/dvr_config.c:1361
+#: src/dvr/dvr_config.c:1364
 msgid "Include channel name in filename"
 msgstr "包含 频道 名称 in filename"
 
-#: src/dvr/dvr_config.c:1372
+#: src/dvr/dvr_config.c:1375
 msgid "Include date in filename"
 msgstr "包含 日期 in filename"
 
-#: src/dvr/dvr_config.c:1394
+#: src/dvr/dvr_config.c:1397
 msgid "Include episode in filename"
 msgstr "包含 剧集 in filename"
 
-#: src/dvr/dvr_config.c:1404
+#: src/dvr/dvr_config.c:1407
 msgid "Include subtitle in filename"
 msgstr "包含 副标题 in filename"
 
@@ -4723,7 +4699,7 @@ msgstr ""
 "包含 teletext in the 时移 buffer. Enabling this may cause issues with some 服务 "
 "where the teletext DTS is invalid."
 
-#: src/dvr/dvr_config.c:1373
+#: src/dvr/dvr_config.c:1376
 msgid ""
 "Include the date for the recording in the event title. This applies to both "
 "the title stored in the file and to the filename itself."
@@ -4731,11 +4707,11 @@ msgstr ""
 "包含 the 日期 for the 录像 in the 事件 标题. This applies to both the 标题 stored in the"
 " 文件 and to the filename itself."
 
-#: src/dvr/dvr_config.c:1405
+#: src/dvr/dvr_config.c:1408
 msgid "Include the episode subtitle in the title (if available)."
 msgstr "包含 the 剧集 副标题 in the 标题 (if 可用)."
 
-#: src/dvr/dvr_config.c:1362
+#: src/dvr/dvr_config.c:1365
 msgid ""
 "Include the name of the channel in the event title. This applies to both the"
 " title stored in the file and to the filename itself."
@@ -4743,11 +4719,11 @@ msgstr ""
 "包含 the 名称 of the 频道 in the 事件 标题. This applies to both the 标题 stored in the "
 "文件 and to the filename itself."
 
-#: src/dvr/dvr_config.c:1395
+#: src/dvr/dvr_config.c:1398
 msgid "Include the season and episode in the title (if available)."
 msgstr "包含 the 季 and 剧集 in the 标题 (if 可用)."
 
-#: src/dvr/dvr_config.c:1384
+#: src/dvr/dvr_config.c:1387
 msgid ""
 "Include the time for the recording in the event title. This applies to both "
 "the title stored in the file and to the filename itself."
@@ -4755,11 +4731,11 @@ msgstr ""
 "包含 the 时间 for the 录像 in the 事件 标题. This applies to both the 标题 stored in the"
 " 文件 and to the filename itself."
 
-#: src/dvr/dvr_config.c:1383
+#: src/dvr/dvr_config.c:1386
 msgid "Include time in filename"
 msgstr "包含 时间 in filename"
 
-#: src/access.c:1746 src/esfilter.c:613 src/descrambler/caclient.c:294
+#: src/access.c:1974 src/esfilter.c:613 src/descrambler/caclient.c:296
 msgid "Index"
 msgstr "索引"
 
@@ -4806,7 +4782,7 @@ msgstr "Intended application 类型."
 msgid "Interface"
 msgstr "界面"
 
-#: src/channels.c:1798 src/epggrab/module.c:55
+#: src/channels.c:1810 src/epggrab/module.c:55
 msgid "Internal"
 msgstr "内部"
 
@@ -4818,7 +4794,7 @@ msgstr "Internal EPG 抓取器"
 msgid "Internal Grabber Settings"
 msgstr "Internal 抓取器 设置"
 
-#: src/htsp_server.c:2006
+#: src/htsp_server.c:2008
 msgid "Internal error"
 msgstr "Internal 错误"
 
@@ -4830,7 +4806,7 @@ msgstr "采访"
 msgid "Invalid"
 msgstr "无效"
 
-#: src/htsp_server.c:2002
+#: src/htsp_server.c:2004
 msgid "Invalid EPG object request"
 msgstr "无效的 EPG 对象请求"
 
@@ -4839,25 +4815,25 @@ msgstr "无效的 EPG 对象请求"
 msgid "Invalid adapter number '%s'\n"
 msgstr "Invalid 适配器 编号 '%s'\n"
 
-#: src/htsp_server.c:1500 src/htsp_server.c:1503 src/htsp_server.c:1788
-#: src/htsp_server.c:1806 src/htsp_server.c:1906 src/htsp_server.c:1992
-#: src/htsp_server.c:2117 src/htsp_server.c:2176 src/htsp_server.c:2343
-#: src/htsp_server.c:2390 src/htsp_server.c:2426 src/htsp_server.c:2455
-#: src/htsp_server.c:2501 src/htsp_server.c:2536 src/htsp_server.c:2572
-#: src/htsp_server.c:2634 src/htsp_server.c:2670 src/htsp_server.c:2679
-#: src/htsp_server.c:2784 src/htsp_server.c:2813 src/htsp_server.c:2842
-#: src/htsp_server.c:2864 src/htsp_server.c:2884 src/htsp_server.c:2886
-#: src/htsp_server.c:2913 src/htsp_server.c:2941 src/htsp_server.c:2980
-#: src/htsp_server.c:3518
+#: src/htsp_server.c:1502 src/htsp_server.c:1505 src/htsp_server.c:1790
+#: src/htsp_server.c:1808 src/htsp_server.c:1908 src/htsp_server.c:1994
+#: src/htsp_server.c:2119 src/htsp_server.c:2178 src/htsp_server.c:2345
+#: src/htsp_server.c:2392 src/htsp_server.c:2428 src/htsp_server.c:2457
+#: src/htsp_server.c:2503 src/htsp_server.c:2538 src/htsp_server.c:2574
+#: src/htsp_server.c:2636 src/htsp_server.c:2672 src/htsp_server.c:2681
+#: src/htsp_server.c:2786 src/htsp_server.c:2815 src/htsp_server.c:2844
+#: src/htsp_server.c:2866 src/htsp_server.c:2886 src/htsp_server.c:2888
+#: src/htsp_server.c:2915 src/htsp_server.c:2943 src/htsp_server.c:2982
+#: src/htsp_server.c:3526
 msgid "Invalid arguments"
 msgstr "无效参数"
 
-#: src/htsp_server.c:3032 src/htsp_server.c:3083 src/htsp_server.c:3119
-#: src/htsp_server.c:3147
+#: src/htsp_server.c:3034 src/htsp_server.c:3091 src/htsp_server.c:3127
+#: src/htsp_server.c:3155
 msgid "Invalid file"
 msgstr "Invalid 文件"
 
-#: src/htsp_server.c:3035 src/htsp_server.c:3150 src/htsp_server.c:3160
+#: src/htsp_server.c:3037 src/htsp_server.c:3158 src/htsp_server.c:3168
 msgid "Invalid parameters"
 msgstr "无效参数"
 
@@ -4895,12 +4871,10 @@ msgstr ""
 #: src/timeshift.c:287
 msgid ""
 "Keep timeshift buffers in RAM only. With this option enabled, the amount of "
-"rewind time is limited by how much RAM TVHeadend is allowed."
+"rewind time is limited by how much RAM Tvheadend is allowed."
 msgstr ""
-"保留 时移 buffers in RAM only. With this 选项 已启用, the amount of rewind 时间 is "
-"limited by how much RAM TVHeadend is allowed."
 
-#: src/dvr/dvr_config.c:1219
+#: src/dvr/dvr_config.c:1222
 msgid "Keep x amount of storage space free."
 msgstr "保留 x amount of storage space free."
 
@@ -4976,7 +4950,7 @@ msgstr "低噪放 (LNA)"
 msgid "LNB"
 msgstr "高频头"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1578
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1581
 msgid "LNB type"
 msgstr "高频头 类型"
 
@@ -4989,7 +4963,7 @@ msgstr "高频头: %s"
 msgid "Label"
 msgstr "标签"
 
-#: src/access.c:1564 src/access.c:1812 src/esfilter.c:649 src/esfilter.c:744
+#: src/access.c:1792 src/access.c:2040 src/esfilter.c:649 src/esfilter.c:744
 #: src/esfilter.c:840 src/esfilter.c:935 src/esfilter.c:1139 src/wizard.c:197
 msgid "Language"
 msgstr "语言"
@@ -5091,15 +5065,15 @@ msgstr "Layer C: 时间 interleaving"
 msgid "Leisure hobbies"
 msgstr "休闲爱好"
 
-#: src/access.c:1511
+#: src/access.c:1739
 msgid "Light"
 msgstr "浅色"
 
-#: src/channels.c:495
+#: src/channels.c:506
 msgid "Limit EPG (days)"
 msgstr "限制 EPG（天）"
 
-#: src/channels.c:496
+#: src/channels.c:507
 msgid ""
 "Limit EPG data to specified days to reduce the memory consumption. The zero "
 "value means unlimited EPG."
@@ -5111,7 +5085,7 @@ msgstr ""
 msgid "Limit audio tracks"
 msgstr "Limit 音频 tracks"
 
-#: src/access.c:1940
+#: src/access.c:2168
 msgid "Limit connections"
 msgstr "限制连接数"
 
@@ -5133,7 +5107,7 @@ msgstr "Limited/limit 扫描 to this 网络 ID only."
 msgid "Linked input"
 msgstr "Linked 输入"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:617
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:619
 msgid "Linux DVB CA"
 msgstr "Linux DVB 条件接收"
 
@@ -5149,7 +5123,7 @@ msgstr "Linux DVB 前端"
 msgid "LinuxDVB Input"
 msgstr "LinuxDVB 输入"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:143
+#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:145
 msgid "LinuxDVB adapter"
 msgstr "LinuxDVB 适配器"
 
@@ -5157,7 +5131,7 @@ msgstr "LinuxDVB 适配器"
 msgid "LinuxDVB network"
 msgstr "LinuxDVB 网络"
 
-#: src/access.c:1769
+#: src/access.c:1997
 msgid "List of allowed IPv4 or IPv6 hosts or networks (comma-separated)."
 msgstr "列表 of allowed IPv4 or IPv6 hosts or 网络 (comma-separated)."
 
@@ -5189,7 +5163,7 @@ msgstr "Local IP 地址"
 msgid "Local Socket Port Number"
 msgstr "Local Socket 端口 编号"
 
-#: src/input/mpegts/satip/satip.c:382
+#: src/input/mpegts/satip/satip.c:384
 msgid "Local bind IP address"
 msgstr "Local bind IP 地址"
 
@@ -5201,43 +5175,43 @@ msgstr "Local 频道 minor"
 msgid "Local channel number"
 msgstr "Local 频道 编号"
 
-#: src/input/mpegts/satip/satip.c:554
+#: src/input/mpegts/satip/satip.c:556
 msgid "Local discovery IP address"
 msgstr "Local discovery IP 地址"
 
-#: src/dvr/dvr_autorec.c:1060 src/dvr/dvr_config.c:904
+#: src/dvr/dvr_autorec.c:1060 src/dvr/dvr_config.c:907
 msgid "Local: Record if different description"
 msgstr "Local: 录制 if different 描述"
 
-#: src/dvr/dvr_autorec.c:1054 src/dvr/dvr_config.c:898
+#: src/dvr/dvr_autorec.c:1054 src/dvr/dvr_config.c:901
 msgid "Local: Record if different episode number"
 msgstr "Local: 录制 if different 剧集 编号"
 
-#: src/dvr/dvr_autorec.c:1058 src/dvr/dvr_config.c:902
+#: src/dvr/dvr_autorec.c:1058 src/dvr/dvr_config.c:905
 msgid "Local: Record if different subtitle"
 msgstr "Local: 录制 if different 副标题"
 
-#: src/dvr/dvr_autorec.c:1056 src/dvr/dvr_config.c:900
+#: src/dvr/dvr_autorec.c:1056 src/dvr/dvr_config.c:903
 msgid "Local: Record if different title"
 msgstr "Local: 录制 if different 标题"
 
-#: src/dvr/dvr_autorec.c:1066 src/dvr/dvr_config.c:910
+#: src/dvr/dvr_autorec.c:1066 src/dvr/dvr_config.c:913
 msgid "Local: Record once per day"
 msgstr "Local: 录制 once per day"
 
-#: src/dvr/dvr_autorec.c:1062 src/dvr/dvr_config.c:906
+#: src/dvr/dvr_autorec.c:1062 src/dvr/dvr_config.c:909
 msgid "Local: Record once per month"
 msgstr "Local: 录制 once per month"
 
-#: src/dvr/dvr_autorec.c:1064 src/dvr/dvr_config.c:908
+#: src/dvr/dvr_autorec.c:1064 src/dvr/dvr_config.c:911
 msgid "Local: Record once per week"
 msgstr "Local: 录制 once per week"
 
-#: src/input/mpegts/satip/satip.c:538
+#: src/input/mpegts/satip/satip.c:540
 msgid "Location"
 msgstr "位置"
 
-#: src/input/mpegts/satip/satip.c:539
+#: src/input/mpegts/satip/satip.c:541
 msgid "Location details of the SAT>IP Server."
 msgstr "Location 详情 of the SAT>IP 服务器."
 
@@ -5290,7 +5264,7 @@ msgstr "低"
 msgid "Low frequency offset"
 msgstr "Low 频率 offset"
 
-#: src/access.c:1951
+#: src/access.c:2179
 msgid "Lowest channel number the user can access."
 msgstr "Lowest 频道 编号 the 用户 can 访问."
 
@@ -5339,8 +5313,8 @@ msgid "MPEG-TS Parser"
 msgstr "MPEG-TS 解析器"
 
 #: src/profile.c:1341
-msgid "MPEG-TS Pass-thru/built-in"
-msgstr "MPEG-TS 透传/内置"
+msgid "MPEG-TS Pass-through/built-in"
+msgstr ""
 
 #: src/profile.c:1587
 msgid "MPEG-TS Spawn/built-in"
@@ -5374,35 +5348,35 @@ msgstr "杂志"
 msgid "Main"
 msgstr "主界面"
 
-#: src/dvr/dvr_config.c:1218
+#: src/dvr/dvr_config.c:1221
 msgid "Maintain free storage space in MiB"
 msgstr "维护可用存储空间（MiB）"
 
-#: src/dvr/dvr_config.c:1228
+#: src/dvr/dvr_config.c:1231
 msgid "Maintain used storage space in MiB (0=disabled)"
 msgstr "Maintain used storage space in MiB (0=已禁用)"
 
-#: src/dvr/dvr_db.c:3839 src/dvr/dvr_config.c:792
+#: src/dvr/dvr_db.c:3839 src/dvr/dvr_config.c:795
 msgid "Maintained space"
 msgstr "维护空间"
 
-#: src/dvr/dvr_config.c:1309
+#: src/dvr/dvr_config.c:1312
 msgid "Make subdirectories per channel"
 msgstr "Make subdirectories per 频道"
 
-#: src/dvr/dvr_config.c:1297
+#: src/dvr/dvr_config.c:1300
 msgid "Make subdirectories per day"
 msgstr "每天创建子目录"
 
-#: src/dvr/dvr_config.c:1321
+#: src/dvr/dvr_config.c:1324
 msgid "Make subdirectories per title"
 msgstr "Make subdirectories per 标题"
 
-#: src/access.c:1686
+#: src/access.c:1914
 msgid "Manage all"
 msgstr "管理全部"
 
-#: src/access.c:2335
+#: src/access.c:2563
 msgid "Manage persistent authentication for HTTP streaming."
 msgstr "管理 HTTP 流媒体的持久认证。"
 
@@ -5412,37 +5386,35 @@ msgstr "Manual 选择"
 
 #: src/input/mpegts/iptv/iptv_mux.c:146
 msgid ""
-"Manually setup a retransmission URL for Multicast streams. For RTSP streams "
-"this URL is automatically setup if this value is not set."
+"Manually set up a retransmission URL for Multicast streams. For RTSP streams"
+" this URL is automatically set up if this value is not set."
 msgstr ""
-"Manually setup a retransmission URL for Multicast 流. For RTSP 流 this URL is "
-"automatically setup if this 值 is not set."
 
-#: src/input/mpegts/satip/satip.c:466
+#: src/input/mpegts/satip/satip.c:468
 msgid "Manufacturer"
 msgstr "制造商"
 
-#: src/input/mpegts/satip/satip.c:474
+#: src/input/mpegts/satip/satip.c:476
 msgid "Manufacturer URL"
 msgstr "制造商 URL"
 
-#: src/input/mpegts/satip/satip.c:499
+#: src/input/mpegts/satip/satip.c:501
 msgid "Manufacturer's model number."
 msgstr "Manufacturer's model 编号."
 
-#: src/input/mpegts/satip/satip.c:483
+#: src/input/mpegts/satip/satip.c:485
 msgid "Manufacturer's product description."
 msgstr "Manufacturer's product 描述."
 
-#: src/input/mpegts/satip/satip.c:475
+#: src/input/mpegts/satip/satip.c:477
 msgid "Manufacturer's product information page for the device."
 msgstr "Manufacturer's product 信息 页面 for the 设备."
 
-#: src/input/mpegts/satip/satip.c:491
+#: src/input/mpegts/satip/satip.c:493
 msgid "Manufacturer's product name."
 msgstr "Manufacturer's product 名称."
 
-#: src/wizard.c:1115
+#: src/wizard.c:1167
 msgid "Map all services"
 msgstr "映射所有服务"
 
@@ -5509,7 +5481,7 @@ msgstr "最大会话数"
 msgid "Max User connections"
 msgstr "Max 用户 连接"
 
-#: src/access.c:1959
+#: src/access.c:2187
 msgid "Maximal channel number"
 msgstr "最大频道号"
 
@@ -5518,7 +5490,7 @@ msgid "Maximum # input streams"
 msgstr "Maximum # 输入 流"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:144
-#: src/input/mpegts/satip/satip.c:314
+#: src/input/mpegts/satip/satip.c:316
 msgid "Maximum PIDs"
 msgstr "Maximum PID"
 
@@ -5534,7 +5506,7 @@ msgstr ""
 "Maximum allowed difference between 事件 开始 时间 when the EPG 事件 is changed (in "
 "seconds)."
 
-#: src/dvr/dvr_config.c:1479
+#: src/dvr/dvr_config.c:1482
 msgid ""
 "Maximum allowed difference between event start time when the EPG event is "
 "changed in seconds."
@@ -5558,13 +5530,13 @@ msgstr "最大时长"
 msgid "Maximum input bandwidth."
 msgstr "Maximum 输入 带宽."
 
-#: src/input/mpegts/satip/satip.c:324
+#: src/input/mpegts/satip/satip.c:326
 msgid ""
 "Maximum length in characters for the command setting PIDs to the SAT>IP box."
 msgstr ""
 "Maximum length in characters for the command 设置 PID to the SAT>IP box."
 
-#: src/input/mpegts/satip/satip.c:323
+#: src/input/mpegts/satip/satip.c:325
 msgid "Maximum length of PIDs"
 msgstr "Maximum length of PID"
 
@@ -5620,7 +5592,7 @@ msgstr "Merge 服务 with the same 名称 into one 频道."
 msgid "Merge-text"
 msgstr "Merge-文本"
 
-#: src/htsp_server.c:3514
+#: src/htsp_server.c:3522
 msgid "Method not found"
 msgstr "未找到方法"
 
@@ -5632,7 +5604,7 @@ msgstr "Mime 类型"
 msgid "Mime type string (for example 'video/mp2t')."
 msgstr "Mime 类型 字符串 (for example '视频/mp2t')."
 
-#: src/access.c:1950
+#: src/access.c:2178
 msgid "Minimal channel number"
 msgstr "最小频道号"
 
@@ -5640,7 +5612,7 @@ msgstr "最小频道号"
 msgid "Minimum duration"
 msgstr "最小时长"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:711
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:713
 msgid "Minimum rotor time (seconds)"
 msgstr "Minimum rotor 时间 (seconds)"
 
@@ -5653,7 +5625,7 @@ msgid "Minimum year"
 msgstr "最小年份"
 
 #: src/tvhlog.c:843 src/config.c:2311 src/satip/server.c:673
-#: src/dvr/dvr_config.c:982
+#: src/dvr/dvr_config.c:985
 msgid "Miscellaneous Settings"
 msgstr "Miscellaneous 设置"
 
@@ -5676,15 +5648,15 @@ msgstr ""
 "deinterlacer, i.e. the 模式 appearing 最后 in this 列表. 提示： MADI and MCDI usually"
 " yield the smoothest results, especially when used with 字段 rate 输出."
 
-#: src/input/mpegts/satip/satip.c:482
+#: src/input/mpegts/satip/satip.c:484
 msgid "Model description"
 msgstr "Model 描述"
 
-#: src/input/mpegts/satip/satip.c:490
+#: src/input/mpegts/satip/satip.c:492
 msgid "Model name"
 msgstr "Model 名称"
 
-#: src/input/mpegts/satip/satip.c:498
+#: src/input/mpegts/satip/satip.c:500
 msgid "Model number"
 msgstr "Model 编号"
 
@@ -5720,11 +5692,11 @@ msgstr "运动自适应去隔行 (MADI)"
 msgid "Motion Compensated Deinterlacing (MCDI)"
 msgstr "运动补偿去隔行 (MCDI)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:773
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:775
 msgid "Motor rate (in milliseconds/deg)."
 msgstr "电机速率（毫秒/度）。"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:772
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:774
 msgid "Motor rate (milliseconds/deg)"
 msgstr "电机速率（毫秒/度）"
 
@@ -5777,7 +5749,7 @@ msgid "Musical"
 msgstr "音乐剧"
 
 #: src/input/mpegts/mpegts_service.c:154
-#: src/input/mpegts/mpegts_mux_sched.c:146
+#: src/input/mpegts/mpegts_mux_sched.c:148
 msgid "Mux"
 msgstr "复用器"
 
@@ -5820,13 +5792,13 @@ msgstr "NONE"
 msgid "NVENC"
 msgstr "NVENC"
 
-#: src/channels.c:439 src/channels.c:1791 src/bouquet.c:1268
+#: src/channels.c:450 src/channels.c:1803 src/bouquet.c:1268
 #: src/memoryinfo.c:46 src/epggrab/module.c:152 src/epggrab/channel.c:697
 #: src/epggrab/channel.c:839 src/dvr/dvr_autorec.c:1156
 #: src/dvr/dvr_timerec.c:544 src/input/mpegts/mpegts_input.c:272
 #: src/input/mpegts/mpegts_mux.c:585
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1553
-#: src/input/mpegts/satip/satip_satconf.c:361
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1556
+#: src/input/mpegts/satip/satip_satconf.c:363
 #: src/transcoding/codec/profile_class.c:257
 msgid "Name"
 msgstr "名称"
@@ -5847,7 +5819,7 @@ msgstr "名称 of object."
 msgid "Name of the bouquet."
 msgstr "名称 of the 频道包."
 
-#: src/descrambler/caclient.c:311
+#: src/descrambler/caclient.c:313
 msgid "Name of the client."
 msgstr "名称 of the 客户端."
 
@@ -5859,25 +5831,25 @@ msgstr "名称 of the 条目."
 msgid "Name of the module used to grab EPG data."
 msgstr "名称 of the module used to grab EPG 数据."
 
-#: src/channels.c:508
+#: src/channels.c:519
 msgid ""
 "Name of the module, grabber or channel that should be used to update this "
-"channels EPG info."
-msgstr "名称 of the module, 抓取器 or 频道 that should be used to 更新 this 频道 EPG 信息."
+"channel's EPG info."
+msgstr ""
 
-#: src/wizard.c:814 src/input/mpegts/mpegts_network.c:200
+#: src/wizard.c:866 src/input/mpegts/mpegts_network.c:200
 msgid "Name of the network."
 msgstr "名称 of the 网络."
 
-#: src/dvr/dvr_config.c:1008
+#: src/dvr/dvr_config.c:1011
 msgid "Name of the profile."
 msgstr "名称 of the 配置方案."
 
-#: src/channels.c:1792
+#: src/channels.c:1804
 msgid "Name of the tag."
 msgstr "名称 of the 标签."
 
-#: src/wizard.c:571 src/wizard.c:579
+#: src/wizard.c:623 src/wizard.c:631
 msgid "Name of the tuner."
 msgstr "名称 of the 调谐器."
 
@@ -5901,31 +5873,31 @@ msgstr "自然科学"
 msgid "Nature"
 msgstr "自然"
 
-#: src/wizard.c:789 src/wizard.c:813 src/input/mpegts/mpegts_mux.c:569
+#: src/wizard.c:841 src/wizard.c:865 src/input/mpegts/mpegts_mux.c:569
 #: src/input/mpegts/mpegts_service.c:146
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:206
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:208
 msgid "Network"
 msgstr "网络"
 
-#: src/wizard.c:563
+#: src/wizard.c:615
 msgid "Network "
 msgstr "网络 "
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:555
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:619
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:557
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:621
 msgid "Network A"
 msgstr "网络 A"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:567
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:631
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:569
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:633
 msgid "Network B"
 msgstr "网络 B"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:643
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:645
 msgid "Network C"
 msgstr "网络 C"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:655
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:657
 msgid "Network D"
 msgstr "网络 D"
 
@@ -5937,7 +5909,7 @@ msgstr "网络 ID (limit 扫描)"
 msgid "Network UUID"
 msgstr "网络 UUID"
 
-#: src/wizard.c:397
+#: src/wizard.c:449
 msgid "Network access"
 msgstr "网络 访问"
 
@@ -5945,47 +5917,47 @@ msgstr "网络 访问"
 msgid "Network discovery"
 msgstr "网络发现"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:370
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:556
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:620
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:372
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:558
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:622
 msgid "Network for port A."
 msgstr "网络 for 端口 A."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:408
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:410
 msgid "Network for port AA."
 msgstr "网络 for 端口 AA."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:420
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:422
 msgid "Network for port AB."
 msgstr "网络 for 端口 AB."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:382
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:568
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:632
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:384
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:570
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:634
 msgid "Network for port B."
 msgstr "网络 for 端口 B."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:432
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:434
 msgid "Network for port BA."
 msgstr "网络 for 端口 BA."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:444
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:446
 msgid "Network for port BB."
 msgstr "网络 for 端口 BB."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:644
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:646
 msgid "Network for port C."
 msgstr "网络 for 端口 C."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:656
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:658
 msgid "Network for port D."
 msgstr "网络 for 端口 D."
 
-#: src/input/mpegts/satip/satip_satconf.c:404
+#: src/input/mpegts/satip/satip_satconf.c:406
 msgid "Network group"
 msgstr "网络 group"
 
-#: src/input/mpegts/satip/satip_satconf.c:395
+#: src/input/mpegts/satip/satip_satconf.c:397
 msgid "Network limit per group"
 msgstr "网络 limit per group"
 
@@ -5993,7 +5965,7 @@ msgstr "网络 limit per group"
 msgid "Network name"
 msgstr "网络名称"
 
-#: src/access.c:2484
+#: src/access.c:2712
 msgid "Network prefix"
 msgstr "网络 prefix"
 
@@ -6001,20 +5973,20 @@ msgstr "网络 prefix"
 msgid "Network settings"
 msgstr "网络 设置"
 
-#: src/wizard.c:586 src/input/mpegts/satip/satip_frontend.c:373
+#: src/wizard.c:638 src/input/mpegts/satip/satip_frontend.c:373
 #: src/input/mpegts/satip/satip_frontend.c:578
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:241
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:243
 msgid "Network type"
 msgstr "网络类型"
 
 #: src/input/mpegts/mpegts_input.c:337
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:343
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1568
-#: src/input/mpegts/satip/satip_satconf.c:415
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:345
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1571
+#: src/input/mpegts/satip/satip_satconf.c:417
 msgid "Networks"
 msgstr "网络"
 
-#: src/dvr/dvr_config.c:814
+#: src/dvr/dvr_config.c:817
 msgid "Never"
 msgstr "从不"
 
@@ -6060,7 +6032,7 @@ msgstr "新闻杂志"
 msgid "Next tune delay in ms (0-2000)"
 msgstr "下一个 tune delay in ms (0-2000)"
 
-#: src/access.c:1500
+#: src/access.c:1728
 msgid "No"
 msgstr "否"
 
@@ -6142,11 +6114,11 @@ msgid "None"
 msgstr "无"
 
 #: src/profile.c:257 src/dvr/dvr_db.c:3790
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:233
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:234
 msgid "Normal"
 msgstr "正常"
 
-#: src/input/mpegts/satip/satip.c:305
+#: src/input/mpegts/satip/satip.c:307
 msgid ""
 "Not all SAT>IP servers use the same signal scaling. Change this setting if "
 "the signal level displayed within Tvheadend looks too low."
@@ -6158,7 +6130,7 @@ msgstr ""
 msgid "Not enough disk space"
 msgstr "磁盘空间不足"
 
-#: src/htsp_server.c:3051
+#: src/htsp_server.c:3059
 msgid "Not enough memory"
 msgstr "内存不足"
 
@@ -6170,7 +6142,7 @@ msgstr "未链接"
 msgid "Not set"
 msgstr "未设置"
 
-#: src/dvr/dvr_config.c:866
+#: src/dvr/dvr_config.c:869
 msgid "Not set (none or channel configuration)"
 msgstr "未设置 (none or 频道 配置)"
 
@@ -6178,11 +6150,11 @@ msgstr "未设置 (none or 频道 配置)"
 msgid "Not set (use channel or DVR configuration)"
 msgstr "未设置 (use 频道 or 录像 配置)"
 
-#: src/channels.c:451 src/epggrab/channel.c:692 src/epggrab/channel.c:857
+#: src/channels.c:462 src/epggrab/channel.c:692 src/epggrab/channel.c:857
 msgid "Number"
 msgstr "编号"
 
-#: src/dvr/dvr_config.c:1055
+#: src/dvr/dvr_config.c:1058
 msgid "Number of days to keep recorded files."
 msgstr "编号 of days to 保留 recorded 文件."
 
@@ -6210,7 +6182,7 @@ msgstr "编号 of errors that occurred during 录像 (传输 errors)."
 msgid "Number of errors that occurred during recording."
 msgstr "编号 of errors that occurred during 录像."
 
-#: src/dvr/dvr_config.c:1066
+#: src/dvr/dvr_config.c:1069
 msgid ""
 "Number of minutes after playback has finished before file should be "
 "automatically removed (unless its retention is 'forever'). Note that some "
@@ -6223,11 +6195,11 @@ msgstr ""
 "playback which means the 录像 will be marked as played when the 客户端 has cached"
 " the 数据, which may be before the end of the 节目 is actually watched."
 
-#: src/wizard.c:1032
+#: src/wizard.c:1084
 msgid "Number of muxes found."
 msgstr "编号 of 复用器 found."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:276
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:278
 msgid ""
 "Number of repeats for the DiseqC commands (default is zero - no DiseqC "
 "repeats). Note: this represents the number of repeats, not the number of "
@@ -6251,7 +6223,7 @@ msgstr ""
 "once: don't repeat', 1 means 'send twice: send once, then send one repeat', "
 "etc."
 
-#: src/input/mpegts/satip/satip_satconf.c:378
+#: src/input/mpegts/satip/satip_satconf.c:380
 msgid "Number of seconds to wait before timing out."
 msgstr "编号 of seconds to wait before timing out."
 
@@ -6314,20 +6286,13 @@ msgstr "OTA (Over-the-air) 抓取器 设置"
 #: src/epggrab/module/xmltv.c:1518
 msgid ""
 "Obtain list of credits (actors, etc.), keywords and extra information from "
-"the xml tags (if available). Some xmltv providers supply a list of actors "
+"the XML tags (if available). Some xmltv providers supply a list of actors "
 "and additional keywords to describe programmes. This option will retrieve "
 "this additional information. This can be very detailed (20+ actors per "
 "movie) and will take a lot of memory and resources on this box, and will "
 "pass this information to your client machines and GUI too, using memory and "
 "resources on those boxes too. Do not enable on low-spec machines."
 msgstr ""
-"Obtain 列表 of credits (actors, etc.), keywords and extra 信息 from the xml 标签 "
-"(if 可用). Some xmltv providers supply a 列表 of actors and additional keywords "
-"to describe programmes. This 选项 will retrieve this additional 信息. This can "
-"be very detailed (20+ actors per movie) and will take a lot of memory and "
-"resources on this box, and will pass this 信息 to your 客户端 machines and GUI "
-"too, using memory and resources on those boxes too. Do not 启用 on low-spec "
-"machines."
 
 #: src/descrambler/constcw.c:375 src/descrambler/constcw.c:448
 #: src/descrambler/constcw.c:521 src/descrambler/constcw.c:594
@@ -6357,7 +6322,7 @@ msgstr "旧版 OSCam"
 msgid "On"
 msgstr "开启"
 
-#: src/dvr/dvr_db.c:3815 src/dvr/dvr_config.c:856
+#: src/dvr/dvr_db.c:3815 src/dvr/dvr_config.c:859
 msgid "On file removal"
 msgstr "On 文件 removal"
 
@@ -6369,7 +6334,7 @@ msgstr "On-demand (no 第一个 rewind)"
 msgid "Once per auto channel"
 msgstr "Once per auto 频道"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:265
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:267
 msgid ""
 "One tune request (setup) is sent before the DiseqC sequence (voltage, tone "
 "settings). Some linux drivers require this procedure."
@@ -6391,7 +6356,7 @@ msgstr ""
 msgid "Only admin can watch the realtime log."
 msgstr "Only admin can watch the realtime 日志."
 
-#: src/channels.c:1807
+#: src/channels.c:1819
 msgid ""
 "Only allow users with this tag (or those with no tags at all) set in access "
 "configuration to use the tag."
@@ -6454,11 +6419,11 @@ msgstr "选项 used when updating 频道."
 msgid "Orbital position"
 msgstr "轨道位置"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:682
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:684
 msgid "Orbital positions"
 msgstr "轨道位置"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:683
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:685
 msgid "Orbital positions."
 msgstr "轨道位置。"
 
@@ -6547,28 +6512,28 @@ msgstr "等待"
 msgid "PID"
 msgstr "PID"
 
-#: src/input/mpegts/satip/satip.c:373
+#: src/input/mpegts/satip/satip.c:375
 msgid "PIDs 21 in setup"
 msgstr "PID 21 in setup"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:545
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:609
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:547
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:611
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:181
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:239
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:655
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:657
 msgid "PIN"
 msgstr "PIN"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:664
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:666
 msgid "PIN inquiry match string"
 msgstr "PIN inquiry match 字符串"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:665
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:667
 msgid "PIN inquiry match string."
 msgstr "PIN inquiry match 字符串."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:546
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:610
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:548
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:612
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:182
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:240
 msgid "PIN."
@@ -6602,16 +6567,12 @@ msgstr "PROXY 协议 & X-Forwarded-For"
 
 #: src/config.c:2661
 msgid ""
-"PROXY protocol is an extension for support incoming TCP connections from a "
+"PROXY protocol is an extension to support incoming TCP connections from a "
 "remote server (like a firewall) sending the original IP address of the "
-"client. The HTTP header 'X-Forwarded-For' do the same with HTTP connections."
-" Both enable tunneled connections.This option should be disabled for "
-"standard usage."
+"client. The HTTP header 'X-Forwarded-For' does the same with HTTP "
+"connections. Both enable tunneled connections. This option should be "
+"disabled for standard usage."
 msgstr ""
-"PROXY 协议 is an extension for 支持 incoming TCP 连接 from a remote 服务器 (like a "
-"firewall) sending the original IP 地址 of the 客户端. The HTTP header "
-"'X-Forwarded-For' do the same with HTTP 连接. Both 启用 tunneled 连接.This 选项 "
-"should be 已禁用 for standard usage."
 
 #: src/config.c:2854
 msgid "Packet backlog"
@@ -6661,22 +6622,22 @@ msgid ""
 msgstr "Pass 订阅 weight to the SAT>IP 服务器 (Tvheadend specific extension)."
 
 #: src/tvhlog.c:133
-msgid "Pass-thru muxer"
-msgstr "Pass-thru 复用器"
+msgid "Pass-through muxer"
+msgstr "透传复用器"
 
 #: src/tvhlog.c:123
 msgid "Passthrough Muxer SI Tables"
 msgstr "透传复用器 SI 表"
 
-#: src/access.c:2316 src/wizard.c:454 src/descrambler/cclient.c:1387
+#: src/access.c:2544 src/wizard.c:506 src/descrambler/cclient.c:1387
 msgid "Password"
 msgstr "密码"
 
-#: src/access.c:2317
+#: src/access.c:2545
 msgid "Password for the entry."
 msgstr "密码 for the 条目."
 
-#: src/access.c:2325
+#: src/access.c:2553
 msgid "Password2"
 msgstr "确认密码"
 
@@ -6696,10 +6657,8 @@ msgstr ""
 msgid ""
 "Path to an icon for this channel. This can be named however you wish, as "
 "either a local (file://) or remote (http://) image. See Help for more "
-"infomation."
+"information."
 msgstr ""
-"路径 to an 图标 for this 频道. This can be named however you wish, as either a "
-"local (文件://) or remote (HTTP://) 图像. See 帮助 for more infomation."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:105
 msgid "Path to the frontend used by the device."
@@ -6721,12 +6680,12 @@ msgstr ""
 "路径 to where the 时移 数据 will be stored. If nothing is specified this will 默认 "
 "to CONF_DIR/时移/buffer."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:160
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:700
+#: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:162
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:702
 msgid "Path used by the device."
 msgstr "路径 used by the 设备."
 
-#: src/dvr/dvr_config.c:1209
+#: src/dvr/dvr_config.c:1212
 msgid ""
 "Path where the recordings are stored. If components of the path do not "
 "exist, Tvheadend will try to create them."
@@ -6758,15 +6717,15 @@ msgstr ""
 msgid "Periodically save EPG to disk (hours)"
 msgstr "Periodically 保存 EPG to disk (hours)"
 
-#: src/access.c:2334
+#: src/access.c:2562
 msgid "Persistent authentication"
 msgstr "持久认证"
 
-#: src/access.c:2346
+#: src/access.c:2574
 msgid "Persistent authentication code"
 msgstr "持久认证码"
 
-#: src/access.c:1800
+#: src/access.c:2028
 msgid "Persistent user interface level"
 msgstr "Persistent 用户 界面 级别"
 
@@ -6806,13 +6765,10 @@ msgstr "明文（不安全）"
 #, c-format
 msgid ""
 "Please, follow %s link and cancel the next authorization to correctly clear "
-"the cached browser credentals (login and password cache). Then click to the "
-"'Default login' (anonymous access) or 'New login' link in the error page to "
-"reauthenticate."
+"the cached browser credentials (login and password cache). Then click to the"
+" 'Default login' (anonymous access) or 'New login' link in the error page to"
+" reauthenticate."
 msgstr ""
-"Please, follow %s 链接 and cancel the 下一个 authorization to correctly clear the"
-" cached browser credentals (登录 and 密码 cache). Then 点击 to the '默认 登录' "
-"(anonymous 访问) or '新建 登录' 链接 in the 错误 页面 to reauthenticate."
 
 #: src/input/mpegts/mpegts_mux_dvb.c:485
 msgid "Polarization"
@@ -6852,7 +6808,7 @@ msgstr "Ports 设置"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:189
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:247
-#: src/input/mpegts/satip/satip_satconf.c:386
+#: src/input/mpegts/satip/satip_satconf.c:388
 msgid "Position"
 msgstr "位置"
 
@@ -6861,7 +6817,7 @@ msgstr "位置"
 msgid "Position ID."
 msgstr "位置 ID。"
 
-#: src/input/mpegts/satip/satip_satconf.c:387
+#: src/input/mpegts/satip/satip_satconf.c:389
 msgid "Position of the input."
 msgstr "Position of the 输入."
 
@@ -6869,15 +6825,15 @@ msgstr "Position of the 输入."
 msgid "Position to send to the external command"
 msgstr "发送到外部命令的位置"
 
-#: src/dvr/dvr_config.c:1558
+#: src/dvr/dvr_config.c:1561
 msgid "Post-processor command"
 msgstr "后处理器命令"
 
-#: src/channels.c:534 src/dvr/dvr_db.c:4644 src/dvr/dvr_config.c:1100
+#: src/channels.c:545 src/dvr/dvr_db.c:4644 src/dvr/dvr_config.c:1103
 msgid "Post-recording padding"
 msgstr "Post-录像 padding"
 
-#: src/dvr/dvr_config.c:1568
+#: src/dvr/dvr_config.c:1571
 msgid "Post-remove command"
 msgstr "Post-移除 command"
 
@@ -6896,7 +6852,7 @@ msgstr "Power 保存"
 msgid "Power up time (ms) (10-500)"
 msgstr "Power up 时间 (ms) (10-500)"
 
-#: src/wizard.c:803 src/input/mpegts/mpegts_network_dvb.c:247
+#: src/wizard.c:855 src/input/mpegts/mpegts_network_dvb.c:247
 #: src/input/mpegts/mpegts_network_dvb.c:270
 #: src/input/mpegts/mpegts_network_dvb.c:293
 #: src/input/mpegts/mpegts_network_dvb.c:326
@@ -6909,11 +6865,11 @@ msgstr "Power up 时间 (ms) (10-500)"
 msgid "Pre-defined muxes"
 msgstr "预定义复用器"
 
-#: src/dvr/dvr_config.c:1547
+#: src/dvr/dvr_config.c:1550
 msgid "Pre-processor command"
 msgstr "预处理器命令"
 
-#: src/channels.c:519 src/dvr/dvr_db.c:4616 src/dvr/dvr_config.c:1084
+#: src/channels.c:530 src/dvr/dvr_db.c:4616 src/dvr/dvr_config.c:1087
 msgid "Pre-recording padding"
 msgstr "Pre-录像 padding"
 
@@ -6921,7 +6877,7 @@ msgstr "Pre-录像 padding"
 msgid "Pre-school children's programs"
 msgstr "学前儿童节目"
 
-#: src/wizard.c:968
+#: src/wizard.c:1020
 msgid "Predefined Muxes"
 msgstr "Predefined 复用器"
 
@@ -6947,11 +6903,11 @@ msgstr "Preferred 服务 视频 类型"
 msgid "Prepend to Description"
 msgstr "Prepend to 描述"
 
-#: src/input/mpegts/satip/satip.c:530
+#: src/input/mpegts/satip/satip.c:532
 msgid "Presentation"
 msgstr "演示"
 
-#: src/input/mpegts/satip/satip.c:531
+#: src/input/mpegts/satip/satip.c:533
 msgid "Presentation details."
 msgstr "Presentation 详情."
 
@@ -6964,13 +6920,11 @@ msgstr "预设"
 msgid "Press"
 msgstr "按下"
 
-#: src/access.c:1801
+#: src/access.c:2029
 msgid ""
 "Prevent the user from overriding the default user interface level setting "
-"and removes the view level drop-dowm from the interface."
+"and removes the view level drop-down from the interface."
 msgstr ""
-"Prevent the 用户 from overriding the 默认 用户 界面 级别 设置 and removes the 查看 级别 放置-"
-"dowm from the 界面."
 
 #: src/config.c:2403
 msgid ""
@@ -6985,10 +6939,10 @@ msgid "Previously recorded"
 msgstr "曾录制过"
 
 #: src/epggrab/module.c:179 src/dvr/dvr_db.c:4802 src/dvr/dvr_autorec.c:1390
-#: src/dvr/dvr_timerec.c:617 src/dvr/dvr_config.c:1031
+#: src/dvr/dvr_timerec.c:617 src/dvr/dvr_config.c:1034
 #: src/input/mpegts/mpegts_input.c:248
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1560
-#: src/input/mpegts/satip/satip_satconf.c:369 src/input/mpegts/iptv/iptv.c:844
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1563
+#: src/input/mpegts/satip/satip_satconf.c:371 src/input/mpegts/iptv/iptv.c:844
 #: src/input/mpegts/iptv/iptv_mux.c:114
 msgid "Priority"
 msgstr "优先级"
@@ -6997,7 +6951,7 @@ msgstr "优先级"
 msgid "Priority (-10..10)"
 msgstr "优先级 (-10..10)"
 
-#: src/dvr/dvr_config.c:1032
+#: src/dvr/dvr_config.c:1035
 msgid ""
 "Priority of the entry, higher-priority entries will take precedence and "
 "cancel lower-priority events."
@@ -7014,7 +6968,7 @@ msgstr ""
 "Priority of the 录像. Higher priority 条目 will take precedence and cancel "
 "lower-priority 事件. The 'Not Set' 值 inherits the 设置 from the assigned 录像 配置."
 
-#: src/channels.c:1806
+#: src/channels.c:1818
 msgid "Private"
 msgstr "私有"
 
@@ -7100,7 +7054,7 @@ msgstr ""
 msgid "Programme still image."
 msgstr ""
 
-#: src/wizard.c:782
+#: src/wizard.c:834
 msgid "Progress"
 msgstr "进度"
 
@@ -7185,7 +7139,7 @@ msgstr "RTP over TCP 载荷"
 msgid "RTP over UDP"
 msgstr "RTP over UDP"
 
-#: src/input/mpegts/satip/satip.c:278
+#: src/input/mpegts/satip/satip.c:280
 msgid "RTP/AVP/TCP transport supported"
 msgstr "RTP/AVP/TCP 传输 支持的"
 
@@ -7201,7 +7155,7 @@ msgstr "RTSP UDP maximum 端口"
 msgid "RTSP UDP minimum port"
 msgstr "RTSP UDP minimum 端口"
 
-#: src/input/mpegts/satip/satip.c:426
+#: src/input/mpegts/satip/satip.c:428
 msgid "RTSP port"
 msgstr "RTSP 端口"
 
@@ -7282,7 +7236,7 @@ msgstr "Re-录制%s%s"
 msgid "Re-try period (hours)"
 msgstr "重试周期（小时）"
 
-#: src/htsp_server.c:3058
+#: src/htsp_server.c:3066
 msgid "Read error"
 msgstr "Read 错误"
 
@@ -7298,7 +7252,7 @@ msgstr ""
 msgid "Realm name"
 msgstr "Realm 名称"
 
-#: src/dvr/dvr_autorec.c:1038 src/dvr/dvr_config.c:882
+#: src/dvr/dvr_autorec.c:1038 src/dvr/dvr_config.c:885
 msgid "Record all"
 msgstr "录制全部"
 
@@ -7306,7 +7260,7 @@ msgstr "录制全部"
 msgid "Record on these days only."
 msgstr "录制 on these days only."
 
-#: src/dvr/dvr_config.c:1054
+#: src/dvr/dvr_config.c:1057
 msgid "Recorded file(s) retention period"
 msgstr "Recorded 文件(s) retention period"
 
@@ -7314,7 +7268,7 @@ msgstr "Recorded 文件(s) retention period"
 msgid "Recording file size."
 msgstr "录像 文件 size."
 
-#: src/dvr/dvr_config.c:1043
+#: src/dvr/dvr_config.c:1046
 msgid "Recording info retention period"
 msgstr "录像 信息 retention period"
 
@@ -7330,7 +7284,7 @@ msgstr "拒绝"
 msgid "Reject exact match"
 msgstr "拒绝精确匹配"
 
-#: src/channels.c:1827
+#: src/channels.c:1839
 msgid "Relative path to the imagecache copy of the icon."
 msgstr "Relative 路径 to the imagecache copy of the 图标."
 
@@ -7350,7 +7304,7 @@ msgstr "杰出人物"
 msgid "Remove HTTP arguments"
 msgstr "移除 HTTP arguments"
 
-#: src/dvr/dvr_config.c:1423
+#: src/dvr/dvr_config.c:1426
 msgid "Remove all unsafe characters from filename"
 msgstr "移除 all unsafe characters from filename"
 
@@ -7384,19 +7338,19 @@ msgid ""
 msgstr ""
 "Replace the full 传输 流 with a range 0x00-0x02,0x10-0x1F,0x1FFB PID only."
 
-#: src/dvr/dvr_config.c:1435
+#: src/dvr/dvr_config.c:1438
 msgid "Replace whitespace in title with '-'"
 msgstr "Replace whitespace in 标题 with '-'"
 
-#: src/dvr/dvr_config.c:1436
+#: src/dvr/dvr_config.c:1439
 msgid "Replaces all whitespace in the title with '-'."
 msgstr "Replaces all whitespace in the 标题 with '-'."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:647
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:649
 msgid "Reply to CAM PIN inquiries"
 msgstr "回复 CAM PIN 查询"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:648
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:650
 msgid "Reply to PIN inquiries."
 msgstr "回复 PIN 查询。"
 
@@ -7412,7 +7366,7 @@ msgstr "重播自"
 msgid "Reserved"
 msgstr "保留"
 
-#: src/access.c:2252
+#: src/access.c:2480
 msgid "Reset"
 msgstr "重置"
 
@@ -7420,7 +7374,7 @@ msgstr "重置"
 msgid "Respawn (pipe)"
 msgstr "重新派生（管道）"
 
-#: src/input/mpegts/mpegts_mux_sched.c:171
+#: src/input/mpegts/mpegts_mux_sched.c:173
 msgid "Restart"
 msgstr "重启"
 
@@ -7436,16 +7390,16 @@ msgstr ""
 "Restart streaming on 错误. 这是 useful for 录像 so a 录像 isn't aborted if an 错误 "
 "occurs."
 
-#: src/input/mpegts/mpegts_mux_sched.c:172
+#: src/input/mpegts/mpegts_mux_sched.c:174
 msgid ""
-"Restart when the subscription is overriden (in then timeout time window)."
-msgstr "Restart when the 订阅 is overriden (in then timeout 时间 窗口)."
+"Restart when the subscription is overridden (in the timeout time window)."
+msgstr ""
 
 #: src/satip/server.c:960
 msgid "Restrict \"pids=all\""
 msgstr "Restrict \"PID=all\""
 
-#: src/access.c:1931
+#: src/access.c:2159
 msgid "Restrict connections to this type."
 msgstr "Restrict 连接 to this 类型."
 
@@ -7457,7 +7411,7 @@ msgstr "Restricted 日志 模式 (no administrator)"
 msgid "Retransmission URL"
 msgstr "重传 URL"
 
-#: src/channels.c:588
+#: src/channels.c:599
 msgid "Reuse EPG from"
 msgstr "重用 EPG 自"
 
@@ -7465,7 +7419,7 @@ msgstr "重用 EPG 自"
 msgid "Reuse HTTP connection"
 msgstr ""
 
-#: src/channels.c:589
+#: src/channels.c:600
 msgid "Reuse the EPG from another channel."
 msgstr "Reuse the EPG from another 频道."
 
@@ -7568,7 +7522,7 @@ msgstr ""
 "Rewrite 服务 identifier (SID) using the specified 值 (usually 1). Zero means no"
 " rewrite; preserving MPEG-TS original 网络 and 传输 流 IDs"
 
-#: src/access.c:1534
+#: src/access.c:1762
 msgid "Rights"
 msgstr "权限"
 
@@ -7584,11 +7538,11 @@ msgstr "滚降"
 msgid "Romance"
 msgstr "浪漫"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:699
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:701
 msgid "Rotor initialization time (seconds)"
 msgstr "Rotor initialization 时间 (seconds)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1596
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1599
 msgid "Rotor type"
 msgstr "Rotor 类型"
 
@@ -7613,15 +7567,11 @@ msgstr "运行中"
 msgid "Running state immediately"
 msgstr "立即运行状态"
 
-#: src/input/mpegts/satip/satip_frontend.c:253
-msgid "SAT->IP frontend number."
-msgstr "SAT->IP frontend 编号."
-
 #: src/input/mpegts/satip/satip_frontend.c:601
 msgid "SAT>IP ATSC-T Frontend"
 msgstr "SAT>IP ATSC-T 前端"
 
-#: src/tvhlog.c:169 src/input/mpegts/satip/satip.c:251
+#: src/tvhlog.c:169 src/input/mpegts/satip/satip.c:253
 msgid "SAT>IP Client"
 msgstr "SAT>IP 客户端"
 
@@ -7649,7 +7599,7 @@ msgstr ""
 "SAT>IP RTSP 端口 编号 for 服务器\n"
 "(默认: -1 = 禁用, 0 = webconfig, standard 端口 is 554)"
 
-#: src/input/mpegts/satip/satip_satconf.c:338
+#: src/input/mpegts/satip/satip_satconf.c:340
 msgid "SAT>IP Satellite Configuration"
 msgstr "SAT>IP 卫星 配置"
 
@@ -7661,19 +7611,23 @@ msgstr "SAT>IP 服务端"
 msgid "SAT>IP Server SI Tables"
 msgstr "SAT>IP 服务端 SI 表"
 
+#: src/input/mpegts/satip/satip_frontend.c:253
+msgid "SAT>IP frontend number."
+msgstr ""
+
 #: src/input/mpegts/mpegts_network.c:305
 msgid "SAT>IP source number"
 msgstr "SAT>IP source 编号"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:526
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:590
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:528
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:592
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:166
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:224
 msgid "SCR (ID)"
 msgstr "SCR (ID)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:527
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:591
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:529
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:593
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:167
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:225
 msgid "SCR (Satellite Channel Router) ID."
@@ -7759,7 +7713,7 @@ msgstr "每秒采样数。"
 msgid "Sat"
 msgstr "周六"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1530
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1533
 msgid "Satconf"
 msgstr "卫星配置"
 
@@ -7855,11 +7809,11 @@ msgstr "扫描状态"
 msgid "Scanfile"
 msgstr "扫描文件"
 
-#: src/wizard.c:1053
+#: src/wizard.c:1105
 msgid "Scanning"
 msgstr "扫描"
 
-#: src/input/mpegts/mpegts_mux_sched.c:155
+#: src/input/mpegts/mpegts_mux_sched.c:157
 msgid "Schedule frequency (in cron format)."
 msgstr "计划 频率 (in cron 格式)."
 
@@ -7934,15 +7888,15 @@ msgstr "Scrape credits and extra 信息"
 msgid "Scraper configuration to use"
 msgstr "Scraper 配置 to use"
 
-#: src/dvr/dvr_config.c:1559
+#: src/dvr/dvr_config.c:1562
 msgid "Script/program to run when a recording completes."
 msgstr "Script/节目 to run when a 录像 completes."
 
-#: src/dvr/dvr_config.c:1569
+#: src/dvr/dvr_config.c:1572
 msgid "Script/program to run when a recording gets removed."
 msgstr "Script/节目 to run when a 录像 gets 已移除."
 
-#: src/dvr/dvr_config.c:1548
+#: src/dvr/dvr_config.c:1551
 msgid ""
 "Script/program to run when a recording starts (service is subscribed but no "
 "filename available)."
@@ -7958,7 +7912,7 @@ msgstr "季"
 msgid "Season %d"
 msgstr "第 %d 季"
 
-#: src/htsp_server.c:3170
+#: src/htsp_server.c:3178
 msgid "Seek error"
 msgstr "Seek 错误"
 
@@ -7973,7 +7927,7 @@ msgstr ""
 "in 描述; Append to 描述; Prepend to 描述. If the 描述 is empty, 保存, append and "
 "prepend will replace the 描述."
 
-#: src/wizard.c:587
+#: src/wizard.c:639
 msgid "Select an available network type for this tuner."
 msgstr "选择 an 可用 网络 类型 for this 调谐器."
 
@@ -8106,11 +8060,11 @@ msgstr "选择/已选中 服务 to map."
 msgid "Selection method for CAID."
 msgstr "选择 method for CAID."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:692
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:694
 msgid "Send CAPMT OK query before descrambling."
 msgstr "解扰前发送 CAPMT OK 查询。"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:691
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:693
 msgid "Send CAPMT query"
 msgstr "发送 CAPMT 查询"
 
@@ -8130,7 +8084,7 @@ msgstr ""
 "Send 上一个 流 frames to upper layers (before frame 开始 is signalled in the 流). "
 "It may cause issues with some clients / players."
 
-#: src/input/mpegts/satip/satip.c:362
+#: src/input/mpegts/satip/satip.c:364
 msgid "Send rolloff settings for DVB-S2"
 msgstr "Send rolloff 设置 for DVB-S2"
 
@@ -8142,7 +8096,7 @@ msgstr ""
 "Send the full RTSP 播放 command after full RTSP SETUP command. Some 设备 "
 "firmware require this to get an MPEG-TS 流."
 
-#: src/input/mpegts/satip/satip.c:450
+#: src/input/mpegts/satip/satip.c:452
 msgid "Serial number"
 msgstr "Serial 编号"
 
@@ -8170,7 +8124,7 @@ msgstr "严肃"
 msgid "Serious music"
 msgstr "严肃音乐"
 
-#: src/input/mpegts/satip/satip.c:546
+#: src/input/mpegts/satip/satip.c:548
 msgid "Server"
 msgstr "服务器"
 
@@ -8186,7 +8140,7 @@ msgstr "服务器 UUID"
 msgid "Server connectivity"
 msgstr "服务器连接性"
 
-#: src/input/mpegts/satip/satip.c:547
+#: src/input/mpegts/satip/satip.c:549
 msgid "Server details."
 msgstr "服务器 详情."
 
@@ -8211,7 +8165,7 @@ msgstr "服务 ID"
 msgid "Service Mapper"
 msgstr "服务映射器"
 
-#: src/wizard.c:1145
+#: src/wizard.c:1197
 msgid "Service Mapping"
 msgstr "服务 Mapping"
 
@@ -8266,12 +8220,12 @@ msgid ""
 " the stream."
 msgstr "服务 类型 override. This 值 will override the 服务 类型 provided by the 流."
 
-#: src/channels.c:556 src/service_mapper.c:599 src/bouquet.c:1312
+#: src/channels.c:567 src/service_mapper.c:599 src/bouquet.c:1312
 #: src/bouquet.c:1330 src/input/mpegts/mpegts_mux.c:658
 msgid "Services"
 msgstr "服务列表"
 
-#: src/channels.c:557
+#: src/channels.c:568
 msgid "Services associated with the channel."
 msgstr "服务 associated with the 频道."
 
@@ -8283,7 +8237,7 @@ msgstr "服务 seen"
 msgid "Set as default profile."
 msgstr "Set as 默认 配置方案."
 
-#: src/access.c:1831
+#: src/access.c:2059
 msgid "Set the default start-up tab.  'EPG' is the default tab."
 msgstr "Set the 默认 开始-up 标签页.  'EPG' is the 默认 标签页."
 
@@ -8291,7 +8245,7 @@ msgstr "Set the 默认 开始-up 标签页.  'EPG' is the 默认 标签页."
 msgid "Set the default start-up tab.  'EPG' is the system default tab."
 msgstr "Set the 默认 开始-up 标签页.  'EPG' is the 系统 默认 标签页."
 
-#: src/input/mpegts/satip/satip_satconf.c:362
+#: src/input/mpegts/satip/satip_satconf.c:364
 msgid "Set the display name."
 msgstr "Set the 显示 名称."
 
@@ -8299,7 +8253,7 @@ msgstr "Set the 显示 名称."
 msgid "Set the encoding preset (cf. x264 --fullhelp)."
 msgstr "Set the 编码 preset (cf. x264 --fullhelp)."
 
-#: src/input/mpegts/satip/satip.c:315
+#: src/input/mpegts/satip/satip.c:317
 msgid "Set the maxiumum packet identifiers your SAT>IP server supports."
 msgstr "Set the maxiumum packet identifiers your SAT>IP 服务器 supports."
 
@@ -8313,19 +8267,19 @@ msgstr ""
 msgid "Set the number of threads for IPTV to split load across more CPUs."
 msgstr "Set the 编号 of threads for IPTV to split load across more CPUs."
 
-#: src/input/mpegts/satip/satip_satconf.c:370
+#: src/input/mpegts/satip/satip_satconf.c:372
 msgid "Set the priority of this configuration."
 msgstr "Set the priority of this 配置."
 
 #: src/epggrab/module/eit.c:1795
 msgid ""
-"Set the short EIT destription to given target (subtitle, summary or both)."
-msgstr "Set the short EIT destription to given target (副标题, 摘要 or both)."
+"Set the short EIT description to given target (subtitle, summary or both)."
+msgstr ""
 
 #: src/transcoding/codec/codecs/libs/libx26x.c:98
 #: src/transcoding/codec/codecs/libs/libvpx.c:143
-msgid "Sets the Group of Pictures (GOP) size in frame (default 0 is 3 sec.)"
-msgstr "Sets the Group of Pictures (GOP) size in frame (默认 0 is 3 sec.)"
+msgid "Sets the Group of Pictures (GOP) size in frames (default 0 is 3 sec.)"
+msgstr ""
 
 #: src/tvhlog.c:102
 msgid "Settings"
@@ -8400,23 +8354,23 @@ msgstr "信号 multiplier"
 msgid "Signal quality too poor"
 msgstr "信号 质量 too poor"
 
-#: src/input/mpegts/satip/satip.c:304
+#: src/input/mpegts/satip/satip.c:306
 msgid "Signal scale (240 or 100)"
 msgstr "信号 scale (240 or 100)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:720
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:722
 msgid "Site latitude"
 msgstr "站点纬度"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:721
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:723
 msgid "Site latitude."
 msgstr "站点纬度。"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:728
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:730
 msgid "Site longitude"
 msgstr "站点经度"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:729
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:731
 msgid "Site longitude."
 msgstr "站点经度。"
 
@@ -8428,7 +8382,7 @@ msgstr "大小"
 msgid "Skip Sub-title matches Title"
 msgstr "Skip Sub-标题 matches 标题"
 
-#: src/input/mpegts/satip/satip.c:390
+#: src/input/mpegts/satip/satip.c:392
 msgid "Skip TS packets (0-200)"
 msgstr "跳过 TS 包 (0-200)"
 
@@ -8437,7 +8391,7 @@ msgid ""
 "Skip TSID checking. For when providers use invalid Transport Stream IDs."
 msgstr "Skip TSID checking. For when providers use invalid 传输 流 IDs."
 
-#: src/dvr/dvr_config.c:1534
+#: src/dvr/dvr_config.c:1537
 msgid "Skip commercials"
 msgstr "跳过广告"
 
@@ -8458,7 +8412,7 @@ msgstr ""
 msgid "Skip startup scan"
 msgstr "Skip startup 扫描"
 
-#: src/input/mpegts/satip/satip.c:391
+#: src/input/mpegts/satip/satip.c:393
 msgid "Skip x number of transport packets."
 msgstr "Skip x 编号 of 传输 packets."
 
@@ -8470,11 +8424,11 @@ msgstr "Slave 条目"
 msgid "Slave entry."
 msgstr "Slave 条目."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:707
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:709
 msgid "Slot number"
 msgstr "Slot 编号"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:715
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:717
 msgid "Slot state"
 msgstr "插槽状态"
 
@@ -8504,7 +8458,7 @@ msgstr "社会咨询"
 msgid "Socket or IP Address (when in TCP mode)."
 msgstr "Socket or IP 地址 (when in TCP 模式)."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:315
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:317
 msgid ""
 "Some DVB devices have an optional ioctl that allows changing between normal "
 "voltage for LNB (13V/18V) to a higher voltage mode (usually, 14V/19V), meant"
@@ -8516,7 +8470,7 @@ msgstr ""
 "to compensate for voltage loss on long cabling. Without that, it is not "
 "possible to properly switch the polarization."
 
-#: src/dvr/dvr_config.c:1189
+#: src/dvr/dvr_config.c:1192
 msgid ""
 "Some artwork providers require additional arguments such as '--tmdb-key "
 "my_key_from_website'. These can be specified here. See Help for full "
@@ -8552,11 +8506,11 @@ msgstr ""
 "this 选项 is not ticked then we continue to map xmltv categories to genres and"
 " supply both to clients."
 
-#: src/channels.c:1783
+#: src/channels.c:1795
 msgid "Sort index"
 msgstr "Sort 索引"
 
-#: src/channels.c:1784
+#: src/channels.c:1796
 msgid "Sort index."
 msgstr "Sort 索引."
 
@@ -8588,11 +8542,11 @@ msgstr "Source 副标题 编解码器"
 msgid "Source video codec"
 msgstr "Source 视频 编解码器"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:736
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:738
 msgid "Southern hemisphere (latitude direction)"
 msgstr "南半球（纬度方向）"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:737
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:739
 msgid "Southern hemisphere (latitude direction)."
 msgstr "南半球（纬度方向）。"
 
@@ -8646,15 +8600,15 @@ msgstr "Specify bind 地址 for SAT>IP 服务器"
 msgid "Specify extra htsp port"
 msgstr "Specify extra HTSP 端口"
 
-#: src/access.c:2000
+#: src/access.c:2228
 msgid "Specify format for htsp output."
 msgstr "Specify 格式 for HTSP 输出."
 
-#: src/access.c:1990
+#: src/access.c:2218
 msgid "Specify format for xmltv output."
 msgstr "Specify 格式 for xmltv 输出."
 
-#: src/access.c:1779
+#: src/access.c:2007
 msgid "Specify the parameters to be changed. See Help for details."
 msgstr "Specify the parameters to be changed. See 帮助 for 详情."
 
@@ -8702,7 +8656,7 @@ msgstr "开始 after"
 msgid "Start before"
 msgstr "开始 before"
 
-#: src/channels.c:520
+#: src/channels.c:531
 msgid ""
 "Start recording earlier than the EPG/timer defined start time by x minutes, "
 "for example if a program is to start at 13:00 and you set a padding of 5 "
@@ -8724,7 +8678,7 @@ msgstr "开始 录像 earlier than the EPG/定时器-defined 开始 时间 by x 
 msgid "Start recording earlier than the defined start time by x minutes."
 msgstr "开始 录像 earlier than the defined 开始 时间 by x minutes."
 
-#: src/dvr/dvr_config.c:1085
+#: src/dvr/dvr_config.c:1088
 msgid ""
 "Start recording earlier than the defined start time by x minutes: for "
 "example, if a program is to start at 13:00 and you set a padding of 5 "
@@ -8760,7 +8714,7 @@ msgstr ""
 "4 调谐器 and you set this to 9983, then 调谐器 0 will talk to 端口 9983, 调谐器 1 will "
 "talk to 端口 9984, 调谐器 2 will talk to 端口 9985, and 调谐器 3 will talk to 端口 9986."
 
-#: src/dvr/dvr_db.c:5071 src/descrambler/caclient.c:327
+#: src/dvr/dvr_db.c:5071 src/descrambler/caclient.c:329
 msgid "Status"
 msgstr "状态"
 
@@ -8796,7 +8750,7 @@ msgstr "停止"
 msgid "Stop time"
 msgstr "停止 时间"
 
-#: src/dvr/dvr_config.c:1208 src/timeshift.c:224
+#: src/dvr/dvr_config.c:1211 src/timeshift.c:224
 msgid "Storage path"
 msgstr "Storage 路径"
 
@@ -8849,11 +8803,11 @@ msgstr "流 索引"
 msgid "Stream index (starts with zero)."
 msgstr "流 索引 (starts with zero)."
 
-#: src/dvr/dvr_config.c:1018
+#: src/dvr/dvr_config.c:1021
 msgid "Stream profile"
 msgstr "流 配置方案"
 
-#: src/htsp_server.c:2727
+#: src/htsp_server.c:2729
 msgid "Stream setup error"
 msgstr "流 setup 错误"
 
@@ -8862,7 +8816,7 @@ msgstr "流 setup 错误"
 msgid "Stream type"
 msgstr "流 类型"
 
-#: src/access.c:1426 src/access.c:1850
+#: src/access.c:1654 src/access.c:2078
 msgid "Streaming"
 msgstr "流媒体"
 
@@ -8870,37 +8824,35 @@ msgstr "流媒体"
 msgid "Streaming Profile"
 msgstr "流媒体配置"
 
-#: src/access.c:1851
+#: src/access.c:2079
 msgid ""
 "Streaming flags, allow/disallow HTTP streaming, advanced HTTP streaming "
-"(e.g, direct service or mux links), HTSP protocol streaming (e.g, Kodi (via "
-"pvr.hts) or Movian."
+"(e.g. direct service or mux links), HTSP protocol streaming (e.g. Kodi (via "
+"pvr.hts) or Movian)."
 msgstr ""
-"Streaming flags, 允许/disallow HTTP streaming, advanced HTTP streaming (e.g, "
-"direct 服务 or 复用器 链接), HTSP 协议 streaming (e.g, Kodi (via pvr.hts) or Movian."
 
 #: src/input/mpegts/mpegts_input.c:259 src/input/mpegts/iptv/iptv.c:856
 #: src/input/mpegts/iptv/iptv_mux.c:122
 msgid "Streaming priority"
 msgstr "流媒体优先级"
 
-#: src/access.c:1554 src/access.c:1864
+#: src/access.c:1782 src/access.c:2092
 msgid "Streaming profiles"
 msgstr "流媒体配置"
 
-#: src/dvr/dvr_config.c:963
+#: src/dvr/dvr_config.c:966
 msgid "Subdirectory Settings"
 msgstr "Subdirectory 设置"
 
-#: src/dvr/dvr_config.c:1333
+#: src/dvr/dvr_config.c:1336
 msgid "Subdirectory for tvmovies for $q format specifier"
 msgstr "Subdirectory for tvmovies for $q 格式 specifier"
 
-#: src/dvr/dvr_config.c:1347
+#: src/dvr/dvr_config.c:1350
 msgid "Subdirectory for tvshows for $q format specifier"
 msgstr "Subdirectory for tvshows for $q 格式 specifier"
 
-#: src/dvr/dvr_config.c:1334
+#: src/dvr/dvr_config.c:1337
 msgid ""
 "Subdirectory to use for tvmovies when using the $q specifier. This can "
 "contain any alphanumeric characters (A-Za-z0-9). Other characters may be "
@@ -8910,7 +8862,7 @@ msgstr ""
 "contain any alphanumeric characters (A-Za-z0-9). Other characters may be 支持的"
 " depending on your OS and filesystem."
 
-#: src/dvr/dvr_config.c:1348
+#: src/dvr/dvr_config.c:1351
 msgid ""
 "Subdirectory to use for tvshows when using the $q specifier. This can "
 "contain any alphanumeric characters (A-Za-z0-9). Other characters may be "
@@ -8928,8 +8880,8 @@ msgstr "Subscribe to a 服务 permanently"
 msgid "Subscription"
 msgstr "订阅"
 
-#: src/htsp_server.c:2822 src/htsp_server.c:2849 src/htsp_server.c:2893
-#: src/htsp_server.c:2920 src/htsp_server.c:2948
+#: src/htsp_server.c:2824 src/htsp_server.c:2851 src/htsp_server.c:2895
+#: src/htsp_server.c:2922 src/htsp_server.c:2950
 msgid "Subscription does not exist"
 msgstr "订阅 does not exist"
 
@@ -8989,7 +8941,7 @@ msgstr "摘要 of the 节目 (if any)."
 msgid "Sun"
 msgstr "周日"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:690
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:692
 msgid "Switch before rotor"
 msgstr "旋转前切换"
 
@@ -8997,7 +8949,7 @@ msgstr "旋转前切换"
 msgid "Switch frequency offset"
 msgstr "Switch 频率 offset"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:303
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:305
 msgid ""
 "Switch off the power to the LNB when idle. Note: this may cause interference"
 " with other devices when the LNB is powered back up. 'Power save' setting "
@@ -9011,7 +8963,7 @@ msgstr ""
 msgid "Switch to another service"
 msgstr "Switch to another 服务"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1587
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1590
 msgid "Switch type"
 msgstr "Switch 类型"
 
@@ -9025,15 +8977,15 @@ msgstr "切换：%s"
 msgid "Symbol rate (Sym/s)"
 msgstr "符号率 (Sym/s)"
 
-#: src/dvr/dvr_config.c:769
+#: src/dvr/dvr_config.c:772
 msgid "Sync"
 msgstr "同步"
 
-#: src/dvr/dvr_config.c:770
+#: src/dvr/dvr_config.c:773
 msgid "Sync + Don't keep"
 msgstr "同步 + 不保留"
 
-#: src/dvr/dvr_config.c:767
+#: src/dvr/dvr_config.c:770
 msgid "System"
 msgstr "系统"
 
@@ -9117,11 +9069,11 @@ msgstr "电视 适配器 - SAT>IP DVB-S Slave Frontend"
 msgid "TV Adapters - SAT>IP DVB-T Frontend"
 msgstr "电视 适配器 - SAT>IP DVB-T Frontend"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:402
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:404
 msgid "TV Adapters - SatConfig - 4-Port"
 msgstr "电视 适配器 - SatConfig - 4-端口"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:676
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:678
 msgid "TV Adapters - SatConfig - Advanced"
 msgstr "电视 适配器 - SatConfig - 高级"
 
@@ -9133,11 +9085,11 @@ msgstr "电视 适配器 - SatConfig - DiSEqC Rotor"
 msgid "TV Adapters - SatConfig - DiseqC Switch"
 msgstr "电视 适配器 - SatConfig - DiSEqC Switch"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:521
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:523
 msgid "TV Adapters - SatConfig - EN50494/UniCable I"
 msgstr "电视 适配器 - SatConfig - EN50494/UniCable I"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:585
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:587
 msgid "TV Adapters - SatConfig - EN50607/UniCable II"
 msgstr "电视 适配器 - SatConfig - EN50607/UniCable II"
 
@@ -9149,7 +9101,7 @@ msgstr "电视 适配器 - SatConfig - External Rotor"
 msgid "TV Adapters - SatConfig - GOTOX Rotor"
 msgstr "电视 适配器 - SatConfig - GOTOX Rotor"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:364
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:366
 msgid "TV Adapters - SatConfig - Tone Burst/2 Port"
 msgstr "电视 适配器 - SatConfig - Tone Burst/2 端口"
 
@@ -9157,7 +9109,7 @@ msgstr "电视 适配器 - SatConfig - Tone Burst/2 端口"
 msgid "TV Adapters - SatConfig - USALS Rotor"
 msgstr "电视 适配器 - SatConfig - USALS Rotor"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:338
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:340
 msgid "TV Adapters - SatConfig - Universal LNB (Simple)"
 msgstr "电视 适配器 - SatConfig - Universal 高频头 (Simple)"
 
@@ -9165,15 +9117,15 @@ msgstr "电视 适配器 - SatConfig - Universal 高频头 (Simple)"
 msgid "TVHDHomeRun Client"
 msgstr "TVHDHomeRun 客户端"
 
-#: src/dvr/dvr_config.c:1457
+#: src/dvr/dvr_config.c:1460
 msgid "Tag files with metadata"
 msgstr "标签 文件 with metadata"
 
-#: src/channels.c:567
+#: src/channels.c:578
 msgid "Tags"
 msgstr "标签"
 
-#: src/channels.c:568
+#: src/channels.c:579
 msgid "Tags linked/to link to the channel."
 msgstr "标签 linked/to 链接 to the 频道."
 
@@ -9221,7 +9173,7 @@ msgstr "The 条件接收 流 类型 is only 可用 for this 过滤."
 msgid "The CAID to compare. Leave blank to apply to all IDs."
 msgstr "The CAID to compare. Leave blank to 应用 to all IDs."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:716
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:718
 msgid "The CAM slot status."
 msgstr "The CAM slot 状态."
 
@@ -9282,7 +9234,7 @@ msgstr "The MPEGTS 流 类型 is only 可用 for this 过滤."
 msgid "The OpenTV channel number as set by the provider."
 msgstr "The OpenTV 频道 编号 as set by the provider."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:656
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:658
 msgid "The PIN to use."
 msgstr "要使用的 PIN。"
 
@@ -9302,11 +9254,11 @@ msgstr ""
 "The Preferred Conditional 访问 Packet Identifier. Used for decrypting "
 "scrambled 流."
 
-#: src/input/mpegts/satip/satip.c:443
+#: src/input/mpegts/satip/satip.c:445
 msgid "The SAT>IP server's name."
 msgstr "The SAT>IP 服务器's 名称."
 
-#: src/input/mpegts/satip/satip.c:435
+#: src/input/mpegts/satip/satip.c:437
 msgid "The SAT>IP server's universally unique identifier."
 msgstr "The SAT>IP 服务器's universally unique identifier."
 
@@ -9314,7 +9266,7 @@ msgstr "The SAT>IP 服务器's universally unique identifier."
 msgid "The SAT>IP source number."
 msgstr "The SAT>IP source 编号."
 
-#: src/input/mpegts/satip/satip.c:555
+#: src/input/mpegts/satip/satip.c:557
 msgid "The SAT>IP's discovered IP address."
 msgstr "The SAT>IP's discovered IP 地址."
 
@@ -9326,7 +9278,7 @@ msgstr ""
 "The SNR 级别 reported by the 驱动程序 is multiplied with this 值 and divided by "
 "100."
 
-#: src/channels.c:464
+#: src/channels.c:475
 msgid ""
 "The URL to the icon to use/used for the channel. The local files are "
 "referred using file:/// URLs."
@@ -9394,11 +9346,11 @@ msgstr ""
 "The 带宽 the 复用器 uses. If you're not sure of the 值 leave as AUTO but be aware "
 "that tuning may fail as some drivers do not like the AUTO 设置."
 
-#: src/channels.c:578
+#: src/channels.c:589
 msgid "The bouquet the channel is associated with."
 msgstr "The 频道包 the 频道 is associated with."
 
-#: src/dvr/dvr_config.c:1284
+#: src/dvr/dvr_config.c:1287
 msgid ""
 "The cache scheme to use/used to store recordings. Leave as \"system\" unless"
 " you have a special use case for one of the others. See Help for details."
@@ -9409,17 +9361,12 @@ msgstr ""
 #: src/dvr/dvr_autorec.c:1120
 msgid ""
 "The category of the program to look for. The xmltv providers often supply "
-"detailed categories such as Sitcom, Movie, Track/field, etc. This let you "
+"detailed categories such as Sitcom, Movie, Track/field, etc. This lets you "
 "select from categories for current programmes. It is then combined (AND) "
 "with other fields to limit to programmes that match all categories. If this "
 "selection list is empty then it means your provider does not supply "
 "programme categories."
 msgstr ""
-"The category of the 节目 to look for. The xmltv providers often supply "
-"detailed categories such as Sitcom, Movie, Track/字段, etc. This let you 选择 "
-"from categories for 当前 programmes. It is then combined (AND) with other 字段 "
-"to limit to programmes that match all categories. If this 选择 列表 is empty "
-"then it means your provider does not supply 节目 categories."
 
 #: src/dvr/dvr_db.c:4672
 msgid "The channel name the entry will record from."
@@ -9461,7 +9408,7 @@ msgstr ""
 "The character set to use/used. You should not have to 更改 this unless 频道 "
 "names and EPG 数据 appear garbled."
 
-#: src/access.c:2347
+#: src/access.c:2575
 msgid "The code which may be used for HTTP streaming."
 msgstr "可用于 HTTP 流媒体的授权码。"
 
@@ -9481,11 +9428,11 @@ msgstr "The copyright year of the 节目."
 msgid "The create time of the entry describing the recording."
 msgstr "The 创建 时间 of the 条目 describing the 录像."
 
-#: src/input/mpegts/satip/satip.c:507
+#: src/input/mpegts/satip/satip.c:509
 msgid "The current boot ID."
 msgstr "The 当前 boot ID."
 
-#: src/input/mpegts/satip/satip.c:515
+#: src/input/mpegts/satip/satip.c:517
 msgid "The current configuration ID."
 msgstr "The 当前 配置 ID."
 
@@ -9546,7 +9493,7 @@ msgstr "The delivery 系统 used by your provider."
 msgid "The demux path used by the device."
 msgstr "The demux 路径 used by the 设备."
 
-#: src/input/mpegts/satip/satip.c:523
+#: src/input/mpegts/satip/satip.c:525
 msgid "The device ID."
 msgstr "The 设备 ID."
 
@@ -9554,7 +9501,7 @@ msgstr "The 设备 ID."
 msgid "The device path in sysfs filesystem (/sys)."
 msgstr "The 设备 路径 in sysfs filesystem (/sys)."
 
-#: src/input/mpegts/satip/satip.c:451
+#: src/input/mpegts/satip/satip.c:453
 msgid "The device's serial number."
 msgstr "The 设备's serial 编号."
 
@@ -9639,7 +9586,7 @@ msgstr ""
 "The hierarchical modulation used by the 复用器. Most people will not need to 更改"
 " this 设置."
 
-#: src/channels.c:474
+#: src/channels.c:485
 msgid "The imagecache path to the icon to use/used for the channel."
 msgstr "The imagecache 路径 to the 图标 to use/used for the 频道."
 
@@ -9651,7 +9598,13 @@ msgstr "The imagecache 路径 to the 图标 to use/used for the rating label."
 msgid "The input path used by the device."
 msgstr "The 输入 路径 used by the 设备."
 
-#: src/input/mpegts/iptv/iptv.c:816 src/input/mpegts/iptv/iptv_mux.c:172
+#: src/input/mpegts/iptv/iptv.c:816
+msgid ""
+"The input stream is remuxed with A/V library (libav or ffmpeg) to the MPEG-"
+"TS format which is accepted by Tvheadend."
+msgstr ""
+
+#: src/input/mpegts/iptv/iptv_mux.c:172
 msgid ""
 "The input stream is remuxed with A/V library (libav or or ffmpeg) to the "
 "MPEG-TS format which is accepted by Tvheadend."
@@ -9727,7 +9680,7 @@ msgstr "C 层段计数。"
 msgid "The layer C time interleaving."
 msgstr "The layer C 时间 interleaving."
 
-#: src/input/mpegts/mpegts_mux_sched.c:164
+#: src/input/mpegts/mpegts_mux_sched.c:166
 msgid "The length of time (in seconds) to play the mux (1 hour = 3600)."
 msgstr "The length of 时间 (in seconds) to 播放 the 复用器 (1 hour = 3600)."
 
@@ -9756,7 +9709,7 @@ msgstr ""
 "'eng' 流 in the 服务, the 第一个 流 could be identified using 编号 1 and the second "
 "using 编号 2."
 
-#: src/input/mpegts/satip/satip.c:467
+#: src/input/mpegts/satip/satip.c:469
 msgid "The manufacturer of the SAT>IP server."
 msgstr "The manufacturer of the SAT>IP 服务器."
 
@@ -9779,10 +9732,9 @@ msgstr ""
 
 #: src/epggrab.c:517
 msgid ""
-"The maximum amount of time a grabber is allowed scan a mux for data (in "
+"The maximum amount of time a grabber is allowed to scan a mux for data (in "
 "seconds)."
 msgstr ""
-"The maximum amount of 时间 a 抓取器 is allowed 扫描 a 复用器 for 数据 (in seconds)."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:251
 msgid ""
@@ -9813,7 +9765,7 @@ msgstr "The maximum concurrent RTSP 连接 from the same IP 地址 (if 0 no limi
 msgid "The maximum number of active RTSP sessions (if 0 no limit)."
 msgstr "The maximum 编号 of 活动 RTSP sessions (if 0 no limit)."
 
-#: src/dvr/dvr_config.c:1504
+#: src/dvr/dvr_config.c:1507
 msgid "The maximum number of entries that can be matched."
 msgstr "The maximum 编号 of 条目 that can be matched."
 
@@ -9825,7 +9777,7 @@ msgstr "The maximum 编号 of 输入 流 allowed on this 网络."
 msgid "The maximum number of recording entries this rule can create."
 msgstr "The maximum 编号 of 录像 条目 this 规则 can 创建."
 
-#: src/dvr/dvr_config.c:1514
+#: src/dvr/dvr_config.c:1517
 msgid "The maximum number of recordings that can be scheduled."
 msgstr "The maximum 编号 of 录像 that can be 已计划."
 
@@ -9851,7 +9803,7 @@ msgstr ""
 "The minimal duration of a matching 事件 - in other words, only match programs "
 "that are no shorter than this duration."
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:712
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:714
 msgid "The minimum delay after the rotor movement command is sent."
 msgstr "发送旋转器移动命令后的最小延迟。"
 
@@ -9881,7 +9833,7 @@ msgstr "The modulation used on the 复用器."
 msgid "The mux the service is on."
 msgstr "The 复用器 the 服务 is on."
 
-#: src/input/mpegts/mpegts_mux_sched.c:147
+#: src/input/mpegts/mpegts_mux_sched.c:149
 msgid "The mux to play when the entry is triggered."
 msgstr "The 复用器 to 播放 when the 条目 is triggered."
 
@@ -9893,23 +9845,23 @@ msgstr "The 复用器's universally unique identifier."
 msgid "The name (or frequency) the mux is on."
 msgstr "The 名称 (or 频率) the 复用器 is on."
 
-#: src/channels.c:440
+#: src/channels.c:451
 msgid ""
-"The name given to/of the channel (This is how it'll appear in your EPG.)"
-msgstr "The 名称 given to/of the 频道 (这是 how it'll appear in your EPG.)"
+"The name given to/of the channel (This is how it'll appear in your EPG)."
+msgstr ""
 
 #: src/profile.c:315
 msgid "The name of the profile."
 msgstr "The 名称 of the 配置方案."
 
 #: src/dvr/dvr_autorec.c:1157
-msgid "The name of the the rule."
-msgstr "The 名称 of the the 规则."
+msgid "The name of the rule."
+msgstr ""
 
-#: src/access.c:2485
+#: src/access.c:2713
 msgid ""
-"The network prefix(es) to block, e.g.192.168.2.0/24 (comma-separated list)."
-msgstr "The 网络 prefix(es) to block, e.g.192.168.2.0/24 (comma-separated 列表)."
+"The network prefix(es) to block, e.g. 192.168.2.0/24 (comma-separated list)."
+msgstr ""
 
 #: src/input/mpegts/mpegts_mux.c:570
 msgid "The network the mux is on."
@@ -9931,11 +9883,11 @@ msgstr ""
 msgid "The network's service ID"
 msgstr "The 网络's 服务 ID"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:344
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:346
 msgid "The networks assigned to the device."
 msgstr "The 网络 assigned to the 设备."
 
-#: src/input/mpegts/satip/satip_satconf.c:416
+#: src/input/mpegts/satip/satip_satconf.c:418
 msgid "The networks using this configuration."
 msgstr "The 网络 using this 配置."
 
@@ -9948,8 +9900,8 @@ msgid "The number of ATSC-C (Cable/AnnexB) tuners to export."
 msgstr "The 编号 of ATSC-C (有线/AnnexB) 调谐器 to export."
 
 #: src/satip/server.c:887
-msgid "The number of ATSC-T (Terresterial) tuners to export."
-msgstr "The 编号 of ATSC-T (Terresterial) 调谐器 to export."
+msgid "The number of ATSC-T (Terrestrial) tuners to export."
+msgstr ""
 
 #: src/satip/server.c:871
 msgid "The number of DVB-C (Cable) tuners to export."
@@ -9968,16 +9920,16 @@ msgid "The number of DVB-S2 (Satellite) tuners to export."
 msgstr "The 编号 of DVB-S2 (卫星) 调谐器 to export."
 
 #: src/satip/server.c:855
-msgid "The number of DVB-T (Terresterial) tuners to export."
-msgstr "The 编号 of DVB-T (Terresterial) 调谐器 to export."
+msgid "The number of DVB-T (Terrestrial) tuners to export."
+msgstr ""
 
 #: src/satip/server.c:863
-msgid "The number of DVB-T2 (Terresterial) tuners to export."
-msgstr "The 编号 of DVB-T2 (Terresterial) 调谐器 to export."
+msgid "The number of DVB-T2 (Terrestrial) tuners to export."
+msgstr ""
 
 #: src/satip/server.c:903
-msgid "The number of ISDB-T (Terresterial) tuners to export."
-msgstr "The 编号 of ISDB-T (Terresterial) 调谐器 to export."
+msgid "The number of ISDB-T (Terrestrial) tuners to export."
+msgstr ""
 
 #: src/config.c:2845
 msgid ""
@@ -9987,7 +9939,7 @@ msgstr ""
 "The 编号 of MPEG-TS packets Tvheadend buffers in case there is a delay "
 "receiving 条件接收 keys. "
 
-#: src/access.c:1941
+#: src/access.c:2169
 msgid "The number of allowed connections this user can make to the server."
 msgstr "The 编号 of allowed 连接 this 用户 can make to the 服务器."
 
@@ -10059,7 +10011,7 @@ msgstr "播放列表的字符集。"
 msgid "The polarization used on the mux."
 msgstr "The polarization used on the 复用器."
 
-#: src/channels.c:452
+#: src/channels.c:463
 msgid ""
 "The position the channel will appear on your EPG. This is not used by "
 "Tvheadend internally, but rather intended to be used by HTSP clients for "
@@ -10159,14 +10111,12 @@ msgstr "The 已选中 视频 类型 should be preferred when multiple 服务 are
 msgid "The server name for 'Server:' HTTP headers."
 msgstr "The 服务器 名称 for '服务器:' HTTP headers."
 
-#: src/input/mpegts/satip/satip.c:279
+#: src/input/mpegts/satip/satip.c:281
 msgid ""
-"The server suports the Interlaved TCP transfer mode (embedded data in the "
+"The server supports the Interleaved TCP transfer mode (embedded data in the "
 "RTSP session). Selecting this option enables this mode in all tuners by "
 "default."
 msgstr ""
-"The 服务器 suports the Interlaved TCP transfer 模式 (embedded 数据 in the RTSP "
-"session). Selecting this 选项 enables this 模式 in all 调谐器 by 默认."
 
 #: src/descrambler/constcw.c:574
 msgid "The service ID"
@@ -10250,16 +10200,16 @@ msgstr "The 开始 时间 of the 录像."
 msgid "The stream ID used for the mux."
 msgstr "The 流 ID used for the 复用器."
 
-#: src/dvr/dvr_config.c:1019
+#: src/dvr/dvr_config.c:1022
 msgid "The stream profile the DVR profile will use for recordings."
 msgstr "The 流 配置方案 the 录像 配置方案 will use for 录像."
 
-#: src/access.c:1865
+#: src/access.c:2093
 msgid ""
 "The streaming profile to use/used. If not set, the default will be used."
 msgstr "The streaming 配置方案 to use/used. If not set, the 默认 will be used."
 
-#: src/dvr/dvr_config.c:1271
+#: src/dvr/dvr_config.c:1274
 msgid ""
 "The string allows you to manually specify the full path generation using "
 "predefined modifiers. See Help for full details."
@@ -10286,10 +10236,8 @@ msgstr "符号率。"
 #: src/imagecache.c:126
 msgid ""
 "The time in days after the cached URL will be removed. The time starts when "
-"the URL was lastly requested. Zero means unlimited cache (not recommended)."
+"the URL was last requested. Zero means unlimited cache (not recommended)."
 msgstr ""
-"The 时间 in days after the cached URL will be 已移除. The 时间 starts when the URL "
-"was lastly requested. Zero means unlimited cache (not recommended)."
 
 #: src/dvr/dvr_db.c:4637
 msgid "The time the entry stops/stopped being recorded."
@@ -10355,8 +10303,8 @@ msgstr ""
 " is used. See 帮助 for 详情."
 
 #: src/config.c:2809
-msgid "The user agent string for the build-in HTTP client."
-msgstr "The 用户 agent 字符串 for the build-in HTTP 客户端."
+msgid "The user agent string for the built-in HTTP client."
+msgstr ""
 
 #: src/dvr/dvr_db.c:4876 src/dvr/dvr_autorec.c:1482 src/dvr/dvr_timerec.c:670
 msgid ""
@@ -10374,11 +10322,11 @@ msgstr "The version of Tvheadend that 最后 updated the 配置."
 msgid "The video stream types the filter should apply to."
 msgstr "The 视频 流 类型 the 过滤 should 应用 to."
 
-#: src/access.c:1574 src/config.c:2358
+#: src/access.c:1802 src/config.c:2358
 msgid "Theme"
 msgstr "主题"
 
-#: src/input/mpegts/satip/satip.c:406
+#: src/input/mpegts/satip/satip.c:408
 msgid ""
 "This is a workaround for some tuners that mess up the numbers of tuners. "
 "Turn this off when you are not seeing signal strength on all tuners but only"
@@ -10507,11 +10455,11 @@ msgstr "时间 to 停止 录像/时间 the 录像 stopped."
 msgid "Time when the program was first aired"
 msgstr "时间 when the 节目 was 第一个 aired"
 
-#: src/input/mpegts/satip/satip_satconf.c:377
+#: src/input/mpegts/satip/satip_satconf.c:379
 msgid "Timeout (seconds)"
 msgstr "超时（秒）"
 
-#: src/input/mpegts/mpegts_mux_sched.c:163
+#: src/input/mpegts/mpegts_mux_sched.c:165
 msgid "Timeout (secs)"
 msgstr "超时（秒）"
 
@@ -10583,7 +10531,7 @@ msgstr "Total 编号 of 复用器 found on this 网络."
 msgid "Total number of services found on this network."
 msgstr "Total 编号 of 服务 found on this 网络."
 
-#: src/wizard.c:1041
+#: src/wizard.c:1093
 msgid "Total number of services found."
 msgstr "Total 编号 of 服务 found."
 
@@ -10671,17 +10619,15 @@ msgstr "传输 模式"
 msgid "Transport stream ID"
 msgstr "传输 流 ID"
 
-#: src/dvr/dvr_config.c:1122
+#: src/dvr/dvr_config.c:1125
 msgid "Try re-scheduling recording if more errors than (0=off)"
 msgstr "Try re-scheduling 录像 if more errors than (0=off)"
 
 #: src/epggrab/module/xmltv.c:1513
 msgid ""
-"Try to obtain channel numbers from the display-name xml tag. If the first "
-"word is number, it is used as the channel number."
+"Try to obtain channel numbers from the display-name XML tag. If the first "
+"word is a number, it is used as the channel number."
 msgstr ""
-"Try to obtain 频道 编号 from the 显示-名称 xml 标签. If the 第一个 word is 编号, it is used"
-" as the 频道 编号."
 
 #: src/dvr/dvr_autorec.c:917
 msgid "Tue"
@@ -10693,7 +10639,7 @@ msgstr "周二"
 msgid "Tune"
 msgstr "调谐"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:264
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:266
 msgid "Tune before DiseqC"
 msgstr "Tune before DiSEqC"
 
@@ -10705,11 +10651,11 @@ msgstr "Tune the 编码 params (cf. x264 --fullhelp)."
 msgid "Tune the encoding to a specific scenario."
 msgstr "Tune the 编码 to a specific scenario."
 
-#: src/wizard.c:570
+#: src/wizard.c:622
 msgid "Tuner"
 msgstr "调谐器"
 
-#: src/wizard.c:673
+#: src/wizard.c:725
 msgid "Tuner and Network"
 msgstr "调谐器 and 网络"
 
@@ -10717,11 +10663,11 @@ msgstr "调谐器 and 网络"
 msgid "Tuner bind IP address"
 msgstr "调谐器 bind IP 地址"
 
-#: src/input/mpegts/satip/satip.c:267 src/input/mpegts/satip/satip.c:458
+#: src/input/mpegts/satip/satip.c:269 src/input/mpegts/satip/satip.c:460
 msgid "Tuner configuration"
 msgstr "调谐器 配置"
 
-#: src/input/mpegts/satip/satip.c:268
+#: src/input/mpegts/satip/satip.c:270
 msgid "Tuner configuration."
 msgstr "调谐器 配置."
 
@@ -10729,7 +10675,7 @@ msgstr "调谐器 配置."
 msgid "Tuning failed"
 msgstr "调谐失败"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:302
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:304
 msgid "Turn off LNB when idle"
 msgstr "Turn off 高频头 when idle"
 
@@ -10769,7 +10715,7 @@ msgstr "UHD：超高清"
 msgid "UPnP Protocol"
 msgstr "UPnP 协议"
 
-#: src/tvhlog.c:98 src/wizard.c:829 src/dvr/dvr_db.c:5055
+#: src/tvhlog.c:98 src/wizard.c:881 src/dvr/dvr_db.c:5055
 #: src/input/mpegts/iptv/iptv.c:952 src/input/mpegts/iptv/iptv_mux.c:130
 msgid "URL"
 msgstr "URL"
@@ -10778,7 +10724,7 @@ msgstr "URL"
 msgid "URL for comparison"
 msgstr "用于比较的 URL"
 
-#: src/wizard.c:830
+#: src/wizard.c:882
 msgid "URL of the M3U playlist."
 msgstr "M3U 播放列表的 URL。"
 
@@ -10946,28 +10892,28 @@ msgstr "UTC-10"
 msgid "UTC-11"
 msgstr "UTC-11"
 
-#: src/tvhlog.c:96 src/input/mpegts/satip/satip.c:434
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:220
+#: src/tvhlog.c:96 src/input/mpegts/satip/satip.c:436
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:222
 msgid "UUID"
 msgstr "UUID"
 
-#: src/htsp_server.c:1653
+#: src/htsp_server.c:1655
 msgid "Unable to get system UTC time"
 msgstr "Unable to get 系统 UTC 时间"
 
-#: src/htsp_server.c:1646
+#: src/htsp_server.c:1648
 msgid "Unable to get system local time"
 msgstr "Unable to get 系统 local 时间"
 
-#: src/htsp_server.c:1643
+#: src/htsp_server.c:1645
 msgid "Unable to get system time"
 msgstr "Unable to get 系统 时间"
 
-#: src/htsp_server.c:778
+#: src/htsp_server.c:780
 msgid "Unable to open file"
 msgstr "Unable to open 文件"
 
-#: src/htsp_server.c:1621
+#: src/htsp_server.c:1623
 msgid "Unable to stat path"
 msgstr "Unable to stat 路径"
 
@@ -10987,7 +10933,7 @@ msgstr "单缆 (EN50494)"
 msgid "Unicable I (EN50494)"
 msgstr "单缆 I (EN50494)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:810
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:812
 msgid "Unicable I switch (universal LNB)"
 msgstr "Unicable I switch (universal 高频头)"
 
@@ -10995,11 +10941,11 @@ msgstr "Unicable I switch (universal 高频头)"
 msgid "Unicable II (EN50607)"
 msgstr "单缆 II (EN50607)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:817
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:819
 msgid "Unicable II switch (universal LNB)"
 msgstr "Unicable II switch (universal 高频头)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1605
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1608
 msgid "Unicable type"
 msgstr "Unicable 类型"
 
@@ -11011,7 +10957,7 @@ msgstr "不重要"
 msgid "Unique Event ID XPath"
 msgstr "Unique 事件 ID XPath"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:789
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:791
 msgid "Universal LNB only"
 msgstr "Universal 高频头 only"
 
@@ -11024,11 +10970,11 @@ msgid "Universally unique identifier. Read only."
 msgstr "全局唯一标识符。只读。"
 
 #: src/epggrab/module.c:57 src/dvr/dvr_rec.c:454 src/dvr/dvr_timerec.c:84
-#: src/dvr/dvr_config.c:766
+#: src/dvr/dvr_config.c:769
 msgid "Unknown"
 msgstr "未知"
 
-#: src/htsp_server.c:3014
+#: src/htsp_server.c:3016
 msgid "Unknown file"
 msgstr "Unknown 文件"
 
@@ -11081,7 +11027,7 @@ msgstr "更新 频道 名称"
 msgid "Update channel number"
 msgstr "更新 频道 编号"
 
-#: src/dvr/dvr_config.c:874
+#: src/dvr/dvr_config.c:877
 msgid "Update disabled"
 msgstr "更新 已禁用"
 
@@ -11101,15 +11047,12 @@ msgstr "已更新"
 msgid "Updates from one mux (EMM)"
 msgstr "Updates from one 复用器 (EMM)"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:700
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:702
 msgid ""
 "Upon start, Tvheadend doesn't know the last rotor position. This value "
-"defines the initial rotor movement. TVHeadend waits the specified time when "
+"defines the initial rotor movement. Tvheadend waits the specified time when "
 "the first movement is requested."
 msgstr ""
-"Upon 开始, Tvheadend doesn't know the 最后 rotor position. This 值 defines the "
-"initial rotor movement. TVHeadend waits the specified 时间 when the 第一个 "
-"movement is requested."
 
 #: src/main.c:565
 #, c-format
@@ -11132,7 +11075,7 @@ msgstr "使用 AC-3 检测。"
 msgid "Use DVR configuration"
 msgstr "Use 录像 配置"
 
-#: src/channels.c:544 src/dvr/dvr_config.c:1491
+#: src/channels.c:555 src/dvr/dvr_config.c:1494
 msgid ""
 "Use EITp/f to decide event start/stop. This is also known as \"Accurate "
 "Recording\". See Help for details."
@@ -11140,7 +11083,7 @@ msgstr ""
 "Use EITp/f to decide 事件 开始/停止. 这是 also known as \"Accurate 录像\". See 帮助 for "
 "详情."
 
-#: src/channels.c:543 src/dvr/dvr_config.c:1490
+#: src/channels.c:554 src/dvr/dvr_config.c:1493
 msgid "Use EPG running state"
 msgstr "使用 EPG 运行状态"
 
@@ -11148,7 +11091,7 @@ msgstr "使用 EPG 运行状态"
 msgid "Use WEBM format."
 msgstr "Use WEBM 格式."
 
-#: src/dvr/dvr_config.c:1445
+#: src/dvr/dvr_config.c:1448
 msgid "Use Windows-compatible filenames"
 msgstr "使用 Windows 兼容的文件名"
 
@@ -11268,7 +11211,7 @@ msgstr "使用原始"
 msgid "Use service IDs as channel numbers"
 msgstr "Use 服务 IDs as 频道 编号"
 
-#: src/channels.c:1799
+#: src/channels.c:1811
 msgid "Use tag internally (don't expose to clients)."
 msgstr "Use 标签 internally (don't expose to clients)."
 
@@ -11276,16 +11219,16 @@ msgstr "Use 标签 internally (don't expose to clients)."
 msgid "Use the provider's service IDs as channel numbers."
 msgstr "Use the provider's 服务 IDs as 频道 编号."
 
-#: src/dvr/dvr_config.c:1259
+#: src/dvr/dvr_config.c:1262
 msgid "Use this character set when setting filenames."
 msgstr "Use this character set when 设置 filenames."
 
-#: src/dvr/dvr_config.c:1229
+#: src/dvr/dvr_config.c:1232
 msgid "Use x amount of storage space."
 msgstr "使用 x 数量的存储空间。"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:537
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:601
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:539
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:603
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:175
 #: src/input/mpegts/linuxdvb/linuxdvb_en50494.c:233
 msgid "User Band Frequency (in MHz)."
@@ -11295,24 +11238,24 @@ msgstr "用户 Band 频率 (in MHz)."
 msgid "User access error"
 msgstr "用户 访问 错误"
 
-#: src/htsp_server.c:1849 src/htsp_server.c:1954 src/htsp_server.c:2078
-#: src/htsp_server.c:2186 src/htsp_server.c:2358 src/htsp_server.c:2396
-#: src/htsp_server.c:2406 src/htsp_server.c:2432 src/htsp_server.c:2470
-#: src/htsp_server.c:2507 src/htsp_server.c:2517 src/htsp_server.c:2542
-#: src/htsp_server.c:2578 src/htsp_server.c:2621 src/htsp_server.c:2629
-#: src/htsp_server.c:2682 src/htsp_server.c:2993
+#: src/htsp_server.c:1851 src/htsp_server.c:1956 src/htsp_server.c:2080
+#: src/htsp_server.c:2188 src/htsp_server.c:2360 src/htsp_server.c:2398
+#: src/htsp_server.c:2408 src/htsp_server.c:2434 src/htsp_server.c:2472
+#: src/htsp_server.c:2509 src/htsp_server.c:2519 src/htsp_server.c:2544
+#: src/htsp_server.c:2580 src/htsp_server.c:2623 src/htsp_server.c:2631
+#: src/htsp_server.c:2684 src/htsp_server.c:2995
 msgid "User does not have access"
 msgstr "用户 does not have 访问"
 
-#: src/htsp_server.c:2221
+#: src/htsp_server.c:2223
 msgid "User does not have access to channel"
 msgstr "用户 does not have 访问 to 频道"
 
-#: src/channels.c:463
+#: src/channels.c:474
 msgid "User icon"
 msgstr "用户 图标"
 
-#: src/access.c:1579 src/access.c:1790
+#: src/access.c:1807 src/access.c:2018
 msgid "User interface level"
 msgstr "用户界面级别"
 
@@ -11320,7 +11263,7 @@ msgstr "用户界面级别"
 msgid "User limit reached"
 msgstr "用户 limit reached"
 
-#: src/wizard.c:405
+#: src/wizard.c:457
 msgid "User login"
 msgstr "用户 登录"
 
@@ -11328,16 +11271,16 @@ msgstr "用户 登录"
 msgid "User request"
 msgstr "用户 request"
 
-#: src/access.c:1761 src/access.c:2308 src/wizard.c:445
+#: src/access.c:1989 src/access.c:2536 src/wizard.c:497
 #: src/descrambler/cclient.c:1378
 msgid "Username"
 msgstr "用户名"
 
-#: src/access.c:1762
+#: src/access.c:1990
 msgid "Username for the entry (login username)."
 msgstr "Username for the 条目 (登录 username)."
 
-#: src/access.c:2309
+#: src/access.c:2537
 msgid ""
 "Username of the entry (this should match a username from within the \"Access"
 " Entries\" tab)."
@@ -11345,15 +11288,15 @@ msgstr ""
 "Username of the 条目 (this should match a username from within the \"访问 条目\" "
 "标签页)."
 
-#: src/access.c:1733
+#: src/access.c:1961
 msgid "Users - Access Entries"
 msgstr "用户 - 访问 条目"
 
-#: src/access.c:2466
+#: src/access.c:2694
 msgid "Users - IP Blocking"
 msgstr "用户 - IP Blocking"
 
-#: src/access.c:2289
+#: src/access.c:2517
 msgid "Users - Passwords"
 msgstr "用户 - 密码"
 
@@ -11415,11 +11358,11 @@ msgstr "视频 编解码器 配置方案"
 msgid "Video pixel format."
 msgstr "视频 pixel 格式."
 
-#: src/access.c:1878
+#: src/access.c:2106
 msgid "Video recorder"
 msgstr "录像机"
 
-#: src/access.c:1879
+#: src/access.c:2107
 msgid ""
 "Video recorder flags, allow/disallow access to video recorder functionality "
 "(including Autorecs), allow/disallow users to view other DVR entries, "
@@ -11430,7 +11373,7 @@ msgstr ""
 "Autorecs), 允许/disallow 用户 to 查看 other 录像 条目, 允许/disallow 用户 to work with 录像 "
 "条目 of other 用户 (移除, 编辑) etc."
 
-#: src/access.c:1681
+#: src/access.c:1909
 msgid "View all"
 msgstr "查看 all"
 
@@ -11517,23 +11460,23 @@ msgstr "Web 界面 设置"
 msgid "Web User Interface"
 msgstr "Web 用户界面"
 
-#: src/access.c:1915 src/wizard.c:184
+#: src/access.c:2143 src/wizard.c:184
 msgid "Web interface"
 msgstr "Web 界面"
 
-#: src/access.c:1569 src/access.c:1821
+#: src/access.c:1797 src/access.c:2049
 msgid "Web interface language"
 msgstr "Web 界面语言"
 
-#: src/access.c:1822
+#: src/access.c:2050
 msgid "Web interface language."
 msgstr "Web 界面 language."
 
-#: src/access.c:1840
+#: src/access.c:2068
 msgid "Web interface theme."
 msgstr "Web 界面 theme."
 
-#: src/access.c:1839
+#: src/access.c:2067
 msgid "Web theme"
 msgstr "Web 主题"
 
@@ -11549,11 +11492,11 @@ msgstr "欢迎"
 msgid "Western"
 msgstr "西部片"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:745
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:747
 msgid "Western hemisphere (latitude direction)"
 msgstr "西半球（纬度方向）"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:746
+#: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:748
 msgid "Western hemisphere (latitude direction)."
 msgstr "西半球（纬度方向）。"
 
@@ -11618,7 +11561,7 @@ msgstr ""
 " 复用器 probing is not 必需 and it may cause issues for SAT>IP (limited 编号 of PID"
 " 过滤器)."
 
-#: src/dvr/dvr_config.c:1145
+#: src/dvr/dvr_config.c:1148
 msgid ""
 "When scheduling an autorec, this option attempts to schedule at the earliest"
 " time and on the 'best' channel (such as channel with the most failover "
@@ -11681,13 +11624,10 @@ msgstr "When the 服务 was 最后 seen during a 复用器 扫描."
 
 #: src/config.c:2787
 msgid ""
-"When using RTSP IPTV, this correspond to the minimum port bind on the client"
-" (this server), sent to the server. This is especially useful when using "
-"firewalls and NAT or containers."
+"When using RTSP IPTV, this corresponds to the minimum port bind on the "
+"client (this server), sent to the server. This is especially useful when "
+"using firewalls and NAT or containers."
 msgstr ""
-"When using RTSP IPTV, this correspond to the minimum 端口 bind on the 客户端 "
-"(this 服务器), sent to the 服务器. 这是 especially useful when using firewalls and "
-"NAT or containers."
 
 #: src/input/mpegts/mpegts_service.c:245
 msgid ""
@@ -11711,7 +11651,7 @@ msgstr ""
 "oldest segment in the buffer instead of replacing it completely. 注意, this "
 "may reduce the amount of rewind 时间."
 
-#: src/access.c:2016 src/access.c:2362 src/input/mpegts/mpegts_network.c:365
+#: src/access.c:2244 src/access.c:2590 src/input/mpegts/mpegts_network.c:365
 msgid "Wizard"
 msgstr "向导"
 
@@ -11760,7 +11700,7 @@ msgstr "xmltv '系统' attribute to match 事件 received via xmltv."
 msgid "XMLTV EPG Import"
 msgstr "XMLTV EPG 导入"
 
-#: src/access.c:1584
+#: src/access.c:1812
 msgid "XMLTV output format"
 msgstr "XMLTV 输出格式"
 
@@ -11768,7 +11708,7 @@ msgstr "XMLTV 输出格式"
 msgid "XPath Settings"
 msgstr "XPath 设置"
 
-#: src/access.c:1501
+#: src/access.c:1729
 msgid "Yes"
 msgstr "是"
 
@@ -11776,7 +11716,7 @@ msgstr "是"
 msgid "aac"
 msgstr "AAC"
 
-#: src/input/mpegts/satip/satip.c:332
+#: src/input/mpegts/satip/satip.c:334
 msgid "addpids/delpids supported"
 msgstr "addpids/delpids 支持的"
 
@@ -11804,7 +11744,7 @@ msgstr "最佳"
 msgid "constrained: Use constrained VBR"
 msgstr "constrained：使用受约束的 VBR"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:579
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:580
 msgid "disabled"
 msgstr "已禁用"
 
@@ -11885,19 +11825,19 @@ msgstr "分钟"
 msgid "mins"
 msgstr "分钟"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:76
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:77
 msgid "module connected"
 msgstr "模块已连接"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:75
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:76
 msgid "module init"
 msgstr "模块初始化"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:74
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:75
 msgid "module present"
 msgstr "模块存在"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:77
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:78
 msgid "module ready"
 msgstr "模块就绪"
 
@@ -11954,12 +11894,12 @@ msgstr "设置 x265 预设。"
 msgid "set the x265 tune parameter."
 msgstr "设置 x265 调校参数。"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:72
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:73
 msgid "slot disabled"
 msgstr "slot 已禁用"
 
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:73
-#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:579
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:74
+#: src/input/mpegts/linuxdvb/linuxdvb_ca.c:580
 msgid "slot empty"
 msgstr "插槽空"
 
@@ -11975,7 +11915,7 @@ msgstr "用于项目运营成本。"
 msgid "tsfile input (mux file)"
 msgstr "tsfile 输入 (复用器 文件)"
 
-#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:191
+#: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:193
 msgid "tvhdhomerun client"
 msgstr "tvhdhomerun 客户端"
 
