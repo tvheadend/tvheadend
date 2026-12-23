@@ -31,6 +31,7 @@ Tvheadend welcomes all code contributions. To ensure the process of contributing
 Translations are managed through [Transifex](https://www.transifex.com/tvheadend/tvheadend/)
 
 * New translatable strings are added in code
+* Write them in British English; an action warns about pull requests that add American spellings
 * Template `.pot` files in this repo are automatically updated via GitHub Actions
 * Template file changes are synced to Transifex where translators update translations
 * Completed translations are synced back to this repo via pull requests
