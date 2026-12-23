@@ -2142,7 +2142,7 @@ const idclass_t access_entry_class = {
       .id       = "webui",
       .name     = N_("Web interface"),
       .desc     = N_("Allow/Disallow web interface access (this "
-                     " includes access to the EPG)."),
+                     "includes access to the EPG)."),
       .off      = offsetof(access_entry_t, ae_webui),
     },
     {

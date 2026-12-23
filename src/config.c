@@ -2347,7 +2347,7 @@ const idclass_t config_class = {
       .id     = "language_ui",
       .name   = N_("Default language"),
       .desc   = N_("The default language to use if the user "
-                   " language isn't set (in the Access Entries tab)."),
+                   "language isn't set (in the Access Entries tab)."),
       .list   = language_get_ui_list,
       .off    = offsetof(config_t, language_ui),
       .group  = 2
@@ -2637,8 +2637,8 @@ const idclass_t config_class = {
       .intextra = INTEXTRA_RANGE(1, 0x7ff, 1),
       .id     = "cookie_expires",
       .name   = N_("Cookie expiration (days)"),
-      .desc   = N_("The number of days cookies set by Tvheadend should "
-                   "expire."),
+      .desc   = N_("The number of days after which cookies set by "
+                   "Tvheadend expire."),
       .off    = offsetof(config_t, cookie_expires),
       .opts   = PO_EXPERT,
       .group  = 5
@@ -2907,7 +2907,7 @@ const idclass_t config_class = {
       .type   = PT_BOOL,
       .id     = "tvhtime_ntp_enabled",
       .name   = N_("Enable NTP driver"),
-      .desc   = N_("This will create an NTP driver (using shmem "
+      .desc   = N_("This will create an NTP driver (using a shmem "
                    "interface) that you can feed into ntpd. This can "
                    "be run without root privileges, but generally the "
                    "performance is not that great."),

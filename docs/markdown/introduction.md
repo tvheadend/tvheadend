@@ -403,7 +403,7 @@ Dialog button          | What it does
 -----------------------|-------------------------
 Cancel                 | Closes the dialog, discarding all unsaved changes.
 Save                   | Saves (or add a new entry) & closes the dialog.
-Apply                  | Saves pending changes but doesn't close the dialog, so you can more entries without having to fill in the fields again.
+Apply                  | Saves pending changes but doesn't close the dialog, so you can add more entries without having to fill in the fields again.
 View Level             | Change the dialog view level to show/hide more advanced options.
 Help                   | Display the help page.
 

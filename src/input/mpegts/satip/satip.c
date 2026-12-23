@@ -314,8 +314,8 @@ const idclass_t satip_device_class =
       .type     = PT_INT,
       .id       = "pids_max",
       .name     = N_("Maximum PIDs"),
-      .desc     = N_("Set the maxiumum packet identifiers your SAT>IP "
-                     "server supports."),
+      .desc     = N_("Set the maximum number of packet identifiers "
+                     "your SAT>IP server supports."),
       .opts     = PO_ADVANCED,
       .off      = offsetof(satip_device_t, sd_pids_max),
     },
