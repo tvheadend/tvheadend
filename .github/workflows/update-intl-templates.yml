@@ -1,13 +1,27 @@
 name: Update Internationalisation Templates
 
 on:
+  push:
+    branches: [ master ]
+    paths:
+      - 'src/**'
+      - 'docs/**'
+      - 'support/doc/**'
+      - 'support/vue_xgettext.py'
+      - 'Makefile'
+      - 'Makefile.webui'
   schedule:
     # Run every Monday at 02:00 UTC
     - cron: '0 2 * * 1'
   workflow_dispatch: # Allow manual triggering
 
+concurrency:
+  group: ${{ github.workflow }}
+
 jobs:
   update-intl:
+    # A push to the master branch of a fork must not open a pull request there
+    if: github.event_name != 'push' || github.repository == 'tvheadend/tvheadend'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -51,14 +65,14 @@ jobs:
           echo "changes=false" >> $GITHUB_OUTPUT
           echo "No changes detected in internationalisation templates"
         else
-          # Check if changes are only in POT-Creation-Date lines
+          # Check if changes are only in POT-Creation-Date and source reference lines
           # Extract diff lines that start with + or - (actual changes)
-          # Exclude file markers (--- and +++) and POT-Creation-Date lines
-          SUBSTANTIVE_CHANGES=$(git diff --cached | grep -E '^[-+]' | grep -v '^---' | grep -v '^+++' | grep -v 'POT-Creation-Date:' || true)
+          # Exclude file markers (--- and +++), POT-Creation-Date and "#: file:line" lines
+          SUBSTANTIVE_CHANGES=$(git diff --cached | grep -E '^[-+]' | grep -v '^---' | grep -v '^+++' | grep -v 'POT-Creation-Date:' | grep -v '^[-+]#: ' || true)
           
           if [ -z "$SUBSTANTIVE_CHANGES" ]; then
             echo "changes=false" >> $GITHUB_OUTPUT
-            echo "Only POT-Creation-Date changed, ignoring..."
+            echo "Only POT-Creation-Date or source references changed, ignoring..."
           else
             echo "changes=true" >> $GITHUB_OUTPUT
             echo "Changes detected in internationalisation templates"
