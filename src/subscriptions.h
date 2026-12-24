@@ -217,6 +217,8 @@ th_subscription_t *subscription_create(struct profile_chain *prch,
 
 void subscription_change_weight(th_subscription_t *s, int weight);
 
+void subscription_change_weight_raw(th_subscription_t *s, int weight);
+
 void subscription_set_speed
   (th_subscription_t *s, int32_t speed );
 

@@ -1839,6 +1839,11 @@ config_boot
   config.cookie_expires = 7;
   config.ticket_expires = 5 * 60;
   config.dscp = -1;
+  config.webrtc_bwe_mode = 2;
+  config.webrtc_max_sessions = 32;
+  config.webrtc_max_sessions_per_user = 8;
+  config.webrtc_pacing_kbps = 45000;
+  config.webrtc_turn_ttl = 3600;
   config.descrambler_buffer = 9000;
   config.epg_compress = 1;
   config.epg_cut_window = 5*60;
@@ -2001,6 +2006,11 @@ void config_done ( void )
   free(config.date_mask);
   free(config.hdhomerun_ip);
   free(config.local_ip);
+  free(config.webrtc_stun_servers);
+  free(config.webrtc_turn_server);
+  free(config.webrtc_turn_user);
+  free(config.webrtc_turn_pass);
+  free(config.webrtc_turn_secret);
   file_unlock(config_lock, config_lock_fd);
 }
 
@@ -2019,6 +2029,34 @@ config_class_save(idnode_t *self, char *filename, size_t fsize)
   if (filename)
     snprintf(filename, fsize, "config");
   return c;
+}
+
+/* the TURN credentials are kept in the 160 byte fields of whep_ice_server_t */
+static int
+config_class_turn_cred_set ( char **dst, const char *what, const char *v )
+{
+  if (strlen(v) > 159) {
+    tvherror(LS_CONFIG, "WebRTC: TURN %s longer than 159 characters, not changed", what);
+    return 0;
+  }
+  if (strcmp(v, *dst ?: "")) {
+    free(*dst);
+    *dst = tvh_strdup(v);
+    return 1;
+  }
+  return 0;
+}
+
+static int
+config_class_turn_user_set ( void *o, const void *v )
+{
+  return config_class_turn_cred_set(&config.webrtc_turn_user, "user name", v);
+}
+
+static int
+config_class_turn_pass_set ( void *o, const void *v )
+{
+  return config_class_turn_cred_set(&config.webrtc_turn_pass, "password", v);
 }
 
 static int
@@ -2191,6 +2229,17 @@ config_class_http_auth_list ( void *o, const char *lang )
     { N_("Plain (insecure)"),      HTTP_AUTH_PLAIN },
     { N_("Digest"),                HTTP_AUTH_DIGEST },
     { N_("Both plain and digest"), HTTP_AUTH_PLAIN_DIGEST },
+  };
+  return strtab2htsmsg(tab, 1, lang);
+}
+
+static htsmsg_t *
+config_class_webrtc_bwe_mode_list ( void *o, const char *lang )
+{
+  static const struct strtab tab[] = {
+    { N_("Off"),                                       0 },
+    { N_("Transcode only (follow the estimate when transcoding)"), 1 },
+    { N_("Full (also switch passthrough to transcoding)"),         2 },
   };
   return strtab2htsmsg(tab, 1, lang);
 }
@@ -2837,6 +2886,142 @@ const idclass_t config_class = {
       .list   = config_class_dscp_list,
       .opts   = PO_EXPERT | PO_DOC_NLIST,
       .group  = 8,
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_stun_servers",
+      .name   = N_("WebRTC: STUN servers"),
+      .desc   = N_("STUN servers for WebRTC/WHEP, one URL per line: "
+                   "'stun:host[:port]'. They are used by the server and sent "
+                   "to the clients in 'Link: <...>; rel=\"ice-server\"' headers "
+                   "of the WHEP responses (draft-ietf-wish-whep)."),
+      .off    = offsetof(config_t, webrtc_stun_servers),
+      .opts   = PO_MULTILINE,
+      .group  = 5
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_turn_server",
+      .name   = N_("WebRTC: TURN servers"),
+      .desc   = N_("TURN server URLs, one per line, e.g. "
+                   "'turn:host:3478?transport=udp' or 'turns:host:5349'. All "
+                   "servers share the user name and password below (or the "
+                   "credentials generated from the shared secret). All are "
+                   "sent to the clients in the 'Link' headers of the WHEP "
+                   "responses; the server itself uses only the UDP ones "
+                   "(TCP and TLS servers such as 'turns:' are for the "
+                   "clients only). The credentials go to the clients too: a "
+                   "static password is visible to every user who may stream; "
+                   "prefer the shared secret."),
+      .off    = offsetof(config_t, webrtc_turn_server),
+      .opts   = PO_MULTILINE,
+      .group  = 5
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_turn_user",
+      .name   = N_("WebRTC: TURN user name"),
+      .desc   = N_("User name of the TURN server (not used with a shared secret)."),
+      .set    = config_class_turn_user_set,
+      .off    = offsetof(config_t, webrtc_turn_user),
+      .group  = 5
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_turn_pass",
+      .name   = N_("WebRTC: TURN password"),
+      .desc   = N_("Password of the TURN server (not used with a shared secret, "
+                   "at most 159 characters)."),
+      .set    = config_class_turn_pass_set,
+      .off    = offsetof(config_t, webrtc_turn_pass),
+      .opts   = PO_PASSWORD,
+      .group  = 5
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_turn_secret",
+      .name   = N_("WebRTC: TURN shared secret"),
+      .desc   = N_("Shared secret of a TURN server with time limited credentials "
+                   "(draft-uberti-behave-turn-rest, coturn use-auth-secret). When "
+                   "set, every TURN server of the list gets a generated user name "
+                   "'<expiry time>:<user>' and credential base64(HMAC-SHA1(secret, "
+                   "user name)) for each session; the TURN user name and "
+                   "password are not used then."),
+      .off    = offsetof(config_t, webrtc_turn_secret),
+      .opts   = PO_PASSWORD,
+      .group  = 5
+    },
+    {
+      .type   = PT_U32,
+      .id     = "webrtc_turn_ttl",
+      .name   = N_("WebRTC: TURN credential lifetime (s)"),
+      .desc   = N_("Lifetime of the generated TURN credentials in seconds."),
+      .off    = offsetof(config_t, webrtc_turn_ttl),
+      .def.u32 = 3600,
+      .group  = 5
+    },
+    {
+      .type   = PT_INT,
+      .id     = "webrtc_bwe_mode",
+      .name   = N_("WebRTC: bandwidth adaptation"),
+      .desc   = N_("Adapt WebRTC/WHEP sessions to the bandwidth the client can "
+                   "receive (Google congestion control: transport-wide "
+                   "congestion control feedback, REMB as fallback). 'Transcode "
+                   "only' lets the bitrate of transcoded video follow the "
+                   "estimate. 'Full' also switches a passed through video to a "
+                   "transcode profile (H.264 clients) when the estimate stays "
+                   "below the stream bitrate x 1.1 for 3 s, and back when it "
+                   "exceeds the stream bitrate x 1.5 for 10 s. The audio is "
+                   "converted to Opus 64 kbit/s below 300 kbit/s. 'Off' "
+                   "disables all of it."),
+      .list   = config_class_webrtc_bwe_mode_list,
+      .off    = offsetof(config_t, webrtc_bwe_mode),
+      .opts   = PO_EXPERT,
+      .def.i  = 2,
+      .group  = 5
+    },
+    {
+      .type   = PT_U32,
+      .intextra = INTEXTRA_RANGE(0, 1000, 1),
+      .id     = "webrtc_max_sessions",
+      .name   = N_("WebRTC: maximum WHEP sessions"),
+      .desc   = N_("Maximum number of simultaneous WebRTC/WHEP viewing "
+                   "sessions of all users (each one holds a subscription, "
+                   "possibly a transcoder, and a peer connection). Further "
+                   "requests get '503 Service Unavailable' with a Retry-After "
+                   "header. 0 = unlimited."),
+      .off    = offsetof(config_t, webrtc_max_sessions),
+      .opts   = PO_EXPERT,
+      .def.u32 = 32,
+      .group  = 5
+    },
+    {
+      .type   = PT_U32,
+      .intextra = INTEXTRA_RANGE(0, 1000, 1),
+      .id     = "webrtc_max_sessions_per_user",
+      .name   = N_("WebRTC: maximum WHEP sessions per user"),
+      .desc   = N_("Maximum number of simultaneous WebRTC/WHEP viewing "
+                   "sessions of one user (anonymous access counts as one "
+                   "user). 0 = unlimited."),
+      .off    = offsetof(config_t, webrtc_max_sessions_per_user),
+      .opts   = PO_EXPERT,
+      .def.u32 = 8,
+      .group  = 5
+    },
+    {
+      .type   = PT_U32,
+      .id     = "webrtc_pacing_kbps",
+      .name   = N_("WebRTC: send pacing rate (kbit/s)"),
+      .desc   = N_("WHEP sessions send the RTP packets of a video frame at "
+                   "this rate instead of back to back at the speed of the "
+                   "server's network link, so that a slower link of the "
+                   "client (e.g. 100 Mbit/s) does not drop the tail of large "
+                   "keyframes. The rate is at least 3 x the stream bitrate. "
+                   "0 = off."),
+      .off    = offsetof(config_t, webrtc_pacing_kbps),
+      .opts   = PO_EXPERT,
+      .def.u32 = 45000,
+      .group  = 5
     },
     {
       .type   = PT_U32,

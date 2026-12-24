@@ -217,6 +217,7 @@ typedef struct access_ticket {
 
   mtimer_t at_timer;
   char *at_resource;
+  int at_prefix;           /* resource is a path prefix (e.g. "/whep/") */
   access_t *at_access;
 } access_ticket_t;
 
@@ -252,11 +253,22 @@ typedef struct access_ticket {
 const char* access_ticket_create(const char *resource, access_t *a);
 
 /**
+ * The same, the ticket is valid for all paths which start with the
+ * resource when prefix is set
+ */
+const char* access_ticket_create2(const char *resource, access_t *a, int prefix);
+
+/**
  * Verifies that a given ticket id matches a resource
  */
 access_t *access_ticket_verify2(const char *id, const char *resource);
 
 int access_ticket_delete(const char *ticket_id);
+
+/**
+ * Restart the lifetime of a ticket which is still in use
+ */
+int access_ticket_extend(const char *ticket_id);
 
 /**
  * Free the access structure
@@ -329,6 +341,9 @@ access_get_by_addr(struct sockaddr_storage *src);
  */
 access_t *
 access_get_by_auth(struct sockaddr_storage *src, const char *id);
+
+access_t *
+access_get_by_bearer(struct sockaddr_storage *src, const char *id);
 
 /**
  *
