@@ -1511,7 +1511,7 @@ msgstr "Pro Seite"
 #: src/webui/static/app/dvr.js:940 src/webui/static/app/tvheadend.js:887
 #: src/webui/static/app/tvheadend.js:975
 msgid "Play"
-msgstr "Play"
+msgstr "Abspielen"
 
 #: src/webui/static/tv.js:474
 msgid "Play Selected Channel"
