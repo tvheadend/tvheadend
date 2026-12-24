@@ -2011,11 +2011,11 @@ msgstr "Fortfahren, wenn Entschlüsselung fehlschlägt"
 
 #: src/dvr/dvr_autorec.c:1312
 msgid "Continue recording for x minutes after scheduled stop time"
-msgstr "Aufnahme nach der geplanten Stop Zeit für x Minuten fortsetzen."
+msgstr "Aufnahme nach der geplanten Stopp-Zeit für x Minuten fortsetzen."
 
 #: src/channels.c:546 src/dvr/dvr_db.c:4645 src/dvr/dvr_config.c:1104
 msgid "Continue recording for x minutes after scheduled stop time."
-msgstr "Aufnahme nach der geplanten Stop Zeit für x Minuten fortsetzen."
+msgstr "Aufnahme nach der geplanten Stopp-Zeit für x Minuten fortsetzen."
 
 #: src/epggrab.c:448
 msgid ""
@@ -2409,7 +2409,7 @@ msgstr "DVR - Profile"
 
 #: src/dvr/dvr_timerec.c:524
 msgid "DVR - Time-based Recording (Timers)"
-msgstr "DVR - Zeitbasierte Aufnahmen (Timer)"
+msgstr "DVR - Zeitbasierte Aufnahmen (Zeitschaltuhren)"
 
 #: src/tvhlog.c:152
 msgid "DVR Inotify"
@@ -2494,7 +2494,7 @@ msgstr "DVR-Entfernt"
 
 #: src/config.c:2220
 msgid "DVR-Timers"
-msgstr "DVR-Timers"
+msgstr "DVR-Zeitschaltuhren"
 
 #: src/config.c:2215
 msgid "DVR-Upcoming/Current"
@@ -2586,7 +2586,7 @@ msgstr "Debug nach Syslog"
 
 #: src/tvhlog.c:880
 msgid "Debug trace (low-level)"
-msgstr "Debug Trace (systemnah)"
+msgstr "Fehlerverfolgung (systemnah)"
 
 #: src/tvhlog.c:829
 msgid "Debugging"
@@ -3257,7 +3257,7 @@ msgstr ""
 
 #: src/main.c:949
 msgid "Enable trace subsystems"
-msgstr "Trace-Subsysteme aktivieren"
+msgstr "Aktiviere Verfolgung von Untersystemen"
 
 #: src/config.c:2934
 msgid "Enable vainfo detection"
@@ -7236,7 +7236,7 @@ msgstr ""
 
 #: src/streaming.c:474
 msgid "Previously recorded"
-msgstr "Zuvor aufgezeichnet"
+msgstr "Zuvor aufgenommen"
 
 #: src/epggrab/module.c:179 src/dvr/dvr_db.c:4802 src/dvr/dvr_autorec.c:1390
 #: src/dvr/dvr_timerec.c:617 src/dvr/dvr_config.c:1034
@@ -7564,7 +7564,7 @@ msgstr "Nur an diesen Tagen aufnehmen."
 
 #: src/dvr/dvr_config.c:1057
 msgid "Recorded file(s) retention period"
-msgstr "Aufbewahrungsfrist für aufgezeichnete Datei(en)"
+msgstr "Aufbewahrungsfrist für aufgenommene Datei(en)"
 
 #: src/dvr/dvr_db.c:5064
 msgid "Recording file size."
@@ -8003,7 +8003,7 @@ msgstr "START"
 
 #: src/tvhlog.c:84
 msgid "STOP"
-msgstr "STOP"
+msgstr "STOPP"
 
 #: src/config.c:2799
 msgid ""
@@ -8163,7 +8163,7 @@ msgstr "Programmierte Startzeit"
 
 #: src/dvr/dvr_db.c:4655
 msgid "Scheduled stop time"
-msgstr "Programmierte Stopzeit"
+msgstr "Programmierte Stopp-Zeit"
 
 #: src/config.c:2563
 msgid ""
@@ -8512,7 +8512,7 @@ msgstr "Service-ID"
 
 #: src/tvhlog.c:139
 msgid "Service Mapper"
-msgstr "Service Mapper"
+msgstr "Service-Zuordner"
 
 #: src/wizard.c:1197
 msgid "Service Mapping"
@@ -9044,12 +9044,12 @@ msgid ""
 "30 seconds). If this isn't set the pre-recording padding if set in the DVR "
 "entry or DVR profile will be used."
 msgstr ""
-"Starten Sie die Aufnahme früher als die im EPG / Timer festgelegte Startzeit"
-" um x Minuten. Wenn ein Programm beispielsweise um 13:00 Uhr startet und Sie"
-" einen Abstand von 5 Minuten einstellen, beginnt die Aufnahme um 12:54:30 "
-"Uhr (einschließlich einer Aufwärmphase von 30 Sekunden). Ist dies nicht der "
-"Fall, wird der im DVR-Eintrag oder im DVR-Profil festgelegte Abstand vor der"
-" Aufnahme verwendet."
+"Starten Sie die Aufnahme früher als die im EPG / Zeitschaltuhr-Timer "
+"festgelegte Startzeit um x Minuten. Wenn ein Programm beispielsweise um "
+"13:00 Uhr startet und Sie einen Abstand von 5 Minuten einstellen, beginnt "
+"die Aufnahme um 12:54:30 Uhr (einschließlich einer Aufwärmphase von 30 "
+"Sekunden). Ist dies nicht der Fall, wird der im DVR-Eintrag oder im DVR-"
+"Profil festgelegte Abstand vor der Aufnahme verwendet."
 
 #: src/dvr/dvr_db.c:4617
 msgid ""
@@ -9109,7 +9109,7 @@ msgstr "Status-Verbindungen"
 
 #: src/config.c:2232
 msgid "Status-Service Mapper"
-msgstr "Status-Service Mapper"
+msgstr "Status-Service-Zuordner"
 
 #: src/config.c:2229
 msgid "Status-Stream"
@@ -9125,11 +9125,11 @@ msgstr "Dennoch"
 
 #: src/dvr/dvr_timerec.c:593
 msgid "Stop"
-msgstr "Stop"
+msgstr "Stopp"
 
 #: src/dvr/dvr_db.c:4636
 msgid "Stop time"
-msgstr "Stop Zeit"
+msgstr "Stopp-Zeit"
 
 #: src/dvr/dvr_config.c:1211 src/timeshift.c:224
 msgid "Storage path"
@@ -11673,7 +11673,7 @@ msgstr "Standardkonfiguration verwenden"
 #: src/service_mapper.c:635 src/bouquet.c:962
 msgid "Use fuzzy mapping if merging same name"
 msgstr ""
-"Bei der Zusammenführung gleichnamiger Einträge Fuzzy-Mapping verwenden"
+"Bei der Zusammenführung gleichnamiger Einträge Fuzzy-Zuordnung verwenden"
 
 #: src/transcoding/codec/profile_video_class.c:292
 msgid "Use hardware acceleration for decoding if available."
@@ -12117,7 +12117,7 @@ msgstr "Nachdem der Multiplexer erfolgreich gescannt wurde."
 
 #: src/input/mpegts/mpegts_service.c:324
 msgid "When the service was first identified and recorded."
-msgstr "Wann der Service das erste mal identifiziert und aufgezeichnet wurde."
+msgstr "Wann der Service das erste mal identifiziert und aufgenommen wurde."
 
 #: src/input/mpegts/mpegts_service.c:332
 msgid "When the service was last seen during a mux scan."
