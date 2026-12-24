@@ -457,7 +457,7 @@ msgstr "Leere Debug"
 
 #: src/webui/static/app/tvhlog.js:109
 msgid "Clear Trace"
-msgstr "Leere die Verfolgung"
+msgstr "Leere die Ablaufverfolgung"
 
 #: src/webui/static/app/tvhlog.js:102
 msgid "Clear all debug subsystems."
@@ -469,7 +469,7 @@ msgstr "Alle Statistiken zurücksetzen."
 
 #: src/webui/static/app/tvhlog.js:110
 msgid "Clear all trace subsystems."
-msgstr "Leere die Verfolgung aller Teilsysteme."
+msgstr "Leere die Ablaufverfolgung aller Teilsysteme."
 
 #: src/webui/static/app/status.js:327 src/webui/static/app/status.js:330
 msgid "Clear statistics"
@@ -1729,7 +1729,7 @@ msgstr "Debug wiederherstellen"
 
 #: src/webui/static/app/tvhlog.js:125
 msgid "Restore Trace"
-msgstr "Verfolgung wiederherstellen"
+msgstr "Ablaufverfolgung wiederherstellen"
 
 #: src/webui/static/app/tvhlog.js:118
 msgid "Restore the debug subsystems to their initial state."
@@ -1737,7 +1737,7 @@ msgstr "Debug-Teilsysteme in ihren Ausgangzustand zurücksetzen."
 
 #: src/webui/static/app/tvhlog.js:126
 msgid "Restore the trace subsystems to their initial state."
-msgstr "Trace-Teilsysteme in ihren Ausgangszustand zurücksetzen."
+msgstr "Ablaufverfolgungs-Teilsysteme in ihren Ausgangszustand zurücksetzen."
 
 #: src/webui/static/app/idnode.js:1853 src/webui/static/app/idnode.js:2364
 #: src/webui/static/app/idnode.js:2911
@@ -1784,7 +1784,7 @@ msgstr "Programmierte Startzeit"
 
 #: src/webui/static/app/dvr.js:89
 msgid "Scheduled Stop Time"
-msgstr "Programmierte Stopp-Zeit"
+msgstr "Programmierte Endzeit"
 
 #: src/webui/static/app/epg.js:952
 msgid "Search title…"
@@ -2163,7 +2163,7 @@ msgstr "Gesamt"
 
 #: src/webui/static/app/tvhlog.js:164
 msgid "Trace"
-msgstr "Trace-Verfolgung"
+msgstr "Ablaufverfolgung"
 
 #: src/webui/static/app/status.js:482
 msgid "Transport Errors"
