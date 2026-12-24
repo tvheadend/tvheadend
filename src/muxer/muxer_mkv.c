@@ -58,6 +58,7 @@ TAILQ_HEAD(mk_chapter_queue, mk_chapter);
  */
 typedef struct mk_track {
   int index;
+  int next_index;        // Stream after a reconfiguration
   int avc;
   int hevc;
   int type;
@@ -103,11 +104,13 @@ typedef struct mk_muxer {
   off_t fdpos; // Current position in file
   int seekable;
 
+  streaming_start_t *ss; // Streams the tracks were built from
   mk_track_t *tracks;
   int ntracks;
   int has_video;
 
   int64_t totduration;
+  int64_t ts_offset;     // Added to the packet timestamps
 
   htsbuf_queue_t *cluster;
   int64_t cluster_tc;
@@ -262,6 +265,7 @@ mk_build_tracks(mk_muxer_t *mk, streaming_start_t *ss)
   uint32_t bit_depth = 0;
   mk_track_t *tr;
 
+  mk->ss = streaming_start_copy(ss);
   mk->tracks = tvh_calloc(1, sizeof(mk_track_t) * ss->ss_num_components);
   mk->ntracks = ss->ss_num_components;
   mk->cluster_maxsize = 4000000;
@@ -1097,8 +1101,8 @@ mk_write_frame_i(mk_muxer_t *mk, mk_track_t *t, th_pkt_t *pkt)
   if(pts != PTS_UNSET) {
     t->nextpts = pts + (pkt->pkt_duration >> (video ? pkt->v.pkt_field : 0));
 
-    nxt = ts_rescale(t->nextpts, 1000000000 / MATROSKA_TIMESCALE);
-    pts = ts_rescale(pts,        1000000000 / MATROSKA_TIMESCALE);
+    nxt = ts_rescale(t->nextpts + mk->ts_offset, 1000000000 / MATROSKA_TIMESCALE);
+    pts = ts_rescale(pts + mk->ts_offset,        1000000000 / MATROSKA_TIMESCALE);
 
     if((t->tracktype == 1 || t->tracktype == 2) && mk->totduration < nxt)
       mk->totduration = nxt;
@@ -1437,14 +1441,166 @@ mkv_muxer_add_marker(muxer_t* m)
 
 
 /**
+ * Check if a stream can be written to the track built from another stream
+ */
+static int
+mk_track_fits(const streaming_start_component_t *old,
+              const streaming_start_component_t *new)
+{
+  if(old->es_type != new->es_type ||
+     strcmp(old->es_lang, new->es_lang))
+    return 0;
+
+  if(SCT_ISVIDEO(new->es_type) &&
+     (old->es_width != new->es_width || old->es_height != new->es_height ||
+      old->es_aspect_num != new->es_aspect_num ||
+      old->es_aspect_den != new->es_aspect_den))
+    return 0;
+
+  if(SCT_ISAUDIO(new->es_type) &&
+     (old->es_audio_type != new->es_audio_type ||
+      old->es_audio_version != new->es_audio_version ||
+      old->es_channels != new->es_channels ||
+      old->es_sri != new->es_sri ||
+      old->es_ext_sri != new->es_ext_sri))
+    return 0;
+
+  if(new->es_type == SCT_DVBSUB &&
+     (old->es_composition_id != new->es_composition_id ||
+      old->es_ancillary_id != new->es_ancillary_id))
+    return 0;
+
+  /* The codec headers are part of the track */
+  if(old->ssc_gh == NULL || new->ssc_gh == NULL)
+    return old->ssc_gh == new->ssc_gh;
+  return pktbuf_len(old->ssc_gh) == pktbuf_len(new->ssc_gh) &&
+         !memcmp(pktbuf_ptr(old->ssc_gh), pktbuf_ptr(new->ssc_gh),
+                 pktbuf_len(new->ssc_gh));
+}
+
+
+/**
+ * Check if a stream needs a track
+ */
+static int
+mk_stream_wanted(const mk_muxer_t *mk, const streaming_start_component_t *ssc)
+{
+  if(ssc->ssc_disabled || (ssc->es_type == SCT_DVBSUB && mk->dvbsub_skip))
+    return 0;
+  return SCT_ISAV(ssc->es_type) || SCT_ISSUBTITLE(ssc->es_type);
+}
+
+
+/**
+ * Let the streams which are still there keep their track
+ */
+static void
+mk_keep_tracks(mk_muxer_t *mk, const streaming_start_t *ss)
+{
+  const streaming_start_component_t *ssc;
+  mk_track_t *tr;
+  int i, t;
+
+  for(t = 0; t < mk->ntracks; t++) {
+    tr = &mk->tracks[t];
+    tr->next_index = -1;
+    if(tr->disabled)
+      continue;
+    for(i = 0; i < ss->ss_num_components; i++) {
+      ssc = &ss->ss_components[i];
+      if(ssc->es_index == tr->index && mk_stream_wanted(mk, ssc) &&
+         mk_track_fits(&mk->ss->ss_components[t], ssc))
+        tr->next_index = ssc->es_index;
+    }
+  }
+}
+
+
+/**
+ * Find the track for a stream, the one in use or else the first free one
+ */
+static mk_track_t *
+mk_find_track(mk_muxer_t *mk, const streaming_start_component_t *ssc)
+{
+  mk_track_t *tr;
+  int t;
+
+  for(t = 0; t < mk->ntracks; t++)
+    if(mk->tracks[t].next_index == ssc->es_index)
+      return &mk->tracks[t];
+
+  for(t = 0; t < mk->ntracks; t++) {
+    tr = &mk->tracks[t];
+    if(tr->next_index < 0 && !tr->disabled &&
+       mk_track_fits(&mk->ss->ss_components[t], ssc))
+      return tr;
+  }
+
+  return NULL;
+}
+
+
+/**
+ * The tracks can't be changed once they are written. Continue with them if
+ * the new streams fit, a track without a stream stays silent.
+ *
  * Multisegment matroska files do exist but I am not sure if they are supported
- * by many media players. For now, we'll treat it as an error.
+ * by many media players. For now, we'll treat other changes as an error.
  */
 static int
 mkv_muxer_reconfigure(muxer_t* m, const struct streaming_start *ss)
 {
   mk_muxer_t *mk = (mk_muxer_t*)m;
+  const streaming_start_component_t *ssc;
+  mk_track_t *tr;
+  int i;
+  int video = 0;
+  int audio = 0;
+  int audio_lost = 0;
 
+  mk_keep_tracks(mk, ss);
+
+  for(i = 0; i < ss->ss_num_components; i++) {
+    ssc = &ss->ss_components[i];
+    if(!mk_stream_wanted(mk, ssc))
+      continue;
+
+    tr = mk_find_track(mk, ssc);
+    if(tr) {
+      tr->next_index = ssc->es_index;
+      video |= SCT_ISVIDEO(ssc->es_type);
+      audio |= SCT_ISAUDIO(ssc->es_type);
+      continue;
+    }
+
+    /* A recording can go on in a new file with all streams */
+    if(mk->seekable || SCT_ISVIDEO(ssc->es_type))
+      goto error;
+    audio_lost |= SCT_ISAUDIO(ssc->es_type);
+    tvhdebug(LS_MKV, "%s: no track for new stream %s %s", mk->filename,
+             streaming_component_type2txt(ssc->es_type), ssc->es_lang);
+  }
+
+  if(video != mk->has_video || (audio_lost && !audio))
+    goto error;
+
+  /* A recording has to start a new file if this one can't be written */
+  pktref_clear_queue(&mk->holdq);
+  mk_close_cluster(mk);
+  if(mk->error)
+    goto error;
+
+  for(i = 0; i < mk->ntracks; i++) {
+    mk->tracks[i].index = mk->tracks[i].next_index;
+    mk->tracks[i].nextpts = PTS_UNSET;
+  }
+
+  /* The timestamps start again at zero, continue where the output ended */
+  mk->ts_offset = mk->totduration * 90;
+
+  return 0;
+
+error:
   mk->m_errors++;
 
   return -1;
@@ -1589,6 +1745,8 @@ mkv_muxer_destroy(muxer_t *m)
     free(ch);
   }
 
+  if(mk->ss)
+    streaming_start_unref(mk->ss);
   free(mk->filename);
   free(mk->tracks);
   free(mk->title);
