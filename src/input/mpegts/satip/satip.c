@@ -1316,18 +1316,34 @@ ST: urn:ses-com:device:SatIPServer:1\r\n"
 #undef MSG
 }
 
+/*
+ * A --satip_xml server that is not found yet (off, or not reachable at
+ * start-up, or removed after a configuration change) is fetched again
+ * every SATIP_STATIC_RETRY seconds. Once all of them are found the
+ * hourly check stays as before.
+ */
+#define SATIP_STATIC_RETRY 30
+
 static void
 satip_discovery_static_timer_cb(void *aux)
 {
   static int next_timeout = 10;
   int i;
+  int missing = 0;
+  int timeout;
 
   if (!tvheadend_is_running())
     return;
-  for (i = 0; i < satip_static_clients->num; i++)
+  for (i = 0; i < satip_static_clients->num; i++) {
+    if (!satip_device_find_by_descurl(satip_static_clients->str[i]))
+      missing++;
     satip_discovery_static(satip_static_clients->str[i]);
+  }
+  timeout = next_timeout;
+  if (missing && timeout > SATIP_STATIC_RETRY)
+    timeout = SATIP_STATIC_RETRY;
   mtimer_arm_rel(&satip_discovery_static_timer, satip_discovery_static_timer_cb,
-                 NULL, sec2mono(next_timeout));
+                 NULL, sec2mono(timeout));
   if (next_timeout < 3600)
     next_timeout = next_timeout >= 30 ? 3600 : 30;
 }
