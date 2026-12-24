@@ -182,11 +182,11 @@ msgstr "'Debugging Tab'"
 
 #: src/docs_inc.c:3771
 msgid "'Digital Video Recorder Profiles' Tab 1"
-msgstr "'Digital Video Recorder Profile' Tab 1"
+msgstr "'Digitale Video-Aufnahme-Profile' Registerkarte 1"
 
 #: src/docs_inc.c:2744
 msgid "'Digital Video Recorder' Tabs"
-msgstr "'Digital Video Recorder' Tabs"
+msgstr "'Digitale Videorekorder' Registerkarten"
 
 #: src/docs_inc.c:3835
 msgid "'EPG Grabber Channels Tab'"
@@ -2780,7 +2780,7 @@ msgstr "Digitaler Videorekorder -> Nur geplante/laufende Aufnahmen."
 
 #: src/docs_inc.c:454 src/docs_inc.c:2848
 msgid "Digital Video Recorder Profiles"
-msgstr "Digitaler Videorekorder-Profile"
+msgstr "Digitale Video-Aufnahme-Profile"
 
 #: src/docs_inc.c:5548
 msgid "Disable"
