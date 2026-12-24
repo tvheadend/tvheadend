@@ -5758,43 +5758,43 @@ msgstr[3] "{0} z {1} wybranych"
 #: src/webui/static-vue/src/views/home/ThisWeekStrip.vue:139
 msgid "{0} recording on {1}"
 msgid_plural "{0} recordings on {1}"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "{0} nagrywanie {1}"
+msgstr[1] "{0} nagrywania {1}"
+msgstr[2] "{0} nagrywań {1}"
+msgstr[3] "{0} nagrywań {1}"
 
 #: src/webui/static-vue/src/components/CommandPalette.vue:615
 msgid "{0} result"
 msgid_plural "{0} results"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "{0} wynik"
+msgstr[1] "{0} wyniki"
+msgstr[2] "{0} wyników"
+msgstr[3] "{0} wyników"
 
 #: src/webui/static-vue/src/components/StatusGrid.vue:275
 msgid "{0} selected"
 msgid_plural "{0} selected"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "{0} wybrane"
+msgstr[1] "{0} wybrane"
+msgstr[2] "{0} wybranych"
+msgstr[3] "{0} wybranych"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:205
 msgid "{0} value"
-msgstr ""
+msgstr "{0} wartość"
 
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:522
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:794
 msgid "{0} year"
 msgid_plural "{0} years"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "{0} rok"
+msgstr[1] "{0} lata"
+msgstr[2] "{0} lat"
+msgstr[3] "{0} lat"
 
 #: src/webui/static-vue/src/components/idnode-fields/StartWindowRangePicker.vue:244
 msgid "{0} · crosses midnight"
-msgstr ""
+msgstr "{0} · przekracza północ"
 
 #: src/webui/static-vue/src/views/epg/TableView.vue:2232
 msgid "{0} – {1} min"
@@ -5802,7 +5802,7 @@ msgstr "{0} – {1} min"
 
 #: src/webui/static-vue/src/components/ProgressCell.vue:98
 msgid "{0}% elapsed"
-msgstr ""
+msgstr "{0}% upłynęło"
 
 #: src/webui/static-vue/src/views/home/RecordingNow.vue:123
 msgid "{0}% recorded"
@@ -5813,16 +5813,16 @@ msgstr "{0}% nagrano"
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMulti.vue:156
 msgid "{0}, +{1} more"
 msgid_plural "{0}, +{1} more"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "{0}, +{1} więcej"
+msgstr[1] "{0}, +{1} więcej"
+msgstr[2] "{0}, +{1} więcej"
+msgstr[3] "{0}, +{1} więcej"
 
 #: src/webui/static-vue/src/components/BandwidthChart.vue:107
 #: src/webui/static-vue/src/components/BandwidthChart.vue:133
 #: src/webui/static-vue/src/components/BandwidthChartBody.vue:81
 msgid "{0}s"
-msgstr ""
+msgstr "{0}s"
 
 #: src/webui/static-vue/src/views/AboutView.vue:167
 msgid "© 2006–{0} Tvheadend Project"
@@ -5844,10 +5844,10 @@ msgstr "Σ Razem"
 #: src/webui/static-vue/src/components/BandwidthChartBody.vue:217
 msgid "Σ Total ({0} input)"
 msgid_plural "Σ Total ({0} inputs)"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Σ Razem ({0} wejście)"
+msgstr[1] "Σ Razem ({0} wejścia)"
+msgstr[2] "Σ Razem ({0} wejść)"
+msgstr[3] "Σ Razem ({0} wejść)"
 
 #: src/webui/static-vue/src/views/epg/TableView.vue:2235
 msgid "≤ {0} min"
