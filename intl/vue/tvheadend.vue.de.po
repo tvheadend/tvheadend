@@ -4261,7 +4261,7 @@ msgstr "Programmierte Startzeit"
 
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:460
 msgid "Scheduled Stop Time"
-msgstr "Programmierte Stopp-Zeit"
+msgstr "Programmierte Endzeit"
 
 #: src/webui/static-vue/src/utils/dvrState.ts:58
 msgid "Scheduled for recording"
@@ -5196,7 +5196,7 @@ msgstr "Heutige Aufnahmen"
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:359
 msgid "Toggle both debug and trace for {0}"
-msgstr "Debug u. Trace ein-/ausschalten für {0}"
+msgstr "Fehlersuche u. Ablaufverfolgung ein-/ausschalten für {0}"
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:333
 msgid "Toggle debug for {0}"
@@ -5217,7 +5217,7 @@ msgstr "Den zuvor gespeicherten Zustand umschalten."
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:348
 msgid "Toggle trace for {0}"
-msgstr "Verfolgung ein-/ausschalten für {0}"
+msgstr "Ablaufverfolgung ein-/ausschalten für {0}"
 
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:575
 #: src/webui/static-vue/src/views/dvr/dvrToolbarHelpers.ts:216
@@ -5237,7 +5237,7 @@ msgstr "Gesamt"
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:343
 msgid "Trace"
-msgstr "Verfolgung"
+msgstr "Ablaufverfolgung"
 
 #: src/webui/static-vue/src/views/status/StreamView.vue:160
 msgid "Transport Errors"
