@@ -535,11 +535,11 @@ msgstr "0 für TSID akzeptieren"
 
 #: src/access.c:1741
 msgid "Access"
-msgstr "Zugang"
+msgstr "Barrierefrei"
 
 #: src/tvhlog.c:104
 msgid "Access (ACL)"
-msgstr "Zugang (ACL)"
+msgstr "Zugriffskontrollliste (ACL)"
 
 #: src/wizard.c:521
 msgid "Access Control"
@@ -638,7 +638,7 @@ msgstr "Admin Benutzername"
 
 #: src/wizard.c:453
 msgid "Administrator login"
-msgstr "Administratorzugang"
+msgstr "Administrator-Anmeldung"
 
 #: src/epg.c:2063
 msgid "Adult movie"
@@ -1868,7 +1868,7 @@ msgstr "Client für den bedingten Zugriff"
 #: src/descrambler/constcw.c:325 src/descrambler/constcw.c:398
 #: src/descrambler/constcw.c:471 src/descrambler/constcw.c:544
 msgid "Conditional Access Identification."
-msgstr "Zusätzliche Zugangsidentifikation."
+msgstr "Identifizierung des bedingten Zugriffs."
 
 #: src/config.c:2227
 msgid "Config-CAs"
@@ -4759,12 +4759,11 @@ msgid ""
 "to your Tvheadend installation until you create or edit\n"
 "the access control from within the Tvheadend web interface."
 msgstr ""
-"Erstellen eines Kontos ohne Benutzername\n"
-"und Passwort, wenn kein Benutzerkonto existiert.\n"
-"Beachten Sie, dass es weltweiten administrativen\n"
-"Zugriff zu Ihrer Tvheadend Installation erlaubt, bis\n"
-"Sie die Zugangskontrolle in der Tvheadend Weboberfläche \n"
-"anpassen."
+"Falls noch kein Benutzerkonto vorhanden ist, erstellen Sie eines\n"
+"ohne Benutzernamen und ohne Passwort. Gehen Sie dabei mit Bedacht vor, da\n"
+"dies weltweit administrativen Zugriff\n"
+"auf Ihre Tvheadend-Installation ermöglicht, bis Sie die Zugriffskontrolle\n"
+"über die Tvheadend-Weboberfläche einrichten oder bearbeiten."
 
 #: src/channels.c:1847
 msgid ""
@@ -6165,7 +6164,7 @@ msgstr "Netzwerk UUID"
 
 #: src/wizard.c:449
 msgid "Network access"
-msgstr "Netzwerkzugang"
+msgstr "Netzwerkzugriff"
 
 #: src/input/mpegts/mpegts_network.c:223
 msgid "Network discovery"
@@ -7841,7 +7840,7 @@ msgstr ""
 
 #: src/access.c:1762
 msgid "Rights"
-msgstr "Rechte"
+msgstr "Berechtigungen"
 
 #: src/epg.c:2146
 msgid "Rock"
@@ -9580,7 +9579,7 @@ msgstr ""
 
 #: src/service.c:223
 msgid "The Conditional Access ID used for the service."
-msgstr "Die für den Service verwendete Zugangsberechtigungs-ID."
+msgstr "Die für den Service verwendete ID für den bedingten Zugriff."
 
 #: src/input/mpegts/mpegts_mux.c:619
 msgid "The Content reference identifier (CRID) authority."
@@ -10793,7 +10792,7 @@ msgstr "Die Videostream-Typen, auf die der Filter angewendet werden soll."
 
 #: src/access.c:1802 src/config.c:2358
 msgid "Theme"
-msgstr "Thema"
+msgstr "Designvorlage"
 
 #: src/input/mpegts/satip/satip.c:408
 msgid ""
@@ -11731,11 +11730,11 @@ msgstr "Benutzerzugriffsfehler"
 #: src/htsp_server.c:2580 src/htsp_server.c:2623 src/htsp_server.c:2631
 #: src/htsp_server.c:2684 src/htsp_server.c:2995
 msgid "User does not have access"
-msgstr "Benutzer hat keinen Zugang"
+msgstr "Benutzer hat keinen Zugriff"
 
 #: src/htsp_server.c:2223
 msgid "User does not have access to channel"
-msgstr "Benutzer hat keinen Zugang zu diesem Kanal"
+msgstr "Benutzer hat keinen Zugriff auf den Kanal"
 
 #: src/channels.c:474
 msgid "User icon"
@@ -11969,7 +11968,7 @@ msgstr "Aussehen der Weboberfläche"
 
 #: src/access.c:2067
 msgid "Web theme"
-msgstr "Web Theme"
+msgstr "Web-Designvorlage"
 
 #: src/dvr/dvr_autorec.c:918
 msgid "Wed"
