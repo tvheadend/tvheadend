@@ -1386,6 +1386,38 @@ linuxdvb_satconf_ele_class_network_set( void *o, const void *p )
   return save;
 }
 
+static void
+linuxdvb_satconf_network_delete1
+  ( linuxdvb_satconf_t *ls, mpegts_network_t *mn, int delconf )
+{
+  linuxdvb_satconf_ele_t *lse;
+
+  TAILQ_FOREACH(lse, &ls->ls_elements, lse_link)
+    if (idnode_set_remove(lse->lse_networks, &mn->mn_id) && delconf)
+      idnode_changed(&lse->lse_id);
+}
+
+/*
+ * A network is deleted: out of the network lists of all satconf elements,
+ * the disabled ones too (their networks have no link to the frontend, the
+ * links go with the network) - the lists would keep a pointer to the freed
+ * network. Saved when its configuration is deleted (not at shutdown).
+ */
+void
+linuxdvb_satconf_network_delete ( mpegts_network_t *mn, int delconf )
+{
+  tvh_hardware_t *th;
+  linuxdvb_frontend_t *lfe;
+
+  LIST_FOREACH(th, &tvh_hardware, th_link) {
+    if (!idnode_is_instance(&th->th_id, &linuxdvb_adapter_class))
+      continue;
+    LIST_FOREACH(lfe, &((linuxdvb_adapter_t *)th)->la_frontends, lfe_link)
+      if (lfe->lfe_satconf)
+        linuxdvb_satconf_network_delete1(lfe->lfe_satconf, mn, delconf);
+  }
+}
+
 static htsmsg_t *
 linuxdvb_satconf_ele_class_network_enum( void *o, const char *lang )
 {

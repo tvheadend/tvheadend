@@ -59,6 +59,38 @@ satip_device_dbus_notify( satip_device_t *sd, const char *sig_name )
 }
 
 static void
+satip_satconf_network_delete1
+  ( satip_frontend_t *lfe, mpegts_network_t *mn, int delconf )
+{
+  satip_satconf_t *sfc;
+
+  TAILQ_FOREACH(sfc, &lfe->sf_satconf, sfc_link)
+    if (idnode_set_remove(sfc->sfc_networks, &mn->mn_id) && delconf)
+      idnode_changed(&sfc->sfc_id);
+}
+
+/*
+ * A network is deleted: out of the network lists of all satconfs, those of
+ * disabled positions too (no link to the frontend, the links go with the
+ * network) - the lists would keep a pointer to the freed network. Saved
+ * when its configuration is deleted (not at shutdown).
+ */
+void
+satip_satconf_network_delete( mpegts_network_t *mn, int delconf )
+{
+  extern const idclass_t satip_device_class;
+  tvh_hardware_t *th;
+  satip_frontend_t *lfe;
+
+  LIST_FOREACH(th, &tvh_hardware, th_link) {
+    if (!idnode_is_instance(&th->th_id, &satip_device_class))
+      continue;
+    TAILQ_FOREACH(lfe, &((satip_device_t *)th)->sd_frontends, sf_link)
+      satip_satconf_network_delete1(lfe, mn, delconf);
+  }
+}
+
+static void
 satip_device_block( const char *addr, int block )
 {
   extern const idclass_t satip_device_class;
