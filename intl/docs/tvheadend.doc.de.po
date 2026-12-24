@@ -4550,7 +4550,7 @@ msgstr "Lizenzierung"
 
 #: src/docs_inc.c:6250 src/docs_inc.c:6258
 msgid "Light"
-msgstr "Leicht"
+msgstr "Hell"
 
 #: src/docs_inc.c:5124
 msgid "Limit access to DVR functionality only."
@@ -9018,8 +9018,9 @@ msgid ""
 "Tvheadend is a lightweight, easily-configured, general-purpose TV/video "
 "streaming server and recorder (PVR/DVR) for GNU/Linux, FreeBSD and Android."
 msgstr ""
-"Tvheadend ist ein TV-Streaming-Server und Recorder(PVR/DVR) für GNU/Linux, "
-"FreeBSD und Android."
+"Tvheadend ist ein schlanker, einfach zu konfigurierender, universell "
+"einsetzbarer TV-/Video-Streaming-Server und -Recorder (PVR/DVR) für "
+"GNU/Linux, FreeBSD und Android."
 
 #: src/docs_inc.c:6486
 msgid ""
