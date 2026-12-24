@@ -7,8 +7,8 @@
 # leo 22, 2025
 # Angus MacGyver, 2026
 # Jan S., 2026
-# Thomas Becker, 2026
 # Christian Hewitt, 2026
+# Thomas Becker, 2026
 # 
 #, fuzzy
 msgid ""
@@ -17,7 +17,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-23 15:02+0000\n"
 "PO-Revision-Date: 2023-12-11 10:56+0000\n"
-"Last-Translator: Christian Hewitt, 2026\n"
+"Last-Translator: Thomas Becker, 2026\n"
 "Language-Team: German (https://app.transifex.com/tvheadend/teams/43381/de/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -2815,7 +2815,8 @@ msgstr "Deaktiviere SAT>IP Client"
 
 #: src/main.c:918
 msgid "Disable SAT>IP client (deprecated flag, use nosatipcli)"
-msgstr "Deaktiviere SAT>IP client (veraltetes Flag, benutze nosatipcli)"
+msgstr ""
+"Deaktiviere SAT>IP client (veraltete Kennzeichnung, benutze nosatipcli)"
 
 #: src/satip/server.c:710
 msgid "Disable UPnP"
@@ -4837,7 +4838,9 @@ msgstr "Deskriptor 5 ignorieren"
 
 #: src/service_mapper.c:621
 msgid "Ignore encryption flag, include encrypted services anyway."
-msgstr "Ignoriere "
+msgstr ""
+"Verschlüsselungskennzeichnung ignorieren, verschlüsselte Services trotzdem "
+"einbeziehen."
 
 #: src/imagecache.c:106
 msgid "Ignore invalid SSL certificate"
@@ -8419,7 +8422,7 @@ msgstr "RTCP-Statusberichte senden"
 
 #: src/input/mpegts/satip/satip_frontend.c:290
 msgid "Send full PLAY cmd"
-msgstr "Sende vollen PLAY Befehl"
+msgstr "Sende vollen ABSPIEL Befehl"
 
 #: src/config.c:2855
 msgid ""
@@ -9209,9 +9212,9 @@ msgid ""
 "(e.g. direct service or mux links), HTSP protocol streaming (e.g. Kodi (via "
 "pvr.hts) or Movian)."
 msgstr ""
-"Streaming-Flags, erlaube/verbiete HTTP-Streaming, erweitertes HTTP-Streaming"
-" (z. B. Direct Service oder Mux-Links), Streaming über das HTSP-Protokoll "
-"(z. B. Kodi (über pvr.hts) oder Movian)."
+"Streaming-Kennzeichnungen, erlaube/verbiete HTTP-Streaming, erweitertes "
+"HTTP-Streaming (z. B. Direct Service oder Mux-Links), Streaming über das "
+"HTSP-Protokoll (z. B. Kodi (über pvr.hts) oder Movian)."
 
 #: src/input/mpegts/mpegts_input.c:259 src/input/mpegts/iptv/iptv.c:856
 #: src/input/mpegts/iptv/iptv_mux.c:122
@@ -9680,7 +9683,7 @@ msgstr ""
 
 #: src/input/mpegts/iptv/iptv.c:953
 msgid "The URL to the playlist."
-msgstr "Die URL zu der Playlist"
+msgstr "Die URL zur Wiedergabeliste."
 
 #: src/epggrab/module/xmltv.c:1563
 msgid ""
@@ -10445,7 +10448,7 @@ msgstr ""
 
 #: src/input/mpegts/iptv/iptv.c:963
 msgid "The playlist's character set."
-msgstr "Die Zeichenkodierung der Playlist."
+msgstr "Der Zeichensatz der Wiedergabeliste."
 
 #: src/input/mpegts/mpegts_mux_dvb.c:486
 msgid "The polarization used on the mux."
@@ -10605,8 +10608,8 @@ msgid ""
 "The service type flag as defined by the DVB specifications (e.g. 0x02 = "
 "radio, 0x11 = MPEG2 HD TV, 0x19 = H.264 HD TV)"
 msgstr ""
-"Das in den DVB-Spezifikationen definierte Service-Typ-Flag (z. B. 0x02 = "
-"Radio, 0x11 = MPEG2 HD TV, 0x19 = H.264 HD TV)"
+"Die in den DVB-Spezifikationen definierte Service-Typ-Kennzeichnung (z. B. "
+"0x02 = Radio, 0x11 = MPEG2 HD TV, 0x19 = H.264 HD TV)"
 
 #: src/input/mpegts/mpegts_service.c:187
 msgid "The service's channel minor as set by the provider."
@@ -10872,7 +10875,7 @@ msgstr "Zeit (in Millisekunden) bis zum Hochfahren des Switches."
 
 #: src/input/mpegts/iptv/iptv.c:981
 msgid "Time (in minutes) to re-fetch the playlist."
-msgstr "Zeit (in Minuten) um die Playlist erneut abzurufen."
+msgstr "Zeit (in Minuten) zum erneuten Abrufen der Wiedergabeliste."
 
 #: src/tvhlog.c:130
 msgid "Time Stamp Fix"
@@ -11201,7 +11204,7 @@ msgstr "URL zum Vergleich"
 
 #: src/wizard.c:882
 msgid "URL of the M3U playlist."
-msgstr "URL der M3U Playlist."
+msgstr "URL der M3U Wiedergabeliste."
 
 #: src/main.c:922
 msgid "URL with the SAT>IP server XML location"
@@ -11577,7 +11580,7 @@ msgstr "Benutze Windows-kompatible Dateinamen"
 
 #: src/main.c:938
 msgid "Use XSPF playlist instead of M3U"
-msgstr "Benutze XSPF-Playliste statt M3U"
+msgstr "Benutze XSPF-Wiedergabeliste statt M3U"
 
 #: src/input/mpegts/mpegts_network_dvb.c:350
 msgid ""
@@ -11852,10 +11855,11 @@ msgid ""
 "allow/disallow users to work with DVR entries of other users (remove, edit) "
 "etc."
 msgstr ""
-"Videorecorder-Flags, erlauben / verbieten den Zugriff auf Videorecorder-"
-"Funktionen (einschließlich automatischer Aufnahmen), erlauben / verbieten "
-"Benutzern, andere DVR-Einträge anzuzeigen, erlauben / verbieten Benutzern, "
-"mit DVR-Einträgen anderer Benutzer zu arbeiten (entfernen, bearbeiten) usw."
+"Videoaufnahme-Kennzeichnungen, erlauben / verbieten den Zugriff auf "
+"Videorekorder-Funktionen (einschließlich automatischer Aufnahmen), erlauben "
+"/ verbieten Benutzern, andere DVR-Einträge anzuzeigen, erlauben / verbieten "
+"Benutzern, mit DVR-Einträgen anderer Benutzer zu arbeiten (entfernen, "
+"bearbeiten) usw."
 
 #: src/access.c:1909
 msgid "View all"
@@ -11896,7 +11900,7 @@ msgstr "WEBM/eingebaut"
 
 #: src/dvr/dvr_db.c:660
 msgid "Waiting for EPG running flag"
-msgstr "Warte auf EPG Laufend Kennzeichen"
+msgstr "Warten auf das EPG-Ausführungssignal"
 
 #: src/dvr/dvr_db.c:652
 msgid "Waiting for program start"
