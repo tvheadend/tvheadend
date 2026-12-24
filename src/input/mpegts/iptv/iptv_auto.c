@@ -88,7 +88,8 @@ iptv_auto_network_process_m3u_item(iptv_network_t *in,
   int64_t chnum2, vlcprog;
   const char *url, *url2, *name, *logo, *epgid, *tags;
   char *s;
-  char custom[512], name2[512], buf[32], *moduleid, *n;
+  const char *custom;
+  char name2[512], buf[32], *moduleid, *n;
 
   url = htsmsg_get_str(item, "m3u-url");
 
@@ -145,7 +146,7 @@ iptv_auto_network_process_m3u_item(iptv_network_t *in,
   urlinit(&u);
   urlinit(&u2);
   url2 = url;
-  custom[0] = '\0';
+  custom = "";
 
   if (strncmp(url, "pipe://", 7) == 0)
     goto skip_url;
@@ -154,10 +155,18 @@ iptv_auto_network_process_m3u_item(iptv_network_t *in,
       strncmp(url, "https://", 8) == 0) {
     conf = htsmsg_get_list(item, "m3u-http-headers");
     if (conf) {
+      char *hdr;
+      size_t len = 1;
+      HTSMSG_FOREACH(f, conf)
+        if ((n = (char *)htsmsg_field_get_str(f)) != NULL)
+          len += strlen(n) + 1;
+      hdr = alloca(len);
+      hdr[0] = '\0';
       l = 0;
       HTSMSG_FOREACH(f, conf)
         if ((n = (char *)htsmsg_field_get_str(f)) != NULL)
-          tvh_strlcatf(custom, sizeof(custom), l, "%s\n", n);
+          tvh_strlcatf(hdr, len, l, "%s\n", n);
+      custom = hdr;
     }
   }
 
