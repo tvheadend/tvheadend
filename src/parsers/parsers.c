@@ -1101,11 +1101,15 @@ parse_mpeg2video_pic_start(parser_t *t, parser_es_t *st, int *frametype,
  */
 void
 parser_set_stream_vparam(parser_es_t *st, int width, int height,
-                         int duration)
+                         int64_t duration)
 {
   int need_save = 0;
 
-  tvhtrace(LS_PARSER, "vparam %02d: w=%d h=%d d=%d (old w=%d h=%d d=%d meta=%d)",
+  /* a corrupt header can give any value; the outputs take 32 bits */
+  if (duration > INT_MAX)
+    duration = INT_MAX;
+
+  tvhtrace(LS_PARSER, "vparam %02d: w=%d h=%d d=%"PRId64" (old w=%d h=%d d=%"PRId64" meta=%d)",
            st->es_index, width, height, duration, st->es_width, st->es_height,
            st->es_frame_duration, st->es_meta_change);
   if(st->es_width == 0 && st->es_height == 0 && st->es_frame_duration < 2) {

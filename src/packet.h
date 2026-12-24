@@ -53,7 +53,7 @@ typedef struct th_pkt {
   int64_t pkt_dts;
   int64_t pkt_pts;
   int64_t pkt_pcr;
-  int pkt_duration;
+  int64_t pkt_duration;
   int pkt_refcount;
 
   uint8_t pkt_type;
