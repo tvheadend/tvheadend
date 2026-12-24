@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 11:51+0000\n"
+"POT-Creation-Date: 2026-12-23 15:02+0000\n"
 "PO-Revision-Date: 2023-12-11 11:01+0000\n"
 "Last-Translator: Thomas Becker, 2026\n"
 "Language-Team: German (https://app.transifex.com/tvheadend/teams/43381/de/)\n"
@@ -665,7 +665,7 @@ msgstr "Digitaler Videorekorder-Profil"
 
 #: src/webui/static/app/dvr.js:1028
 msgid "Digital Video Recorder Profiles"
-msgstr "Digitaler Videorekorder-Profile"
+msgstr "Digitale Video-Aufnahme-Profile"
 
 #: src/webui/static/app/tvheadend.js:430
 msgid "Director"
