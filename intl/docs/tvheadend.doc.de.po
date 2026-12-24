@@ -677,7 +677,7 @@ msgstr "3. Netzwerke exportieren"
 
 #: src/docs_inc.c:684
 msgid "3. Tuner and Network"
-msgstr "3. Tuner und Netzwerk"
+msgstr "3. Empfänger und Netzwerk"
 
 #: src/docs_inc.c:158
 msgid "3. Tvheadend:9983 cd33bf4ce5 - 192.168.1.3"
@@ -884,7 +884,7 @@ msgstr ""
 "Sendern verwendet wird, um Ereignisse derselben Serie und "
 "Mehrfachausstrahlungen derselben Folge innerhalb einer Serie zu "
 "identifizieren. TVH bezeichnet diese als „SeriesLink“ und „EpisodeLink“. "
-"Mithilfe dieser Felder kann eine ganze Serie aufgezeichnet oder eine "
+"Mithilfe dieser Felder kann eine ganze Serie aufgenommen oder eine "
 "wiederholte Folge erkannt werden."
 
 #: src/docs_inc.c:3141 src/docs_inc.c:3169
@@ -1264,7 +1264,7 @@ msgstr ""
 
 #: src/docs_inc.c:1000
 msgid "All original streams (multiple audio tracks, etc) are recorded."
-msgstr "Alle Originalstreams (mehrere Audiospuren usw.) werden aufgezeichnet."
+msgstr "Alle Originalstreams (mehrere Audiospuren usw.) werden aufgenommen."
 
 #: src/docs_inc.c:2169
 msgid "All recordings"
@@ -1777,7 +1777,7 @@ msgid ""
 "Built in video recorder stores recorded programs as Transport Stream (.ts) "
 "or Matroska (.mkv) files."
 msgstr ""
-"Der integrierte Videorekorder speichert aufgezeichnete Sendungen als "
+"Der integrierte Videorekorder speichert aufgenommene Sendungen als "
 "Transportstrom-Dateien (.ts) oder Matroska-Dateien (.mkv)."
 
 #: src/docs_inc.c:4442
@@ -3645,7 +3645,7 @@ msgstr "Gladiator (2000)"
 
 #: src/docs_inc.c:5730
 msgid "Gladiator (2000) (movie)"
-msgstr "Gladiator (2000) (movie)"
+msgstr "Gladiator (2000) (Film)"
 
 #: src/docs_inc.c:5754
 msgid "Gladiator (2000)/Gladiator (2000)"
@@ -3858,7 +3858,7 @@ msgstr "INAKTIV"
 
 #: src/docs_inc.c:4738
 msgid "IGNORE"
-msgstr "IGNORIEREN"
+msgstr "IGNORIERE"
 
 #: src/docs_inc.c:2974
 msgid "IP Blocking Records"
@@ -4675,7 +4675,7 @@ msgid ""
 " be added to the"
 msgstr ""
 "Listet alle zeitgesteuerten Aufnahmeregeln auf. Ereignisse, die (durch eine "
-"Timer-Regel) abgeglichen werden, werden zur"
+"Zeitschaltuhr-Regeln) abgeglichen werden, werden zur"
 
 #: src/docs_inc.c:2630
 msgid ""
@@ -4988,7 +4988,7 @@ msgstr "Modus"
 
 #: src/docs_inc.c:5282
 msgid "Module"
-msgstr "Modul"
+msgstr "Module"
 
 #: src/docs_inc.c:5280
 msgid "Modules that are supplied with Tvheadend are listed below."
@@ -5154,7 +5154,7 @@ msgstr ""
 
 #: src/docs_inc.c:4714
 msgid "NONE"
-msgstr "Kein"
+msgstr "KEINE"
 
 #: src/docs_inc.c:6006
 msgid "Network Information Table (NIT)"
@@ -5647,7 +5647,7 @@ msgstr "Ausgabe-Format für XMLTV"
 
 #: src/docs_inc.c:3859
 msgid "Over-the-air (OTA)"
-msgstr "Over-the-air (OTA)"
+msgstr "Terrestrisch vom Transponder (OTA)"
 
 #: src/docs_inc.c:4317
 msgid ""
@@ -5712,7 +5712,7 @@ msgstr "Eigentümer dieser Aufnahme"
 
 #: src/docs_inc.c:3513
 msgid "PCR Clocks"
-msgstr "PCR Clocks"
+msgstr "PCR Uhren"
 
 #: src/docs_inc.c:3211
 msgid ""
@@ -5830,7 +5830,7 @@ msgstr ""
 
 #: src/docs_inc.c:3373
 msgid "Poll multiplexer"
-msgstr "Poll-Multiplexer"
+msgstr "Abfrage-Multiplexer"
 
 #: src/docs_inc.c:978
 msgid ""
@@ -6137,8 +6137,8 @@ msgid ""
 "Record only if no other timer or recording has the same EPG data including "
 "event ID."
 msgstr ""
-"Nur aufnehmen, wenn kein anderer Timer oder keine andere Aufnahme dieselben "
-"EPG-Daten einschließlich der Ereignis-ID aufweist."
+"Nur aufnehmen, wenn kein anderer Zeitschaltuhr-Timer oder keine andere "
+"Aufnahme dieselben EPG-Daten einschließlich der Ereignis-ID aufweist."
 
 #: src/docs_inc.c:463
 msgid "Record the displayed event."
@@ -6427,7 +6427,7 @@ msgstr "START"
 
 #: src/docs_inc.c:3343 src/docs_inc.c:3345
 msgid "STOP"
-msgstr "STOP"
+msgstr "STOPP"
 
 #: src/docs_inc.c:5042
 msgid ""
@@ -6600,7 +6600,7 @@ msgstr "Service-Informationen"
 #: src/docs_inc.c:1737 src/docs_inc.c:2914 src/docs_inc.c:3565
 #: src/docs_inc.c:4668
 msgid "Service Mapper"
-msgstr "Service Mapper"
+msgstr "Service-Zuordner"
 
 #: src/docs_inc.c:2876 src/docs_inc.c:2910
 msgid "Service Mapper Dialog"
@@ -6612,7 +6612,7 @@ msgstr "Service-Abfrage (nur IPTV)"
 
 #: src/docs_inc.c:9
 msgid "Service configuration"
-msgstr "Servicekonfiguration"
+msgstr "Service-Konfiguration"
 
 #: src/docs_inc.c:2872
 msgid "Service information"
@@ -6934,7 +6934,7 @@ msgstr ""
 
 #: src/docs_inc.c:1310
 msgid "Stop"
-msgstr "Stop"
+msgstr "Stopp"
 
 #: src/docs_inc.c:5880 src/docs_inc.c:5976 src/docs_inc.c:6080
 msgid "Stop time stamp of recording, UNIX epoch"
@@ -7015,7 +7015,7 @@ msgid ""
 "for both live and recorded streams in various formats."
 msgstr ""
 "Je nach Leistungsfähigkeit Ihres Systems wird die Transkodierung in Echtzeit"
-" sowohl für Live- als auch für aufgezeichnete Streams in verschiedenen "
+" sowohl für Live- als auch für aufgenommene Streams in verschiedenen "
 "Formaten unterstützt."
 
 #: src/docs_inc.c:3561
@@ -8105,8 +8105,8 @@ msgid ""
 "The time-based \"Timers\" tab allows you to schedule multiple recordings "
 "based on time and/or day."
 msgstr ""
-"Über die Registerkarte „Timer“ können Sie mehrere Aufnahmen nach Uhrzeit "
-"und/oder Wochentag planen."
+"Über die Registerkarte „Zeitschaltuhr“ können Sie mehrere Aufnahmen nach "
+"Uhrzeit und/oder Wochentag planen."
 
 #: src/docs_inc.c:5032
 msgid "The transliterated channel name in URL encoded ASCII"
@@ -8679,7 +8679,7 @@ msgstr ""
 
 #: src/docs_inc.c:3369
 msgid "Thread"
-msgstr "Thread"
+msgstr "Thema"
 
 #: src/docs_inc.c:4828
 msgid "Tidy channel name"
@@ -8709,7 +8709,7 @@ msgstr "Zeitprofilierung"
 
 #: src/docs_inc.c:2652
 msgid "Time-based Recording (Timers)"
-msgstr "Zeitgesteuerte Aufname (Timer)"
+msgstr "Zeitgesteuerte Aufname (Zeitschaltuhren)"
 
 #: src/docs_inc.c:2852 src/docs_inc.c:3717
 msgid "Timeshift"
@@ -9048,7 +9048,7 @@ msgstr ""
 
 #: src/docs_inc.c:1502
 msgid "Tvheadend log"
-msgstr "Tvheadend Log"
+msgstr "Tvheadend Protokoll"
 
 #: src/docs_inc.c:720
 msgid ""
@@ -9255,7 +9255,7 @@ msgstr "Verwenden Sie die DVR-Profileinstellung."
 #: src/docs_inc.c:4820
 msgid "Use fuzzy mapping if merging same name"
 msgstr ""
-"Bei der Zusammenführung gleichnamiger Einträge Fuzzy-Mapping verwenden"
+"Bei der Zusammenführung gleichnamiger Einträge Fuzzy-Zuordnung verwenden"
 
 #: src/docs_inc.c:4822
 msgid "Use fuzzy name comparison when mapping - used with"
@@ -9394,7 +9394,7 @@ msgstr "Vorbis"
 
 #: src/docs_inc.c:2155 src/docs_inc.c:2245 src/docs_inc.c:2305
 msgid "WHAT"
-msgstr "WHAT"
+msgstr "WAS"
 
 #: src/docs_inc.c:4866
 msgid ""
@@ -10763,7 +10763,7 @@ msgstr "caclient"
 
 #: src/docs_inc.c:3813
 msgid "capabilities."
-msgstr "Fähigkeiten"
+msgstr "Fähigkeiten."
 
 #: src/docs_inc.c:3595
 msgid "capmt"
@@ -10885,7 +10885,7 @@ msgstr "Dokumentation"
 
 #: src/docs_inc.c:6388 src/docs_inc.c:6416
 msgid "donate"
-msgstr "Spenden"
+msgstr "spenden"
 
 #: src/docs_inc.c:3635
 msgid "dvb"
@@ -10961,7 +10961,7 @@ msgstr "für britische DVB-T-Sender"
 
 #: src/docs_inc.c:858
 msgid "for a detailed look into service mapping."
-msgstr "für einen detaillierten Einblick in das Service-Mapping."
+msgstr "für einen detaillierten Einblick in die Service-Zuordnung."
 
 #: src/docs_inc.c:942
 msgid "for a full list."
@@ -11428,7 +11428,7 @@ msgstr "service"
 
 #: src/docs_inc.c:3563
 msgid "service-mapper"
-msgstr "Service Mapper"
+msgstr "Service-Zuordner"
 
 #: src/docs_inc.c:5366
 msgid "setting under EPG Grabber → OTA. Use this for most services."
