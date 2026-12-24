@@ -2011,11 +2011,11 @@ msgstr "Fortfahren, wenn Entschlüsselung fehlschlägt"
 
 #: src/dvr/dvr_autorec.c:1312
 msgid "Continue recording for x minutes after scheduled stop time"
-msgstr "Aufnahme nach der geplanten Stopp-Zeit für x Minuten fortsetzen."
+msgstr "Aufnahme nach der geplanten Endzeit für x Minuten fortsetzen."
 
 #: src/channels.c:546 src/dvr/dvr_db.c:4645 src/dvr/dvr_config.c:1104
 msgid "Continue recording for x minutes after scheduled stop time."
-msgstr "Aufnahme nach der geplanten Stopp-Zeit für x Minuten fortsetzen."
+msgstr "Aufnahme nach der geplanten Endzeit für x Minuten fortsetzen."
 
 #: src/epggrab.c:448
 msgid ""
@@ -2586,7 +2586,7 @@ msgstr "Debug nach Syslog"
 
 #: src/tvhlog.c:880
 msgid "Debug trace (low-level)"
-msgstr "Fehlerverfolgung (systemnah)"
+msgstr "Fehler-Ablaufverfolgung (systemnah)"
 
 #: src/tvhlog.c:829
 msgid "Debugging"
@@ -3257,7 +3257,7 @@ msgstr ""
 
 #: src/main.c:949
 msgid "Enable trace subsystems"
-msgstr "Aktiviere Verfolgung von Untersystemen"
+msgstr "Aktiviere Ablaufverfolgung von Teilsystemen"
 
 #: src/config.c:2934
 msgid "Enable vainfo detection"
@@ -3334,7 +3334,9 @@ msgstr "Aktiviere/deaktiviere Debugausgabe ins Syslog."
 
 #: src/tvhlog.c:881
 msgid "Enable/disable inclusion of low-level debug traces."
-msgstr "Aktiviere/deaktiviere die Einbeziehung des systemnahen Debug Trace"
+msgstr ""
+"Aktiviere/deaktiviere die Einbeziehung der systemnahen Fehler-"
+"Ablaufverfolgungen."
 
 #: src/tvhlog.c:920
 msgid "Enable/disable libav log output."
@@ -3508,7 +3510,7 @@ msgid ""
 "linuxdvb,subscription,mpegts)."
 msgstr ""
 "Geben Sie eine durch Kommas getrennte Liste der Teilsysteme ein, für die Sie"
-" Traces abrufen möchten (z. B. linuxdvb,subscription,mpegts)."
+" Ablaufverfolgung abrufen möchten (z. B. linuxdvb,subscription,mpegts)."
 
 #: src/satip/server.c:774
 msgid ""
@@ -8163,7 +8165,7 @@ msgstr "Programmierte Startzeit"
 
 #: src/dvr/dvr_db.c:4655
 msgid "Scheduled stop time"
-msgstr "Programmierte Stopp-Zeit"
+msgstr "Programmierte Endzeit"
 
 #: src/config.c:2563
 msgid ""
@@ -9073,7 +9075,7 @@ msgstr ""
 
 #: src/dvr/dvr_db.c:4607
 msgid "Start time"
-msgstr "Start Zeit"
+msgstr "Startzeit"
 
 #: src/config.c:2714
 msgid ""
@@ -9129,7 +9131,7 @@ msgstr "Stopp"
 
 #: src/dvr/dvr_db.c:4636
 msgid "Stop time"
-msgstr "Stopp-Zeit"
+msgstr "Endzeit"
 
 #: src/dvr/dvr_config.c:1211 src/timeshift.c:224
 msgid "Storage path"
@@ -11021,7 +11023,7 @@ msgstr "Tourismus / Reisen"
 
 #: src/tvhlog.c:904
 msgid "Trace subsystems"
-msgstr "Tracesubsysteme"
+msgstr "Verfolge Teil-Systeme"
 
 #: src/epg.c:2167
 msgid "Traditional arts"
