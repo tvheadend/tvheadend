@@ -300,6 +300,181 @@ finish:
   return clearedBytes;
 }
 
+typedef struct {
+  char uuid[UUID_HEX_SIZE];
+  int rank;
+  int64_t when;
+} dvr_cleanup_item_t;
+
+static int
+dvr_cleanup_item_cmp(const void *a, const void *b)
+{
+  const dvr_cleanup_item_t *x = a, *y = b;
+  if (x->rank != y->rank)
+    return x->rank - y->rank;
+  return x->when < y->when ? -1 : x->when > y->when;
+}
+
+/* Share of the keep time which has passed, in millionths */
+static int64_t
+dvr_cleanup_used_share(dvr_entry_t *de, uint32_t removal)
+{
+  return (int64_t)(gclk() - de->de_stop) * 1000000 / (removal * (int64_t)86400);
+}
+
+/**
+ * Finished recordings of this configuration on file system "fsid" which are
+ * old enough to be deleted, sorted in the order of deletion
+ */
+static dvr_cleanup_item_t *
+dvr_cleanup_items(dvr_config_t *cfg, tvh_fsid_t *fsid, int *count)
+{
+  dvr_cleanup_item_t *items = NULL, *item;
+  dvr_entry_t *de;
+  tvh_fsid_t fsid2;
+  uint32_t removal;
+  int forever, n = 0, size = 0;
+
+  LIST_FOREACH(de, &cfg->dvr_entries, de_config_link) {
+    if (de->de_sched_state != DVR_COMPLETED &&
+        de->de_sched_state != DVR_MISSED_TIME)
+      continue;
+    if (de->de_stop + cfg->dvr_cleanup_min_age * (int64_t)86400 > gclk())
+      continue;
+    if (dvr_get_filename(de) == NULL || dvr_get_filesize(de, DVR_FILESIZE_TOTAL) <= 0)
+      continue;
+    if (tvh_vfs_fsid_build(dvr_get_filename(de), NULL, &fsid2) ||
+        !tvh_vfs_fsid_match(fsid, &fsid2))
+      continue;
+
+    removal = dvr_entry_get_removal_days(de);
+    forever = removal == 0 || removal == DVR_RET_REM_FOREVER;
+    if (forever && !cfg->dvr_cleanup_forever)
+      continue;
+
+    if (n == size) {
+      size += 256;
+      items = tvh_realloc(items, size * sizeof(*items));
+    }
+    item = &items[n++];
+    idnode_uuid_as_str(&de->de_id, item->uuid);
+    item->rank = 0;
+    item->when = de->de_stop;
+    if (forever) {
+      item->rank = 2;
+    } else if (removal != DVR_REM_SPACE) {
+      item->rank = 1;
+      if (cfg->dvr_cleanup_order == DVR_CLEANUP_KEEP_TIME_USED)
+        item->when = -dvr_cleanup_used_share(de, removal);
+    }
+  }
+
+  if (n > 1)
+    qsort(items, n, sizeof(*items), dvr_cleanup_item_cmp);
+  *count = n;
+  return items;
+}
+
+/**
+ * Delete finished recordings of this configuration until the configured
+ * percentage of the file system is free. Active recordings are never stopped
+ * for this target.
+ */
+static void
+dvr_disk_space_cleanup_percent(dvr_config_t *cfg)
+{
+  struct statvfs diskdata;
+  tvh_fsid_t fsid;
+  dvr_cleanup_item_t *items;
+  dvr_entry_t *de;
+  int64_t avail, target, size, freed = 0;
+  int i, count = 0, deleted = 0;
+  const int dryrun = cfg->dvr_cleanup_dry_run;
+  const char *name;
+  char date[32], until[16], expiry[80];
+  uint32_t removal;
+  time_t t;
+  struct tm tm;
+
+  if (tvh_vfs_fsid_build(cfg->dvr_storage, &diskdata, &fsid))
+    return;
+
+  avail  = diskdata.f_frsize * (int64_t)diskdata.f_bavail;
+  target = diskdata.f_frsize * (int64_t)diskdata.f_blocks / 100 *
+           cfg->dvr_cleanup_free_percent;
+  if (avail >= target) {
+    cfg->dvr_cleanup_deleted = 0;
+    return;
+  }
+
+  if (cfg->dvr_cleanup_next > mclk() ||
+      dvr_disk_space_config_lastdelete + sec2mono(10) > mclk())
+    return;
+
+  name = cfg != dvr_config_find_by_name(NULL) ? cfg->dvr_config_name : "Default profile";
+
+  /* Do not go on if deleting does not free space (snapshots, hard links, ...) */
+  if (cfg->dvr_cleanup_deleted && avail <= cfg->dvr_cleanup_avail) {
+    tvhwarn(LS_DVR, "free space target of config \"%s\": deleting recordings "
+            "did not free disk space, next try in one hour", name);
+    cfg->dvr_cleanup_deleted = 0;
+    cfg->dvr_cleanup_next = mclk() + sec2mono(3600);
+    return;
+  }
+  cfg->dvr_cleanup_avail = avail;
+
+  tvhinfo(LS_DVR, "free space target of config \"%s\": %"PRId64" MiB free, "
+          "%"PRId64" MiB (%u%%) wanted%s", name, TOMIB(avail), TOMIB(target),
+          cfg->dvr_cleanup_free_percent, dryrun ? ", only logging" : "");
+
+  items = dvr_cleanup_items(cfg, &fsid, &count);
+
+  /* Delete a few at a time, the file system needs a while to free the space */
+  for (i = 0; i < count && avail + freed < target && (dryrun || deleted < 10); i++) {
+    de = dvr_entry_find_by_uuid(items[i].uuid);
+    if (de == NULL)
+      continue;
+    size = dvr_get_filesize(de, DVR_FILESIZE_TOTAL);
+
+    t = de->de_stop;
+    if (strftime(date, sizeof(date), "%F %R", localtime_r(&t, &tm)) <= 0)
+      *date = '\0';
+    removal = dvr_entry_get_removal_days(de);
+    if (removal == 0 || removal == DVR_RET_REM_FOREVER) {
+      strlcpy(expiry, "no expiry", sizeof(expiry));
+    } else if (removal == DVR_REM_SPACE) {
+      strlcpy(expiry, "until space needed", sizeof(expiry));
+    } else {
+      t = time_t_out_of_range(de->de_stop + removal * (int64_t)86400);
+      if (strftime(until, sizeof(until), "%F", localtime_r(&t, &tm)) <= 0)
+        *until = '\0';
+      snprintf(expiry, sizeof(expiry), "expires %s, %"PRId64"%% of keep time used",
+               until, dvr_cleanup_used_share(de, removal) / 10000);
+    }
+
+    tvhinfo(LS_DVR, "%s recording \"%s\" (recorded %s, %s, %"PRId64" MiB)",
+            dryrun ? "would delete" : "deleting",
+            lang_str_get(de->de_title, NULL) ?: "", date, expiry, TOMIB(size));
+
+    freed += size;
+    deleted++;
+    if (!dryrun) {
+      dvr_disk_space_config_lastdelete = mclk();
+      dvr_entry_cancel_remove(de, 0);
+    }
+  }
+  free(items);
+
+  if (i == count && avail + freed < target)
+    tvhwarn(LS_DVR, "free space target of config \"%s\" cannot be reached, "
+            "none of its recordings older than %u days may be deleted",
+            name, cfg->dvr_cleanup_min_age);
+
+  cfg->dvr_cleanup_deleted = !dryrun && deleted > 0;
+  cfg->dvr_cleanup_next = mclk() +
+    sec2mono(cfg->dvr_cleanup_deleted ? 60 : 3600);
+}
+
 /**
  * Check for each dvr config if the free disk size is below the dvr_cleanup_threshold
  * If so and we are using the dvr config ATM (active recording), we start the cleanup procedure
@@ -376,6 +551,11 @@ checking:
     dvr_disk_space_config_idx = 0;
 
   dvr_disk_space_config_size = idx;
+
+  /* After the MiB limits, as a deletion holds off any further cleanup for 10 s */
+  LIST_FOREACH(cfg, &dvrconfigs, config_link)
+    if (cfg->dvr_enabled && cfg->dvr_cleanup_free_percent)
+      dvr_disk_space_cleanup_percent(cfg);
 
   tvh_mutex_unlock(&global_lock);
 }

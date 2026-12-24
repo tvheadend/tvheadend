@@ -62,6 +62,11 @@ typedef struct dvr_vfs {
   uint64_t used_size;
 } dvr_vfs_t;
 
+typedef enum {
+  DVR_CLEANUP_KEEP_TIME_USED = 0, /* largest used share of the keep time */
+  DVR_CLEANUP_OLDEST         = 1  /* by recording date */
+} dvr_cleanup_order_t;
+
 typedef struct dvr_config {
   idnode_t dvr_id;
 
@@ -96,6 +101,14 @@ typedef struct dvr_config {
   int dvr_running;
   uint32_t dvr_cleanup_threshold_free;
   uint32_t dvr_cleanup_threshold_used;
+  uint32_t dvr_cleanup_free_percent;
+  int dvr_cleanup_order;
+  int dvr_cleanup_forever;
+  uint32_t dvr_cleanup_min_age;
+  int dvr_cleanup_dry_run;
+  int64_t dvr_cleanup_next;     /* earliest time of the next cleanup run */
+  int64_t dvr_cleanup_avail;    /* free space before the last deletions */
+  int dvr_cleanup_deleted;
   int dvr_fetch_artwork;
   int dvr_fetch_artwork_allow_unknown;
   char *dvr_fetch_artwork_options;
