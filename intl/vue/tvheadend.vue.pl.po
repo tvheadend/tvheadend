@@ -2393,7 +2393,7 @@ msgstr "Ukryj kolumnę"
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldString.vue:314
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldString.vue:315
 msgid "Hide password"
-msgstr ""
+msgstr "Ukryj hasło"
 
 #: src/webui/static-vue/src/views/dvr/dvrFieldDefs.ts:125
 msgid "High"
@@ -2411,7 +2411,7 @@ msgstr "Nazwa hosta"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:66
 msgid "Hungarian"
-msgstr ""
+msgstr "węgierski"
 
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:72
 msgid "ID"
@@ -2419,7 +2419,7 @@ msgstr "Identyfikator"
 
 #: src/webui/static-vue/src/router/index.ts:511
 msgid "IP Blocking"
-msgstr ""
+msgstr "Blokowanie adresów IP"
 
 #: src/webui/static-vue/src/views/configuration/ConfigUsersLayout.vue:23
 msgid "IP Blocking Records"
@@ -2440,10 +2440,10 @@ msgstr "Resetowanie ikon."
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:337
 msgid "Icons reset for {0} channel."
 msgid_plural "Icons reset for {0} channels."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Ikony zresetowane dla {0} kanału."
+msgstr[1] "Ikony zresetowane dla {0} kanałów."
+msgstr[2] "Ikony zresetowane dla {0} kanałów."
+msgstr[3] "Ikony zresetowane dla {0} kanałów."
 
 #: src/webui/static-vue/src/views/configuration/CaStatusCell.vue:34
 #: src/webui/static-vue/src/views/home/HealthLine.vue:69
@@ -2531,15 +2531,15 @@ msgstr "Zaplanowano ponowne uruchomienie wewnętrznych grabberów EPG."
 #: src/webui/static-vue/src/components/idnode-fields/validators.ts:197
 #: src/webui/static-vue/src/components/idnode-fields/validators.ts:200
 msgid "Invalid multilingual value"
-msgstr ""
+msgstr "Nieprawidłowa wartość wielojęzyczna"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:55
 msgid "Italian"
-msgstr ""
+msgstr "włoski"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:69
 msgid "Japanese"
-msgstr ""
+msgstr "japoński"
 
 #: src/webui/static-vue/src/views/epg/EpgToolbar.vue:55
 msgid "Jump to today and current time"
@@ -2558,7 +2558,7 @@ msgstr "Słowa kluczowe"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:70
 msgid "Korean"
-msgstr ""
+msgstr "koreański"
 
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:288
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:321
@@ -2567,39 +2567,52 @@ msgstr "Język"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:176
 msgid "Language for {0}"
-msgstr ""
+msgstr "Język dla {0}"
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:54
 msgid "Last run mapped {0} of {1} service, {2} failed, {3} ignored."
 msgid_plural "Last run mapped {0} of {1} services, {2} failed, {3} ignored."
 msgstr[0] ""
+"Ostatnie uruchomienie objęło {0} z {1} usługi; {2} z niepowodzeniem, {3} "
+"zignorowano."
 msgstr[1] ""
+"Ostatnie uruchomienie objęło {0} z {1} usług; {2} z niepowodzeniem, {3} "
+"zignorowano."
 msgstr[2] ""
+"Ostatnie uruchomienie objęło {0} z {1} usług; {2} z niepowodzeniem, {3} "
+"zignorowano."
 msgstr[3] ""
+"Ostatnie uruchomienie objęło {0} z {1} usług; {2} z niepowodzeniem, {3} "
+"zignorowano."
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:65
 msgid "Last run mapped {0} of {1} service, {2} failed."
 msgid_plural "Last run mapped {0} of {1} services, {2} failed."
 msgstr[0] ""
+"Ostatnie uruchomienie objęło {0} z {1} usługi; w przypadku {2} wystąpił "
+"błąd."
 msgstr[1] ""
+"Ostatnie uruchomienie objęło {0} z {1} usług; w przypadku {2} wystąpił błąd."
 msgstr[2] ""
+"Ostatnie uruchomienie objęło {0} z {1} usług; w przypadku {2} wystąpił błąd."
 msgstr[3] ""
+"Ostatnie uruchomienie objęło {0} z {1} usług; w przypadku {2} wystąpił błąd."
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:75
 msgid "Last run mapped {0} of {1} service, {2} ignored."
 msgid_plural "Last run mapped {0} of {1} services, {2} ignored."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Ostatnie uruchomienie objęło {0} z {1} usługi; {2} zignorowano."
+msgstr[1] "Ostatnie uruchomienie objęło {0} z {1} usług; {2} zignorowano."
+msgstr[2] "Ostatnie uruchomienie objęło {0} z {1} usług; {2} zignorowano."
+msgstr[3] "Ostatnie uruchomienie objęło {0} z {1} usług; {2} zignorowano."
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:83
 msgid "Last run mapped {0} of {1} service."
 msgid_plural "Last run mapped {0} of {1} services."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Ostatnie uruchomienie objęło {0} z {1} usługi."
+msgstr[1] "Ostatnie uruchomienie objęło {0} z {1} usług."
+msgstr[2] "Ostatnie uruchomienie objęło {0} z {1} usług."
+msgstr[3] "Ostatnie uruchomienie objęło {0} z {1} usług."
 
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:520
 msgid "Layout"
@@ -2642,7 +2655,7 @@ msgstr "Wczytywanie wpisów…"
 
 #: src/webui/static-vue/src/views/epg/TableView.vue:2534
 msgid "Loading events…"
-msgstr ""
+msgstr "Wczytywanie wydarzeń…"
 
 #: src/webui/static-vue/src/components/HelpPanelInner.vue:195
 msgid "Loading help…"
@@ -2707,7 +2720,7 @@ msgstr "Wyloguj"
 #: src/webui/static-vue/src/commands/commandRegistry.ts:305
 #: src/webui/static-vue/src/views/home/homeCards.ts:226
 msgid "Look for new channels on every enabled network."
-msgstr ""
+msgstr "Wyszukaj nowe kanały w każdej aktywnej sieci."
 
 #: src/webui/static-vue/src/views/dvr/dvrFieldDefs.ts:127
 msgid "Low"
@@ -2731,7 +2744,7 @@ msgstr "Czynności konserwacyjne"
 
 #: src/webui/static-vue/src/components/ServiceMapperDialog.vue:156
 msgid "Map Services to Channels"
-msgstr ""
+msgstr "Przypisz usługi do kanałów"
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:425
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:428
@@ -2759,10 +2772,10 @@ msgstr "Mapuj usługi…"
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:467
 msgid "Map {0} service"
 msgid_plural "Map {0} services"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Mapuj {0} usługę"
+msgstr[1] "Mapuj {0} usługi"
+msgstr[2] "Mapuj {0} usług"
+msgstr[3] "Mapuj {0} usług"
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:149
 msgid "Mapped"
@@ -2798,14 +2811,16 @@ msgstr "Maksymalny czas trwania w minutach"
 #: src/webui/static-vue/src/components/idnode-fields/validationRules.ts:208
 msgid "Maximum duration must be ≥ minimum duration"
 msgstr ""
+"Wartość maksymalna czasu trwania musi być ≥ wartości minimalnej czasu "
+"trwania"
 
 #: src/webui/static-vue/src/components/idnode-fields/validationRules.ts:215
 msgid "Maximum season must be ≥ minimum season"
-msgstr ""
+msgstr "Wartość maksymalna sezonu musi być ≥ wartości minimalnej sezonu"
 
 #: src/webui/static-vue/src/components/idnode-fields/validationRules.ts:218
 msgid "Maximum year must be ≥ minimum year"
-msgstr ""
+msgstr "Wartość maksymalna roku musi być ≥ wartości minimalnej roku"
 
 #: src/webui/static-vue/src/router/index.ts:631
 msgid "Memory Information"
@@ -2913,18 +2928,18 @@ msgstr "Przenoszenie…"
 
 #: src/webui/static-vue/src/components/idnode-fields/validators.ts:131
 msgid "Must be a hexadecimal value"
-msgstr ""
+msgstr "Musi być wartością szesnastkową"
 
 #: src/webui/static-vue/src/components/idnode-fields/validators.ts:175
 #: src/webui/static-vue/src/components/idnode-fields/validators.ts:180
 msgid "Must be a hexadecimal value (e.g. 0x500)"
-msgstr ""
+msgstr "Musi być wartością szesnastkową (np. 0x500)"
 
 #: src/webui/static-vue/src/components/idnode-fields/validators.ts:100
 #: src/webui/static-vue/src/components/idnode-fields/validators.ts:115
 #: src/webui/static-vue/src/components/idnode-fields/validators.ts:155
 msgid "Must be a number"
-msgstr ""
+msgstr "Musi być liczbą"
 
 #: src/webui/static-vue/src/components/idnode-fields/validators.ts:159
 msgid "Must be a number, optionally with a decimal"
