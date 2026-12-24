@@ -192,7 +192,7 @@ msgstr "Dodaj multiplekser"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxSchedView.vue:211
 msgid "Add Mux Scheduler"
-msgstr "Dodaj harmonogram multipleksu"
+msgstr "Dodaj harmonogram multipleksera"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:220
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:232
@@ -245,11 +245,11 @@ msgstr "Dodaj nowy tag kanału"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:325
 msgid "Add a new mux"
-msgstr "Dodaj nowy multipleks"
+msgstr "Dodaj nowy multiplekser"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxSchedView.vue:174
 msgid "Add a new mux scheduler"
-msgstr "Dodaj nowy harmonogram multipleksu"
+msgstr "Dodaj nowy harmonogram multipleksera"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:176
 msgid "Add a new network"
@@ -1488,11 +1488,11 @@ msgstr "Czy na pewno chcesz usunąć wybrane wpisy?"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxSchedView.vue:158
 msgid "Do you really want to delete the selected mux schedulers?"
-msgstr "Czy na pewno chcesz usunąć wybrane harmonogramy multipleksu?"
+msgstr "Czy na pewno chcesz usunąć wybrane harmonogramy multipleksera?"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:295
 msgid "Do you really want to delete the selected muxes?"
-msgstr "Czy na pewno chcesz usunąć wybrane multipleksy?"
+msgstr "Czy na pewno chcesz usunąć wybrane multipleksery?"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:137
 msgid "Do you really want to delete the selected networks?"
@@ -1563,7 +1563,7 @@ msgid ""
 "Do you really want to toggle the previously recorded state for the selected "
 "recordings?"
 msgstr ""
-"Czy naprawdę chcesz przełączyć wcześniej zarejestrowany stan dla wybranych "
+"Czy na pewno chcesz przełączyć wcześniej zarejestrowany stan dla wybranych "
 "nagrań?"
 
 #: src/webui/static-vue/src/views/epg/TableView.vue:2236
@@ -1731,11 +1731,11 @@ msgstr "Edytuj wpis blokowania IP"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:373
 msgid "Edit Mux"
-msgstr "Edytuj multipleks"
+msgstr "Edytuj multiplekser"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxSchedView.vue:211
 msgid "Edit Mux Scheduler"
-msgstr "Edytuj harmonogram multipleksu"
+msgstr "Edytuj harmonogram multipleksera"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:232
 msgid "Edit Network"
@@ -2423,7 +2423,7 @@ msgstr "Blokowanie adresów IP"
 
 #: src/webui/static-vue/src/views/configuration/ConfigUsersLayout.vue:23
 msgid "IP Blocking Records"
-msgstr "Blokowanie adresów IP"
+msgstr "Blokowanie adresów IP nagrań"
 
 #: src/webui/static-vue/src/views/configuration/ConfigUsersIpBlockingView.vue:127
 msgid "IP blocks"
@@ -2982,13 +2982,13 @@ msgstr "Muszą to być liczby oddzielone kropkami"
 #: src/webui/static-vue/src/router/index.ts:529
 #: src/webui/static-vue/src/views/configuration/DvbInputsLayout.vue:52
 msgid "Mux Schedulers"
-msgstr "Harmonogramy multipleksów"
+msgstr "Harmonogramy multiplekserów"
 
 #: src/webui/static-vue/src/router/index.ts:527
 #: src/webui/static-vue/src/views/configuration/DvbInputsLayout.vue:50
 #: src/webui/static-vue/src/views/wizard/WizardStepStatus.vue:53
 msgid "Muxes"
-msgstr "Multipleksy"
+msgstr "Multipleksery"
 
 #: src/webui/static-vue/src/components/EnumNameCell.vue:258
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:322
@@ -3195,15 +3195,15 @@ msgid ""
 "No mux schedulers defined. Add one to drive periodic mux tuning via a cron "
 "expression."
 msgstr ""
-"Nie określono żadnych harmonogramów multipleksu. Dodaj jeden, aby uruchamiać"
-" okresowe dostrajanie multipleksu za pomocą wyrażenia cron."
+"Nie określono żadnych harmonogramów multipleksera. Dodaj jeden, aby "
+"uruchamiać okresowe dostrajanie multipleksera za pomocą wyrażenia cron."
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:350
 msgid ""
 "No muxes defined. Add one against an existing network — or trigger a network"
 " scan from the Networks page to populate them automatically."
 msgstr ""
-"Nie określono żadnych multipleksów. Dodaj nowy dla istniejącej sieci lub "
+"Nie określono żadnych multiplekserów. Dodaj nowy dla istniejącej sieci lub "
 "uruchom skanowanie sieci na stronie „Sieci”, aby dodać je automatycznie."
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:210
@@ -4066,7 +4066,7 @@ msgstr "Czy zastąpić to nagranie wybraną emisją?"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:407
 msgid "Reset Icon"
-msgstr "Resetuj ikony"
+msgstr "Zresetuj ikony"
 
 #: src/webui/static-vue/src/components/BandwidthChartView.vue:406
 #: src/webui/static-vue/src/components/BandwidthChartView.vue:409
@@ -5438,7 +5438,7 @@ msgstr "Oglądaj kanał telewizyjny tutaj, w przeglądarce"
 
 #: src/webui/static-vue/src/views/AboutView.vue:228
 msgid "Web UI built with"
-msgstr "Interfejs webowy zbudowany przy użyciu"
+msgstr "Interfejs sieciowy skompilowany przy użyciu"
 
 #: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:204
 msgid "Web interface"
@@ -5611,7 +5611,7 @@ msgstr "moduły"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:342
 msgid "muxes"
-msgstr "multipleksy"
+msgstr "multipleksery"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:203
 msgid "networks"
