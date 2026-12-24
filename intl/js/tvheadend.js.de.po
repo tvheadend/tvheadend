@@ -529,7 +529,7 @@ msgstr "Kompressionsrate"
 
 #: src/webui/static/app/caclient.js:47
 msgid "Conditional Access Client"
-msgstr "Conditional Access Client"
+msgstr "Client für den bedingten Zugriff"
 
 #: src/webui/static/app/tvhlog.js:361 src/webui/static/app/tvheadend.js:1124
 msgid "Configuration"
