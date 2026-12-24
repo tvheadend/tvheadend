@@ -53,7 +53,7 @@ msgstr "# Tune Wiederholungen"
 
 #: src/dvr/dvr_config.c:745
 msgid "(Default profile)"
-msgstr "(Standard Profil)"
+msgstr "(Standard-Profil)"
 
 #: src/webui/doc_md.c:129
 msgid "(Read-only)"
@@ -2637,11 +2637,11 @@ msgstr "Standard Server-Konfiguration"
 
 #: src/access.c:1822 src/access.c:2058 src/config.c:2463
 msgid "Default tab"
-msgstr "Standard-Tab"
+msgstr "Standard-Registerkarte"
 
 #: src/access.c:2019
 msgid "Default user interface level."
-msgstr "Standard Ansichtsmodus."
+msgstr "Standard-Ebene der Benutzeroberfläche."
 
 #: src/config.c:2390
 msgid "Default view level"
@@ -3770,7 +3770,7 @@ msgstr "Öffnen des Bildes fehlgeschlagen"
 
 #: src/access.c:1919
 msgid "Failed view"
-msgstr "Fehgeschlagene Wiedergabe"
+msgstr "Fehlgeschlagene Aufnahmen"
 
 #: src/dvr/dvr_db.c:4716
 msgid "Fanart image"
@@ -5309,7 +5309,7 @@ msgstr "Freizeitbeschäftigungen"
 
 #: src/access.c:1739
 msgid "Light"
-msgstr "Leicht"
+msgstr "Hell"
 
 #: src/channels.c:506
 msgid "Limit EPG (days)"
@@ -11846,7 +11846,7 @@ msgstr "Video-Pixel-Format"
 
 #: src/access.c:2106
 msgid "Video recorder"
-msgstr "Video Rekorder"
+msgstr "Videorekorder"
 
 #: src/access.c:2107
 msgid ""
