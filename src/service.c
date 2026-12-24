@@ -1126,6 +1126,10 @@ service_update_elementary_stream(service_t *t, elementary_stream_t *src)
   _RESTART(es_height);
   _CHANGE(es_aspect_num);
   _CHANGE(es_aspect_den);
+#if ENABLE_LIBAV
+  _CHANGE(es_sample_aspect_ratio.num);
+  _CHANGE(es_sample_aspect_ratio.den);
+#endif
   _RESTART(es_audio_version);
   _RESTART(es_sri);
   _RESTART(es_ext_sri);

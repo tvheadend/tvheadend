@@ -144,6 +144,9 @@ deliver:
   if (SCT_ISVIDEO(pkt->pkt_type)) {
     pkt->v.pkt_aspect_num = st->es_aspect_num;
     pkt->v.pkt_aspect_den = st->es_aspect_den;
+#if ENABLE_LIBAV
+    pkt->v.pkt_sample_aspect_ratio = st->es_sample_aspect_ratio;
+#endif
   }
 
   /* Forward packet */
@@ -1179,6 +1182,20 @@ parse_mpeg2video_seq_start(parser_t *t, parser_es_t *st,
 #if 0
   int v = read_bits(bs, 10) * 16 * 1024 / 8;
   st->es_vbv_size = v;
+#endif
+
+#if ENABLE_LIBAV
+  if (aspect == 1) {
+    /* the one code that gives the shape of a pixel, not of the picture */
+    st->es_sample_aspect_ratio = (AVRational){ 1, 1 };
+  } else if (st->es_aspect_num && width && height) {
+    uint32_t num = st->es_aspect_num * height;
+    uint32_t den = st->es_aspect_den * width;
+    uint32_t v = gcdU32(num, den);
+    st->es_sample_aspect_ratio = (AVRational){ num / v, den / v };
+  } else {
+    st->es_sample_aspect_ratio = (AVRational){ 0, 1 };
+  }
 #endif
 
   parser_set_stream_vparam(st, width, height, duration);
