@@ -1060,7 +1060,7 @@ idnode_set_find_index
   } else {
     for (i = 0; i < is->is_count; i++)
       if (is->is_array[i] == in)
-        return 1;
+        return i;
   }
   return -1;
 }
