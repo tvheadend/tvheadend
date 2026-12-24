@@ -51,12 +51,16 @@ const DEFAULT_PROFILE: DvrConfigEntry = { key: 'a', val: '(Default profile)' }
 
 function mountDrawer(
   event: EpgEventDetail,
-  { dvr = true, profiles = [DEFAULT_PROFILE] }: { dvr?: boolean; profiles?: DvrConfigEntry[] } = {},
+  {
+    dvr = true,
+    profiles = [DEFAULT_PROFILE],
+    uilevel,
+  }: { dvr?: boolean; profiles?: DvrConfigEntry[]; uilevel?: string } = {},
 ) {
   const pinia = createTestingPinia({
     createSpy: vi.fn,
     initialState: {
-      access: { data: { dvr } },
+      access: { data: { dvr, uilevel } },
       dvrConfig: { entries: profiles },
     },
   })
@@ -186,4 +190,34 @@ describe('EpgEventDrawer Record confirmation', () => {
       expect(ask).not.toHaveBeenCalled()
     }
   )
+})
+
+describe('EpgEventDrawer raw data', () => {
+  const rawCalls = () =>
+    vi.mocked(apiCall).mock.calls.filter((c) => c[0] === 'epg/events/raw').length
+
+  afterEach(() => {
+    vi.mocked(apiCall).mockImplementation(async () => ({}))
+  })
+
+  it('fetches a held payload again when its event changes', async () => {
+    vi.mocked(apiCall).mockClear()
+    vi.mocked(apiCall).mockImplementation(async () => ({ eventId: 1, texts: {} }))
+    const ev = future()
+    const w = mountDrawer(ev, { uilevel: 'expert' })
+    const details = w.findAll('details').find((d) => d.text().includes('Raw data'))!
+    ;(details.element as HTMLDetailsElement).open = true
+    await details.trigger('toggle')
+    await flushPromises()
+    expect(rawCalls()).toBe(1)
+
+    /* a grid refresh replaces the object; same content, no fetch */
+    await w.setProps({ event: { ...ev } })
+    await flushPromises()
+    expect(rawCalls()).toBe(1)
+
+    await w.setProps({ event: { ...ev, summary: 'Updated' } })
+    await flushPromises()
+    expect(rawCalls()).toBe(2)
+  })
 })
