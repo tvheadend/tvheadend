@@ -223,7 +223,7 @@ msgstr "Stream-Profil hinzufügen"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:141
 msgid "Add Timer"
-msgstr "Timer hinzufügen"
+msgstr "Zeitschaltuhr-Timer hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/ConfigUsersIpBlockingView.vue:111
 msgid "Add a new IP blocking entry"
@@ -275,7 +275,7 @@ msgstr "Neue Aufnahme hinzufügen"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:108
 msgid "Add a new timer entry"
-msgstr "Neuen Timer-Eintrag hinzufügen"
+msgstr "Neuen Zeitschaltuhr-Eintrag hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/EsfilterGridView.vue:148
 msgid "Add a new {0} rule"
@@ -1531,7 +1531,7 @@ msgstr "Möchten Sie die ausgewählten Services wirklich löschen?"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:107
 msgid "Do you really want to delete the selected timer entries?"
-msgstr "Möchten Sie die ausgewählten Timer-Einträge wirklich löschen?"
+msgstr "Möchten Sie die ausgewählten Zeitschaltuhr-Einträge wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:92
 msgid "Do you really want to delete this CA client?"
@@ -1778,7 +1778,7 @@ msgstr "Service bearbeiten"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:141
 msgid "Edit Timer"
-msgstr "Timer bearbeiten"
+msgstr "Zeitschaltuhr-Timer bearbeiten"
 
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3064
 msgid "Edit cells"
@@ -2790,7 +2790,7 @@ msgstr "Zuordnung in Bearbeitung - wird gerade überprüft"
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:436
 msgid "Mapping started. Open Status → Service Mapper to monitor progress."
 msgstr ""
-"Zuordnung wurde gestartet. Öffne Status → Service Mapper“, um den "
+"Zuordnung wurde gestartet. Öffne Status → Service Zuordner“, um den "
 "Fortschritt zu überwachen."
 
 #: src/webui/static-vue/src/views/dvr/finishedActions.ts:83
@@ -2979,7 +2979,7 @@ msgstr "Es müssen durch Punkte getrennte Zahlen sein"
 #: src/webui/static-vue/src/router/index.ts:529
 #: src/webui/static-vue/src/views/configuration/DvbInputsLayout.vue:52
 msgid "Mux Schedulers"
-msgstr "Muxplaner"
+msgstr "Mux-Planer"
 
 #: src/webui/static-vue/src/router/index.ts:527
 #: src/webui/static-vue/src/views/configuration/DvbInputsLayout.vue:50
@@ -3116,7 +3116,7 @@ msgid ""
 "service mapper — adding manually here is rarely needed."
 msgstr ""
 "Es sind keine Kanäle definiert. Kanäle werden in der Regel über ein Bouquet "
-"oder einen Service-Mapper angelegt - eine manuelle Hinzufügung ist hier "
+"oder einen Service-Zuordner angelegt - eine manuelle Hinzufügung ist hier "
 "selten erforderlich."
 
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:534
@@ -3281,8 +3281,8 @@ msgstr "Keine Streams."
 msgid ""
 "No timer entries. Click Add to schedule a recurring time-based recording."
 msgstr ""
-"Es sind keine Timer-Einträge vorhanden. Klicken Sie auf Hinzufügen, um eine "
-"wiederkehrende zeitgesteuerte Aufnahme zu planen."
+"Es sind keine Zeitschaltuhr-Einträge vorhanden. Klicken Sie auf Hinzufügen, "
+"um eine wiederkehrende zeitgesteuerte Aufnahme zu planen."
 
 #: src/webui/static-vue/src/components/IdnodePickClassDialog.vue:174
 msgid "No types available."
@@ -3437,12 +3437,12 @@ msgstr "Öffne Einstellung"
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:515
 msgid "Open the Service Mapper preselected with every service"
 msgstr ""
-"Öffnen Sie den Service Mapper, der bei jedem Service voreingestellt ist"
+"Öffnen Sie den Service-Zuordner, der bei jedem Service voreingestellt ist"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:514
 msgid "Open the Service Mapper preselected with the chosen services"
 msgstr ""
-"Öffnen Sie den Service Mapper, in dem die ausgewählten Services bereits "
+"Öffnen Sie den Service-Zuordner, in dem die ausgewählten Services bereits "
 "vorausgewählt sind"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:435
@@ -3451,12 +3451,12 @@ msgstr "Öffnen Sie den Service-Zuordner, um Kanäle aus Services hinzuzufügen"
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:416
 msgid "Open the Service Mapper to add channels from services."
-msgstr "Öffnen Sie den Service Mapper, um Kanäle aus Services hinzuzufügen."
+msgstr "Öffnen Sie den Service-Zuordner, um Kanäle aus Services hinzuzufügen."
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:426
 msgid "Open the Service Mapper with every service preselected."
 msgstr ""
-"Öffnen Sie den Service Mapper, wobei jeder Service bereits vorausgewählt "
+"Öffnen Sie den Service-Zuordner, wobei jeder Service bereits vorausgewählt "
 "ist."
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:466
@@ -3709,7 +3709,7 @@ msgstr "Zurück"
 
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:575
 msgid "Previously recorded"
-msgstr "Zuvor aufgezeichnet"
+msgstr "Zuvor aufgenommen"
 
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:97
 msgid "Profile"
@@ -3863,7 +3863,7 @@ msgid ""
 "Recorded the new airing, but could not cancel the original — both are now "
 "scheduled."
 msgstr ""
-"Die neue Ausstrahlung wurde aufgezeichnet, die ursprüngliche konnte jedoch "
+"Die neue Ausstrahlung wurde aufgenommen, die Ursprüngliche konnte jedoch "
 "nicht abgesagt werden - beide sind nun im Programm vorgesehen."
 
 #: src/webui/static-vue/src/commands/settingsSource.ts:63
@@ -4261,7 +4261,7 @@ msgstr "Programmierte Startzeit"
 
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:460
 msgid "Scheduled Stop Time"
-msgstr "Programmierte Stopzeit"
+msgstr "Programmierte Stopp-Zeit"
 
 #: src/webui/static-vue/src/utils/dvrState.ts:58
 msgid "Scheduled for recording"
@@ -4452,7 +4452,7 @@ msgstr "Service"
 #: src/webui/static-vue/src/router/index.ts:361
 #: src/webui/static-vue/src/views/StatusLayout.vue:27
 msgid "Service Mapper"
-msgstr "Service Mapper"
+msgstr "Service-Zuordner"
 
 #: src/webui/static-vue/src/views/wizard/WizardProgress.vue:69
 msgid "Service Mapping"
@@ -4762,7 +4762,7 @@ msgstr "Fixierte Titel"
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:561
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:109
 msgid "Stop"
-msgstr "Stop"
+msgstr "Stopp"
 
 #: src/webui/static-vue/src/components/PlayerRecordButton.vue:329
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:658
@@ -5132,7 +5132,7 @@ msgstr "Zeit"
 
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:484
 msgid "Time Scheduler"
-msgstr "Zeitaufnahmen"
+msgstr "Zeitplaner"
 
 #: src/webui/static-vue/src/utils/dvrState.ts:68
 msgid "Time missed"
@@ -5151,7 +5151,7 @@ msgstr "Zeitlinie"
 #: src/webui/static-vue/src/views/DvrLayout.vue:58
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:121
 msgid "Timers"
-msgstr "Timer"
+msgstr "Zeitschaltuhren"
 
 #: src/webui/static-vue/src/commands/settingsSource.ts:63
 #: src/webui/static-vue/src/router/index.ts:605
@@ -5217,7 +5217,7 @@ msgstr "Den zuvor gespeicherten Zustand umschalten."
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:348
 msgid "Toggle trace for {0}"
-msgstr "Trace ein-/ausschalten für {0}"
+msgstr "Verfolgung ein-/ausschalten für {0}"
 
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:575
 #: src/webui/static-vue/src/views/dvr/dvrToolbarHelpers.ts:216
@@ -5237,7 +5237,7 @@ msgstr "Gesamt"
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:343
 msgid "Trace"
-msgstr "Trace-Verfolgung"
+msgstr "Verfolgung"
 
 #: src/webui/static-vue/src/views/status/StreamView.vue:160
 msgid "Transport Errors"
