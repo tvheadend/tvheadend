@@ -633,7 +633,7 @@ msgstr "2 Port konfigurieren."
 
 #: src/docs_inc.c:674
 msgid "2. Access Control"
-msgstr "2. Zugangskontrolle"
+msgstr "2. Zugriffskontrolle"
 
 #: src/docs_inc.c:4638
 msgid "2. Export the Tuners"
@@ -1112,16 +1112,16 @@ msgstr "Nur other-TS Untertabellen akzeptieren ("
 
 #: src/docs_inc.c:6266
 msgid "Access"
-msgstr "Zugang"
+msgstr "Barrierefrei"
 
 #: src/docs_inc.c:3425
 msgid "Access (ACL)"
-msgstr "Zugang (ACL)"
+msgstr "Zugriffskontrollliste (ACL)"
 
 #: src/docs_inc.c:2966 src/docs_inc.c:5486 src/docs_inc.c:6276
 #: src/docs_inc.c:6334 src/docs_inc.c:6362
 msgid "Access Entries"
-msgstr "Zugangseinträge"
+msgstr "Zugriffseinträge"
 
 #: src/docs_inc.c:1042
 msgid ""
@@ -1404,8 +1404,8 @@ msgid ""
 "in this theme, so I'd suggest you don't do this as it's ugly:"
 msgstr ""
 "Und wenn du keine Kopfzeile möchtest, kannst du sie weglassen – allerdings "
-"bleiben die Zellen in diesem Theme erhalten, daher würde ich dir davon "
-"abraten, da es unschön aussieht:"
+"bleiben die Zellen in dieser Designvorlage erhalten, daher würde ich dir "
+"davon abraten, da es unschön aussieht:"
 
 #: src/docs_inc.c:1462
 msgid ""
@@ -2206,11 +2206,11 @@ msgstr ""
 
 #: src/docs_inc.c:1942
 msgid "Conditional Access (CA)"
-msgstr "Zugangsberechtigung (CA)"
+msgstr "Zugangssteuerung (CA)"
 
 #: src/docs_inc.c:4013
 msgid "Conditional Access (CA) stream filter."
-msgstr "Zugangsberechtigung (CA) Stream-Filter"
+msgstr "Zugangssteuerung (CA) Stream-Filter"
 
 #: src/docs_inc.c:2476
 msgid "Config parameters that affect the core Tvheadend functionality"
@@ -2249,14 +2249,14 @@ msgstr "Konfiguration -> Kanal / EPG -> Nur EPG-Grabber/EPG-Grabber-Module."
 
 #: src/docs_inc.c:1308
 msgid "Configuration -> Conditional Access (CAs) only."
-msgstr "Konfiguration -> Nur Zugangsberechtigung (CAs)."
+msgstr "Konfiguration -> Nur Zugangssteuerung (CAs)."
 
 #: src/docs_inc.c:1302
 msgid ""
 "Configuration -> Conditional Access (CAs)/Configuration -> Stream -> "
 "Stream/Codec Profiles only."
 msgstr ""
-"Konfiguration -> Zugangsberechtigung (CAs)/Konfiguration -> Stream -> nur "
+"Konfiguration -> Zugangssteuerung (CAs)/Konfiguration -> Stream -> nur "
 "Stream/Codec-Profile."
 
 #: src/docs_inc.c:1224
@@ -3778,7 +3778,8 @@ msgstr ""
 
 #: src/docs_inc.c:676
 msgid "Here you enter the access control details to secure your system."
-msgstr "Hier geben Sie die Zugangsdaten ein, um Ihr System zu sichern."
+msgstr ""
+"Hier geben Sie die Zugriffskontroll-Details ein, um Ihr System abzusichern."
 
 #: src/docs_inc.c:730
 msgid "Here you map all discovered services to channels.."
@@ -6305,7 +6306,7 @@ msgstr ""
 
 #: src/docs_inc.c:4904
 msgid "Rights"
-msgstr "Rechte"
+msgstr "Berechtigungen"
 
 #: src/docs_inc.c:2594
 msgid "Rotor (GOTOX)"
@@ -7819,7 +7820,7 @@ msgstr ""
 "Die Benutzeroberfläche besteht aus verschachtelten Registerkarten, sodass "
 "ähnliche Funktionen zusammengefasst sind (z. B. alle Konfigurationselemente "
 "auf der obersten Ebene, darunter dann alle Konfigurationselemente zu einem "
-"bestimmten Thema). Beachten Sie, dass standardmäßig nicht alle "
+"bestimmten Themenbereich). Beachten Sie, dass standardmäßig nicht alle "
 "Registerkarten angezeigt werden; einige sind je nach aktueller"
 
 #: src/docs_inc.c:4053
@@ -8155,7 +8156,7 @@ msgstr ""
 
 #: src/docs_inc.c:4980 src/docs_inc.c:4982
 msgid "Theme"
-msgstr "Thema"
+msgstr "Designvorlage"
 
 #: src/docs_inc.c:1076
 msgid ""
@@ -10670,7 +10671,7 @@ msgstr ""
 
 #: src/docs_inc.c:3423
 msgid "access"
-msgstr "Zugang"
+msgstr "Zugriff"
 
 #: src/docs_inc.c:1060 src/docs_inc.c:4920 src/docs_inc.c:4930
 #: src/docs_inc.c:4940 src/docs_inc.c:4962 src/docs_inc.c:6252
