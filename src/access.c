@@ -111,6 +111,12 @@ access_ticket_timeout(void *aux)
 const char *
 access_ticket_create(const char *resource, access_t *a)
 {
+  return access_ticket_create2(resource, a, 0);
+}
+
+const char *
+access_ticket_create2(const char *resource, access_t *a, int prefix)
+{
   const int64_t lifetime = sec2mono(MINMAX(config.ticket_expires, 30, 3600));
   uint8_t buf[20];
   char id[41];
@@ -123,7 +129,7 @@ access_ticket_create(const char *resource, access_t *a)
   TAILQ_FOREACH_REVERSE(at, &access_tickets, access_ticket_queue, at_link) {
     if (at->at_timer.mti_expire - lifetime + sec2mono(60) < mclk())
       break;
-    if (strcmp(resource, at->at_resource))
+    if (strcmp(resource, at->at_resource) || at->at_prefix != prefix)
       continue;
     if (!access_compare(at->at_access, a))
       return at->at_id;
@@ -136,6 +142,7 @@ access_ticket_create(const char *resource, access_t *a)
 
   at->at_id = tvh_strdup(id);
   at->at_resource = tvh_strdup(resource);
+  at->at_prefix = prefix;
 
   at->at_access = access_copy(a);
   at->at_timer.mti_expire = mclk() + lifetime;
@@ -168,6 +175,28 @@ access_ticket_delete(const char *id)
 }
 
 /**
+ * Restart the lifetime of a ticket which is still in use (global_lock held)
+ */
+int
+access_ticket_extend(const char *id)
+{
+  const int64_t lifetime = sec2mono(MINMAX(config.ticket_expires, 30, 3600));
+  access_ticket_t *at;
+
+  if((at = access_ticket_find(id)) == NULL)
+    return -1;
+
+  /* the queue is ordered by expiry, only the first ticket is armed */
+  mtimer_disarm(&at->at_timer);
+  at->at_timer.mti_expire = mclk() + lifetime;
+  TAILQ_REMOVE(&access_tickets, at, at_link);
+  TAILQ_INSERT_TAIL(&access_tickets, at, at_link);
+  access_ticket_rearm();
+
+  return 0;
+}
+
+/**
  *
  */
 access_t *
@@ -186,10 +215,30 @@ access_ticket_verify2(const char *id, const char *resource)
     r = at->at_resource;
   }
 
-  if(strcmp(r, resource))
+  if (at->at_prefix) {
+    if (strncmp(r, resource, strlen(r)))
+      return NULL;
+  } else if (strcmp(r, resource)) {
     return NULL;
+  }
 
-  return access_copy(at->at_access);
+  {
+    access_t *a = access_copy(at->at_access);
+
+    /*
+     * A prefix ticket is valid for every path below the prefix (and for
+     * paths added later), so it only carries the rights to watch streams
+     * and play recordings, not what the HTSP user may do otherwise
+     * (administration, WHIP publishing, changing recordings). Tickets for
+     * one exact resource keep the rights as before (upstream behaviour).
+     */
+    if (at->at_prefix && a)
+      a->aa_rights &= ACCESS_STREAMING | ACCESS_ADVANCED_STREAMING |
+                      ACCESS_HTSP_STREAMING | ACCESS_RECORDER |
+                      ACCESS_HTSP_RECORDER | ACCESS_ALL_RECORDER |
+                      ACCESS_FAILED_RECORDER;
+    return a;
+  }
 }
 
 /**
@@ -1103,17 +1152,39 @@ access_get_by_auth_verify(void *aux, const char *passwd)
 /**
  *
  */
-access_t *
-access_get_by_auth(struct sockaddr_storage *src, const char *id)
+static access_t *
+access_get_by_auth_mask(struct sockaddr_storage *src, const char *id, int mask)
 {
   access_t *a;
   passwd_entry_t *pw = passwd_auth_find(id);
   if (!pw)
     return NULL;
   a = access_get(src, pw->pw_username, access_get_by_auth_verify, NULL);
-  a->aa_rights &= ACCESS_ADVANCED_STREAMING|ACCESS_STREAMING;
+  if (a == NULL)
+    return NULL;
+  a->aa_rights &= mask;
   tvh_str_set(&a->aa_auth, id);
   return a;
+}
+
+/*
+ * Persistent auth codes (?auth=... in playlists and stream URLs, which end
+ * up in logs and proxies) only stream.
+ */
+access_t *
+access_get_by_auth(struct sockaddr_storage *src, const char *id)
+{
+  return access_get_by_auth_mask(src, id, ACCESS_ADVANCED_STREAMING|ACCESS_STREAMING);
+}
+
+/*
+ * The same code presented as 'Authorization: Bearer' (never part of a URL).
+ * It keeps WHIP publishing when the user's access entry explicitly has it.
+ */
+access_t *
+access_get_by_bearer(struct sockaddr_storage *src, const char *id)
+{
+  return access_get_by_auth_mask(src, id, ACCESS_ADVANCED_STREAMING|ACCESS_STREAMING|ACCESS_WHIP_PUBLISH);
 }
 
 /**
@@ -1316,6 +1387,8 @@ access_entry_update_rights(access_entry_t *ae)
     r |= ACCESS_HTSP_ANONYMIZE;
   if (ae->ae_admin)
     r |= ACCESS_ADMIN;
+  if (ae->ae_whip_publish)
+    r |= ACCESS_WHIP_PUBLISH;
   ae->ae_rights = r;
 }
 
@@ -2151,6 +2224,15 @@ const idclass_t access_entry_class = {
       .name     = N_("Admin"),
       .desc     = N_("Allow/Disallow access to the 'Configuration' tab."),
       .off      = offsetof(access_entry_t, ae_admin),
+    },
+    {
+      .type     = PT_BOOL,
+      .id       = "whip_publish",
+      .name     = N_("WHIP publish"),
+      .desc     = N_("Allow/Disallow publishing WebRTC streams to the "
+                     "WHIP endpoint (/whip/<name>) with this account or "
+                     "its bearer token."),
+      .off      = offsetof(access_entry_t, ae_whip_publish),
     },
     {
       .type     = PT_INT,

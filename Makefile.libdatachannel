@@ -1,0 +1,127 @@
+#
+#  libdatachannel (WebRTC) static library build
+#
+#  This program is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU General Public License as published by
+#  the Free Software Foundation, either version 3 of the License, or
+#  (at your option) any later version.
+#
+#  This program is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU General Public License for more details.
+#
+#  You should have received a copy of the GNU General Public License
+#  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+
+DIR :=  $(dir $(lastword $(MAKEFILE_LIST)))
+include $(DIR)/.config.mk
+
+unexport CFLAGS
+unexport CXXFLAGS
+unexport LDFLAGS
+
+# ###########################################################################
+# Upstream
+# ###########################################################################
+
+LIBDC_VERSION   = v0.25.0
+LIBDC_URL       = https://github.com/paullouisageneau/libdatachannel.git
+
+# ###########################################################################
+# Library Config
+# ###########################################################################
+
+LIB_NAME       := libdatachannel
+LIB_ROOT       := $(BUILDDIR)/$(LIB_NAME)
+LIBDC_SRC      := $(LIB_ROOT)/src
+LIBDC_BLD      := $(LIB_ROOT)/cbuild
+LIBDC_PREFIX   := $(LIB_ROOT)/install
+LIB_FILES      := \
+			$(LIB_ROOT)/.tvh_download \
+			$(LIB_ROOT)/.tvh_patched \
+			$(LIB_ROOT)/.tvh_build \
+			$(LIBDC_PREFIX)/lib/*.a \
+			$(LIBDC_PREFIX)/include/rtc/*
+
+include $(DIR)/Makefile.static
+
+# CMake takes its compilers from the environment; hand over the configured
+# target compiler (configure --cc), incl. its flags, for C and C++
+# (the C++ driver is derived from the compiler name only: an optional ccache
+# launcher and the flags are passed on unchanged)
+LIBDC_CC        = $(CC)
+ifeq ($(origin CXX),default)
+LIBDC_CC_LNCH  := $(if $(filter ccache,$(notdir $(firstword $(CC)))),$(firstword $(CC)))
+LIBDC_CC_CMD   := $(if $(LIBDC_CC_LNCH),$(wordlist 2,$(words $(CC)),$(CC)),$(CC))
+LIBDC_CC_EXE   := $(firstword $(LIBDC_CC_CMD))
+LIBDC_CC_ARGS  := $(wordlist 2,$(words $(LIBDC_CC_CMD)),$(LIBDC_CC_CMD))
+LIBDC_CC_DIR   := $(if $(findstring /,$(LIBDC_CC_EXE)),$(dir $(LIBDC_CC_EXE)))
+LIBDC_CC_NAME  := $(notdir $(LIBDC_CC_EXE))
+ifneq (,$(findstring gcc,$(LIBDC_CC_NAME)))
+LIBDC_CXX_EXE  := $(LIBDC_CC_DIR)$(subst gcc,g++,$(LIBDC_CC_NAME))
+else ifneq (,$(findstring clang,$(LIBDC_CC_NAME)))
+LIBDC_CXX_EXE  := $(LIBDC_CC_DIR)$(subst clang,clang++,$(LIBDC_CC_NAME))
+else
+LIBDC_CXX_EXE  := c++
+endif
+LIBDC_CXX       = $(strip $(LIBDC_CC_LNCH) $(LIBDC_CXX_EXE) $(LIBDC_CC_ARGS))
+else
+LIBDC_CXX       = $(CXX)
+endif
+
+.PHONY: build
+build: $(LIB_ROOT)/.tvh_build
+	$(call LIBCACHEGET_TIMESTAMP)
+
+# ###########################################################################
+# Build Rules
+# ###########################################################################
+
+LIBDC_CLONE = git clone --depth 1 --branch $(LIBDC_VERSION) --recurse-submodules \
+		--shallow-submodules $(LIBDC_URL) $(LIBDC_SRC)
+
+$(LIB_ROOT)/.tvh_download:
+	@mkdir -p $(LIB_ROOT)
+	rm -rf $(LIBDC_SRC)
+	$(LIBDC_CLONE)
+	@touch $@
+
+# local patch: generic RTP header extension (PTS offset), payload type and marker control of the WHEP server
+LIBDC_PATCH     = $(ROOTDIR)/support/patches/libdatachannel-rtp-extension.patch
+# the sequence number of a track's packetizer (continued over a change of the video codec)
+LIBDC_PATCH2    = $(ROOTDIR)/support/patches/libdatachannel-rtp-seq.patch
+# paced sending (rate floor, TWCC send times, paced retransmissions)
+LIBDC_PATCH3    = $(ROOTDIR)/support/patches/libdatachannel-pacing.patch
+
+$(LIB_ROOT)/.tvh_patched: $(LIB_ROOT)/.tvh_download $(LIBDC_PATCH) $(LIBDC_PATCH2) $(LIBDC_PATCH3)
+	@# a restored cache has the stamps, but not the source
+	@test -d $(LIBDC_SRC) || $(LIBDC_CLONE)
+	cd $(LIBDC_SRC) && git checkout -- src include
+	cd $(LIBDC_SRC) && git apply $(LIBDC_PATCH)
+	cd $(LIBDC_SRC) && git apply $(LIBDC_PATCH2)
+	cd $(LIBDC_SRC) && git apply $(LIBDC_PATCH3)
+	@touch $@
+
+$(LIB_ROOT)/.tvh_build: $(LIB_ROOT)/.tvh_patched
+	rm -rf $(LIBDC_BLD) $(LIBDC_PREFIX)
+	CC="$(LIBDC_CC)" CXX="$(LIBDC_CXX)" cmake -S $(LIBDC_SRC) -B $(LIBDC_BLD) \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+		-DNO_EXAMPLES=ON -DNO_TESTS=ON -DNO_WEBSOCKET=ON \
+		-DUSE_GNUTLS=OFF -DUSE_NICE=OFF \
+		-DCMAKE_INSTALL_PREFIX=$(LIBDC_PREFIX)
+	cmake --build $(LIBDC_BLD) --target datachannel-static -j$(shell nproc)
+	@# 'cmake --install' needs the shared library, so install by hand
+	@mkdir -p $(LIBDC_PREFIX)/lib $(LIBDC_PREFIX)/include
+	cp -a $(LIBDC_SRC)/include/rtc $(LIBDC_PREFIX)/include/
+	cp $(LIBDC_BLD)/libdatachannel-static.a $(LIBDC_PREFIX)/lib/libdatachannel.a
+	cp $(LIBDC_BLD)/deps/libjuice/libjuice-static.a $(LIBDC_PREFIX)/lib/libjuice.a
+	cp $(LIBDC_BLD)/deps/usrsctp/usrsctplib/libusrsctp.a $(LIBDC_PREFIX)/lib/libusrsctp.a
+	cp $(LIBDC_BLD)/deps/libsrtp/libsrtp2.a $(LIBDC_PREFIX)/lib/libsrtp2.a
+	@touch $@
+
+.PHONY: static_libdatachannel_clean
+static_libdatachannel_clean:
+	@rm -rf $(LIB_ROOT)
