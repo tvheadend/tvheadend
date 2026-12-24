@@ -457,7 +457,7 @@ msgstr "Leere Debug"
 
 #: src/webui/static/app/tvhlog.js:109
 msgid "Clear Trace"
-msgstr "Leere Trace"
+msgstr "Leere die Verfolgung"
 
 #: src/webui/static/app/tvhlog.js:102
 msgid "Clear all debug subsystems."
@@ -469,7 +469,7 @@ msgstr "Alle Statistiken zurücksetzen."
 
 #: src/webui/static/app/tvhlog.js:110
 msgid "Clear all trace subsystems."
-msgstr "Leere Trace aller Teilsysteme."
+msgstr "Leere die Verfolgung aller Teilsysteme."
 
 #: src/webui/static/app/status.js:327 src/webui/static/app/status.js:330
 msgid "Clear statistics"
@@ -1563,7 +1563,7 @@ msgstr "Vorheriger Tag"
 
 #: src/webui/static/app/dvr.js:553
 msgid "Previously recorded"
-msgstr "Zuvor aufgezeichnet"
+msgstr "Zuvor aufgenommen"
 
 #: src/webui/static/app/status.js:143
 msgid "Profile"
@@ -1729,7 +1729,7 @@ msgstr "Debug wiederherstellen"
 
 #: src/webui/static/app/tvhlog.js:125
 msgid "Restore Trace"
-msgstr "Trace wiederherstellen"
+msgstr "Verfolgung wiederherstellen"
 
 #: src/webui/static/app/tvhlog.js:118
 msgid "Restore the debug subsystems to their initial state."
@@ -1784,7 +1784,7 @@ msgstr "Programmierte Startzeit"
 
 #: src/webui/static/app/dvr.js:89
 msgid "Scheduled Stop Time"
-msgstr "Programmierte Stopzeit"
+msgstr "Programmierte Stopp-Zeit"
 
 #: src/webui/static/app/epg.js:952
 msgid "Search title…"
@@ -1841,7 +1841,7 @@ msgstr "Service"
 #: src/webui/static/app/servicemapper.js:33
 #: src/webui/static/app/servicemapper.js:49
 msgid "Service Mapper"
-msgstr "Service Mapper"
+msgstr "Service-Zuordner"
 
 #: src/webui/static/app/mpegts.js:260
 msgid "Service details for"
@@ -1923,7 +1923,7 @@ msgstr "Status"
 
 #: src/webui/static/app/dvr.js:521 src/webui/static/app/tvheadend.js:995
 msgid "Stop"
-msgstr "Stop"
+msgstr "Stopp"
 
 #: src/webui/static/app/epg.js:395
 msgid "Stop recording"
@@ -2120,15 +2120,15 @@ msgstr "Donnerstag"
 
 #: src/webui/static/app/dvr.js:138
 msgid "Time Scheduler"
-msgstr "Zeitaufnahmen"
+msgstr "Zeitplaner"
 
 #: src/webui/static/app/dvr.js:1142
 msgid "Timer"
-msgstr "Timer"
+msgstr "Zeitschaltuhr"
 
 #: src/webui/static/app/dvr.js:1143
 msgid "Timers"
-msgstr "Timer"
+msgstr "Zeitschaltuhren"
 
 #: src/webui/static/app/timeshift.js:18
 msgid "Timeshift"
