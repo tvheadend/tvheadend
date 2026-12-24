@@ -4173,18 +4173,18 @@ msgstr "Zapisz i następna"
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2786
 msgid "Save changes to {0} row"
 msgid_plural "Save changes to {0} rows"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Zapisz zmiany w {0} wierszu"
+msgstr[1] "Zapisz zmiany w {0} wierszach"
+msgstr[2] "Zapisz zmiany w {0} wierszach"
+msgstr[3] "Zapisz zmiany w {0} wierszach"
 
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2940
 msgid "Save changes to {0} row and exit edit mode"
 msgid_plural "Save changes to {0} rows and exit edit mode"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Zapisz zmiany w {0} wierszu i wyjdź z trybu edycji"
+msgstr[1] "Zapisz zmiany w {0} wierszach i wyjdź z trybu edycji"
+msgstr[2] "Zapisz zmiany w {0} wierszach i wyjdź z trybu edycji"
+msgstr[3] "Zapisz zmiany w {0} wierszach i wyjdź z trybu edycji"
 
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:1401
 msgid "Save failed"
@@ -4216,32 +4216,32 @@ msgstr "Zapisywanie…"
 #: src/webui/static-vue/src/commands/commandRegistry.ts:304
 #: src/webui/static-vue/src/views/home/homeCards.ts:225
 msgid "Scan for channels"
-msgstr ""
+msgstr "Wyszukaj kanały"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:159
 msgid "Scan for channels and get the guide running."
-msgstr ""
+msgstr "Wyszukaj kanały i uruchom przewodnik."
 
 #: src/webui/static-vue/src/commands/actionHandlers.ts:64
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:152
 msgid "Scan started on {0} network."
 msgid_plural "Scan started on {0} networks."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Rozpoczęto skanowanie w {0} sieci."
+msgstr[1] "Rozpoczęto skanowanie w {0} sieciach."
+msgstr[2] "Rozpoczęto skanowanie w {0} sieciach."
+msgstr[3] "Rozpoczęto skanowanie w {0} sieciach."
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:389
 msgid "Scan the local network for SAT>IP devices."
-msgstr ""
+msgstr "Przeszukaj sieć lokalną w poszukiwaniu urządzeń SAT>IP."
 
 #: src/webui/static-vue/src/views/configuration/BouquetsView.vue:174
 msgid "Scan triggered for {0} bouquet."
 msgid_plural "Scan triggered for {0} bouquets."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Uruchomiono skanowanie dla {0} bukietu."
+msgstr[1] "Uruchomiono skanowanie dla {0} bukietów."
+msgstr[2] "Uruchomiono skanowanie dla {0} bukietów."
+msgstr[3] "Uruchomiono skanowanie dla {0} bukietów."
 
 #: src/webui/static-vue/src/views/wizard/WizardProgress.vue:68
 msgid "Scanning"
@@ -4249,7 +4249,7 @@ msgstr "Skanowanie"
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:340
 msgid "Schedule the internal grabbers (XMLTV, scrapers) to run now."
-msgstr ""
+msgstr "Uruchom teraz wewnętrzne moduły pobierające dane (XMLTV, skrapery)."
 
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:456
 msgid "Scheduled Start Time"
@@ -4311,7 +4311,7 @@ msgstr "Szukaj {0}"
 
 #: src/webui/static-vue/src/views/epg/TableView.vue:2531
 msgid "Searching the EPG…"
-msgstr ""
+msgstr "Przeszukiwanie EPG…"
 
 #: src/webui/static-vue/src/views/home/HomeSearchCard.vue:90
 msgid "Searching…"
@@ -4334,7 +4334,7 @@ msgstr "Nawigacja po sekcji"
 
 #: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:355
 msgid "See what a user gets from all the entries together"
-msgstr ""
+msgstr "Zobacz, co użytkownik otrzymuje dzięki wszystkim wpisom łącznie"
 
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:256
 msgid "Select a CA client on the left to view and edit its configuration."
@@ -4396,11 +4396,11 @@ msgstr "Wybrane"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:362
 msgid "Selected {0} options"
-msgstr ""
+msgstr "Wybrano opcje: {0}"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:363
 msgid "Selected {0} options, in priority order"
-msgstr ""
+msgstr "Wybrano opcje: {0}, w kolejności priorytetów"
 
 #: src/webui/static-vue/src/commands/epgEventSource.ts:244
 msgid "Series recording set: {0}"
@@ -4416,6 +4416,8 @@ msgstr "Serwer"
 msgid ""
 "Server error. Try again in a moment; if it persists, check the server logs."
 msgstr ""
+"Błąd serwera. Spróbuj ponownie za chwilę; jeśli problem będzie się "
+"powtarzał, sprawdź dzienniki serwera."
 
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:82
 msgid "Server returned no client uuid."
@@ -4435,6 +4437,9 @@ msgid ""
 "Server started with --noacl — all access-control checks are bypassed and "
 "every request is treated as admin"
 msgstr ""
+"Serwer uruchomiono z flagą --noacl — wszelkie mechanizmy kontroli dostępu są"
+" pomijane, a każde żądanie traktowane jest tak, jakby pochodziło od "
+"administratora."
 
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:96
 msgid "Service"
@@ -4474,7 +4479,7 @@ msgstr "Usługi"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:169
 msgid "Services were found — map them to channels to start watching."
-msgstr ""
+msgstr "Znaleziono usługi — przypisz je do kanałów, aby rozpocząć oglądanie."
 
 #: src/webui/static-vue/src/views/epg/TableView.vue:2687
 msgid ""
@@ -4486,11 +4491,11 @@ msgstr ""
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:158
 msgid "Set up live TV"
-msgstr ""
+msgstr "Skonfiguruj telewizję"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:209
 msgid "Set up the TV guide"
-msgstr ""
+msgstr "Skonfiguruj program telewizyjny"
 
 #: src/webui/static-vue/src/components/CommandPalette.vue:310
 msgid "Settings"
@@ -4517,22 +4522,22 @@ msgstr "Konfiguracja zakończona"
 #: src/webui/static-vue/src/views/home/HomeView.vue:106
 msgid "Setup complete — {0} channel ready"
 msgid_plural "Setup complete — {0} channels ready"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Konfiguracja zakończona — {0} kanał gotowy"
+msgstr[1] "Konfiguracja zakończona — {0} kanały gotowe"
+msgstr[2] "Konfiguracja zakończona — {0} kanałów gotowych"
+msgstr[3] "Konfiguracja zakończona — {0} kanałów gotowych"
 
 #: src/webui/static-vue/src/components/EditableNumberCell.vue:80
 msgid "Shares this number with {0} other channel"
 msgid_plural "Shares this number with {0} other channels"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Dzieli ten numer z {0} innym kanałem"
+msgstr[1] "Dzieli ten numer z {0} innymi kanałami"
+msgstr[2] "Dzieli ten numer z {0} innymi kanałami"
+msgstr[3] "Dzieli ten numer z {0} innymi kanałami"
 
 #: src/webui/static-vue/src/components/CommandPalette.vue:432
 msgid "Shift+Ctrl"
-msgstr ""
+msgstr "Shift+Ctrl"
 
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:124
 msgid "Short events"
@@ -4567,7 +4572,7 @@ msgstr "Pokaż wykres przepustowości"
 
 #: src/webui/static-vue/src/commands/recordingSource.ts:137
 msgid "Show details"
-msgstr ""
+msgstr "Pokaż szczegóły"
 
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:515
 msgid "Show disabled entries"
@@ -4576,7 +4581,7 @@ msgstr "Pokaż wyłączone wpisy"
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldString.vue:314
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldString.vue:315
 msgid "Show password"
-msgstr ""
+msgstr "Pokaż hasło"
 
 #: src/webui/static-vue/src/components/InfoCell.vue:45
 msgid "Show stream details"
@@ -4590,9 +4595,17 @@ msgstr "Pokaż szczegóły strumienia dla wybranej usługi"
 msgid "Showing first {0} of {1} match — refine to narrow."
 msgid_plural "Showing first {0} of {1} matches — refine to narrow."
 msgstr[0] ""
+"Wyświetlanie pierwszych {0} z {1} dopasowania — zawęź wyszukiwanie, aby "
+"ograniczyć liczbę wyników."
 msgstr[1] ""
+"Wyświetlanie pierwszych {0} z {1} dopasowań — zawęź wyszukiwanie, aby "
+"ograniczyć liczbę wyników."
 msgstr[2] ""
+"Wyświetlanie pierwszych {0} z {1} dopasowań — zawęź wyszukiwanie, aby "
+"ograniczyć liczbę wyników."
 msgstr[3] ""
+"Wyświetlanie pierwszych {0} z {1} dopasowań — zawęź wyszukiwanie, aby "
+"ograniczyć liczbę wyników."
 
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:134
 msgid "Shown (dimmed)"
@@ -4600,15 +4613,17 @@ msgstr "Widoczne (przyciemnione)"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:112
 msgid "Sign in"
-msgstr ""
+msgstr "Zaloguj się"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:113
 msgid "Sign in to access recordings, settings, and the rest of the UI."
 msgstr ""
+"Zaloguj się, aby uzyskać dostęp do nagrań, ustawień oraz pozostałych "
+"elementów interfejsu."
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:468
 msgid "Sign out of Tvheadend."
-msgstr ""
+msgstr "Wyloguj się z Tvheadend."
 
 #: src/webui/static-vue/src/views/status/StreamView.vue:127
 msgid "Signal Strength"
@@ -4621,7 +4636,7 @@ msgstr "Rozmiar"
 #: src/webui/static-vue/src/views/wizard/WizardFooter.vue:94
 #: src/webui/static-vue/src/views/wizard/WizardStepStatus.vue:117
 msgid "Skip"
-msgstr ""
+msgstr "Pomiń"
 
 #: src/webui/static-vue/src/layouts/AppShell.vue:225
 msgid "Skip to main content"
@@ -4666,7 +4681,7 @@ msgstr "Przestronny"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:54
 msgid "Spanish"
-msgstr ""
+msgstr "hiszpański"
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:1056
 msgid "Star rating"
@@ -4692,6 +4707,8 @@ msgstr "Początek"
 #: src/webui/static-vue/src/components/idnode-fields/validationRules.ts:198
 msgid "Start After and Start Before must both be set, or both empty"
 msgstr ""
+"Parametry „Rozpocznij po” oraz „Rozpocznij przed” muszą być oba ustawione "
+"albo oba puste."
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:986
 msgid "Start Time"
@@ -4711,11 +4728,11 @@ msgstr "Data rozpoczęcia"
 
 #: src/webui/static-vue/src/components/ServiceMapperDialog.vue:173
 msgid "Start mapping the selected services to channels."
-msgstr ""
+msgstr "Rozpocznij przypisywanie wybranych usług do kanałów."
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:324
 msgid "Start setup wizard"
-msgstr ""
+msgstr "Uruchom kreatora konfiguracji"
 
 #: src/webui/static-vue/src/views/configuration/ConfigGeneralBaseView.vue:129
 msgid "Start wizard"
@@ -4738,7 +4755,7 @@ msgstr "Status"
 
 #: src/webui/static-vue/src/views/wizard/WizardProgress.vue:107
 msgid "Step {0} of {1} — {2}"
-msgstr ""
+msgstr "Krok {0} z {1} — {2}"
 
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:280
 msgid "Sticky titles"
@@ -4756,7 +4773,7 @@ msgstr "Zatrzymaj nagrywanie"
 
 #: src/webui/static-vue/src/components/PlayerRecordButton.vue:234
 msgid "Stop recording \"{0}\"?"
-msgstr ""
+msgstr "Zatrzymać nagrywanie „{0}”?"
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:659
 msgid "Stop recording of this program"
@@ -4768,7 +4785,7 @@ msgstr "Zatrzymaj wybrane nagrywanie"
 
 #: src/webui/static-vue/src/components/idnode-fields/validationRules.ts:308
 msgid "Stop time must be after start time"
-msgstr ""
+msgstr "Czas zakończenia musi przypadać po czasie rozpoczęcia"
 
 #: src/webui/static-vue/src/components/PlayerRecordButton.vue:329
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:561
@@ -4846,7 +4863,7 @@ msgstr "Filtry strumieni napisów"
 
 #: src/webui/static-vue/src/components/CommandPalette.vue:312
 msgid "Suggested"
-msgstr ""
+msgstr "Polecane"
 
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:450
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:980
@@ -4859,7 +4876,7 @@ msgstr "Nd"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:61
 msgid "Swedish"
-msgstr ""
+msgstr "szwedzki"
 
 #: src/webui/static-vue/src/components/EpgRelatedDialog.vue:202
 #: src/webui/static-vue/src/components/EpgRelatedDialog.vue:203
@@ -4900,7 +4917,7 @@ msgstr "TV"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:189
 msgid "TV Guide"
-msgstr ""
+msgstr "Program TV"
 
 #: src/webui/static-vue/src/router/index.ts:525
 #: src/webui/static-vue/src/views/configuration/DvbInputsLayout.vue:48
@@ -4955,6 +4972,8 @@ msgstr "Tryb śledzenia jest wstrzymany — kliknij, aby wznowić"
 msgid ""
 "Tap the search icon to jump anywhere — routes, channels, recordings, EPG."
 msgstr ""
+"Stuknij ikonę wyszukiwania, aby przejść w dowolne miejsce — do tras, "
+"kanałów, nagrań lub przewodnika po programach (EPG)."
 
 #: src/webui/static-vue/src/views/configuration/EsfilterTeletextView.vue:17
 msgid "Teletext Stream Filter"
@@ -4971,30 +4990,38 @@ msgid ""
 "rule. Enter the full channel name or set another filter to create an AutoRec"
 " rule."
 msgstr ""
+"Filtr kanału nie stanowi dokładnej nazwy kanału, dlatego nie można go "
+"zapisać w formie reguły. Aby utworzyć regułę autonagrywania, należy wpisać "
+"pełną nazwę kanału lub ustawić inny filtr."
 
 #: src/webui/static-vue/src/utils/apiErrorMessage.ts:91
 msgid "The change conflicts with the current state. Reload and try again."
 msgstr ""
+"Zmiana jest sprzeczna z bieżącym stanem. Odśwież stronę i spróbuj ponownie."
 
 #: src/webui/static-vue/src/utils/apiErrorMessage.ts:89
 msgid "The item no longer exists. The page may need a refresh."
-msgstr ""
+msgstr "Element już nie istnieje. Być może trzeba odświeżyć stronę."
 
 #: src/webui/static-vue/src/components/StatusGrid.vue:360
 msgid "The rows below are from the last successful update."
-msgstr ""
+msgstr "Poniższe wiersze pochodzą z ostatniej udanej aktualizacji."
 
 #: src/webui/static-vue/src/utils/apiErrorMessage.ts:83
 msgid ""
 "The server rejected the change but didn't include a reason. The most likely "
 "cause is a value that failed validation — check the fields you edited."
 msgstr ""
+"Serwer odrzucił zmianę, nie podając przyczyny. Najprawdopodobniej powodem "
+"jest wartość, która nie przeszła walidacji – sprawdź pola, które edytowano."
 
 #: src/webui/static-vue/src/utils/apiErrorMessage.ts:93
 msgid ""
 "The server rejected the change but didn't include a reason. The most likely "
 "cause is a value that failed validation."
 msgstr ""
+"Serwer odrzucił zmianę, nie podając przyczyny. Najbardziej prawdopodobną "
+"przyczyną jest wartość, która nie przeszła walidacji."
 
 #: src/webui/static-vue/src/components/VideoPlayerDialog.vue:229
 msgid ""
@@ -5002,12 +5029,18 @@ msgid ""
 "no free tuner, no access to an encrypted channel or no signal), or this "
 "browser cannot play it with profile \"{0}\"."
 msgstr ""
+"Strumień nie został uruchomiony. Serwer nie był w stanie go uruchomić (na "
+"przykład z powodu braku wolnego tunera, braku dostępu do kanału kodowanego "
+"lub braku sygnału) albo bieżąca przeglądarka nie może go odtworzyć przy "
+"użyciu profilu „{0}”."
 
 #: src/webui/static-vue/src/components/RecordLengthDialog.vue:147
 msgid ""
 "There is no programme information for this channel right now. Choose how "
 "long to record."
 msgstr ""
+"Obecnie brak informacji o programie dla tego kanału. Wybierz czas trwania "
+"nagrywania."
 
 #: src/webui/static-vue/src/components/ConnectionStatusStrip.vue:29
 #: src/webui/static-vue/src/stores/comet.ts:66
@@ -5022,6 +5055,8 @@ msgstr ""
 msgid ""
 "This address is blocked by an IP blocking record, so it gets no access."
 msgstr ""
+"Ten adres jest zablokowany przez wpis blokujący adresy IP, w związku z czym "
+"nie ma do niego dostępu."
 
 #: src/webui/static-vue/src/components/idnode-fields/validationRules.ts:113
 msgid "This field is required"
@@ -5032,20 +5067,26 @@ msgid ""
 "This is the superuser. It has full access and the access entries do not "
 "apply."
 msgstr ""
+"To jest superużytkownik. Ma on pełny dostęp, a wpisy dotyczące uprawnień nie"
+" mają w jego przypadku zastosowania."
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:407
 msgid "This programme has already been recorded. Record it again?"
-msgstr ""
+msgstr "Ten program został już nagrany. Nagrać go ponownie?"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:180
 msgid "This server isn't set up for TV yet — that needs administrator access."
 msgstr ""
+"Ten serwer nie jest jeszcze skonfigurowany do obsługi telewizji — wymaga to "
+"uprawnień administratora."
 
 #: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:265
 msgid ""
 "This user has no enabled password, so the login fails. Below is what a login"
 " would get."
 msgstr ""
+"Ten użytkownik nie ma ustawionego hasła, dlatego logowanie kończy się "
+"niepowodzeniem. Poniżej przedstawiono rezultat próby logowania."
 
 #: src/webui/static-vue/src/views/home/ThisWeekStrip.vue:123
 msgid "This week's recordings"
@@ -5075,6 +5116,8 @@ msgstr "Cz"
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:1681
 msgid "Tick fields on the left to apply changes to all selected rows."
 msgstr ""
+"Zaznacz pola po lewej stronie, aby wprowadzić zmiany we wszystkich wybranych"
+" wierszach."
 
 #: src/webui/static-vue/src/views/epg/EpgMagazine.vue:608
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:504
@@ -5134,7 +5177,7 @@ msgstr "Zakres wyszukiwania tytułu"
 
 #: src/webui/static-vue/src/components/idnode-fields/StartWindowRangePicker.vue:378
 msgid "To"
-msgstr ""
+msgstr "Do"
 
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:149
 #: src/webui/static-vue/src/views/home/ThisWeekStrip.vue:62
@@ -5209,11 +5252,11 @@ msgstr "Wyzwalacz nie zadziałał"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:129
 msgid "Try the command palette"
-msgstr ""
+msgstr "Wypróbuj paletę poleceń"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:147
 msgid "Try the search button"
-msgstr ""
+msgstr "Wypróbuj przycisk wyszukiwania"
 
 #: src/webui/static-vue/src/views/dvr/dvrFieldDefs.ts:180
 msgid "Tue"
@@ -5225,7 +5268,7 @@ msgstr "Tuner i sieć"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:67
 msgid "Turkish"
-msgstr ""
+msgstr "turecki"
 
 #: src/webui/static-vue/src/views/AboutView.vue:260
 msgid "Tvheadend uses APIs from (but is not endorsed or certified by)"
@@ -5265,7 +5308,7 @@ msgstr "Cofnij"
 
 #: src/webui/static-vue/src/utils/apiErrorMessage.ts:98
 msgid "Unexpected response from the server (status {0})."
-msgstr ""
+msgstr "Nieoczekiwana odpowiedź z serwera (status {0})."
 
 #: src/webui/static-vue/src/components/ColumnHeaderMenu.vue:439
 #: src/webui/static-vue/src/components/DataGrid.vue:1778
@@ -5304,7 +5347,7 @@ msgstr "Nadchodzące (bieżące) nagrania"
 
 #: src/webui/static-vue/src/components/idnode-fields/validators.ts:211
 msgid "Use octal notation, e.g. 0664"
-msgstr ""
+msgstr "Użyj zapisu ósemkowego, np. 0664"
 
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:195
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:294
@@ -5336,7 +5379,7 @@ msgstr "Wartość"
 
 #: src/webui/static-vue/src/components/idnode-fields/validators.ts:252
 msgid "Value not in allowed list"
-msgstr ""
+msgstr "Wartość spoza dozwolonej listy"
 
 #: src/webui/static-vue/src/views/AboutView.vue:180
 msgid "Version"
@@ -5383,11 +5426,11 @@ msgstr "Oczekiwanie na wpisy w dzienniku…"
 
 #: src/webui/static-vue/src/composables/useToastNotify.ts:50
 msgid "Warning"
-msgstr ""
+msgstr "Ostrzeżenie"
 
 #: src/webui/static-vue/src/commands/channelSource.ts:160
 msgid "Watch in external player"
-msgstr ""
+msgstr "Odtwórz w zewnętrznym odtwarzaczu"
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:532
 msgid "Watch the live channel here in the browser"
@@ -5419,6 +5462,10 @@ msgid ""
 "together, as if the password was right. Leave the username empty for a "
 "client that does not log in."
 msgstr ""
+"Informacje, jakie uzyskuje się po zalogowaniu przy użyciu danej nazwy "
+"użytkownika z określonego adresu – na podstawie wszystkich dostępnych "
+"wpisów, tak jakby hasło było poprawne. W przypadku klienta, który nie loguje"
+" się do systemu, należy pozostawić pole nazwy użytkownika puste."
 
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:418
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:161
@@ -5432,7 +5479,7 @@ msgstr "Okno"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldPerm.vue:143
 msgid "Write — create/delete files / modify file"
-msgstr ""
+msgstr "Zapis — twórz/usuwaj pliki / modyfikuj pliki"
 
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:569
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:1113
@@ -5451,19 +5498,19 @@ msgstr "Tak"
 
 #: src/webui/static-vue/src/utils/apiErrorMessage.ts:87
 msgid "You don't have permission for this action."
-msgstr ""
+msgstr "Nie masz uprawnień do wykonania tej czynności."
 
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:1997
 msgid "You have unsaved cell edits across {0} row. Discard them?"
 msgid_plural "You have unsaved cell edits across {0} rows. Discard them?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Masz niezapisane zmiany w komórkach w {0} wierszu. Odrzucić je?"
+msgstr[1] "Masz niezapisane zmiany w komórkach w {0} wierszach. Odrzucić je?"
+msgstr[2] "Masz niezapisane zmiany w komórkach w {0} wierszach. Odrzucić je?"
+msgstr[3] "Masz niezapisane zmiany w komórkach w {0} wierszach. Odrzucić je?"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:200
 msgid "Your scheduled and finished recordings."
-msgstr ""
+msgstr "Twoje zaplanowane i ukończone nagrania."
 
 #: src/webui/static-vue/src/views/status/StreamView.vue:72
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:50
@@ -5486,7 +5533,7 @@ msgstr "bukiety"
 
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:542
 msgid "cannot edit a row currently recording"
-msgstr ""
+msgstr "nie można edytować wiersza, który jest aktualnie rejestrowany"
 
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:521
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:544
@@ -5556,7 +5603,7 @@ msgstr "min"
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldTime.vue:149
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldTime.vue:168
 msgid "minutes"
-msgstr ""
+msgstr "minuty"
 
 #: src/webui/static-vue/src/views/configuration/EpgGrabberModulesView.vue:158
 msgid "modules"
@@ -5572,7 +5619,7 @@ msgstr "sieci"
 
 #: src/webui/static-vue/src/components/idnode-fields/StartWindowRangePicker.vue:392
 msgid "next day"
-msgstr ""
+msgstr "nazajutrz"
 
 #: src/webui/static-vue/src/components/BandwidthChart.vue:106
 #: src/webui/static-vue/src/components/BandwidthChart.vue:133
@@ -5612,10 +5659,10 @@ msgstr "tagi"
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:468
 msgid "{0} ({1} entry)"
 msgid_plural "{0} ({1} entries)"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "{0} ({1} wpis)"
+msgstr[1] "{0} ({1} wpisy)"
+msgstr[2] "{0} ({1} wpisów)"
+msgstr[3] "{0} ({1} wpisów)"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:236
 msgid "{0} / {1} line(s)"
@@ -5628,47 +5675,47 @@ msgstr "{0} / {1} przetworzono ({2}%)"
 #: src/webui/static-vue/src/views/home/HealthLine.vue:70
 msgid "{0} active subscription"
 msgid_plural "{0} active subscriptions"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "{0} aktywna subskrypcja"
+msgstr[1] "{0} aktywne subskrypcje"
+msgstr[2] "{0} aktywnych subskrypcji"
+msgstr[3] "{0} aktywnych subskrypcji"
 
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:737
 msgid "{0} char"
 msgid_plural "{0} chars"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "{0} znak"
+msgstr[1] "{0} znaki"
+msgstr[2] "{0} znaków"
+msgstr[3] "{0} znaków"
 
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:295
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:431
 msgid "{0} column"
 msgid_plural "{0} columns"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "{0} kolumna"
+msgstr[1] "{0} kolumny"
+msgstr[2] "{0} kolumny"
+msgstr[3] "{0} kolumny"
 
 #: src/webui/static-vue/src/views/home/RecentlyRecorded.vue:229
 msgid "{0} failed recording in the last 7 days"
 msgid_plural "{0} failed recordings in the last 7 days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "{0} nieudane nagranie w ciągu ostatnich 7 dni"
+msgstr[1] "{0} nieudane nagrania w ciągu ostatnich 7 dni"
+msgstr[2] "{0} nieudanych nagrań w ciągu ostatnich 7 dni"
+msgstr[3] "{0} nieudanych nagrań w ciągu ostatnich 7 dni"
 
 #: src/webui/static-vue/src/views/home/RecentlyRecorded.vue:238
 msgid "{0} failed · last 7 days"
 msgid_plural "{0} failed · last 7 days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "{0} nieudane · ostatnie 7 dni"
+msgstr[1] "{0} nieudane · ostatnie 7 dni"
+msgstr[2] "{0} nieudanych · ostatnie 7 dni"
+msgstr[3] "{0} nieudanych · ostatnie 7 dni"
 
 #: src/webui/static-vue/src/components/RailInfoArea.vue:167
 msgid "{0} free"
-msgstr ""
+msgstr "{0} wolne"
 
 #: src/webui/static-vue/src/components/RailInfoArea.vue:139
 #: src/webui/static-vue/src/views/home/HealthLine.vue:133
@@ -5678,14 +5725,14 @@ msgstr "{0} wolnego z {1}"
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:430
 msgid "{0} global"
 msgid_plural "{0} global"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "{0} globalne"
+msgstr[1] "{0} globalne"
+msgstr[2] "{0} globalnych"
+msgstr[3] "{0} globalnych"
 
 #: src/webui/static-vue/src/components/idnode-fields/StartWindowRangePicker.vue:243
 msgid "{0} h {1} min"
-msgstr ""
+msgstr "{0} h {1} min"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:238
 msgid "{0} line(s)"
@@ -5693,7 +5740,7 @@ msgstr "{0} linii"
 
 #: src/webui/static-vue/src/components/idnode-fields/StartWindowRangePicker.vue:243
 msgid "{0} min"
-msgstr ""
+msgstr "{0} min"
 
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:398
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:288
@@ -5703,10 +5750,10 @@ msgstr "{0} z {1}"
 #: src/webui/static-vue/src/utils/gridSummary.ts:56
 msgid "{0} of {1} selected"
 msgid_plural "{0} of {1} selected"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "{0} z {1} wybranego"
+msgstr[1] "{0} z {1} wybranych"
+msgstr[2] "{0} z {1} wybranych"
+msgstr[3] "{0} z {1} wybranych"
 
 #: src/webui/static-vue/src/views/home/ThisWeekStrip.vue:139
 msgid "{0} recording on {1}"
