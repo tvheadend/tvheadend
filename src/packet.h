@@ -68,6 +68,9 @@ typedef struct th_pkt {
 
       uint16_t pkt_aspect_num;
       uint16_t pkt_aspect_den;
+#if ENABLE_LIBAV
+      AVRational pkt_sample_aspect_ratio;
+#endif
     } v;
     struct {
       uint8_t pkt_keyframe;

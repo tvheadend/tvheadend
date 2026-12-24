@@ -96,6 +96,9 @@ apply_header(streaming_start_component_t *ssc, th_pkt_t *pkt)
     if(pkt->v.pkt_aspect_num && pkt->v.pkt_aspect_den) {
       ssc->es_aspect_num = pkt->v.pkt_aspect_num;
       ssc->es_aspect_den = pkt->v.pkt_aspect_den;
+#if ENABLE_LIBAV
+      ssc->es_sample_aspect_ratio = pkt->v.pkt_sample_aspect_ratio;
+#endif
     }
   }
 
