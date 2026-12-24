@@ -1374,7 +1374,7 @@ msgstr "Digitaler Videorekorder"
 
 #: src/webui/static-vue/src/views/configuration/ConfigRecordingLayout.vue:38
 msgid "Digital Video Recorder Profiles"
-msgstr "Digitaler Videorekorder-Profile"
+msgstr "Digitale Video-Aufnahme-Profile"
 
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:565
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:1109
@@ -2265,7 +2265,7 @@ msgstr "Erstaustrahlung"
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:998
 msgid "Flags"
-msgstr "Flaggen"
+msgstr "Markierungen"
 
 #: src/webui/static-vue/src/views/configuration/BouquetsView.vue:194
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:182
