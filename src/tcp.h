@@ -21,6 +21,7 @@
 
 #include "htsbuf.h"
 #include "htsmsg.h"
+#include "tls_server.h"
 
 #if defined(PLATFORM_FREEBSD)
 #include <sys/socket.h>
@@ -49,6 +50,7 @@
 
 typedef struct tcp_server_ops
 {
+  int  tls;      /* accepted connections are TLS (handshake before start) */
   void (*start)  (int fd, void **opaque,
                      struct sockaddr_storage *peer,
                      struct sockaddr_storage *self);
@@ -144,6 +146,13 @@ int tcp_read_data(int fd, char *buf, const size_t bufsize,
 		  htsbuf_queue_t *spill);
 
 int tcp_write_queue(int fd, htsbuf_queue_t *q);
+
+/* TLS aware helpers: plain sockets behave like send() and sendfile() */
+tls_conn_t *tcp_tls_conn(int fd);
+ssize_t tcp_send_nb(int fd, const void *buf, size_t len, int more);
+ssize_t tcp_sendfile(int fd, int infd, size_t count);
+int tcp_is_tls(int fd);
+int tcp_close(int fd);
 
 int tcp_read_timeout(int fd, void *buf, size_t len, int timeout);
 
