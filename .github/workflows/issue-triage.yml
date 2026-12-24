@@ -1,0 +1,36 @@
+name: Issue triage
+on:
+  issues:
+    types: [opened, edited, reopened]
+  pull_request:
+    paths:
+      - '.github/ISSUE_TEMPLATE/bug_report.yml'
+      - '.github/scripts/issue-triage*.js'
+      - '.github/workflows/issue-triage.yml'
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@v5
+    - run: node --test .github/scripts/issue-triage.test.js
+
+  triage:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: issue-triage-${{ github.event.issue.number }}
+    permissions:
+      contents: read
+      issues: write
+    steps:
+    - uses: actions/checkout@v5
+    - name: Label the issue by its category
+      uses: actions/github-script@v9
+      with:
+        script: |
+          const { run } = require('./.github/scripts/issue-triage.js');
+          await run({ github, context, core });
