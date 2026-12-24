@@ -826,7 +826,7 @@ msgstr "Leeren..."
 
 #: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:341
 msgid "Clears the rights above"
-msgstr "Löscht die oben genannten Rechte"
+msgstr "Löscht die oben genannten Berechtigungen"
 
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2864
 msgid "Click Edit cells to change this value"
@@ -923,7 +923,7 @@ msgstr "Codec-Profil gespeichert"
 #: src/webui/static-vue/src/components/L2Sidebar.vue:214
 #: src/webui/static-vue/src/components/NavRail.vue:75
 msgid "Collapse"
-msgstr "Zusammenklappen"
+msgstr "Einklappen"
 
 #: src/webui/static-vue/src/components/L2Sidebar.vue:207
 msgid "Collapse sidebar"
