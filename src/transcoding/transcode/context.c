@@ -147,6 +147,7 @@ _context_filters_apply_sink_options(TVHContext *self, va_list ap)
                     break;
             }
             tvh_context_log(self, LOG_ERR, "filters: failed to set option: '%s' with error: '%s'", opt_name, err_desciption);
+            break;
         }
 #else
         opt_val = va_arg(ap, const uint8_t *);
@@ -572,16 +573,15 @@ tvh_context_open_filters(TVHContext *self,
         ret = AVERROR_FILTER_NOT_FOUND;
         goto finish;
     }
-    ret = avfilter_graph_create_filter(&self->iavfltctx, iavflt, "in",
-                                       source_args, NULL, self->avfltgraph);
-    if (ret < 0) {
+    if (!(self->iavfltctx = avfilter_graph_alloc_filter(self->avfltgraph,
+                                                        iavflt, "in"))) {
         tvh_context_log(self, LOG_ERR, "filters: failed to create 'in' filter");
+        ret = AVERROR(ENOMEM);
         goto finish;
     }
 
-    // additional buffersrc params
-    if (!strcmp("buffer", source_name) && self->iavctx->hw_frames_ctx) { // hmm...
-        memset(par, 0, sizeof(AVBufferSrcParameters));
+    // additional buffersrc params (a hw pixel format needs hw_frames_ctx at init)
+    if (!strcmp("buffer", source_name) && self->iavctx->hw_frames_ctx) {
         par->format = AV_PIX_FMT_NONE;
         par->hw_frames_ctx = self->iavctx->hw_frames_ctx;
         ret = av_buffersrc_parameters_set(self->iavfltctx, par);
@@ -591,6 +591,11 @@ tvh_context_open_filters(TVHContext *self,
             goto finish;
         }
     }
+    ret = avfilter_init_str(self->iavfltctx, source_args);
+    if (ret < 0) {
+        tvh_context_log(self, LOG_ERR, "filters: failed to init 'in' filter");
+        goto finish;
+    }
 
     // sink
     if (!(oavflt = avfilter_get_by_name(sink_name))) {
@@ -599,19 +604,24 @@ tvh_context_open_filters(TVHContext *self,
         ret = AVERROR_FILTER_NOT_FOUND;
         goto finish;
     }
-    ret = avfilter_graph_create_filter(&self->oavfltctx, oavflt, "out",
-                                       NULL, NULL, self->avfltgraph);
-    if (ret < 0) {
+    if (!(self->oavfltctx = avfilter_graph_alloc_filter(self->avfltgraph,
+                                                        oavflt, "out"))) {
         tvh_context_log(self, LOG_ERR, "filters: failed to create 'out' filter");
+        ret = AVERROR(ENOMEM);
         goto finish;
     }
 
-    // sink options
+    // sink options (must be set before the filter is initialized)
     va_list ap;
     va_start(ap, sink_name);
     ret = _context_filters_apply_sink_options(self, ap);
     va_end(ap);
     if (ret) {
+        goto finish;
+    }
+    ret = avfilter_init_str(self->oavfltctx, NULL);
+    if (ret < 0) {
+        tvh_context_log(self, LOG_ERR, "filters: failed to init 'out' filter");
         goto finish;
     }
 
