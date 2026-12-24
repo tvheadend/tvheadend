@@ -2265,7 +2265,7 @@ msgstr "Erstaustrahlung"
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:998
 msgid "Flags"
-msgstr "Markierungen"
+msgstr "Kennzeichnungen"
 
 #: src/webui/static-vue/src/views/configuration/BouquetsView.vue:194
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:182
@@ -3625,7 +3625,7 @@ msgstr "Ereignistitel beim zurück scrollen fixieren"
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:575
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:611
 msgid "Play"
-msgstr "Play"
+msgstr "Abspielen"
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:580
 msgid "Play in browser"
