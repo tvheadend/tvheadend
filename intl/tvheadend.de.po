@@ -773,8 +773,8 @@ msgid ""
 "Allow the combined size of all timeshift buffers to potentially grow "
 "unbounded until your storage media runs out of space."
 msgstr ""
-"Erlaube der kombinierten Größe aller Timeshift Puffer potentiell unbegrenzt "
-"zu wachsen bis das Speichermedium voll ist."
+"Erlaube der kombinierten Größe aller zeitversetzten Aufnahme-Puffer "
+"potentiell unbegrenzt zu wachsen bis das Speichermedium voll ist."
 
 #: src/input/mpegts/mpegts_input.c:290
 msgid ""
@@ -795,9 +795,9 @@ msgid ""
 "out of space. Warning, enabling this option may cause your system to slow "
 "down or crash completely!"
 msgstr ""
-"Erlaubt dem Timeshift Puffer unbegrenzt zu wachsen bis das Speichermedium "
-"voll ist. Achtung, das Aktivieren dieser Option kann das System verlangsamen"
-" oder komplett abstürzen lassen."
+"Erlaubt dem zeitversetzten Aufnahme-Puffer unbegrenzt zu wachsen bis das "
+"Speichermedium voll ist. Achtung, das Aktivieren dieser Option kann das "
+"System verlangsamen oder komplett abstürzen lassen."
 
 #: src/access.c:2152
 msgid "Allow/Disallow access to the 'Configuration' tab."
@@ -2414,7 +2414,7 @@ msgstr "DVR - Profile"
 
 #: src/dvr/dvr_timerec.c:524
 msgid "DVR - Time-based Recording (Timers)"
-msgstr "DVR - Zeitbasierte Aufnahmen (Zeitschaltuhren)"
+msgstr "DVR - Zeitbasierte Aufnahmen (Zeitgeber)"
 
 #: src/tvhlog.c:152
 msgid "DVR Inotify"
@@ -2499,7 +2499,7 @@ msgstr "DVR-Entfernt"
 
 #: src/config.c:2220
 msgid "DVR-Timers"
-msgstr "DVR-Zeitschaltuhren"
+msgstr "DVR-Zeitgeber"
 
 #: src/config.c:2215
 msgid "DVR-Upcoming/Current"
@@ -2583,7 +2583,7 @@ msgstr "Debug-Optionen"
 
 #: src/tvhlog.c:892
 msgid "Debug subsystems"
-msgstr "Debugsubsysteme"
+msgstr "Debug Teilsysteme"
 
 #: src/tvhlog.c:871
 msgid "Debug to syslog"
@@ -3145,7 +3145,7 @@ msgstr "Debug auf stderr aktivieren"
 
 #: src/main.c:947
 msgid "Enable debug subsystems"
-msgstr "Debug-Subsysteme aktivieren"
+msgstr "Debug Teilsysteme aktivieren"
 
 #: src/main.c:946
 msgid "Enable debug to file"
@@ -3315,7 +3315,7 @@ msgstr "Eintrag aktivieren/deaktivieren."
 
 #: src/timeshift.c:207
 msgid "Enable/Disable timeshift."
-msgstr "Timeshift ein/ausschalten"
+msgstr "Zeitversetztes Aufnehmen aktivieren/deaktivieren"
 
 #: src/config.c:2382
 msgid "Enable/Disable web interface mouse-over tooltips."
@@ -3506,7 +3506,7 @@ msgid ""
 "Enter comma-separated list of subsystems you want debugging output for (e.g."
 " linuxdvb,subscription,mpegts)."
 msgstr ""
-"Gib eine Komma getrennte Liste an subsystems an, für die die Debugging-"
+"Gib eine Komma getrennte Liste an Teilsystemen an, für die die Debugging-"
 "Ausgabe aktiviert werden soll (z.B. linuxdvb,subscriptions,mpegts)."
 
 #: src/tvhlog.c:905
@@ -4928,8 +4928,9 @@ msgid ""
 "Include teletext in the timeshift buffer. Enabling this may cause issues "
 "with some services where the teletext DTS is invalid."
 msgstr ""
-"Teletext in den Timeshift-Puffer schreiben. Das Aktivieren kann Probleme mit"
-" einigen Diensten bereiten, bei denen der Telext DTS ungültige ist."
+"Teletext in den zeitversetzten Aufnahme-Puffer schreiben. Das Aktivieren "
+"kann Probleme mit einigen Diensten bereiten, bei denen der Telext DTS "
+"ungültige ist."
 
 #: src/dvr/dvr_config.c:1376
 msgid ""
@@ -5115,9 +5116,9 @@ msgid ""
 "Keep timeshift buffers in RAM only. With this option enabled, the amount of "
 "rewind time is limited by how much RAM Tvheadend is allowed."
 msgstr ""
-"Timeshift-Puffer nur im RAM speichern. Wenn diese Option aktiviert ist, wird"
-" die Länge des Rückspulbereichs durch die Tvheadend zugewiesene RAM-"
-"Kapazität begrenzt."
+"Den zeitversetzten Aufnahme-Puffer nur im RAM speichern. Wenn diese Option "
+"aktiviert ist, wird die Länge des Rückspulbereichs durch die Tvheadend "
+"zugewiesene RAM-Kapazität begrenzt."
 
 #: src/dvr/dvr_config.c:1222
 msgid "Keep x amount of storage space free."
@@ -5387,7 +5388,7 @@ msgstr ""
 
 #: src/main.c:951
 msgid "List subsystems"
-msgstr "Liste Subsysteme"
+msgstr "Auflistung Teilsysteme"
 
 #: src/descrambler/capmt.c:2857
 msgid "Listen / Connect port"
@@ -6361,7 +6362,7 @@ msgstr "Knoten-ID"
 
 #: src/tvhlog.c:97
 msgid "Node subsystem"
-msgstr "Knotensubsystem"
+msgstr "Knoten-Teilsystem"
 
 #: src/tvhlog.c:82 src/epggrab.c:342 src/service.c:147 src/profile.c:273
 #: src/input/mpegts/mpegts_service.c:89 src/input/mpegts/mpegts_service.c:102
@@ -6630,10 +6631,10 @@ msgid ""
 " or pause request. Note that, because there is no buffer on the first "
 "request, rewinding is not possible at that point."
 msgstr ""
-"Aktivieren Sie Timeshift nur, wenn der Client die erste Rücklauf-, Vorlauf- "
-"oder Pausenanforderung vornimmt. Beachten Sie, dass zu diesem Zeitpunkt kein"
-" Zurückspulen der ersten Anforderung möglich ist, da kein Puffer vorhanden "
-"ist."
+"Aktivieren Sie zeitversetztes Aufnehmen nur, wenn der Client die erste "
+"Rücklauf-, Vorlauf- oder Pausenanforderung vornimmt. Beachten Sie, dass zu "
+"diesem Zeitpunkt kein Zurückspulen der ersten Anforderung möglich ist, da "
+"kein Puffer vorhanden ist."
 
 #: src/webui/comet.c:423
 msgid "Only admin can watch the realtime log."
@@ -6974,8 +6975,9 @@ msgid ""
 "Path to where the timeshift data will be stored. If nothing is specified "
 "this will default to CONF_DIR/timeshift/buffer."
 msgstr ""
-"Pfad, in dem die Timeshift-Daten gespeichert werden. Wenn nichts angegeben "
-"ist, wird standardmäßig CONF_DIR/timeshift/buffer verwendet."
+"Pfad, in dem die zeitversetzten Aufnahme-Daten gespeichert werden. Wenn "
+"nichts angegeben ist, wird standardmäßig CONF_DIR/timeshift/buffer "
+"verwendet."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:162
 #: src/input/mpegts/linuxdvb/linuxdvb_ca.c:702
@@ -8905,7 +8907,7 @@ msgstr "Quelle"
 
 #: src/profile.c:2610
 msgid "Source audio codec"
-msgstr "Source-Audio-Codec"
+msgstr "Quell-Audio-Codec"
 
 #: src/streaming.c:460
 msgid "Source deleted"
@@ -8921,11 +8923,11 @@ msgstr "Quelle neu konfiguriert"
 
 #: src/profile.c:2632
 msgid "Source subtitle codec"
-msgstr "Source-Untertitel-Codec"
+msgstr "Quell-Untertitel-Codec"
 
 #: src/profile.c:2588
 msgid "Source video codec"
-msgstr "Source-Video-Codec"
+msgstr "Quell-Video-Codec"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:738
 msgid "Southern hemisphere (latitude direction)"
@@ -9051,12 +9053,12 @@ msgid ""
 "30 seconds). If this isn't set the pre-recording padding if set in the DVR "
 "entry or DVR profile will be used."
 msgstr ""
-"Starten Sie die Aufnahme früher als die im EPG / Zeitschaltuhr-Timer "
-"festgelegte Startzeit um x Minuten. Wenn ein Programm beispielsweise um "
-"13:00 Uhr startet und Sie einen Abstand von 5 Minuten einstellen, beginnt "
-"die Aufnahme um 12:54:30 Uhr (einschließlich einer Aufwärmphase von 30 "
-"Sekunden). Ist dies nicht der Fall, wird der im DVR-Eintrag oder im DVR-"
-"Profil festgelegte Abstand vor der Aufnahme verwendet."
+"Starten Sie die Aufnahme früher als die im EPG / Zeitgeber festgelegte "
+"Startzeit um x Minuten. Wenn ein Programm beispielsweise um 13:00 Uhr "
+"startet und Sie einen Abstand von 5 Minuten einstellen, beginnt die Aufnahme"
+" um 12:54:30 Uhr (einschließlich einer Aufwärmphase von 30 Sekunden). Ist "
+"dies nicht der Fall, wird der im DVR-Eintrag oder im DVR-Profil festgelegte "
+"Abstand vor der Aufnahme verwendet."
 
 #: src/dvr/dvr_db.c:4617
 msgid ""
@@ -9292,7 +9294,7 @@ msgstr "Substitute formatters"
 
 #: src/tvhlog.c:839
 msgid "Subsystem Output Settings"
-msgstr "Ausgabeeinstellungen für Subsysteme"
+msgstr "Ausgabeeinstellungen für Teilsysteme"
 
 #: src/dvr/dvr_db.c:4743 src/dvr/dvr_db.c:4751 src/epggrab/module/eit.c:1779
 msgid "Subtitle"
@@ -10151,9 +10153,9 @@ msgid ""
 "buffers are available they are used for timeshift data in preference to "
 "using storage."
 msgstr ""
-"Die maximale RAM-Größe (Systemspeicher) für Timeshift-Puffer. Wenn freie "
-"RAM-Puffer verfügbar sind, werden sie für Timeshift-Daten verwendet, anstatt"
-" Speicher zu verwenden."
+"Die maximale RAM-Größe (Systemspeicher) für zeitversetzte Aufnahme-Puffer. "
+"Wenn freie RAM-Puffer verfügbar sind, werden sie für zeitversetzte Aufnahme-"
+"Daten verwendet, anstatt Speicher zu verwenden."
 
 #: src/epggrab.c:517
 msgid ""
@@ -10180,8 +10182,9 @@ msgid ""
 "The maximum combined size of all timeshift buffers. If you specify an "
 "unlimited period it's highly recommended you specify a value here."
 msgstr ""
-"Die maximale Gesamtgröße aller Timeshift-Puffer. Wenn Sie einen unbegrenzten"
-" Zeitraum angeben, wird dringend empfohlen, hier einen Wert anzugeben."
+"Die maximale Gesamtgröße aller zeitversetzten Aufnahme-Puffer. Wenn Sie "
+"einen unbegrenzten Zeitraum angeben, wird dringend empfohlen, hier einen "
+"Wert anzugeben."
 
 #: src/satip/server.c:921
 msgid ""
@@ -10950,7 +10953,7 @@ msgstr "Zeitbasierte Auto-Aufnahme"
 
 #: src/tvhlog.c:177 src/timeshift.c:196
 msgid "Timeshift"
-msgstr "Timeshift"
+msgstr "Zeitversetzte Aufnahme"
 
 #: src/dvr/dvr_db.c:4726 src/dvr/dvr_db.c:4734 src/dvr/dvr_timerec.c:551
 msgid "Title"
@@ -10996,7 +10999,7 @@ msgstr "Zu viele Dateifehler"
 
 #: src/config.c:2381
 msgid "Tooltips"
-msgstr "Tool-Tipps"
+msgstr "Kurz-Infos"
 
 #: src/input/mpegts/mpegts_network.c:350
 msgid "Total number of mapped channels on this network."
@@ -12077,10 +12080,10 @@ msgstr ""
 "Bei der Planung einer automatischen Aufnahme versucht diese Option, den "
 "frühestmöglichen Zeitpunkt und den 'besten' Kanal (z. B. den Kanal mit den "
 "meisten Failover-Dienste) zu wählen. Dies ist nützlich, wenn mehrere "
-"Timeshift- und Wiederholungskanäle verfügbar sind. Ohne diese Option werden "
-"automatische Aufnahmen möglicherweise auf Timeshift-Kanälen statt auf "
-"Primärkanälen geplant. Diese Planung erfordert zusätzlichen Aufwand und ist "
-"daher standardmäßig deaktiviert."
+"zeitversetzte Aufnahme- und Wiederholungskanäle verfügbar sind. Ohne diese "
+"Option werden automatische Aufnahmen möglicherweise auf zeitversetzten "
+"Aufnahme-Kanälen statt auf Primärkanälen geplant. Diese Planung erfordert "
+"zusätzlichen Aufwand und ist daher standardmäßig deaktiviert."
 
 #: src/dvr/dvr_autorec.c:1164
 msgid ""
