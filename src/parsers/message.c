@@ -176,9 +176,8 @@ static void parser_input_mpegts(parser_t *prs, pktbuf_t *pb)
 {
   const uint8_t *tsb = pb->pb_data;
   size_t len = pb->pb_size;
-  int err = pb->pb_err;
   int pid, last_pid = -1;
-  int pusi, error, off;
+  int pusi, error, off, cc;
   parser_es_t *pes = NULL;
 
   for (; len > 0; tsb += 188, len -= 188) {
@@ -186,12 +185,6 @@ static void parser_input_mpegts(parser_t *prs, pktbuf_t *pb)
     if (pid != last_pid) {
       pes = parser_find_es(prs, pid);
       last_pid = pid;
-      if (err && pes) {
-        /* FIXME: we have global error count */
-        /*        assign errors more precisely */
-        sbuf_err(&pes->es_buf, err);
-        err = 0;
-      }
     }
     if (pes == NULL)
       continue;
@@ -217,6 +210,13 @@ static void parser_input_mpegts(parser_t *prs, pktbuf_t *pb)
       continue;
     }
 
+    if (tsb[3] & 0x10) {
+      cc = tsb[3] & 0xf;
+      if (pes->es_cc != -1 && cc != pes->es_cc)
+        error = 1;
+      pes->es_cc = (cc + 1) & 0xf;
+    }
+
     if (off <= 188)
       parse_mpeg_ts(prs, pes, tsb + off, 188 - off, pusi, error);
   }
@@ -229,6 +229,7 @@ static void parser_init_es(parser_es_t *pes, parser_t *prs)
 {
   pes->es_parser = prs;
   pes->es_parse_callback = NULL;
+  pes->es_cc = -1;
   pes->es_incomplete = 0;
   pes->es_header_mode = 0;
   pes->es_parser_state = 0;
