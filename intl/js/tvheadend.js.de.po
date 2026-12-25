@@ -765,7 +765,7 @@ msgstr "Alle aktuellen Verbindungen trennen?"
 #: src/webui/static/app/epg.js:836 src/webui/static/app/epg.js:1542
 #: src/webui/static/app/dvr.js:94
 msgid "Duration"
-msgstr "Länge"
+msgstr "Dauer"
 
 #: src/webui/static/app/epggrab.js:41
 msgid "EPG Grabber"
