@@ -1503,7 +1503,7 @@ msgstr "Kanal existiert nicht"
 
 #: src/dvr/dvr_db.c:4682
 msgid "Channel icon"
-msgstr "Kanal-Icon"
+msgstr "Kanal-Logo"
 
 #: src/dvr/dvr_db.c:4683
 msgid "Channel icon URL."
@@ -1523,7 +1523,7 @@ msgstr "Kanallogo Pfad"
 
 #: src/config.c:2295
 msgid "Channel icon/Picon Settings"
-msgstr "Einstellungen für Kanal-Icon/Picon"
+msgstr "Einstellungen für Kanal-Logos/Picon"
 
 #: src/transcoding/codec/profile_audio_class.c:354
 msgid "Channel layout"
@@ -2313,7 +2313,7 @@ msgstr "DVB Eingänge - Multiplex"
 
 #: src/input/mpegts/mpegts_mux_sched.c:130
 msgid "DVB Inputs - Mux Schedulers"
-msgstr "DVB Eingänge - Mux Schedulers"
+msgstr "DVB Eingänge - Mux-Planer"
 
 #: src/input/mpegts/mpegts_network.c:181
 msgid "DVB Inputs - Networks"
@@ -3826,7 +3826,7 @@ msgstr "Datei fehlt"
 
 #: src/ratinglabels.c:688
 msgid "File name for this rating's icon."
-msgstr "Dateiname für dieses Bewertungs-Icon."
+msgstr "Dateiname für dieses Bewertungs-Symbol."
 
 #: src/dvr/dvr_db.c:670
 msgid "File not created"
@@ -4631,7 +4631,7 @@ msgstr "Logo-Basis-URL"
 
 #: src/input/mpegts/iptv/iptv.c:896
 msgid "Icon base URL."
-msgstr "Icon base URL."
+msgstr "Basis-URL für Symbole."
 
 #: src/channels.c:1846
 msgid "Icon has title"
@@ -5390,7 +5390,7 @@ msgstr "Empfangs-/Verbindungsport"
 
 #: src/main.c:926
 msgid "Listen on IPv6"
-msgstr "Auf IPv6 hören"
+msgstr "Auf IPv6 lauschen"
 
 #: src/epg.c:2168
 msgid "Literature"
@@ -5772,7 +5772,7 @@ msgstr "Maximale Anzahl (0=Standard)"
 
 #: src/dvr/dvr_autorec.c:1345
 msgid "Maximum duration"
-msgstr "Maximale Länge"
+msgstr "Maximale Dauer"
 
 #: src/input/mpegts/iptv/iptv.c:878
 msgid "Maximum input bandwidth."
@@ -5859,7 +5859,7 @@ msgstr "Minimale Kanalnummer"
 
 #: src/dvr/dvr_autorec.c:1334
 msgid "Minimum duration"
-msgstr "Minimale Länge"
+msgstr "Minimale Dauer"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:713
 msgid "Minimum rotor time (seconds)"
@@ -6947,7 +6947,7 @@ msgid ""
 "either a local (file://) or remote (http://) image. See Help for more "
 "information."
 msgstr ""
-"Pfad zu einem Icon für diesen Kanal. Dieses kann beliebig benannt werden und"
+"Pfad zu einem Logo für diesen Kanal. Dieses kann beliebig benannt werden und"
 " kann entweder ein lokales (file://) oder ein entferntes (http://) Bild "
 "sein. Weitere Informationen finden Sie in der Hilfe."
 
@@ -7097,7 +7097,7 @@ msgstr "Zu verbindender Prot"
 
 #: src/descrambler/capmt.c:2858
 msgid "Port to listen on or to connect to."
-msgstr "Port, auf dem gehorcht oder zu dem verbunden werden soll."
+msgstr "Port, auf dem gelauscht oder zu dem verbunden werden soll."
 
 #: src/config.c:2307
 msgid "Ports settings"
@@ -7488,11 +7488,11 @@ msgstr "Bewertungs-Land."
 
 #: src/dvr/dvr_db.c:5200
 msgid "Rating Icon"
-msgstr "Bewertungs-Icon"
+msgstr "Bewertungs-Symbol"
 
 #: src/dvr/dvr_db.c:5201
 msgid "Rating Icon URL."
-msgstr "Bewertungs-Icon-URL."
+msgstr "Bewertungs-Symbol-URL."
 
 #: src/dvr/dvr_db.c:5224
 msgid "Rating Label"
@@ -7548,7 +7548,7 @@ msgid ""
 "Real Time Streaming Protocol (RTSP) port the server should listen on (554 or"
 " 9983, 0 = disable)."
 msgstr ""
-"RTSP-Port (Real Time Streaming Protocol), den der Server überwachen soll "
+"Real Time Streaming Protocol (RTSP) Port auf dem der Server lauschen soll "
 "(554 oder 9983, 0 = deaktivieren)."
 
 #: src/config.c:2607
@@ -7800,7 +7800,7 @@ msgid ""
 "the currently streamed service."
 msgstr ""
 "Umschreiben von PMT-Paketen (Program Map Table), um nur Informationen zum "
-"aktuell gestreamten Service zu enthalten."
+"aktuell gestreamten Dienst zu enthalten."
 
 #: src/profile.c:1399 src/profile.c:1689
 msgid "Rewrite SDT"
@@ -7813,20 +7813,20 @@ msgid ""
 "Service ID' is set to zero."
 msgstr ""
 "SDT-Pakete (Service Description Table) so umschreiben, dass sie nur "
-"Informationen über den aktuell gestreamten Service enthalten. Die "
+"Informationen über den aktuell gestreamten Dienst enthalten. Die "
 "Umschreibung kann nur deaktiviert werden, wenn 'Dienst-ID umschreiben' auf "
 "Null gesetzt ist."
 
 #: src/profile.c:1357 src/profile.c:1647 src/profile.c:2533
 msgid "Rewrite Service ID"
-msgstr "Service-ID umschreiben"
+msgstr "Dienst-ID umschreiben"
 
 #: src/profile.c:1358 src/profile.c:1648
 msgid ""
 "Rewrite service identifier (SID) using the specified value (usually 1). Zero"
 " means no rewrite."
 msgstr ""
-"Die Service-Kennung (SID) wird mit dem angegebenen Wert (in der Regel 1) "
+"Die Dienst-Kennung (SID) wird mit dem angegebenen Wert (in der Regel 1) "
 "überschrieben. Der Wert Null bedeutet, dass keine Überschreibung erfolgt."
 
 #: src/profile.c:2534
@@ -7835,7 +7835,7 @@ msgid ""
 " means no rewrite; preserving MPEG-TS original network and transport stream "
 "IDs"
 msgstr ""
-"Die Service-Kennung (SID) wird mit dem angegebenen Wert (in der Regel 1) "
+"Die Dienst-Kennung (SID) wird mit dem angegebenen Wert (in der Regel 1) "
 "überschrieben. Der Wert 0 bedeutet, dass keine Überschreibung erfolgt; die "
 "ursprünglichen MPEG-TS-Netzwerk- und Transportstrom-IDs bleiben erhalten."
 
@@ -8076,7 +8076,7 @@ msgstr "Gespeicherte Bewertung Land"
 
 #: src/dvr/dvr_db.c:5163
 msgid "Saved Rating Icon Path"
-msgstr "Pfad zum Icon für die gespeicherte Bewertung"
+msgstr "Pfad zum Symbol für die gespeicherte Bewertung"
 
 #: src/dvr/dvr_db.c:5155
 msgid "Saved Rating Label"
@@ -8103,7 +8103,7 @@ msgstr ""
 #: src/dvr/dvr_db.c:5164
 msgid "Saved parental rating icon for once recording is complete."
 msgstr ""
-"Icon für die Altersfreigabe wird gespeichert, sobald die Aufnahme "
+"Symbol für die Altersfreigabe wird gespeichert, sobald die Aufnahme "
 "abgeschlossen ist."
 
 #: src/transcoding/codec/profile_video_class.c:281
@@ -8171,8 +8171,8 @@ msgid ""
 "Scheme to generate the channel icon names (all lower-case, service name "
 "picons etc.)."
 msgstr ""
-"Schema zum Generieren der Kanal-Icon-Namen (alle Kleinbuchstaben, Service-"
-"Name-Picons usw.)."
+"Schema zum Generieren der Kanal-Logo-Namen (alle Kleinbuchstaben, "
+"Dienstname-Picons usw.)."
 
 #: src/epg.c:2131
 msgid "School programs"
@@ -8231,7 +8231,7 @@ msgid ""
 "filename available)."
 msgstr ""
 "Skript / Programm, das ausgeführt wird, wenn eine Aufnahme gestartet wird "
-"(Service ist abonniert, aber kein Dateiname verfügbar)."
+"(Dienst ist abonniert, aber kein Dateiname verfügbar)."
 
 #: src/dvr/dvr_db.c:4169
 msgid "Season"
@@ -8291,8 +8291,8 @@ msgid ""
 "Select scheme to generate the picon names (standard, force service type to "
 "1)"
 msgstr ""
-"Schema zur Generierung der Picon-Namen auswählen (Standard, Service-Typ auf "
-"1 erzwingen)"
+"Schema zur Generierung der Picon-Namen auswählen (Standard, Dienst-Typ auf 1"
+" erzwingen)"
 
 #: src/profile.c:2622
 msgid "Select subtitle codec profile to use for transcoding."
@@ -9678,7 +9678,7 @@ msgid ""
 "The URL to the icon to use/used for the channel. The local files are "
 "referred using file:/// URLs."
 msgstr ""
-"Die URL zu dem Icon, das für den Kanal verwendet werden soll. Die lokalen "
+"Die URL zum Logo, welches für den Kanal verwendet werden soll. Die lokalen "
 "Dateien werden mit file:/// URLs referenziert."
 
 #: src/input/mpegts/iptv/iptv.c:953
@@ -10006,12 +10006,12 @@ msgstr ""
 #: src/channels.c:485
 msgid "The imagecache path to the icon to use/used for the channel."
 msgstr ""
-"Der Imagecache-Pfad zum Icon, das für den Kanal verwendet werden soll."
+"Der Bild-Cache-Pfad zum Logo, welches für den Kanal verwendet werden soll."
 
 #: src/ratinglabels.c:695
 msgid "The imagecache path to the icon to use/used for the rating label."
 msgstr ""
-"Der Imagecache-Pfad zu dem Symbol-Icon, das für die Bewertungsbezeichnung "
+"Der Bild-Cache-Pfad zum Symbol, welches für die Bewertungsbezeichnung "
 "verwendet werden soll bzw. verwendet wurde."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:113
@@ -10123,7 +10123,7 @@ msgid ""
 msgstr ""
 "Der zu vergleichende logische Stream-Index. Beachten Sie, dass dieser Index "
 "mit allen Filtern berechnet wird. Beispiel: Wenn der Filter auf AC3-Audiotyp"
-" und die Sprache auf 'eng' eingestellt ist und der Service zwei AC3-Streams "
+" und die Sprache auf 'eng' eingestellt ist und der Dienst zwei AC3-Streams "
 "'eng' enthält, kann der erste Stream anhand der Nummern 1 identifiziert "
 "werden und die zweite mit der Nummer 2."
 
@@ -12140,7 +12140,7 @@ msgid ""
 "Which EIT sub-tables are accepted for this service. Default defers to the "
 "global setting. See Help for the full policy descriptions."
 msgstr ""
-"Welche EIT-Untertabellen werden für diesen Service akzeptiert? Die "
+"Welche EIT-Untertabellen werden für diesen Dienst akzeptiert? Die "
 "Standardeinstellung richtet sich nach der globalen Einstellung. Eine "
 "vollständige Beschreibung der Richtlinien finden Sie in der Hilfe."
 
