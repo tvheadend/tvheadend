@@ -2177,7 +2177,7 @@ msgstr "Ausgewählte {0} Optionen filtern"
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:313
 msgid "Filter subsystems"
-msgstr "Filter-Subsysteme"
+msgstr "Filter Teilsysteme"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:329
 msgid "Filter visible lines"
@@ -4845,7 +4845,7 @@ msgstr "Teilsystem"
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:288
 msgid "Subsystem Output Settings"
-msgstr "Ausgabeeinstellungen für Subsysteme"
+msgstr "Ausgabeeinstellungen für Teilsysteme"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:353
 msgid "Subsystem filter"
@@ -5513,8 +5513,8 @@ msgstr[0] ""
 "In Zeile {0} gibt es ungespeicherte Zelländerungen. Möchten Sie diese "
 "verwerfen?"
 msgstr[1] ""
-"Sie haben in {0} Zeilen nicht gespeicherte Zelländerungen. Möchten Sie diese"
-" verwerfen?"
+"Sie haben ungespeicherte Zell-Änderungen in {0} Zeilen. Möchten Sie diese "
+"verwerfen?"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:200
 msgid "Your scheduled and finished recordings."
