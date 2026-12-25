@@ -41,7 +41,7 @@ msgstr "# Zugeordnete Kanäle"
 
 #: src/input/mpegts/mpegts_network.c:333
 msgid "# Muxes"
-msgstr "# Muxes"
+msgstr "# Muxe"
 
 #: src/input/mpegts/mpegts_network.c:341
 msgid "# Services"
@@ -612,7 +612,7 @@ msgstr ""
 
 #: src/epggrab/channel.c:848
 msgid "Additional service names found in EPG data."
-msgstr "Zusätzliche Service Namen in den EPG Daten."
+msgstr "Weitere Dienstnamen, die in den EPG-Daten gefunden wurden."
 
 #: src/dvr/dvr_config.c:1582
 msgid ""
@@ -2862,7 +2862,7 @@ msgstr ""
 msgid ""
 "Discover more muxes using the Network Information Table (if available)."
 msgstr ""
-"Suche weitere Muxe unter Nutzung der Fernsehnetz-Informations-Tabelle (wenn "
+"Suche weitere Muxe unter Nutzung der Netzwerk-Informations-Tabelle (wenn "
 "verfügbar)."
 
 #: src/epg.c:2077
@@ -3165,7 +3165,7 @@ msgid ""
 "command for DVB-S2 muxes."
 msgstr ""
 "Aktiviere, wenn die SAT>IP-Box den \"plts=on\" Parameter im \"SETUP "
-"RTSP\"-Befehl für DVB-S2-Muxes anfordert."
+"RTSP\"-Befehl für DVB-S2-Muxe anfordert."
 
 #: src/input/mpegts/satip/satip.c:376
 msgid ""
@@ -3180,8 +3180,8 @@ msgid ""
 "Enable if the SAT>IP box requires ro= parameter in the SETUP RTSP command "
 "for DVB-S2 muxes."
 msgstr ""
-"Aktivieren, wenn die SAT>IP-Box für DVB-S2-Muxes den Parameter ro= im Befehl"
-" SETUP RTSP benötigt."
+"Aktivieren, wenn die SAT>IP-Box für DVB-S2-Muxe den Parameter ro= im Befehl "
+"SETUP RTSP benötigt."
 
 #: src/input/mpegts/satip/satip.c:335
 msgid "Enable if the SAT>IP box supports the addpids/delpids commands."
@@ -3293,7 +3293,7 @@ msgstr "Aktiviere/Deaktiviere Netzwerk"
 
 #: src/service.c:173
 msgid "Enable/Disable service."
-msgstr "Aktiviere/deaktiviere Service."
+msgstr "Aktiviere/deaktiviere Dienst."
 
 #: src/config.c:2414
 msgid ""
@@ -3466,7 +3466,7 @@ msgstr "Verschlüsselt"
 
 #: src/htsp_server.c:914
 msgid "Encrypted service"
-msgstr "Verschlüsselter Service"
+msgstr "Verschlüsselter Dienst"
 
 #: src/wizard.c:507
 msgid "Enter a non-admin user password."
@@ -4045,7 +4045,7 @@ msgstr ""
 
 #: src/input/mpegts/mpegts_service.c:308
 msgid "Force usage of the entered CA ID on this service."
-msgstr "Die Verwendung der eingegebenen CA-ID für diesen Service erzwingen."
+msgstr "Die Verwendung der eingegebenen CA-ID für diesen Dienst erzwingen."
 
 #: src/streaming.c:453
 msgid "Forced OK"
@@ -4791,10 +4791,9 @@ msgid ""
 " Do not try to iterate through all inputs/tuners which are capable of "
 "receiving the service."
 msgstr ""
-"Sollte etwas nicht funktionieren, versuchen Sie, zu einem anderen Service in"
-" einem anderen Netzwerk zu wechseln. Versuchen Sie nicht, alle "
-"Eingänge/Tuner der Reihe nach durchzugehen, die diesen Service empfangen "
-"können."
+"Sollte etwas nicht funktionieren, versuchen Sie, zu einem anderen Dienst in "
+"einem anderen Netzwerk zu wechseln. Versuchen Sie nicht, alle Eingänge/Tuner"
+" der Reihe nach durchzugehen, die diesen Dienst empfangen können."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:693
 msgid ""
@@ -5576,7 +5575,7 @@ msgstr "MPEG-TS Multiplex PHY"
 
 #: src/input/mpegts/mpegts_service.c:1083
 msgid "MPEG-TS raw service"
-msgstr "MPEG-TS Unbearbeiteter Service"
+msgstr "MPEG-TS-Rohdatendienst"
 
 #: src/profile.c:2031 src/profile.c:2309
 msgid "MPEG-TS/av-lib"
@@ -6263,11 +6262,11 @@ msgstr "Neue Medien"
 
 #: src/input/mpegts/mpegts_network.c:156
 msgid "New muxes + changed muxes"
-msgstr "Neue und geänderte Muxes"
+msgstr "Neue und geänderte Muxe"
 
 #: src/input/mpegts/mpegts_network.c:155
 msgid "New muxes only"
-msgstr "Nur neue Muxes"
+msgstr "Nur neue Muxe"
 
 #: src/epg.c:2073 src/epg.c:2074
 msgid "News"
@@ -6341,11 +6340,11 @@ msgstr "Kein Schema"
 
 #: src/streaming.c:491
 msgid "No service assigned to channel"
-msgstr "Dem Kanal ist kein Service zugeordnet"
+msgstr "Dem Kanal ist kein Dienst zugeordnet"
 
 #: src/streaming.c:485
 msgid "No service enabled"
-msgstr "Kein Service aktiviert"
+msgstr "Kein Dienst aktiviert"
 
 #: src/streaming.c:489
 msgid "No source available"
@@ -6720,7 +6719,7 @@ msgstr "Oscam-EXT"
 
 #: src/streaming.c:501
 msgid "Other service without A/V streams"
-msgstr "Anderer Service ohne A/V Streams"
+msgstr "Anderer Dienst ohne A/V Streams"
 
 #: src/epggrab.c:344 src/input/mpegts/mpegts_service.c:104
 msgid "Other transport stream only"
@@ -7177,7 +7176,7 @@ msgstr "Vorschulkinderprogramme"
 
 #: src/wizard.c:1020
 msgid "Predefined Muxes"
-msgstr "Vordefinierte Muxes"
+msgstr "Vordefinierte Muxe"
 
 #: src/config.c:2539
 msgid "Prefer picons over channel icons"
@@ -7195,7 +7194,7 @@ msgstr "Bevorzugte Sprache der Tonspur"
 
 #: src/profile.c:445
 msgid "Preferred service video type"
-msgstr "Bevorzugter Service-Videotyp"
+msgstr "Bevorzugter Dienst-Videotyp"
 
 #: src/input/mpegts/mpegts_service.c:92
 msgid "Prepend to Description"
@@ -7742,9 +7741,9 @@ msgid ""
 "Service ID' is set to zero."
 msgstr ""
 "EIT-Pakete (Event Information Table) so umschreiben, dass sie nur "
-"Informationen über den aktuell gestreamten Service enthalten. Die "
-"Umschreibung kann nur deaktiviert werden, wenn 'Rewrite Service ID' auf Null"
-" gesetzt ist."
+"Informationen über den aktuell gestreamten Dienst enthalten. Die "
+"Umschreibung kann nur deaktiviert werden, wenn 'Dienst-ID umschreiben' auf "
+"Null gesetzt ist."
 
 #: src/profile.c:1348 src/profile.c:1598 src/profile.c:2511
 msgid "Rewrite MPEG-TS SI Table(s) Settings"
@@ -7760,10 +7759,10 @@ msgid ""
 "about the currently-streamed service. Rewrite can be unset only if 'Rewrite "
 "Service ID' is set to zero."
 msgstr ""
-"NIT-Pakete (Fernsehnetz-Informations-Tabelle) so umschreiben, dass sie nur "
-"Informationen über den aktuell gestreamten Service enthalten. Die "
-"Umschreibung kann nur deaktiviert werden, wenn 'Rewrite Service ID' auf Null"
-" gesetzt ist."
+"NIT-Pakete (Netzwerk-Informations-Tabelle) so umschreiben, dass sie nur "
+"Informationen über den aktuell gestreamten Dienst enthalten. Die "
+"Umschreibung kann nur deaktiviert werden, wenn 'Dienst-ID umschreiben' auf "
+"Null gesetzt ist."
 
 #: src/profile.c:1384 src/profile.c:1674
 msgid "Rewrite PAT"
@@ -7776,9 +7775,9 @@ msgid ""
 "Service ID' is set to zero."
 msgstr ""
 "PAT-Pakete (Program Association Table) so umschreiben, dass sie nur "
-"Informationen über den aktuell gestreamten Service enthalten. Die "
-"Umschreibung kann nur deaktiviert werden, wenn 'Rewrite Service ID' auf Null"
-" gesetzt ist."
+"Informationen über den aktuell gestreamten Dienst enthalten. Die "
+"Umschreibung kann nur deaktiviert werden, wenn 'Dienst-ID umschreiben' auf "
+"Null gesetzt ist."
 
 #: src/profile.c:1369 src/profile.c:1659 src/profile.c:2546
 #: src/satip/server.c:930
@@ -7792,8 +7791,8 @@ msgid ""
 "Service ID' is set to zero."
 msgstr ""
 "PMT-Pakete (Program Map Table) so umschreiben, dass sie nur Informationen "
-"über den aktuell ausgestrahlten Service enthalten. Die Umschreibung kann nur"
-" deaktiviert werden, wenn 'Rewrite Service ID' auf Null gesetzt ist."
+"über den aktuell ausgestrahlten Dienst enthalten. Die Umschreibung kann nur "
+"deaktiviert werden, wenn 'Dienst-ID umschreiben' auf Null gesetzt ist."
 
 #: src/satip/server.c:931
 msgid ""
@@ -7815,8 +7814,8 @@ msgid ""
 msgstr ""
 "SDT-Pakete (Service Description Table) so umschreiben, dass sie nur "
 "Informationen über den aktuell gestreamten Service enthalten. Die "
-"Umschreibung kann nur deaktiviert werden, wenn 'Rewrite Service ID' auf Null"
-" gesetzt ist."
+"Umschreibung kann nur deaktiviert werden, wenn 'Dienst-ID umschreiben' auf "
+"Null gesetzt ist."
 
 #: src/profile.c:1357 src/profile.c:1647 src/profile.c:2533
 msgid "Rewrite Service ID"
@@ -8276,8 +8275,8 @@ msgstr "Wählen Sie die EPG-Sprache mit hoher Priorität (Standardeinstellung)."
 #: src/satip/server.c:749
 msgid "Select how Tvheadend should handle muxes. See Help for details."
 msgstr ""
-"Wähle aus, wie Tvheadend mit Muxes umgehen soll. Weitere Informationen "
-"finden sich in der Hilfe."
+"Wähle aus, wie Tvheadend mit Muxe umgehen soll. Weitere Informationen finden"
+" sich in der Hilfe."
 
 #: src/wizard.c:230
 msgid "Select low priority EPG language."
@@ -8503,22 +8502,22 @@ msgstr "Server-Name"
 #: src/esfilter.c:850 src/esfilter.c:945 src/esfilter.c:1053
 #: src/esfilter.c:1149
 msgid "Service"
-msgstr "Service"
+msgstr "Dienst"
 
 #: src/input/mpegts/mpegts_mux.c:701 src/input/mpegts/mpegts_service.c:170
 #: src/input/mpegts/iptv/iptv.c:835 src/descrambler/constcw.c:354
 #: src/descrambler/constcw.c:427 src/descrambler/constcw.c:500
 #: src/descrambler/constcw.c:573
 msgid "Service ID"
-msgstr "Service-ID"
+msgstr "Dienst-ID"
 
 #: src/tvhlog.c:139
 msgid "Service Mapper"
-msgstr "Service-Zuordner"
+msgstr "Dienst-Zuordner"
 
 #: src/wizard.c:1197
 msgid "Service Mapping"
-msgstr "Service-Zuordnung"
+msgstr "Dienst-Zuordnung"
 
 #: src/service_mapper.c:589
 msgid "Service Mapping (Map services to channels)"
@@ -8526,7 +8525,7 @@ msgstr "Dienstzuordnung (Dienste zu Kanälen zuordnen)"
 
 #: src/main.c:887
 msgid "Service configuration"
-msgstr "Servicekonfiguration"
+msgstr "Dienst-Konfiguration"
 
 #: src/bouquet.c:1160
 #, c-format
@@ -8535,43 +8534,43 @@ msgstr "Dienst-Anzahl %zi"
 
 #: src/descrambler/dvbcam.c:861
 msgid "Service limit"
-msgstr "Service-Limit"
+msgstr "Dienst-Limit"
 
 #: src/input/mpegts/mpegts_service.c:210 src/input/mpegts/iptv/iptv_mux.c:209
 msgid "Service name"
-msgstr "Servicename"
+msgstr "Dienstname"
 
 #: src/epggrab/channel.c:840
 msgid "Service name found in EPG data."
-msgstr "Servicename in den EPG-Daten gefunden."
+msgstr "Dienstname in den EPG-Daten gefunden."
 
 #: src/config.c:2172
 msgid "Service name picons"
-msgstr "Servicename Picon"
+msgstr "Dienstname Picon"
 
 #: src/service.c:205
 msgid ""
 "Service priority. Enter a value between -10 and 10. A higher value indicates"
 " a higher preference. See Help for more info."
 msgstr ""
-"Service-Priorität. Geben Sie einen Wert zwischen -10 und 10 ein. Ein höherer"
-" Wert zeigt eine höhere Präferenz an. Weitere Informationen finden Sie in "
-"der Hilfe."
+"Dienst-Priorität. Geben Sie einen Wert zwischen -10 und 10 ein. Ein höherer "
+"Wert zeigt eine höhere Präferenz an. Weitere Informationen finden Sie in der"
+" Hilfe."
 
 #: src/service.c:243
 msgid "Service raw"
-msgstr "Unbearbeiteter Service"
+msgstr "Dienst unverarbeitet"
 
 #: src/input/mpegts/mpegts_service.c:234
 msgid "Service type"
-msgstr "Servicetyp"
+msgstr "Diensttyp"
 
 #: src/service.c:231
 msgid ""
 "Service type override. This value will override the service type provided by"
 " the stream."
 msgstr ""
-"Servicetyp-Überschreibung. Der vom Stream empfangene Servicetyp wird mit "
+"Diensttyp-Überschreibung. Der vom Stream empfangene Diensttyp wird mit "
 "diesem Wert überschrieben. "
 
 #: src/channels.c:567 src/service_mapper.c:599 src/bouquet.c:1312
@@ -9111,7 +9110,7 @@ msgstr "Status-Verbindungen"
 
 #: src/config.c:2232
 msgid "Status-Service Mapper"
-msgstr "Status-Service-Zuordner"
+msgstr "Status-Dienst-Zuordner"
 
 #: src/config.c:2229
 msgid "Status-Stream"
@@ -9262,7 +9261,7 @@ msgstr ""
 
 #: src/main.c:964
 msgid "Subscribe to a service permanently"
-msgstr "Abonniere einen Service permanent"
+msgstr "Abonniere einen Dienst permanent"
 
 #: src/tvhlog.c:138
 msgid "Subscription"
@@ -9350,7 +9349,7 @@ msgstr ""
 
 #: src/profile.c:432
 msgid "Switch to another service"
-msgstr "Zu einem anderen Service schalten"
+msgstr "Zu einem anderen Dienst umschalten"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1590
 msgid "Switch type"
@@ -9581,7 +9580,7 @@ msgstr ""
 
 #: src/service.c:223
 msgid "The Conditional Access ID used for the service."
-msgstr "Die für den Service verwendete ID für den bedingten Zugriff."
+msgstr "Die für den Dienst verwendete ID für den bedingten Zugriff."
 
 #: src/input/mpegts/mpegts_mux.c:619
 msgid "The Content reference identifier (CRID) authority."
@@ -9807,7 +9806,7 @@ msgstr "Zeichenkodierung dieses Netzwerkes (z.B. UTF-8)."
 
 #: src/input/mpegts/mpegts_service.c:279
 msgid "The character encoding for this service (e.g. UTF-8)."
-msgstr "Zeichenkodierung für diesen Service (z.B. UTF-8)."
+msgstr "Zeichenkodierung für diesen Dienst (z.B. UTF-8)."
 
 #: src/input/mpegts/mpegts_mux.c:648
 msgid ""
@@ -10263,7 +10262,7 @@ msgstr "Die für diesen Mux benutzte Modulation."
 
 #: src/input/mpegts/mpegts_service.c:155
 msgid "The mux the service is on."
-msgstr "Der Mux in dem sich der Service befindet."
+msgstr "Der Mux in dem sich der Dienst befindet."
 
 #: src/input/mpegts/mpegts_mux_sched.c:149
 msgid "The mux to play when the entry is triggered."
@@ -10303,7 +10302,7 @@ msgstr "Das Netzwerk in dem sich der Mux befindet."
 
 #: src/input/mpegts/mpegts_service.c:147
 msgid "The network the service is on."
-msgstr "Das Netzwerk in dem sich der Service befindet."
+msgstr "Das Netzwerk in dem sich der Dienst befindet."
 
 #: src/input/mpegts/iptv/iptv.c:845
 msgid ""
@@ -10315,7 +10314,7 @@ msgstr ""
 
 #: src/input/mpegts/iptv/iptv.c:836
 msgid "The network's service ID"
-msgstr "Netzwerk-Service-ID"
+msgstr "Netzwerk-Dienst-ID"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:346
 msgid "The networks assigned to the device."
@@ -10526,7 +10525,7 @@ msgid ""
 "The scan state. New muxes will automatically be changed to the PEND state. "
 "You can change this to ACTIVE to queue a scan of this mux."
 msgstr ""
-"Der Scan-Status. Neue Muxes werden automatisch in den Status PEND versetzt. "
+"Der Scan-Status. Neue Muxe werden automatisch in den Status PEND versetzt. "
 "Sie können dies in ACTIVE ändern, um einen Scan dieses Mux in die "
 "Warteschlange zu stellen."
 
@@ -10572,20 +10571,20 @@ msgstr ""
 
 #: src/descrambler/constcw.c:574
 msgid "The service ID"
-msgstr "Die Service-ID"
+msgstr "Die Dienst-ID"
 
 #: src/input/mpegts/mpegts_service.c:171
 msgid "The service ID as set by the provider."
-msgstr "Die vom Anbieter gesetzte Service-ID."
+msgstr "Die vom Anbieter gesetzte Dienst-ID."
 
 #: src/descrambler/constcw.c:355 src/descrambler/constcw.c:428
 #: src/descrambler/constcw.c:501
 msgid "The service ID."
-msgstr "Die Service-ID."
+msgstr "Die Dienst-ID."
 
 #: src/input/mpegts/mpegts_service.c:211
 msgid "The service name as set by the provider."
-msgstr "Der vom Anbieter gesetzte Servicename."
+msgstr "Der vom Anbieter gesetzte Dienstname."
 
 #: src/esfilter.c:755 src/esfilter.c:851 src/esfilter.c:946
 #: src/esfilter.c:1054 src/esfilter.c:1150
@@ -10593,23 +10592,23 @@ msgid ""
 "The service the filter should apply to. Leave blank to apply the filter to "
 "all services."
 msgstr ""
-"Der Service, auf den der Filter angewendet werden soll. Leerlassen, um den "
-"Filter auf alle Services anzuwenden."
+"Der Dienst, auf den der Filter angewendet werden soll. Leerlassen, um den "
+"Filter auf alle Dienste anzuwenden."
 
 #: src/esfilter.c:660
 msgid ""
 "The service to which the filter should apply. Leave blank to apply the "
 "filter to all services."
 msgstr ""
-"Der Service, für den der Filter gelten soll. Lassen Sie dieses Feld leer, um"
-" den Filter auf alle Services anzuwenden."
+"Der Dienst, für den der Filter gelten soll. Lassen Sie dieses Feld leer, um "
+"den Filter auf alle Dienste anzuwenden."
 
 #: src/input/mpegts/mpegts_service.c:235
 msgid ""
 "The service type flag as defined by the DVB specifications (e.g. 0x02 = "
 "radio, 0x11 = MPEG2 HD TV, 0x19 = H.264 HD TV)"
 msgstr ""
-"Die in den DVB-Spezifikationen definierte Service-Typ-Kennzeichnung (z. B. "
+"Die in den DVB-Spezifikationen definierte Dienst-Typ-Kennzeichnung (z. B. "
 "0x02 = Radio, 0x11 = MPEG2 HD TV, 0x19 = H.264 HD TV)"
 
 #: src/input/mpegts/mpegts_service.c:187
@@ -10622,7 +10621,7 @@ msgstr "Die vom Anbieter gesetzte Kanalnummer."
 
 #: src/service.c:215
 msgid "The service's encryption status."
-msgstr "Verschlüsselungsstatus dieses Service"
+msgstr "Verschlüsselungsstatus dieses Dienstes"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:366
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:397
@@ -10725,7 +10724,7 @@ msgstr ""
 
 #: src/input/mpegts/mpegts_mux.c:659
 msgid "The total number of services found."
-msgstr "Die Gesamtanzahl an gefundenen Services."
+msgstr "Die Gesamtanzahl an gefundenen Diensten."
 
 #: src/dvr/dvr_db.c:4664
 msgid "The total scheduled duration."
@@ -10999,23 +10998,23 @@ msgstr "Gesamtzahl der zugeordneten Kanäle dieses Netzwerks"
 
 #: src/input/mpegts/mpegts_network.c:334
 msgid "Total number of muxes found on this network."
-msgstr "Anzahl der gefundenen Services auf diesem Netzwerk"
+msgstr "Anzahl der gefundenen Dienste auf diesem Netzwerk"
 
 #: src/input/mpegts/mpegts_network.c:342
 msgid "Total number of services found on this network."
-msgstr "Anzahl der gefundenen Services auf diesem Netzwerk"
+msgstr "Anzahl der gefundenen Dienste auf diesem Netzwerk"
 
 #: src/wizard.c:1093
 msgid "Total number of services found."
-msgstr "Anzahl der gefundenen Services"
+msgstr "Anzahl der gefundenen Dienste"
 
 #: src/bouquet.c:1323
 msgid "Total number of services seen."
-msgstr "Gesamtzahl der gesehenen Services."
+msgstr "Gesamtzahl der gesehenen Dienste"
 
 #: src/bouquet.c:1331
 msgid "Total number of services."
-msgstr "Gesamtzahl der Services."
+msgstr "Gesamtzahl der Dienste."
 
 #: src/epg.c:2218
 msgid "Tourism / Travel"
@@ -11612,8 +11611,8 @@ msgid ""
 "Use a pre-defined list of DTMB muxes. Note: these lists can sometimes be "
 "outdated and may cause scanning to take longer than usual."
 msgstr ""
-"Verwende eine vordefinierte Liste von DTMB-Muxes. Hinweis: Diese Listen sind"
-" unter Umständen veraltet, was dazu führen kann, dass der Sendersuchlauf "
+"Verwende eine vordefinierte Liste von DTMB-Muxe. Hinweis: Diese Listen sind "
+"unter Umständen veraltet, was dazu führen kann, dass der Sendersuchlauf "
 "länger als gewöhnlich dauert."
 
 #: src/input/mpegts/mpegts_network_dvb.c:271
@@ -11688,7 +11687,7 @@ msgstr "Verwende höchstens die festgelegte Anzahl an Audiospuren."
 
 #: src/input/mpegts/mpegts_mux.c:702
 msgid "Use only this service ID, filter out others."
-msgstr "Nur diese Service-ID verwenden, andere herausfiltern."
+msgstr "Nur diese Dienst-ID verwenden, andere herausfiltern."
 
 #: src/transcoding/codec/profile_audio_class.c:206
 msgid "Use original"
@@ -11696,7 +11695,7 @@ msgstr "Benutze Original"
 
 #: src/input/mpegts/mpegts_network.c:286
 msgid "Use service IDs as channel numbers"
-msgstr "Service-IDs als Kanalnummern"
+msgstr "Dienst-IDs als Kanalnummern"
 
 #: src/channels.c:1811
 msgid "Use tag internally (don't expose to clients)."
@@ -11704,7 +11703,7 @@ msgstr "Tag intern verwenden (nicht an Clients weitergeben)"
 
 #: src/input/mpegts/mpegts_network.c:287
 msgid "Use the provider's service IDs as channel numbers."
-msgstr "Die Servicekennung des Providers als Kanalnummer benutzen"
+msgstr "Die Dienst-Kennung des Providers als Kanalnummer benutzen"
 
 #: src/dvr/dvr_config.c:1262
 msgid "Use this character set when setting filenames."
@@ -11876,7 +11875,7 @@ msgstr ""
 "Virtuelle DVB-S-Frequenz in kHz für SAT>IP-Clients. Wenn dieser Wert "
 "eingestellt ist, stellen sich SAT>IP-Clients über diese Frequenz auf diesen "
 "Mux ein, anstatt die tatsächliche Transponderfrequenz zu verwenden. "
-"Erforderlich für DVB-S2X-MIS-Muxes, die dieselbe physikalische Frequenz mit "
+"Erforderlich für DVB-S2X-MIS-Muxe, die dieselbe physikalische Frequenz mit "
 "unterschiedlichen ISI-Werten nutzen. Beispiel: 10701000 (= 10701 MHz)."
 
 #: src/streaming.c:618
@@ -12053,7 +12052,7 @@ msgid ""
 "issues for SAT>IP (limited number of PID filters)."
 msgstr ""
 "Wenn nichts anderes passiert, dreht sich Tvheadend kontinuierlich zwischen "
-"allen Muxes und stellt diese ein, um zu überprüfen, ob sie noch "
+"allen Muxe und stellt diese ein, um zu überprüfen, ob sie noch "
 "funktionieren, wenn die Eingänge nicht für das Streaming verwendet werden. "
 "Wenn Ihre Adapter Probleme mit vielen (endlosen) Optimierungen haben, "
 "deaktivieren Sie diese. Beachten Sie, dass diese Option für den normalen "
@@ -12071,7 +12070,7 @@ msgid ""
 msgstr ""
 "Bei der Planung einer automatischen Aufnahme versucht diese Option, den "
 "frühestmöglichen Zeitpunkt und den 'besten' Kanal (z. B. den Kanal mit den "
-"meisten Failover-Services) zu wählen. Dies ist nützlich, wenn mehrere "
+"meisten Failover-Dienste) zu wählen. Dies ist nützlich, wenn mehrere "
 "Timeshift- und Wiederholungskanäle verfügbar sind. Ohne diese Option werden "
 "automatische Aufnahmen möglicherweise auf Timeshift-Kanälen statt auf "
 "Primärkanälen geplant. Diese Planung erfordert zusätzlichen Aufwand und ist "
@@ -12093,7 +12092,7 @@ msgid ""
 "When streaming a service (via http or htsp) Tvheadend will use the network "
 "with the highest streaming priority set here. See Help for details."
 msgstr ""
-"Beim Streamen eines Service (über HTTP oder HTSP) wird Tvheadend das "
+"Beim Streamen eines Dienstes (über HTTP oder HTSP) wird Tvheadend das "
 "Netzwerk mit der höchsten Priorität verwenden, die hier eingestellt ist. "
 "Siehe Hilfe für Details."
 
@@ -12119,11 +12118,11 @@ msgstr "Nachdem der Multiplexer erfolgreich gescannt wurde."
 
 #: src/input/mpegts/mpegts_service.c:324
 msgid "When the service was first identified and recorded."
-msgstr "Wann der Service das erste mal identifiziert und aufgenommen wurde."
+msgstr "Wann der Dienst das erste mal identifiziert und aufgenommen wurde."
 
 #: src/input/mpegts/mpegts_service.c:332
 msgid "When the service was last seen during a mux scan."
-msgstr "Wann der Service das letzte mal beim Mux Scan gefunden wurde."
+msgstr "Wann der Dienst das letzte mal beim Mux Scan gefunden wurde."
 
 #: src/config.c:2787
 msgid ""
