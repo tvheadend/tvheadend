@@ -918,6 +918,8 @@ mtype_to_tvh(http_connection_t *hc)
     { "auto",   DVB_MOD_AUTO },
     { "qpsk",   DVB_MOD_QPSK },
     { "8psk",   DVB_MOD_PSK_8 },
+    { "16apsk", DVB_MOD_APSK_16 },
+    { "32apsk", DVB_MOD_APSK_32 },
     { "16qam",  DVB_MOD_QAM_16 },
     { "32qam",  DVB_MOD_QAM_32 },
     { "64qam",  DVB_MOD_QAM_64 },

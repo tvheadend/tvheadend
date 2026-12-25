@@ -3,7 +3,7 @@
 You may further customise your settings by editing channel numbers, etc.
 
 If you confirm this dialog, the default administrator account will be
-removed. Please then the use credentials you defined through this wizard.
+removed. Please then use the credentials you defined through this wizard.
 
 If you require further help, check out
 [Tvheadend.org](http://tvheadend.org) or chat to us on

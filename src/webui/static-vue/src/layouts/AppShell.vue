@@ -3,7 +3,7 @@
   Copyright (C) 2026 Tvheadend contributors
 -->
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import NavRail from '@/components/NavRail.vue'
 import TopBar from '@/components/TopBar.vue'
@@ -18,6 +18,7 @@ import Toast from 'primevue/toast'
 import { HelpCircle } from 'lucide-vue-next'
 import { useRailPreference } from '@/composables/useRailPreference'
 import { usePageTitle } from '@/composables/usePageTitle'
+import { createFocusReturn } from '@/utils/focusReturn'
 import { useDvrEditor } from '@/composables/useDvrEditor'
 import { useEntityEditor } from '@/composables/useEntityEditor'
 import { useAccessStore } from '@/stores/access'
@@ -30,7 +31,7 @@ const { t } = useI18n()
 
 /* Mount the document.title manager once, here at the persistent
  * root, so it survives every navigation. See usePageTitle.ts. */
-usePageTitle()
+const { heading } = usePageTitle()
 
 /* Singleton DVR-entry editor — overlays whatever view is currently
  * shown. EPG callers (TimelineView / MagazineView / EpgEventDrawer)
@@ -74,12 +75,29 @@ const dvrEditList =
 const railOpen = ref(false)
 const route = useRoute()
 
+/* The phone drawer behaves as a dialog for the keyboard: opening it
+ * moves the focus to its first link, Escape closes it and gives the
+ * focus back to the menu button. */
+const railFocus = createFocusReturn('#main-navigation')
+
 function toggleRail() {
-  railOpen.value = !railOpen.value
+  if (railOpen.value) {
+    closeRailFromKeyboard()
+    return
+  }
+  railFocus.remember()
+  railOpen.value = true
+  void nextTick(() => document.querySelector<HTMLElement>('#main-navigation a')?.focus())
 }
 
 function closeRail() {
   railOpen.value = false
+}
+
+function closeRailFromKeyboard() {
+  if (!railOpen.value) return
+  railOpen.value = false
+  railFocus.restore()
 }
 
 /*
@@ -207,17 +225,29 @@ function skipToMain(): void {
     t('Skip to main content')
   }}</a>
   <div class="app-shell">
-    <TopBar @toggle-rail="toggleRail" />
+    <TopBar :rail-open="railOpen" @toggle-rail="toggleRail" />
     <!-- Full width above rail and content, so one strip serves both
          the desktop layout and the phone TopBar. -->
     <ConnectionStatusStrip />
     <div class="app-shell__body">
-      <NavRail :open="railOpen" :compact="compactRail" @navigate="closeRail" />
+      <NavRail
+        :open="railOpen"
+        :compact="compactRail"
+        @navigate="closeRail"
+        @keydown.esc="closeRailFromKeyboard"
+      />
+      <!-- Under the open phone drawer the page is out of reach for
+           the keyboard too, not only behind the scrim. -->
       <main
         id="main-content"
         class="app-shell__main"
+        :inert="railOpen && viewportWidth < PHONE_BELOW"
         :class="{ 'app-shell__main--full-bleed': fullBleed }"
       >
+        <!-- The pages show their name in the tabs and the tab title
+             only. A hidden h1 gives screen readers a heading to jump
+             to. Home has a visible one of its own. -->
+        <h1 v-if="heading && !route.meta?.ownHeading" class="app-shell__heading">{{ heading }}</h1>
         <RouterView />
       </main>
       <div v-if="railOpen" class="app-shell__scrim" aria-hidden="true" @click="closeRail" />
@@ -334,6 +364,19 @@ function skipToMain(): void {
    * could go to grid rows. Side + bottom keep the 24 px
    * breathing room from NavRail and the page bottom. */
   padding: var(--tvh-space-2) var(--tvh-space-6) var(--tvh-space-6);
+}
+
+/* Read by screen readers, takes no room on the page. */
+.app-shell__heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /*

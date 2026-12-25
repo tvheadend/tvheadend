@@ -68,7 +68,7 @@ To match all of them with one rule, select the entry
 ### Ignoring Unknown Streams
 
 If you'd like to ignore unknown elementary streams, add a rule to the 
-end of grid with the *ANY* (not defined) comparison(s) and the 
+end of the grid with the *ANY* (not defined) comparison(s) and the 
 action set to *IGNORE*.
 
 ---

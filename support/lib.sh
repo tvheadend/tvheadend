@@ -166,15 +166,7 @@ function upload
   # Can't upload
   [ -z "${PCLOUD_TOKEN}" ] && return 0
   
-  N="${PCLOUD_BASEDIR}/staticlib/${CODENAME}/${ARCH}/${LIB_NAME}-${LIB_HASH}.tgz"
-
-  # Check if already on pcloud
-  if ${ROOTDIR}/support/pcloud.py publink_download "${PCLOUD_HASHDIR}" "${N}" /dev/null 2>/dev/null || python3 ${ROOTDIR}/support/pcloud.py publink_download "${PCLOUD_HASHDIR}" "${N}" /dev/null 2>/dev/null; then
-    echo "ALREADY ON PCLOUD ${N}"
-    return 0
-  fi
-
-  # Don't need to pack if it already exists, but we DO need to upload!
+  # Pack for the local cache, even if pcloud already has it
   if [ ! -f "${P}" ]; then
     # Make relative paths
     LIB_FILES=$(echo "${LIB_FILES}" | sed "s#${BUILDDIR}/${LIB_NAME}/##g")
@@ -184,6 +176,14 @@ function upload
     [ ! -d "${CACHE_DIR}" ] && mkdir -p "${CACHE_DIR}"
     tar -C ${BUILDDIR}/${LIB_NAME} -zcf ${P}.tmp ${LIB_FILES} || return 1
     mv "${P}.tmp" "${P}" || return 1
+  fi
+
+  N="${PCLOUD_BASEDIR}/staticlib/${CODENAME}/${ARCH}/${LIB_NAME}-${LIB_HASH}.tgz"
+
+  # Check if already on pcloud
+  if ${ROOTDIR}/support/pcloud.py publink_download "${PCLOUD_HASHDIR}" "${N}" /dev/null 2>/dev/null || python3 ${ROOTDIR}/support/pcloud.py publink_download "${PCLOUD_HASHDIR}" "${N}" /dev/null 2>/dev/null; then
+    echo "ALREADY ON PCLOUD ${N}"
+    return 0
   fi
 
   # Upload

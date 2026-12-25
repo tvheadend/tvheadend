@@ -250,7 +250,7 @@ const idclass_t satip_frontend_class =
       .type     = PT_INT,
       .id       = "fe_number",
       .name     = N_("Frontend number"),
-      .desc     = N_("SAT->IP frontend number."),
+      .desc     = N_("SAT>IP frontend number."),
       .opts     = PO_RDONLY | PO_NOSAVE,
       .off      = offsetof(satip_frontend_t, sf_number),
     },
@@ -289,7 +289,7 @@ const idclass_t satip_frontend_class =
       .id       = "play2",
       .name     = N_("Send full PLAY cmd"),
       .desc     = N_("Send the full RTSP PLAY command after full RTSP "
-                     "SETUP command. Some devices firmware require this "
+                     "SETUP command. Some devices' firmware requires this "
                      "to get an MPEG-TS stream."),
       .opts     = PO_ADVANCED,
       .off      = offsetof(satip_frontend_t, sf_play2),
@@ -321,7 +321,7 @@ const idclass_t satip_frontend_class =
       .id       = "pass_weight",
       .name     = N_("Pass subscription weight"),
       .desc     = N_("Pass subscription weight to the SAT>IP server "
-                     "(Tvheadend specific extension)."),
+                     "(Tvheadend-specific extension)."),
       .opts     = PO_ADVANCED,
       .off      = offsetof(satip_frontend_t, sf_pass_weight),
     },
@@ -492,15 +492,15 @@ const idclass_t satip_frontend_dvbs_class =
       .type     = PT_INT,
       .id       = "fe_master",
       .name     = N_("Master tuner"),
-      .desc     = N_("Select the master tuner."
+      .desc     = N_("Select the master tuner. "
                      "The signal from the standard universal LNB can be "
                      "split using a simple coaxial splitter "
                      "(no multiswitch) to several outputs. In this "
                      "case, the position, the polarization and low-high "
-                     "band settings must be equal."
-                     "if you set other tuner as master, then this tuner "
-                     "will act like a slave one and Tvheadend will "
-                     "assure that this tuner will not use incompatible "
+                     "band settings must be equal. "
+                     "If you set another tuner as master, then this tuner "
+                     "will act as a slave and Tvheadend will "
+                     "ensure that this tuner will not use incompatible "
                      "parameters (position, polarization, lo-hi)."),
       .set      = satip_frontend_dvbs_class_master_set,
       .list     = satip_frontend_dvbs_class_master_enum,
@@ -533,15 +533,15 @@ const idclass_t satip_frontend_dvbs_slave_class =
       .type     = PT_INT,
       .id       = "fe_master",
       .name     = N_("Master tuner"),
-      .desc     = N_("Select the master tuner."
+      .desc     = N_("Select the master tuner. "
                      "The signal from the standard universal LNB can be "
                      "split using a simple coaxial splitter "
                      "(no multiswitch) to several outputs. In this "
                      "case, the position, the polarization and low-high "
-                     "band settings must be equal."
-                     "if you set other tuner as master, then this tuner "
-                     "will act like a slave one and Tvheadend will "
-                     "assure that this tuner will not use incompatible "
+                     "band settings must be equal. "
+                     "If you set another tuner as master, then this tuner "
+                     "will act as a slave and Tvheadend will "
+                     "ensure that this tuner will not use incompatible "
                      "parameters (position, polarization, lo-hi)."),
       .set      = satip_frontend_dvbs_class_master_set,
       .list     = satip_frontend_dvbs_class_master_enum,

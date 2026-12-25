@@ -62,6 +62,7 @@ import {
   channelName as channelNameOf,
   channelNumber as channelNumberOf,
   computeVisibleIndexRange,
+  eventAriaLabel,
   eventOverlapsTimeRange,
   iconUrl as iconUrlOf,
 } from './epgGridShared'
@@ -509,6 +510,17 @@ function channelName(ch: MagazineChannel) {
   return channelNameOf(ch)
 }
 
+/* Name of an event block for screen readers: its text, time and
+ * channel. See `epgGridShared.ts → eventAriaLabel`. */
+function ariaLabelFor(ev: MagazineEvent, ch: MagazineChannel) {
+  return eventAriaLabel({
+    ev,
+    extra: props.titleOnly ? undefined : extraText(ev),
+    channel: channelName(ch),
+    labelFormatting: !!access.data?.label_formatting,
+  })
+}
+
 /* Hover-tooltip content. See `epgGridShared.ts → buildTooltip`. */
 function tooltipFor(ev: MagazineEvent) {
   return buildTooltip({
@@ -670,6 +682,7 @@ defineExpose({
               v-tooltip.right="tooltipFor(ev)"
               type="button"
               class="epg-magazine__event"
+              :aria-label="ariaLabelFor(ev, ch) || undefined"
               @click="emit('eventClick', ev)"
             >
               <span class="epg-magazine__event-title">{{ dispText(ev.title) }}</span>

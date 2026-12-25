@@ -106,7 +106,7 @@ function isShortEvent(ev: GridEvent): boolean {
   return (ev.stop - ev.start) / 60 < SHORT_EVENT_THRESHOLD_MIN
 }
 
-function fmtTimeRange(start: number | undefined, stop: number | undefined): string {
+export function fmtTimeRange(start: number | undefined, stop: number | undefined): string {
   if (typeof start !== 'number' || typeof stop !== 'number') return ''
   const s = new Date(start * 1000).toLocaleTimeString(undefined, {
     hour: '2-digit',
@@ -117,6 +117,30 @@ function fmtTimeRange(start: number | undefined, stop: number | undefined): stri
     minute: '2-digit',
   })
   return `${s} – ${e}`
+}
+
+/* Accessible name of an event block: the title, when and on which
+ * channel it airs, then the block's second line. Without it a screen
+ * reader lists the same title once per broadcast, with nothing to
+ * tell them apart. The second line goes last, as it can be a whole
+ * description. */
+export function eventAriaLabel(opts: {
+  ev: GridEvent
+  /* The second line of the block, when it shows one. */
+  extra?: string
+  channel?: string
+  labelFormatting: boolean
+}): string {
+  const fmt = (s: string | undefined): string | undefined =>
+    s && opts.labelFormatting ? flattenKodiText(s) : s
+  return [
+    fmt(opts.ev.title?.trim()),
+    fmtTimeRange(opts.ev.start, opts.ev.stop),
+    opts.channel,
+    fmt(opts.extra?.trim()),
+  ]
+    .filter(Boolean)
+    .join(', ')
 }
 
 export function iconUrl(icon: string | undefined): string | null {

@@ -432,8 +432,8 @@ const idclass_t profile_class =
       .name     = N_("Switch to another service"),
       .desc     = N_("If something fails, try to switch to a different "
                      "service on another network. Do not try to iterate "
-                     "through all inputs/tuners which are capable to "
-                     "receive the service."),
+                     "through all inputs/tuners which are capable of "
+                     "receiving the service."),
       .off      = offsetof(profile_t, pro_swservice),
       .opts     = PO_EXPERT,
       .def.i    = 1,
@@ -1349,7 +1349,7 @@ const idclass_t profile_mpegts_pass_class =
 {
   .ic_super      = &profile_class,
   .ic_class      = "profile-mpegts",
-  .ic_caption    = N_("MPEG-TS Pass-thru/built-in"),
+  .ic_caption    = N_("MPEG-TS Pass-through/built-in"),
   .ic_groups     = (const property_group_t[]) {
     {
       .name   = N_("General Settings"),

@@ -23,7 +23,7 @@ import type { ChartTheme } from '@/composables/useChartTheme'
 import { formatBitrate } from '@/utils/formatBitrate'
 import { useI18n } from '@/composables/useI18n'
 
-const { t } = useI18n()
+const { t, tn } = useI18n()
 
 export type Mode = 'combined' | 'independent' | 'aggregate'
 export type WindowSec = 30 | 60 | 300
@@ -44,7 +44,6 @@ interface Props {
   /* Read-only context */
   isSubscriptions: boolean
   rowCount: number
-  noun: string
   units: 'bits' | 'bytes'
   /* Pre-computed series — parent owns the derivation. */
   combinedSeries: ChartSeries[]
@@ -215,7 +214,7 @@ const LegendDot: FunctionalComponent<{ color: string }> = (p) =>
         class="bandwidth-chart__legend-row bandwidth-chart__legend-row--total"
       >
         <span class="bandwidth-chart__legend-name">
-          {{ t('Σ Total ({0} {1})', String(rowCount), rowCount === 1 ? noun : `${noun}s`) }}
+          {{ tn('Σ Total ({0} input)', 'Σ Total ({0} inputs)', rowCount) }}
         </span>
         <span class="bandwidth-chart__legend-col">{{ fmt(aggregateStats.get('bps')?.now ?? 0) }}</span>
         <span class="bandwidth-chart__legend-col">{{ fmt(aggregateStats.get('bps')?.min ?? 0) }}</span>

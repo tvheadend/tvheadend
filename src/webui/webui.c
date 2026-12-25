@@ -217,7 +217,7 @@ page_logout(http_connection_t *hc, const char *remain, void *opaque)
 
   text = tvh_gettext_lang(lang, N_("\
 Please, follow %s link and cancel the next authorization to correctly clear \
-the cached browser credentals (login and password cache). Then click to \
+the cached browser credentials (login and password cache). Then click to \
 the 'Default login' (anonymous access) or 'New login' link in the error page \
 to reauthenticate."));
   logout = tvh_gettext_lang(lang, N_("logout"));
@@ -296,10 +296,13 @@ page_static_file_maxage(http_connection_t *hc, const char *_remain,
       content = "text/html; charset=UTF-8";
     else if(!strcmp(postfix, "css"))
       content = "text/css; charset=UTF-8";
-    else if(!strcmp(postfix, "git"))
+    else if(!strcmp(postfix, "gif"))
       nogzip = 1;
-    else if(!strcmp(postfix, "jpg") || !strcmp(postfix, "png")) {
+    else if(!strcmp(postfix, "jpg") || !strcmp(postfix, "png") ||
+            !strcmp(postfix, "webp")) {
       nogzip = 1;
+      if(!strcmp(postfix, "webp"))
+        content = "image/webp";
       /* Increase amount of time in seconds that a client can cache
        * images since they rarely change. This avoids clients
        * requesting category icons frequently.
@@ -2881,7 +2884,7 @@ webui_init(int xspf)
     hp->hp_flags = HTTP_PATH_NO_VERIFICATION;
   }
 
-#if CONFIG_SATIP_SERVER
+#if ENABLE_SATIP_SERVER
   http_path_add("/satip_server", NULL, satip_server_http_page, ACCESS_ANONYMOUS);
 #endif
 

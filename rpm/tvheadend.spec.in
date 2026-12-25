@@ -66,7 +66,7 @@ export STATICLIB_CACHE="%{staticlib_cache}"
 %ifarch %arm aarch64
       %configure --disable-lockowner --disable-ffmpeg_static %{?tvh_extra_configure}
 %else
-      %configure --disable-lockowner --enable-ffmpeg_static --enable-libx265 --nowerror %{?tvh_extra_configure}
+      %configure --disable-lockowner --enable-ffmpeg_static --enable-libx265 %{?tvh_extra_configure}
 %endif
 %make_build PYTHON=python3
 

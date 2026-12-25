@@ -66,6 +66,7 @@ import {
 import type { GridResponse, FilterDef } from '@/types/grid'
 import type { IdnodeNotification } from '@/types/comet'
 import type { EpgEventDetail } from '@/views/epg/EpgEventDrawer.vue'
+import { createFocusReturn } from '@/utils/focusReturn'
 import {
   STATIC_CHANNEL_DEFAULTS,
   buildDefaults,
@@ -460,6 +461,14 @@ export interface UseEpgViewState {
    * (event was deleted server-side); the drawer's `visible`
    * computed flips to false and the drawer closes naturally. */
   selectedEvent: ComputedRef<EpgEventDetail | null>
+  /* The id the drawer is open on, null while it is closed. A view
+   * that shows rows `events` does not hold (the Table's title
+   * search) looks the open event up among those rows with it. */
+  selectedEventId: Readonly<Ref<number | null>>
+  /* Moves whenever the server may have news of any event, also of
+   * one that `events` does not hold. A view with rows of its own
+   * fetches them again then. */
+  eventsNews: Readonly<Ref<number>>
   openDrawer: (ev: { eventId: number }) => void
   /* Click-to-toggle: clicking the same event whose drawer is
    * already open closes it; clicking any other event opens /
@@ -1456,16 +1465,24 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
     return events.value.find((e) => e.eventId === selectedEventId.value) ?? null
   })
 
+  /* The row or event block the drawer was opened from gets the
+   * keyboard focus back when the drawer closes. */
+  const drawerFocus = createFocusReturn('.epg-event-drawer')
+
   function openDrawer(ev: { eventId: number }) {
+    drawerFocus.remember()
     selectedEventId.value = ev.eventId
   }
 
   function toggleDrawer(ev: { eventId: number }) {
-    selectedEventId.value = selectedEventId.value === ev.eventId ? null : ev.eventId
+    if (selectedEventId.value === ev.eventId) closeDrawer()
+    else openDrawer(ev)
   }
 
   function closeDrawer() {
+    const wasOpen = selectedEventId.value !== null
     selectedEventId.value = null
+    if (wasOpen) drawerFocus.restore()
   }
 
   /* ---- View options + persistence ---- */
@@ -1610,6 +1627,7 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
   let eventsRefetchTimer: ReturnType<typeof setTimeout> | undefined
   let eventsIncrementalTimer: ReturnType<typeof setTimeout> | undefined
   let channelsRefetchTimer: ReturnType<typeof setTimeout> | undefined
+  const eventsNews = ref(0)
 
   /* "Refresh every event we currently have loaded" — picks the
    * right call for the active load strategy. Per-day mode does
@@ -1618,13 +1636,65 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
    * lazy table mode re-fetches the loaded page window in place
    * (it never populates `loadedDays`, so the per-day path would
    * silently no-op there and stale dvrState / channelName columns
-   * would stick until a sort or filter change). Every callsite
-   * (Comet refetch, reconnect-resilience, visibility wake) uses
-   * this so they stay in sync with the strategy. */
+   * would stick until a sort or filter change). The grouped
+   * Table loads no days either and asks for its loaded rows
+   * again by id. Every callsite (Comet refetch, reconnect-
+   * resilience, visibility wake) uses this so they stay in sync
+   * with the strategy. */
   function refreshAllEvents(): Promise<void> {
+    eventsNews.value += 1
     if (opts.eagerLoadAll) return loadAllEvents()
     if (isLazyTableMode()) return refreshLoadedPageWindow()
+    if (opts.tableLazyPaging) return refreshLoadedRows()
     return loadAllLoadedDays()
+  }
+
+  /* The grouped Table's full-refresh shape. The view fetches its
+   * rows per group, which the composable cannot repeat, so ask for
+   * the loaded rows again by id. This cannot add programmes.
+   *
+   * The answer counts only for a row that is still the object it was
+   * when the request went out, a row written meanwhile has later
+   * news. A row the server sent unchanged keeps its object, so an
+   * open drawer is left alone. */
+  const REFRESH_BY_ID_CHUNK = 500
+  let refreshRowsGeneration = 0
+
+  async function refreshLoadedRows(): Promise<void> {
+    const generation = ++refreshRowsGeneration
+    const asked = new Map<number, EpgRow>()
+    for (const e of events.value) {
+      const id = Number(e.eventId)
+      if (Number.isFinite(id)) asked.set(id, e)
+    }
+    if (asked.size === 0) return
+    const ids = [...asked.keys()]
+    const chunks: number[][] = []
+    for (let i = 0; i < ids.length; i += REFRESH_BY_ID_CHUNK) {
+      chunks.push(ids.slice(i, i + REFRESH_BY_ID_CHUNK))
+    }
+    let fresh: EpgRow[]
+    try {
+      fresh = (await Promise.all(chunks.map((part) => fetchEventsById(part)))).flat()
+    } catch {
+      /* The rows stay as they are. The next refresh tries again. */
+      return
+    }
+    if (generation !== refreshRowsGeneration) return
+    const have = new Map(events.value.map((e) => [e.eventId, e] as const))
+    const untouched = (id: number): boolean => have.get(id) === asked.get(id)
+    const got = new Set(fresh.map((e) => e.eventId))
+    const gone = ids.filter((id) => !got.has(id) && untouched(id))
+    const changed = fresh.filter((e) => {
+      const was = have.get(e.eventId)
+      return (
+        was !== undefined &&
+        untouched(e.eventId) &&
+        JSON.stringify(was) !== JSON.stringify(e)
+      )
+    })
+    const merged = mergeFreshEvents(dropDeletedEvents(events.value, gone), changed)
+    if (merged !== events.value) events.value = merged
   }
 
   /* Lazy table mode's full-refresh shape: one replace fetch at
@@ -1741,6 +1811,8 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
   }
 
   async function applyPendingEpgChanges() {
+    /* Before the tiers, which drop notices of events not loaded. */
+    eventsNews.value += 1
     const lazyMode = isLazyTableMode()
     const loadedEventIds = new Set<number>()
     for (const ev of events.value) {
@@ -1809,7 +1881,12 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
       return
     }
 
-    const merged = mergeFreshEvents(afterDeletes, fresh)
+    /* Merge into the list as it is now, it may have changed during
+     * the fetch. A row that was loaded then and is gone stays gone. */
+    const current = dropDeletedEvents(events.value, decision.deletes)
+    const present = new Set(current.map((e) => e.eventId))
+    const news = fresh.filter((e) => present.has(e.eventId) || !loadedEventIds.has(e.eventId))
+    const merged = mergeFreshEvents(current, news)
     if (merged !== events.value) {
       /* `mergeFreshEvents` appends additions at the tail without
        * re-sorting (it's a pure merge helper and doesn't know
@@ -2098,6 +2175,8 @@ export function useEpgViewState(opts: UseEpgViewStateOpts = {}): UseEpgViewState
     isPhone,
     noHover,
     selectedEvent,
+    selectedEventId,
+    eventsNews,
     openDrawer,
     toggleDrawer,
     closeDrawer,

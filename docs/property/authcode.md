@@ -1,4 +1,4 @@
-This code may be used instead of/along side the password to access playlists/streams.
+This code may be used instead of/alongside the password to access playlists/streams.
 
 Method                                     | Example
 -------------------------------------------|------------------------------------

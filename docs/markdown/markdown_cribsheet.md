@@ -15,7 +15,7 @@ the cleaner the conversion, the less tidying up there is afterwards.
 You can include documentation/items in other markdown 
 files by using the tvh_class_doc, tvh_include and tvh_class_items tags.
 
-For example to include the passwd items you'd enter something like this:
+For example, to include the passwd items you'd enter something like this:
 
 ```
 <tvh_class_items>passwd</tvh_class_items>
@@ -69,7 +69,7 @@ Mixed lists don't work without further python extensions. Be careful.
   1. Ordered sub-list
 4. And another item.
 
-   You can't have have properly indented paragraphs within list items. 
+   You can't have properly indented paragraphs within list items. 
    
 * Unordered list can use asterisks
 - Or minuses
@@ -89,7 +89,7 @@ Oh, and
   1. Ordered sub-list
 4. And another item.
 
-   You can't have have properly indented paragraphs within list items. 
+   You can't have properly indented paragraphs within list items. 
    
 * Unordered list can use asterisks
 - Or minuses

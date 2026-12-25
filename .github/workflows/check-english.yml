@@ -1,0 +1,41 @@
+name: Check English texts
+
+on:
+  pull_request:
+    branches:
+      - master
+    paths:
+      - 'src/**.c'
+      - 'src/webui/static-vue/src/**'
+      - 'docs/**.md'
+      - 'support/check_english.py'
+      - 'support/british_english.txt'
+      - '.github/workflows/check-english.yml'
+
+concurrency:
+  # auto-cancel previous runs if the pull request is force-push updated
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check-english:
+    runs-on: ubuntu-latest
+    name: Check English texts
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        # the merge commit and its parents, the first one is the base
+        fetch-depth: 2
+
+    - name: Install gettext
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y gettext
+
+    - name: Check new and edited texts
+      run: python3 support/check_english.py HEAD^1

@@ -60,7 +60,7 @@ import { useEpgContentTypeStore } from '@/stores/epgContentTypes'
 import { useI18n } from '@/composables/useI18n'
 import { useResizableDrawerWidth } from '@/composables/useResizableDrawerWidth'
 
-const { t } = useI18n()
+const { t, tn } = useI18n()
 
 /* Resize the drawer width via a drag handle on the inside-left
  * edge. Persistent across sessions per the composable shape;
@@ -791,7 +791,7 @@ const hasClassification = computed<boolean>(() => {
  * renders verbatim — applying the +3 again would double-count.
  */
 function formatAgeRating(code: number): string {
-  return `${code} years`
+  return tn('{0} year', '{0} years', code)
 }
 
 /* Smart deduplication of the parental-rating fields (icon /

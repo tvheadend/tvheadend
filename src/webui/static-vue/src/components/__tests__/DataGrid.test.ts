@@ -562,6 +562,32 @@ describe('DataGrid', () => {
       expect(wrapper.findAll('.data-grid__cluster-count')).toHaveLength(0)
     })
 
+    it('exposes the rows in the order it shows them', () => {
+      /* Arrival order mixes the two channels. On screen they are
+       * grouped, Alpha before Beta, and sorted by bytes within. A
+       * view that steps from row to row reads this order. */
+      const wrapper = mountGrid({
+        entries: [
+          { uuid: 'e1', title: 'One', bytes: 9, channel: 'ch-uuid-2', channelname: 'Beta' },
+          { uuid: 'e2', title: 'Two', bytes: 5, channel: 'ch-uuid-1', channelname: 'Alpha' },
+          { uuid: 'e3', title: 'Three', bytes: 1, channel: 'ch-uuid-2', channelname: 'Beta' },
+          { uuid: 'e4', title: 'Four', bytes: 2, channel: 'ch-uuid-1', channelname: 'Alpha' },
+        ],
+        groupField: 'channel',
+        groupableFields,
+        sortField: 'bytes',
+        sortOrder: 1,
+      })
+      const shown = (wrapper.vm as unknown as { displayedEntries: { uuid: string }[] }).displayedEntries
+      expect(shown.map((r) => r.uuid)).toEqual(['e4', 'e2', 'e3', 'e1'])
+    })
+
+    it('exposes the rows as they came when nothing groups them', () => {
+      const wrapper = mountGrid({ entries: groupedEntries })
+      const shown = (wrapper.vm as unknown as { displayedEntries: { uuid: string }[] }).displayedEntries
+      expect(shown.map((r) => r.uuid)).toEqual(['r1', 'r2', 'r3'])
+    })
+
     it('orders clusters by display key with the user sort secondary within each', () => {
       /* Mixed-key fixture: two clusters interleaved in arrival
        * order, with a DESC secondary sort on bytes. */

@@ -2351,7 +2351,7 @@ const idclass_t config_class = {
       .id     = "language_ui",
       .name   = N_("Default language"),
       .desc   = N_("The default language to use if the user "
-                   " language isn't set (in the Access Entries tab)."),
+                   "language isn't set (in the Access Entries tab)."),
       .list   = language_get_ui_list,
       .off    = offsetof(config_t, language_ui),
       .group  = 2
@@ -2486,7 +2486,7 @@ const idclass_t config_class = {
       .type   = PT_BOOL,
       .id     = "label_formatting",
       .name   = N_("Kodi label formatting support"),
-      .desc   = N_("Enable parser for kodi label formatting"),
+      .desc   = N_("Enable parser for Kodi label formatting"),
       .off    = offsetof(config_t, label_formatting),
       .group  = 2
     },
@@ -2554,7 +2554,7 @@ const idclass_t config_class = {
       .desc   = N_("Path to an icon for this channel. This can be "
                    "named however you wish, as either a local "
                    "(file://) or remote (http://) image. "
-                   "See Help for more infomation."),
+                   "See Help for more information."),
       .off    = offsetof(config_t, chicon_path),
       .doc    = prop_doc_config_channelicon_path,
       .opts   = PO_ADVANCED,
@@ -2641,8 +2641,8 @@ const idclass_t config_class = {
       .intextra = INTEXTRA_RANGE(1, 0x7ff, 1),
       .id     = "cookie_expires",
       .name   = N_("Cookie expiration (days)"),
-      .desc   = N_("The number of days cookies set by Tvheadend should "
-                   "expire."),
+      .desc   = N_("The number of days after which cookies set by "
+                   "Tvheadend expire."),
       .off    = offsetof(config_t, cookie_expires),
       .opts   = PO_EXPERT,
       .group  = 5
@@ -2662,11 +2662,11 @@ const idclass_t config_class = {
       .type   = PT_BOOL,
       .id     = "proxy",
       .name   = N_("PROXY protocol & X-Forwarded-For"),
-      .desc   = N_("PROXY protocol is an extension for support incoming "
+      .desc   = N_("PROXY protocol is an extension to support incoming "
                    "TCP connections from a remote server (like a firewall) "
                    "sending the original IP address of the client. "
-                   "The HTTP header 'X-Forwarded-For' do the same with "
-                   "HTTP connections. Both enable tunneled connections."
+                   "The HTTP header 'X-Forwarded-For' does the same with "
+                   "HTTP connections. Both enable tunneled connections. "
                    "This option should be disabled for standard usage."),
       .off    = offsetof(config_t, proxy),
       .opts   = PO_EXPERT,
@@ -2788,7 +2788,7 @@ const idclass_t config_class = {
       .type   = PT_INT,
       .id     = "rtsp_udp_min_port",
       .name   = N_("RTSP UDP minimum port"),
-      .desc   = N_("When using RTSP IPTV, this correspond to the "
+      .desc   = N_("When using RTSP IPTV, this corresponds to the "
                    "minimum port bind on the client (this server), "
                    "sent to the server. This is especially useful "
                    "when using firewalls and NAT or containers."),
@@ -2810,7 +2810,7 @@ const idclass_t config_class = {
       .type   = PT_STR,
       .id     = "http_user_agent",
       .name   = N_("HTTP User Agent"),
-      .desc   = N_("The user agent string for the build-in HTTP client."),
+      .desc   = N_("The user agent string for the built-in HTTP client."),
       .off    = offsetof(config_t, http_user_agent),
       .opts   = PO_HIDDEN | PO_EXPERT,
       .group  = 8,
@@ -2831,9 +2831,9 @@ const idclass_t config_class = {
       .name   = N_("DSCP/TOS for streaming"),
       .desc   = N_("Differentiated Services Code Point / Type of "
                    "Service: Set the service class Tvheadend sends "
-                   "with each packet. Depending on the option selected "
-                   "this tells your router the prority in which to "
-                   "give packets sent from Tvheadend, this option does "
+                   "with each packet. Depending on the option selected, "
+                   "this tells your router the priority to assign to "
+                   "packets sent from Tvheadend. This option does "
                    "not usually need changing. See "
                    "https://en.wikipedia.org/wiki/"
                    "Differentiated_services for more information. "),
@@ -2911,7 +2911,7 @@ const idclass_t config_class = {
       .type   = PT_BOOL,
       .id     = "tvhtime_ntp_enabled",
       .name   = N_("Enable NTP driver"),
-      .desc   = N_("This will create an NTP driver (using shmem "
+      .desc   = N_("This will create an NTP driver (using a shmem "
                    "interface) that you can feed into ntpd. This can "
                    "be run without root privileges, but generally the "
                    "performance is not that great."),

@@ -34,6 +34,7 @@
 import { computed } from 'vue'
 import { useI18n } from '@/composables/useI18n'
 import { dvrStateKind, dvrStateLabel } from '@/utils/dvrState'
+import { fmtTimeRange } from './epgGridShared'
 
 const { t } = useI18n()
 
@@ -44,6 +45,7 @@ interface OverlayEntry {
   start_real: number
   stop_real: number
   sched_status: string
+  disp_title?: string
   /* When `false`, the entry is scheduled but won't actually
    * record. The bar dims to signal that distinction without
    * hiding the entry entirely (the user might want to see it's
@@ -106,6 +108,17 @@ const stateLabel = computed(
   () => dvrStateLabel(dvrStateKind(props.entry.sched_status), t) || props.entry.sched_status,
 )
 
+/* The state alone names every bar alike. Add the programme and its
+ * time, and say when the entry is disabled, which the eye gets from
+ * the dimmed bar. */
+const ariaLabel = computed(() => {
+  const state = isDisabled.value ? `${stateLabel.value} (${t('Disabled')})` : stateLabel.value
+  const what = [props.entry.disp_title, fmtTimeRange(props.entry.start, props.entry.stop)]
+    .filter(Boolean)
+    .join(', ')
+  return what ? `${state}: ${what}` : state
+})
+
 function styleFor(seg: Segment): Record<string, string> {
   if (props.orientation === 'horizontal') {
     return { left: `${seg.offset}px`, width: `${seg.length}px` }
@@ -128,6 +141,7 @@ function onClick() {
     }"
     :data-orientation="orientation"
     :title="stateLabel"
+    :aria-label="ariaLabel"
     @click="onClick"
   >
     <span

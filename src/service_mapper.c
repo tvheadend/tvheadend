@@ -638,7 +638,7 @@ static const idclass_t service_mapper_conf_class = {
                    "using fuzzy logic such as ignoring whitespace, case and "
                    "some channel suffixes such as HD. So 'Channel 5+1', "
                    "'Channel 5 +1', 'Channel 5+1HD' and 'Channel 5 +1HD' would "
-                   "all merge in to the same channel. The exact name chosen "
+                   "all merge into the same channel. The exact name chosen "
                    "depends on the order the channels are mapped."),
       .off    = offsetof(service_mapper_t, d.merge_same_name_fuzzy),
     },

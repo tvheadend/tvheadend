@@ -110,7 +110,7 @@ htsmsg_binary2_des0(htsmsg_t *msg, const uint8_t *buf, uint32_t len)
     len     -= p - buf;
     buf      = p;
 
-    if(len < namelen + datalen)
+    if (namelen > len || datalen > len - namelen)
       return -1;
 
     nlen = namelen ? htsmsg_malloc_align(type, namelen + 1) : 0;
@@ -166,7 +166,7 @@ htsmsg_binary2_des0(htsmsg_t *msg, const uint8_t *buf, uint32_t len)
     case HMF_S64:
       u64 = 0;
       for(i = datalen - 1; i >= 0; i--)
-	  u64 = (u64 << 8) | buf[i];
+        u64 = (u64 << 8) | buf[i];
       f->hmf_s64 = u64;
       break;
 
@@ -377,8 +377,8 @@ htsmsg_binary2_write(htsmsg_t *msg, uint8_t *ptr)
     case HMF_S64:
       u64 = f->hmf_s64;
       for(i = 0; i < l; i++) {
-	ptr[i] = u64;
-	u64 >>= 8;
+        ptr[i] = u64;
+        u64 >>= 8;
       }
       break;
 

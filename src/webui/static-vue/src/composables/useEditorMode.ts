@@ -42,6 +42,7 @@ import { computed, ref, watch, type ComputedRef, type Ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { UiLevel } from '@/types/access'
 import type { BaseRow } from '@/types/grid'
+import { createFocusReturn } from '@/utils/focusReturn'
 
 export interface EditorModeOptions {
   /**
@@ -203,11 +204,21 @@ export function useEditorMode(opts: EditorModeOptions): EditorModeHandle {
     return opts.editList.value
   })
 
+  /* The button or row the editor was opened from gets the keyboard
+   * focus back when the editor closes. Not after "Discard unsaved
+   * changes?": as that dialog leaves, PrimeVue gives the focus back
+   * to what had it before, a field of the drawer that is closing
+   * too, and the focus ends on <body>. */
+  const editorFocus = createFocusReturn('.idnode-editor')
+
   function openEditor(selected: BaseRow[]) {
     if (selected.length === 0) return
     if (selected.length === 1) {
       const uuid = selected[0].uuid
-      if (typeof uuid === 'string') editingUuid.value = uuid
+      if (typeof uuid === 'string') {
+        editorFocus.remember()
+        editingUuid.value = uuid
+      }
       return
     }
     /* 2+ rows: multi-edit. Collect string uuids defensively —
@@ -217,11 +228,15 @@ export function useEditorMode(opts: EditorModeOptions): EditorModeHandle {
     const uuids = selected
       .map((r) => r.uuid)
       .filter((u): u is string => typeof u === 'string' && !!u)
-    if (uuids.length >= 2) editingUuids.value = uuids
+    if (uuids.length >= 2) {
+      editorFocus.remember()
+      editingUuids.value = uuids
+    }
   }
 
   function openCreate(subclass?: string) {
     if (!opts.createBase) return
+    editorFocus.remember()
     creatingBase.value = opts.createBase
     creatingSubclass.value = subclass ?? null
     creatingParentScope.value = null
@@ -233,17 +248,21 @@ export function useEditorMode(opts: EditorModeOptions): EditorModeHandle {
     params: Record<string, unknown>
   }) {
     if (!opts.createBase) return
+    editorFocus.remember()
     creatingBase.value = opts.createBase
     creatingSubclass.value = null
     creatingParentScope.value = scope
   }
 
   function closeEditor() {
+    const wasOpen =
+      editingUuid.value !== null || editingUuids.value !== null || creatingBase.value !== null
     editingUuid.value = null
     editingUuids.value = null
     creatingBase.value = null
     creatingSubclass.value = null
     creatingParentScope.value = null
+    if (wasOpen) editorFocus.restore()
   }
 
   function flipToEdit(uuid: string) {

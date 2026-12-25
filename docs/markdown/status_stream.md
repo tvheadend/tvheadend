@@ -51,7 +51,7 @@ This is a read-only tab; nothing is configurable.
 weak signal or interference, note that some devices can send a false value.
 
 **Transport Errors**
-: Number of transport streams errors. A fast increasing value here can
+: Number of transport stream errors. A fast-increasing value here can
 indicate signal issues. Device drivers can sometimes send garbage data at
 the beginning of a stream, as long as the value doesn't increase at a fast
 pace and you have no playback issues, there is nothing to worry about.
@@ -62,8 +62,8 @@ pace and you have no playback issues, there is nothing to worry about.
 **SNR**
 : Signal (To) Noise Ratio. [The level of a desired signal to the level of background noise](https://en.wikipedia.org/wiki/Signal-to-noise_ratio),
 note that not all devices supply correct signal information,
-the value here can sometimes be ambiguous.
+so the value here can sometimes be ambiguous.
 
 **Signal Strength**
 : The signal strength as reported by the device, note that not all devices
-supply correct signal information, the value here can sometimes be ambiguous
+supply correct signal information, so the value here can sometimes be ambiguous

@@ -107,6 +107,7 @@ import {
   serverParamsFromFilters as serverParamsFromFiltersPure,
   uniqueChannelUuidByName,
   withGlobalFiltersCleared,
+  withStartFloor,
 } from './epgTableFilters'
 import { regexEscape } from '@/utils/regexEscape'
 import { applyInMemorySort } from './epgTableSort'
@@ -116,18 +117,19 @@ import {
   applyResponse,
   buildGroupedVisibleRows,
   emptyClusterPagingState,
-  getLoadedCount,
   hasMore as clusterHasMore,
   invalidate as invalidateClusterPaging,
   isEmpty as clusterIsEmpty,
   isLoaded as clusterIsLoaded,
   isLoading as clusterIsLoading,
+  nextPage,
   startFetch,
   type ClusterPagingState,
 } from './clusterPaging'
 import { useClusterPagingObserver } from '@/composables/useClusterPagingObserver'
 import LoadMoreCell from '@/components/LoadMoreCell.vue'
 import { mergeFreshEvents } from '@/composables/epgEventMerge'
+import { createDebounce } from '@/utils/debounce'
 import { summaryText } from '@/utils/gridSummary'
 import { ArrowDown, ArrowUp, HelpCircle, Search, X as XIcon } from 'lucide-vue-next'
 import { useHelp } from '@/composables/useHelp'
@@ -776,32 +778,32 @@ const stubRows = computed<EpgRow[]>(() => {
  * Per-cluster paginated fetch. One helper handles both group
  * axes — branches on `groupField` to build the cluster's filter
  * (channel-name bound vs date range) and sends a server query
- * with `start=<offset>&limit=<CLUSTER_PAGE_SIZE>`. Mirrors the
+ * for the rows from the cluster's floor, at row offset 0 (see
+ * `clusterPaging.ts` for why not by offset). Mirrors the
  * flat-mode `loadPage` shape, scoped to one cluster.
  *
  * State transitions go through the pure reducers in
  * `clusterPaging.ts`:
  *   - `startFetch` records loading + returns the current
  *     generation token (or null when already loading → bail).
- *   - `applyResponse` records the new loadedCount + totalCount
- *     OR discards when the recorded generation no longer
- *     matches (filter / sort / groupField changed mid-fetch).
+ *   - `applyResponse` records the new floor and counts OR
+ *     discards when the recorded generation no longer matches
+ *     (filter / sort / groupField changed mid-fetch).
  *   - `applyError` records the failure + clears loading.
  *
  * Events arrive via `mergeFreshEvents` which dedupes by
  * eventId — the initial flat-mode 100 may overlap a cluster's
- * first page; the dedup keeps `state.events` clean. Note that
- * the cursor advances by the SERVER-reported response length,
- * not the dedup-reduced length — see `clusterPaging.applyResponse`
- * for the rationale.
+ * first page, and a page repeats the rows at the floor of the
+ * page before. The dedup keeps `state.events` clean.
  */
-async function fetchClusterPage(key: string, offset: number): Promise<void> {
+async function fetchClusterPage(key: string): Promise<void> {
   const gf = state.viewOptions.value.groupField
   if (gf !== 'channelName' && gf !== 'start') return
 
   /* Re-entry guard via the reducer — bails when this cluster is
    * already mid-fetch. Otherwise records loading + returns the
    * generation token to compare against later. */
+  const page = nextPage(clusterPaging.value, key, CLUSTER_PAGE_SIZE)
   const started = startFetch(clusterPaging.value, key)
   if (started === null) return
   clusterPaging.value = started.state
@@ -829,16 +831,17 @@ async function fetchClusterPage(key: string, offset: number): Promise<void> {
       return
     }
 
+    const filter = page.floor === null ? built.filter : withStartFloor(built.filter, page.floor)
     const resp = await apiCall<GridResponse<EpgRow>>('epg/events/grid', {
-      start: offset,
-      limit: CLUSTER_PAGE_SIZE,
+      start: 0,
+      limit: page.limit,
       sort: 'start',
       dir: 'ASC',
       ...params,
       /* After `params`: the cluster's own channel overrides an
        * exact channel pick from the global filter state. */
       ...built.params,
-      filter: JSON.stringify(built.filter),
+      filter: JSON.stringify(filter),
     })
     const entries = resp.entries ?? []
     /* Merge first — even if the response turns out to be stale
@@ -847,24 +850,15 @@ async function fetchClusterPage(key: string, offset: number): Promise<void> {
      * by eventId). The state update below is what makes the
      * events visible in the grouped pipeline. */
     state.events.value = mergeFreshEvents(state.events.value, entries)
-    /* End-of-data clamp. A short page (`entries.length <
-     * CLUSTER_PAGE_SIZE`) is the canonical pagination signal
-     * that the server has no further rows under this filter,
-     * regardless of what `resp.totalCount` reports. Without
-     * this clamp, a server whose totalCount drifts above the
-     * actual deliverable row count would leave `hasMore = true`
-     * indefinitely and pin the sentinel "Loading more events…"
-     * at the cluster's tail. */
-    const isShortPage = entries.length < CLUSTER_PAGE_SIZE
-    const newLoadedCount = getLoadedCount(clusterPaging.value, key) + entries.length
-    const reportedTotal = resp.totalCount ?? entries.length
-    const effectiveTotal = isShortPage ? newLoadedCount : reportedTotal
+    /* A reply shorter than the limit is the end of the cluster,
+     * whatever `resp.totalCount` says (`applyResponse`). */
     clusterPaging.value = applyResponse(
       clusterPaging.value,
       key,
       fetchGeneration,
-      entries.length,
-      effectiveTotal,
+      entries.map((e) => e.start ?? 0),
+      resp.totalCount ?? entries.length,
+      page.limit,
     )
   } catch (e) {
     const err = e instanceof Error ? e : new Error(String(e))
@@ -882,15 +876,13 @@ async function fetchClusterPage(key: string, offset: number): Promise<void> {
 /*
  * Sentinel-driven load-more. Called by the
  * `useClusterPagingObserver` callback when a cluster's sentinel
- * row scrolls into view. Advances the cursor to the current
- * loadedCount + fires the next page. The fetchClusterPage
- * helper's own re-entry guard protects against rapid-fire
- * intersection events.
+ * row scrolls into view. Fires the next page from the
+ * cluster's floor. The fetchClusterPage helper's own re-entry
+ * guard protects against rapid-fire intersection events.
  */
 async function onLoadMoreForCluster(key: string): Promise<void> {
   if (!clusterHasMore(clusterPaging.value, key)) return
-  const offset = getLoadedCount(clusterPaging.value, key)
-  await fetchClusterPage(key, offset)
+  await fetchClusterPage(key)
 }
 
 /*
@@ -949,7 +941,7 @@ function onRowGroupExpand(groupValue: unknown): void {
     !clusterIsLoaded(clusterPaging.value, groupValue) &&
     !clusterIsLoading(clusterPaging.value, groupValue)
   ) {
-    fetchClusterPage(groupValue, 0).catch(() => undefined)
+    fetchClusterPage(groupValue).catch(() => undefined)
   }
 }
 
@@ -993,7 +985,7 @@ function invalidateGroupedAndRefetch(): void {
    * the new filter shape. Collapsed clusters lazily re-fetch
    * on the next expand. */
   for (const key of expandedClusterKeys.value) {
-    fetchClusterPage(key, 0).catch(() => undefined)
+    fetchClusterPage(key).catch(() => undefined)
   }
 }
 
@@ -1405,9 +1397,7 @@ function dispatchFilterRefresh(): void {
      * downstream refetch is gated on queryResults === null
      * (refetchFromPageZero early-returns in query mode for
      * race safety), so strip before falling through. */
-    queryResults.value = null
-    queryError.value = null
-    queryLoading.value = false
+    leaveTitleQuery()
   }
   switch (decision.action) {
     case 'fire-title-query':
@@ -1502,6 +1492,25 @@ const queryResults = ref<EpgRow[] | null>(null)
 const queryLoading = ref(false)
 const queryError = ref<Error | null>(null)
 let queryToken = 0
+/* The token of the title query that is on its way, null once its
+ * answer is in. One is on its way while this equals `queryToken`. */
+let queryOutToken: number | null = null
+/* News came while a title query was on its way, see `rerunTitleQuery`. */
+let rerunWanted = false
+
+function titleQueryIsOut(): boolean {
+  return queryOutToken === queryToken
+}
+
+/* The end of a title search. The new token drops an answer that is
+ * still on its way. */
+function leaveTitleQuery(): void {
+  queryToken += 1
+  rerunWanted = false
+  queryResults.value = null
+  queryError.value = null
+  queryLoading.value = false
+}
 
 /* Title-search scope is persisted via `EpgViewOptions.titleSearchMode`
  * (see `epgViewOptions.ts` for the type's server-side semantics).
@@ -1523,6 +1532,20 @@ const titleSearchModeOptions = computed(() => [
   { value: 'mergetext' as TitleSearchMode, label: t('Merged text') },
 ])
 
+/* The fresh rows, with the previous object kept for every row the
+ * server sent unchanged. An open drawer resets its profile pick and
+ * closes Other showings when its event object changes. */
+function keepUnchangedRows(previous: EpgRow[] | null, fresh: EpgRow[]): EpgRow[] {
+  if (previous === null) return fresh
+  const old = new Map(previous.map((e) => [e.eventId, e] as const))
+  const rows = fresh.map((e) => {
+    const was = old.get(e.eventId)
+    return was !== undefined && JSON.stringify(was) === JSON.stringify(e) ? was : e
+  })
+  const same = rows.length === previous.length && rows.every((e, i) => e === previous[i])
+  return same ? previous : rows
+}
+
 /* Fire (or refire) the title-search query under the current
  * filter state. Pure helper — the dispatch watch below decides
  * WHEN to call it (any time title or any global axis changes
@@ -1531,18 +1554,27 @@ const titleSearchModeOptions = computed(() => [
  *
  * When called with no title, clears query state and lets the
  * dispatch path fall back to flat / grouped mode for the next
- * refresh. */
-async function fireTitleQuery(title: string): Promise<void> {
+ * refresh.
+ *
+ * `quiet` is for the rerun after news from the server (see
+ * `rerunTitleQuery`): the rows stay on screen without a loading
+ * state, and a failed fetch keeps them. */
+async function fireTitleQuery(title: string, quiet = false): Promise<void> {
   if (!title) {
-    queryResults.value = null
-    queryError.value = null
-    queryLoading.value = false
+    leaveTitleQuery()
     return
   }
   queryToken += 1
   const myToken = queryToken
-  queryLoading.value = true
-  queryError.value = null
+  queryOutToken = myToken
+  if (!quiet) {
+    /* Sent after any news so far, so it brings them. A rerun that
+     * waits for its debounce has nothing left to bring either. */
+    rerunWanted = false
+    rerunTitleQuery.cancel()
+    queryLoading.value = true
+    queryError.value = null
+  }
   try {
     /* Route through the shared translator + title-search
      * wrapper so global filter axes (Time window, Genre,
@@ -1557,26 +1589,54 @@ async function fireTitleQuery(title: string): Promise<void> {
     const params = buildTitleSearchQueryParams(base, title, titleSearchMode.value)
     const resp = await apiCall<GridResponse<EpgRow>>('epg/events/grid', params)
     if (myToken !== queryToken) return
-    const entries = resp.entries ?? []
-    queryResults.value = entries
-    /* Also merge into state.events so the drawer's
-     * selectedEvent lookup (which searches state.events.value)
-     * can resolve clicks on query-result rows. Without this,
-     * rows visible only because of the title-search query
-     * mode swallow clicks silently — `selectedEvent.find`
-     * doesn't see them and the drawer never opens. dedupe is
-     * by eventId via mergeFreshEvents; state.events grows by
-     * at most 5000 rows per query (server-side cap on the
-     * title query), bounded acceptably for the session. */
-    state.events.value = mergeFreshEvents(state.events.value, entries)
+    /* The rows stay out of `state.events`: a full refresh replaces
+     * that list with its first page and asks for as many rows as the
+     * list holds. */
+    const rows = keepUnchangedRows(queryResults.value, resp.entries ?? [])
+    if (rows !== queryResults.value) queryResults.value = rows
+    queryError.value = null
   } catch (e) {
-    if (myToken !== queryToken) return
+    if (myToken !== queryToken || quiet) return
     queryError.value = e instanceof Error ? e : new Error(String(e))
     queryResults.value = []
   } finally {
-    if (myToken === queryToken) queryLoading.value = false
+    if (myToken === queryToken) {
+      queryOutToken = null
+      queryLoading.value = false
+      if (rerunWanted) {
+        rerunWanted = false
+        rerunTitleQuery()
+      }
+    }
   }
 }
+
+/* Fetch the title search rows again after news from the server.
+ * One title query at a time: a rerun that took the place of a search
+ * the user started would hide its error, and reruns that kept taking
+ * each other's place would never show an answer on a slow server. */
+const TITLE_RERUN_DEBOUNCE_MS = 250
+const rerunTitleQuery = createDebounce(() => {
+  const title = effectiveTitle.value
+  if (!title) return
+  if (titleQueryIsOut()) {
+    rerunWanted = true
+    return
+  }
+  if (queryResults.value === null) return
+  fireTitleQuery(title, true).catch(() => undefined)
+}, TITLE_RERUN_DEBOUNCE_MS)
+
+watch(state.eventsNews, () => {
+  if (queryResults.value !== null || titleQueryIsOut()) rerunTitleQuery()
+})
+
+/* The new token drops an answer that comes after the view is gone,
+ * so it cannot ask for a rerun then. */
+onBeforeUnmount(() => {
+  rerunTitleQuery.cancel()
+  queryToken += 1
+})
 
 /* Dispatcher watch — must live below `titleSearchMode` /
  * `queryResults` declarations. `watch()` invokes its source
@@ -1917,12 +1977,15 @@ const virtualScrollerOptions = computed(() =>
 /* ---- Drawer state — single-click row → toggleDrawer (click-to-peek,
  * click the same row again to close).
  *
- * `state.selectedEvent` (a ComputedRef) resolves the open drawer's
- * eventId against `state.events` on every read, so the drawer
- * re-renders the new row instance after a Comet refetch. Returns
- * null when the eventId is no longer in the loaded set; the drawer
- * closes naturally. */
-const selectedEvent = computed<EpgEventDetail | null>(() => state.selectedEvent.value)
+ * The open event comes from the rows of a title search first, which
+ * need not be in `state.events`, then from `state.events`. The
+ * drawer closes when neither holds the event any more. It follows
+ * the event, not the filter. */
+const selectedEvent = computed<EpgEventDetail | null>(() => {
+  const id = state.selectedEventId.value
+  const row = id === null ? undefined : queryResults.value?.find((e) => e.eventId === id)
+  return row ?? state.selectedEvent.value
+})
 
 function onRowClick(row: Record<string, unknown>) {
   /* Stub rows are synthetic placeholders that exist solely to

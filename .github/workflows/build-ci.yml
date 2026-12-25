@@ -267,7 +267,23 @@ jobs:
       - name: Setup container
         run: |
           docker pull ${{ matrix.container[0] }}
-          docker run $SECCOMP --name build-container -d -e GITHUB_ACTIONS=true -v ${{ github.workspace }}:/workspace ${{ matrix.container[0] }} tail -f /dev/null
+          start() {
+            docker rm -f build-container >/dev/null 2>&1 || true
+            docker run $SECCOMP --name build-container -d -e GITHUB_ACTIONS=true -v ${{ github.workspace }}:/workspace ${{ matrix.container[0] }} tail -f /dev/null
+            sleep 2
+            [ "$(docker inspect -f '{{.State.Running}}' build-container)" = true ]
+          }
+          stopped() {
+            docker logs build-container
+            docker inspect -f 'Container exited with code {{.State.ExitCode}} {{.State.Error}}' build-container
+          }
+          if ! start; then
+            stopped
+            # some arm64 runner hosts cannot run 32-bit ARM code
+            echo "::warning::The container did not start natively, retrying with QEMU"
+            docker run --privileged --rm tonistiigi/binfmt --install arm
+            start || { stopped; exit 1; }
+          fi
       - name: Fix old debian apt
         if: endsWith(matrix.container[0], 'debian:stretch') || endsWith(matrix.container[0], 'debian:buster') || endsWith(matrix.container[0], 'debian:bullseye')
         env:
@@ -292,6 +308,10 @@ jobs:
             apt-get update -y
             DEBIAN_FRONTEND=noninteractive apt-get install --force-yes -y cmake git build-essential pkg-config gettext libavahi-client-dev libssl-dev zlib1g-dev wget bzip2 git-core liburiparser-dev libdvbcsa-dev python3 python3-requests debhelper ccache lsb-release libpcre2-dev
         run: docker exec build-container bash -c "$SCRIPT"
+      - name: Use GNU chmod on armv7 resolute
+        # the default Rust chmod fails with EOVERFLOW when run under QEMU
+        if: matrix.container[0] == 'arm32v7/ubuntu:resolute'
+        run: docker exec build-container bash -c "apt-get install -y gnu-coreutils && ln -s /usr/bin/gnuchmod /usr/local/bin/chmod"
       - uses: actions/checkout@v3
         with:
           fetch-depth: 0
@@ -309,9 +329,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .staticlib
-          key: staticlib-${{ matrix.container[1] }}-${{ github.sha }}
-          restore-keys: |
-            staticlib-${{ matrix.container[1] }}-
+          key: staticlib-${{ matrix.container[1] }}-${{ hashFiles('Makefile.ffmpeg', 'Makefile.hdhomerun', 'configure', 'support/configure.inc', 'Autobuild/*.sh') }}
       - name: build
         env:
           SCRIPT: |
@@ -381,9 +399,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .staticlib
-          key: staticlib-fedora-${{ matrix.releasever }}-${{ matrix.runner }}-${{ github.sha }}
-          restore-keys: |
-            staticlib-fedora-${{ matrix.releasever }}-${{ matrix.runner }}-
+          key: staticlib-fedora-${{ matrix.releasever }}-${{ matrix.runner }}-${{ hashFiles('Makefile.ffmpeg', 'Makefile.hdhomerun', 'configure', 'support/configure.inc', 'rpm/tvheadend.spec.in', 'support/ci-rpm-build.sh') }}
       - name: build
         run: support/ci-rpm-build.sh ${{ matrix.releasever }}
       - name: copy-result
@@ -426,9 +442,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .staticlib
-          key: staticlib-el-${{ matrix.releasever }}-${{ matrix.runner }}-${{ github.sha }}
-          restore-keys: |
-            staticlib-el-${{ matrix.releasever }}-${{ matrix.runner }}-
+          key: staticlib-el-${{ matrix.releasever }}-${{ matrix.runner }}-${{ hashFiles('Makefile.ffmpeg', 'Makefile.hdhomerun', 'configure', 'support/configure.inc', 'rpm/tvheadend.spec.in', 'support/ci-rpm-build.sh') }}
       - name: build
         run: support/ci-rpm-build.sh ${{ matrix.releasever }}
       - name: copy-result

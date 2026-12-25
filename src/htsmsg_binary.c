@@ -51,7 +51,7 @@ htsmsg_binary_des0(htsmsg_t *msg, const uint8_t *buf, size_t len)
     buf += 6;
     len -= 6;
     
-    if(len < namelen + datalen)
+    if (namelen > len || datalen > len - namelen)
       return -1;
 
     nlen = namelen ? htsmsg_malloc_align(type, namelen + 1) : 0;
@@ -107,7 +107,7 @@ htsmsg_binary_des0(htsmsg_t *msg, const uint8_t *buf, size_t len)
     case HMF_S64:
       u64 = 0;
       for(i = datalen - 1; i >= 0; i--)
-	  u64 = (u64 << 8) | buf[i];
+        u64 = (u64 << 8) | buf[i];
       f->hmf_s64 = u64;
       break;
 
@@ -243,8 +243,8 @@ htsmsg_binary_count(htsmsg_t *msg)
     case HMF_S64:
       u64 = f->hmf_s64;
       while(u64 != 0) {
-	len++;
-	u64 = u64 >> 8;
+        len++;
+        u64 = u64 >> 8;
       }
       break;
 
@@ -290,8 +290,8 @@ htsmsg_binary_write(htsmsg_t *msg, uint8_t *ptr)
       u64 = f->hmf_s64;
       l = 0;
       while(u64 != 0) {
-	l++;
-	u64 = u64 >> 8;
+        l++;
+        u64 = u64 >> 8;
       }
       break;
 
@@ -335,8 +335,8 @@ htsmsg_binary_write(htsmsg_t *msg, uint8_t *ptr)
     case HMF_S64:
       u64 = f->hmf_s64;
       for(i = 0; i < l; i++) {
-	ptr[i] = u64;
-	u64 = u64 >> 8;
+        ptr[i] = u64;
+        u64 = u64 >> 8;
       }
       break;
 
@@ -344,7 +344,7 @@ htsmsg_binary_write(htsmsg_t *msg, uint8_t *ptr)
       if (f->hmf_bool)
         ptr[0] = 1;
       break;
-		    
+
     case HMF_UUID:
       memcpy(ptr, f->hmf_uuid, UUID_BIN_SIZE);
       break;

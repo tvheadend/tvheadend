@@ -174,7 +174,7 @@ async function copyBuildConfig(): Promise<void> {
     </section>
 
     <section v-if="info" class="about__section">
-      <h3 class="about__section-title">{{ t('About') }}</h3>
+      <h2 class="about__section-title">{{ t('About') }}</h2>
       <dl class="about__details">
         <template v-if="info.sw_version">
           <dt>{{ t('Version') }}</dt>
@@ -220,7 +220,7 @@ async function copyBuildConfig(): Promise<void> {
     </section>
 
     <section class="about__section">
-      <h3 class="about__section-title">{{ t('Credits') }}</h3>
+      <h2 class="about__section-title">{{ t('Credits') }}</h2>
       <!-- Vue UI stack — what this page (and the rest of the
            new admin UI) is built on. Listed first because
            it's what the user is currently looking at. -->

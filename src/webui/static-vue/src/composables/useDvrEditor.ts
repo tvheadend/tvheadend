@@ -32,6 +32,7 @@
  */
 import { effectScope, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { createFocusReturn } from '@/utils/focusReturn'
 
 /* Module-level singleton state. The watchers below are registered
  * exactly once on the first `useDvrEditor()` call — typically
@@ -39,6 +40,12 @@ import { useRoute, useRouter } from 'vue-router'
  * `useDvrEditor()` calls (from EPG callers) just hand back the
  * same handle. */
 const editingUuid = ref<string | null>(null)
+
+/* The recording bar or EPG event the editor was opened from gets
+ * the keyboard focus back when the editor closes. At module level
+ * like the state: the EPG views open the editor and AppShell closes
+ * it, each through its own handle. */
+const editorFocus = createFocusReturn('.idnode-editor')
 
 /* Vue-router composables (`useRoute`, `useRouter`) require a
  * component context, so the watchers are wired lazily on first
@@ -84,6 +91,8 @@ function wireWatchers() {
         if (!isEpgRoute(path)) return
         if (typeof uuid !== 'string' || !uuid) return
         if (editingUuid.value === uuid) return
+        /* Drops the opener of an editor that a route change closed. */
+        editorFocus.remember()
         editingUuid.value = uuid
       },
       { immediate: true }
@@ -126,11 +135,14 @@ export function useDvrEditor() {
   wireWatchers()
 
   function open(uuid: string) {
+    editorFocus.remember()
     editingUuid.value = uuid
   }
 
   function close() {
+    const wasOpen = editingUuid.value !== null
     editingUuid.value = null
+    if (wasOpen) editorFocus.restore()
   }
 
   return { editingUuid, open, close }

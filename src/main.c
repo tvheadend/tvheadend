@@ -78,7 +78,7 @@
 #include "memoryinfo.h"
 #include "watchdog.h"
 #include "tprofile.h"
-#if CONFIG_LINUXDVB_CA
+#if ENABLE_LINUXDVB_CA
 #include "input/mpegts/en50221/en50221.h"
 #endif
 
@@ -886,7 +886,7 @@ main(int argc, char **argv)
 
     {   0, NULL,        N_("Service configuration"),   OPT_BOOL, NULL         },
     { 'c', "config",    N_("Alternate configuration path"), OPT_STR,  &opt_config  },
-    { 'B', "nobackup",  N_("Don't backup configuration tree at upgrade"), OPT_BOOL, &opt_nobackup },
+    { 'B', "nobackup",  N_("Don't back up configuration tree at upgrade"), OPT_BOOL, &opt_nobackup },
     { 'f', "fork",      N_("Fork and run as daemon"),  OPT_BOOL, &opt_fork    },
     { 'u', "user",      N_("Run as user"),             OPT_STR,  &opt_user    },
     { 'g', "group",     N_("Run as group"),            OPT_STR,  &opt_group   },
@@ -1289,7 +1289,7 @@ main(int argc, char **argv)
   tvh_thread_create(&mtimer_tid, NULL, mtimer_thread, NULL, "mtimer");
   tvh_thread_create(&tasklet_tid, NULL, tasklet_thread, NULL, "tasklet");
 
-#if CONFIG_LINUXDVB_CA
+#if ENABLE_LINUXDVB_CA
   en50221_register_apps();
 #endif
 
@@ -1409,6 +1409,10 @@ main(int argc, char **argv)
   //       we need to disable the gtimer_arm call in epg_save()
   tvh_mutex_lock(&global_lock);
   tvhftrace(LS_MAIN, epg_save);
+
+  /* what was changed in the last seconds is saved before the nodes go:
+   * later a channel would be saved without its services */
+  idnode_save_flush();
 
 #if ENABLE_TIMESHIFT
   tvhftrace(LS_MAIN, timeshift_term);

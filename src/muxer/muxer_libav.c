@@ -97,7 +97,7 @@ lav_muxer_write(void *opaque, uint8_t *buf, int buf_size)
       lm->m_eos = 1;
     lm->m_errors++;
   }
-
+  
   /* No room to notify about errors here. */
   /* We need to complete av_write_trailer() to free */
   /* all associated structures. */

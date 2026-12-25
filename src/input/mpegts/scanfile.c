@@ -467,11 +467,11 @@ str_trim(char *s)
 }
 
 #define mux_fail0(r, text) do { \
-  tvhtrace(LS_SCANFILE, text); \
+  if (!fail[0]) snprintf(fail, sizeof(fail), text); \
   ((r) = -1); \
 } while (0)
 #define mux_fail(r, text, val) do { \
-  tvhtrace(LS_SCANFILE, text, val); \
+  if (!fail[0]) snprintf(fail, sizeof(fail), text, val); \
   ((r) = -1); \
 } while (0)
 #define mux_ok(r)   ((r) = ((r) > 0) ? 0 : (r))
@@ -483,7 +483,7 @@ scanfile_load_dvbv5
     char *line, fb_file *fp, int test )
 {
   int res = 1, r = 1, i;
-  char buf[256];
+  char buf[256], fail[sizeof(buf) + 64] = "";
   char *s, *t;
   const char *x;
   dvb_mux_conf_t *mux;
@@ -580,6 +580,8 @@ scanfile_load_dvbv5
   } else if (mux->dmc_fe_delsys == DVB_SYS_DVBS ||
              mux->dmc_fe_delsys == DVB_SYS_DVBS2) {
 
+    int32_t sid;
+
     mux->dmc_fe_modulation =
       mux->dmc_fe_delsys == DVB_SYS_DVBS2 ? DVB_MOD_PSK_8 : DVB_MOD_QPSK;
     mux->u.dmc_fe_qpsk.fec_inner = DVB_FEC_AUTO;
@@ -598,17 +600,17 @@ scanfile_load_dvbv5
       if ((mux->dmc_fe_rolloff = dvb_str2rolloff(x)) == -1)
         mux_fail(r, "wrong rolloff '%s'", x);
     if ((x = htsmsg_get_str(l, "PILOT")))
-      if ((mux->dmc_fe_pilot = dvb_str2rolloff(x)) == -1)
+      if ((mux->dmc_fe_pilot = dvb_str2pilot(x)) == -1)
         mux_fail(r, "wrong pilot '%s'", x);
-    if (htsmsg_get_s32(l, "STREAM_ID", &r)) {
+    if (htsmsg_get_s32(l, "STREAM_ID", &sid) || sid < 0) {
       mux->dmc_fe_stream_id = DVB_NO_STREAM_ID_FILTER;
       mux->dmc_fe_pls_mode = 0;
       mux->dmc_fe_pls_code = 1;
     }
     else {
-      mux->dmc_fe_stream_id = r&0xff;
-      mux->dmc_fe_pls_mode = (r>>26)&0x3;
-      mux->dmc_fe_pls_code = (r>>8)&0x3FFFF;
+      mux->dmc_fe_stream_id = sid&0xff;
+      mux->dmc_fe_pls_mode = (sid>>26)&0x3;
+      mux->dmc_fe_pls_code = (sid>>8)&0x3FFFF;
     }
 
     if (htsmsg_get_u32(l, "PLS_CODE", &mux->dmc_fe_pls_code) == 0)
@@ -722,6 +724,14 @@ scanfile_load_dvbv5
   htsmsg_destroy(l);
 
   if (r) {
+    if (r < 0) {
+      if (test)
+        tvhtrace(LS_SCANFILE, "%s: skipping mux with frequency %u: %s",
+                 path, mux->dmc_fe_freq, fail);
+      else
+        tvhwarn(LS_SCANFILE, "%s: skipping mux with frequency %u: %s",
+                path, mux->dmc_fe_freq, fail);
+    }
     free(mux);
   } else {
     dvb_mux_conf_str(mux, buf, sizeof(buf));

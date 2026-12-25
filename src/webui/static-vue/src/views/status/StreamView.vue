@@ -284,7 +284,6 @@ function buildActions(selection: StatusEntry[], clearSelection: () => void): Act
       :metrics="['bps']"
       units="bits"
       :row-label="rowLabel"
-      :noun="t('input')"
     />
   </div>
 </template>

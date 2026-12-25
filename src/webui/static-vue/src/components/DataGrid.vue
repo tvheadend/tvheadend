@@ -1631,6 +1631,11 @@ function scrollToIndex(
 }
 
 defineExpose({
+  /* The rows in the order the table shows them: with grouping on,
+   * by group first and by the sort column within a group. A view
+   * that steps from row to row (the DVR details drawer) needs this
+   * order, not the one the rows arrived in. */
+  displayedEntries: entriesForTable,
   selectionProxy,
   clearSelection,
   toggleSelect: toggleSelectInternal,
@@ -1647,7 +1652,7 @@ defineExpose({
     <!-- Error banner -->
     <div v-if="error" :class="['data-grid__error', `${bemPrefix}__error`]">
       <slot name="error" :error="error">
-        <strong>Failed to load:</strong> {{ error.message }}
+        <strong>{{ t('Failed to load:') }}</strong> {{ error.message }}
       </slot>
     </div>
 

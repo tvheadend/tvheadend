@@ -31,8 +31,8 @@ individually.
 **One operational caveat for Adaptive.** The "actual-TS observed"
 state is per session and resets when tvheadend restarts. For a
 short window at startup, other-TS may briefly overwrite the
-detailed EPG until each service's own actual-TS schedule is re-
-observed in the new session. DVR entries whose link to an EPG
+detailed EPG until each service's own actual-TS schedule is
+re-observed in the new session. DVR entries whose link to an EPG
 event was made before the restart are reconnected by the existing
 fuzzy-match fallback in `dvr_entry_fuzzy_match` once actual-TS
 data returns. The one remaining edge is a recording already in

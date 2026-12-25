@@ -66,6 +66,7 @@ import IdnodeGrid from '@/components/IdnodeGrid.vue'
 import { useIdnodeClassStore } from '@/stores/idnodeClass'
 import ActionMenu from '@/components/ActionMenu.vue'
 import IdnodeEditor from '@/components/IdnodeEditor.vue'
+import DvrEntryDrawer from './DvrEntryDrawer.vue'
 import EpgRelatedDialog from '@/components/EpgRelatedDialog.vue'
 import EpgEventDrawer, { type EpgEventDetail } from '@/views/epg/EpgEventDrawer.vue'
 import type { EpgRelatedMode } from '@/composables/useEpgRelatedFetch'
@@ -74,8 +75,10 @@ import type { BaseRow, GlobalFilterSpec } from '@/types/grid'
 import type { ActionDef } from '@/types/action'
 import { useBulkAction } from '@/composables/useBulkAction'
 import { useEditorMode } from '@/composables/useEditorMode'
+import { useDvrDetails } from '@/composables/useDvrDetails'
 import { DVR_FIELDS, DVR_GROUPABLE_FIELDS, withServerPriEnum } from './dvrFieldDefs'
-import { adminAwareEditList, buildAddEditDeleteActions } from './dvrToolbarHelpers'
+import { adminAwareEditList, buildAddEditDeleteActions, dvrDetailsAction } from './dvrToolbarHelpers'
+import { dvrDetailsColumn } from './dvrEntryColumns'
 import { useI18n } from '@/composables/useI18n'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
 import { useToastNotify } from '@/composables/useToastNotify'
@@ -84,6 +87,7 @@ import { recordAiring, switchToAiring } from './dvrAiringActions'
 const { t } = useI18n()
 import { makeKodiPlainFmt } from '@/views/epg/kodiText'
 import { useAccessStore } from '@/stores/access'
+import { createFocusReturn } from '@/utils/focusReturn'
 
 const access = useAccessStore()
 const kodiFmt = makeKodiPlainFmt(() => !!access.data?.label_formatting)
@@ -181,6 +185,9 @@ const cols: ColumnDef[] = [
    * `format` names a skipped rerun; other rows fall through to
    * their `status` text as the icon's label. */
   { field: 'sched_status', ...DVR_FIELDS.sched_status, format: (_v, row) => skippedLabel(row) },
+  /* Info icon, the other half of Classic's "Details" column. It
+   * opens the recording details drawer, set up further down. */
+  dvrDetailsColumn((row) => showDetails(row)),
   /* Basic */
   { field: 'enabled', ...DVR_FIELDS.enabled, editable: true },
   { field: 'disp_title', ...DVR_FIELDS.disp_title, format: kodiFmt, editable: true },
@@ -429,6 +436,32 @@ const selectedDvrUuid = ref<string | null>(null)
 const confirmDialog = useConfirmDialog()
 const toast = useToastNotify()
 
+/* Recording details drawer (DvrEntryDrawer), opened from the info
+ * icon of a row. One side drawer at a time: it closes when the editor
+ * or the EPG event drawer opens (see useDvrDetails), and opening it
+ * closes the EPG event drawer. */
+const {
+  detailUuid,
+  canPrevious,
+  canNext,
+  openDetails,
+  closeDetails,
+  previousDetails,
+  nextDetails,
+} = useDvrDetails(
+  () => gridRef.value,
+  () =>
+    editingUuid.value !== null ||
+    editingUuids.value !== null ||
+    creatingBase.value !== null ||
+    epgDrawerEvent.value !== null,
+)
+
+function showDetails(row: BaseRow): void {
+  epgDrawerEvent.value = null
+  openDetails(row)
+}
+
 function openEpgDialog(selection: BaseRow[], mode: EpgRelatedMode): void {
   const id = selection[0]?.broadcast
   if (typeof id !== 'number' || id <= 0) return
@@ -439,12 +472,19 @@ function openEpgDialog(selection: BaseRow[], mode: EpgRelatedMode): void {
   epgDialogVisible.value = true
 }
 
+/* The dialog row the drawer was opened from gets the keyboard focus
+ * back when the drawer closes. */
+const epgDrawerFocus = createFocusReturn('.epg-event-drawer')
+
 function onEpgEventSelected(event: EpgEventDetail): void {
+  epgDrawerFocus.remember()
   epgDrawerEvent.value = event
 }
 
 function onEpgDrawerClose(): void {
+  const wasOpen = epgDrawerEvent.value !== null
   epgDrawerEvent.value = null
+  if (wasOpen) epgDrawerFocus.restore()
 }
 
 /* Drop the captured DVR uuid once the dialog closes. */
@@ -491,6 +531,16 @@ async function onSwitchAiring(event: EpgEventDetail): Promise<void> {
   } catch (err) {
     toast.error(`${t('Failed to schedule recording')}: ${(err as Error).message}`)
   }
+}
+
+/* Inline editing is off for a row that is recording. A function of
+ * its own, not an arrow in the template: an arrow there is a new prop
+ * value on every render of this view, and the grid then draws all its
+ * cells again. */
+function beforeEdit(row: BaseRow): boolean | string {
+  return row.sched_status?.toString().startsWith('recording')
+    ? t('cannot edit a row currently recording')
+    : true
 }
 
 function buildActions(selection: BaseRow[], clearSelection: () => void): ActionDef[] {
@@ -541,7 +591,15 @@ function buildActions(selection: BaseRow[], clearSelection: () => void): ActionD
       disabled: selection.length !== 1 || !firstRowHasBroadcast(selection),
       onClick: () => openEpgDialog(selection, 'alternative'),
     },
+    dvrDetailsAction(selection, showDetails),
   ]
+}
+
+/* Edit from the details drawer. Closing the details first puts the
+ * focus back on their opener, which the editor then returns to. */
+function editFromDetails(uuid: string) {
+  closeDetails()
+  openEditor([{ uuid }])
 }
 </script>
 
@@ -559,7 +617,7 @@ function buildActions(selection: BaseRow[], clearSelection: () => void): ActionD
     :count-label="t('Recordings')"
     :groupable-fields="DVR_GROUPABLE_FIELDS"
     edit-mode="cell"
-    :before-edit="(row) => row.sched_status?.toString().startsWith('recording') ? t('cannot edit a row currently recording') : true"
+    :before-edit="beforeEdit"
     class="upcoming__grid"
     @filter-change="onFilterChange"
     @row-dblclick="(row) => openEditor([row])"
@@ -594,6 +652,16 @@ function buildActions(selection: BaseRow[], clearSelection: () => void): ActionD
   <EpgEventDrawer
     :event="epgDrawerEvent"
     @close="onEpgDrawerClose"
+  />
+  <DvrEntryDrawer
+    :uuid="detailUuid"
+    :level="editorLevel"
+    :can-previous="canPrevious"
+    :can-next="canNext"
+    @close="closeDetails"
+    @edit="editFromDetails"
+    @previous="previousDetails"
+    @next="nextDetails"
   />
 </template>
 

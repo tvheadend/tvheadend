@@ -120,6 +120,18 @@ export const fmtDate = (v: unknown): string => {
   if (isPhoneNow()) {
     return smartRelative(d, new Date())
   }
+  return fullDate(d)
+}
+
+/* The full timestamp at every width. For a details view: the short
+ * phone form of `fmtDate` drops the time of a date in another year,
+ * and a phone card sends the user to the details for it. */
+export const fmtDateFull = (v: unknown): string => {
+  if (typeof v !== 'number' || v <= 0 || Number.isNaN(v)) return ''
+  return fullDate(new Date(v * 1000))
+}
+
+function fullDate(d: Date): string {
   const mask = getDateMask()
   if (mask) return toCustomDate(d, mask)
   /* Mirror Classic's `tvheadend.niceDate` (static/app/tvheadend.js:

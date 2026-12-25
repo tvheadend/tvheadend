@@ -125,7 +125,7 @@ const idclass_t imagecache_class = {
       .name   = N_("Expire time"),
       .desc   = N_("The time in days after the cached URL will "
                    "be removed. The time starts when the URL was "
-                   "lastly requested. Zero means unlimited cache "
+                   "last requested. Zero means unlimited cache "
                    "(not recommended)."),
       .off    = offsetof(struct imagecache_config, expire),
     },

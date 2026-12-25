@@ -58,7 +58,7 @@ typedef struct th_pkt {
 
   uint8_t pkt_type;
   uint8_t pkt_err;
-  uint8_t pkt_componentindex;
+  unsigned int pkt_componentindex;
   uint8_t pkt_commercial;
 
   union {

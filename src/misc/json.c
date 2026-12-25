@@ -145,7 +145,7 @@ json_parse_string(const char *s, const char **endp,
  */
 static void *
 json_parse_map(const char *s, const char **endp, const json_deserializer_t *jd,
-	       void *opaque, const char **failp, const char **failmsg)
+               void *opaque, const char **failp, const char **failmsg)
 
 {
   char *name;
@@ -161,7 +161,7 @@ json_parse_map(const char *s, const char **endp, const json_deserializer_t *jd,
   s++;
 
   r = jd->jd_create_map(opaque);
-  
+
   while(*s > 0 && *s < 33)
     s++;
 
@@ -170,25 +170,34 @@ json_parse_map(const char *s, const char **endp, const json_deserializer_t *jd,
     while(1) {
       name = json_parse_string(s, &s2, failp, failmsg);
       if(name == NOT_THIS_TYPE) {
-	*failmsg = "Expected string";
-	*failp = s;
-	return NULL;
+        *failmsg = "Expected string";
+        *failp = s;
+        return NULL;
       }
 
       if(name == NULL)
-	return NULL;
+        return NULL;
+
+      /* htsmsg_field_add() asserts on longer names */
+      if(strlen(name) > 255) {
+        jd->jd_destroy_obj(opaque, r);
+        free(name);
+        *failmsg = "Name too long";
+        *failp = s;
+        return NULL;
+      }
 
       s = s2;
-    
+
       while(*s > 0 && *s < 33)
-	s++;
+        s++;
 
       if(*s != ':') {
-	jd->jd_destroy_obj(opaque, r);
-	free(name);
-	*failmsg = "Expected ':'";
-	*failp = s;
-	return NULL;
+        jd->jd_destroy_obj(opaque, r);
+        free(name);
+        *failmsg = "Expected ':'";
+        *failp = s;
+        return NULL;
       }
       s++;
 
@@ -196,23 +205,23 @@ json_parse_map(const char *s, const char **endp, const json_deserializer_t *jd,
       free(name);
 
       if(s2 == NULL) {
-	jd->jd_destroy_obj(opaque, r);
-	return NULL;
+        jd->jd_destroy_obj(opaque, r);
+        return NULL;
       }
 
       s = s2;
 
       while(*s > 0 && *s < 33)
-	s++;
+        s++;
 
       if(*s == '}')
-	break;
+        break;
 
       if(*s != ',') {
-	jd->jd_destroy_obj(opaque, r);
-	*failmsg = "Expected ','";
-	*failp = s;
-	return NULL;
+        jd->jd_destroy_obj(opaque, r);
+        *failmsg = "Expected ','";
+        *failp = s;
+        return NULL;
       }
       s++;
     }
@@ -229,7 +238,7 @@ json_parse_map(const char *s, const char **endp, const json_deserializer_t *jd,
  */
 static void *
 json_parse_list(const char *s, const char **endp, const json_deserializer_t *jd,
-		void *opaque, const char **failp, const char **failmsg)
+                void *opaque, const char **failp, const char **failmsg)
 {
   const char *s2;
   void *r;
@@ -243,7 +252,7 @@ json_parse_list(const char *s, const char **endp, const json_deserializer_t *jd,
   s++;
 
   r = jd->jd_create_list(opaque);
-  
+
   while(*s > 0 && *s < 33)
     s++;
 
@@ -254,23 +263,23 @@ json_parse_list(const char *s, const char **endp, const json_deserializer_t *jd,
       s2 = json_parse_value(s, r, NULL, jd, opaque, failp, failmsg);
 
       if(s2 == NULL) {
-	jd->jd_destroy_obj(opaque, r);
-	return NULL;
+        jd->jd_destroy_obj(opaque, r);
+        return NULL;
       }
 
       s = s2;
 
       while(*s > 0 && *s < 33)
-	s++;
+        s++;
 
       if(*s == ']')
-	break;
+        break;
 
       if(*s != ',') {
-	jd->jd_destroy_obj(opaque, r);
-	*failmsg = "Expected ','";
-	*failp = s;
-	return NULL;
+        jd->jd_destroy_obj(opaque, r);
+        *failmsg = "Expected ','";
+        *failp = s;
+        return NULL;
       }
       s++;
     }

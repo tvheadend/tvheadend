@@ -143,8 +143,8 @@ const idclass_t iptv_mux_class =
       .type     = PT_STR,
       .id       = "iptv_ret_url",
       .name     = N_("Retransmission URL"),
-      .desc     = N_("Manually setup a retransmission URL for Multicast streams."
-                     " For RTSP streams this URL is automatically setup"
+      .desc     = N_("Manually set up a retransmission URL for Multicast streams."
+                     " For RTSP streams this URL is automatically set up"
                      " if this value is not set."),
       .off      = offsetof(iptv_mux_t, mm_iptv_ret_url),
       .set      = iptv_mux_ret_url_set,
@@ -170,7 +170,7 @@ const idclass_t iptv_mux_class =
       .id       = "use_libav",
       .name     = N_("Use A/V library"),
       .desc     = N_("The input stream is remuxed with A/V library (libav or"
-                     " or ffmpeg) to the MPEG-TS format which is accepted by"
+                     " ffmpeg) to the MPEG-TS format which is accepted by"
                      " Tvheadend."),
       .list     = iptv_mux_libav_enum,
       .off      = offsetof(iptv_mux_t, mm_iptv_libav),
@@ -272,7 +272,7 @@ const idclass_t iptv_mux_class =
       .id       = "iptv_satip_dvbt_freq",
       .name     = N_("SAT>IP DVB-T frequency (Hz)"),
       .off      = offsetof(iptv_mux_t, mm_iptv_satip_dvbt_freq),
-      .desc     = N_("For example: 658000000. This frequency is 658Mhz."),
+      .desc     = N_("For example: 658000000. This frequency is 658MHz."),
       .opts     = PO_ADVANCED
     },
     {
@@ -280,7 +280,7 @@ const idclass_t iptv_mux_class =
       .id       = "iptv_satip_dvbc_freq",
       .name     = N_("SAT>IP DVB-C frequency (Hz)"),
       .off      = offsetof(iptv_mux_t, mm_iptv_satip_dvbc_freq),
-      .desc     = N_("For example: 312000000. This frequency is 312Mhz."),
+      .desc     = N_("For example: 312000000. This frequency is 312MHz."),
       .opts     = PO_ADVANCED
     },
     {
@@ -288,7 +288,7 @@ const idclass_t iptv_mux_class =
       .id       = "iptv_satip_dvbs_freq",
       .name     = N_("SAT>IP DVB-S frequency (kHz)"),
       .off      = offsetof(iptv_mux_t, mm_iptv_satip_dvbs_freq),
-      .desc     = N_("For example: 12610500. This frequency is 12610.5Mhz or 12.6105Ghz."),
+      .desc     = N_("For example: 12610500. This frequency is 12610.5MHz or 12.6105GHz."),
       .opts     = PO_ADVANCED
     },
     {

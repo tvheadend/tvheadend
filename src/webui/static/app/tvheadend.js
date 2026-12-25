@@ -915,7 +915,8 @@ tvheadend.VideoPlayer = function(channelId) {
     });
 
     selectChannel.on('select', function(c, r) {
-        videoPlayer.zapTo(r.id);
+        channelId = r.id;
+        videoPlayer.zapTo(channelId);
     });
 
     var slider = new Ext.Slider({
@@ -954,15 +955,8 @@ tvheadend.VideoPlayer = function(channelId) {
 
     selectProfile.on('select', function(c, r) {
         videoPlayer.setProfile(r.data.val);
-        if (videoPlayer.isIdle())
-            return;
-
-        var index = selectChannel.selectedIndex;
-        if (index < 0)
-            return;
-
-        var ch = selectChannel.getStore().getAt(index);
-        videoPlayer.zapTo(ch.id);
+        if (!videoPlayer.isIdle() && channelId)
+            videoPlayer.zapTo(channelId);
     });
 
     var win = new Ext.Window({
@@ -985,12 +979,8 @@ tvheadend.VideoPlayer = function(channelId) {
                         return;
                     }
 
-                    var index = selectChannel.selectedIndex;
-                    if (index < 0)
-                        return;
-
-                    var ch = selectChannel.getStore().getAt(index);
-                    videoPlayer.zapTo(ch.id);
+                    if (channelId)
+                        videoPlayer.zapTo(channelId);
                 }
             },
             {

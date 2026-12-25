@@ -15,7 +15,7 @@ Contents                                          | Description
 Tvheadend is a lightweight, easily-configured, general-purpose TV/video
 streaming server and recorder (PVR/DVR) for GNU/Linux, FreeBSD and Android.
 
-![Tvheadend interface](static/img/doc/introduction/screenshot.png)
+![Tvheadend interface](static/img/doc/epg/tab.png)
 
 It supports input from a number of sources such as DVB-T, DVB-S and more, see 
 [Features](#features) for a full list.
@@ -130,13 +130,13 @@ and are controlled via a web interface or software. Many work out-of-the-box wit
 
 * A **driver** is the piece of software that your operating system uses to
 talk to the tuner. This can be built into the OS (e.g. 'supported since kernel X')
-or might be a separate piece of software that you need install, and maybe
+or might be a separate piece of software that you need to install, and maybe
 even compile, separately.
 
 * **Firmware** is a small piece of binary microcode that your system driver
 sends to the tuner upon initialisation. This is the cause of more problems
-than you'd imagine... if you find yourself in trouble, this is the first
-thing to check along with kernel support for your hardware.
+than you'd imagine; if you find yourself in trouble, this is the first
+thing to check, along with kernel support for your hardware.
 
 ### Application/Tvheadend Fundamentals
 
@@ -181,7 +181,7 @@ go and get the signal for you.
 
 The following diagram explains the relationship between these components:
 
-![Relationship Between Tuners, Neworks, Muxes, Services and Channels](static/img/doc/introduction/schematic.png)
+![Relationship Between Tuners, Networks, Muxes, Services and Channels](static/img/doc/introduction/schematic.png)
 
 ---
 
@@ -279,8 +279,8 @@ Drop (displayed) connections             | Drop the currently-shown active conne
 View Level                               | Show/Hide more advanced options.
 Help                                     | Display the help page.
                                          | **Icon-only buttons**
-!["Right Arrow"](static/img/doc/icons/arrow_right.png) (Next)  | Display/Jump to the next associated item, channel or EPG event.
-!["Left Arrow"](static/img/doc/icons/arrow_left.png) (Previous)   | Display/Jump to the previous associated item, channel or EPG event.
+!["Right Arrow"](static/icons/arrow_right.png) (Next)          | Display/Jump to the next associated item, channel or EPG event.
+!["Left Arrow"](static/icons/arrow_left.png) (Previous)           | Display/Jump to the previous associated item, channel or EPG event.
 
 Some of these buttons are only displayed in selected tabs/panels (noted in bold underneath).
 For items not listed above, refer to the associated Help page.
@@ -403,7 +403,7 @@ Dialog button          | What it does
 -----------------------|-------------------------
 Cancel                 | Closes the dialog, discarding all unsaved changes.
 Save                   | Saves (or add a new entry) & closes the dialog.
-Apply                  | Saves pending changes but doesn't close the dialog, so you can more entries without having to fill in the fields again.
+Apply                  | Saves pending changes but doesn't close the dialog, so you can add more entries without having to fill in the fields again.
 View Level             | Change the dialog view level to show/hide more advanced options.
 Help                   | Display the help page.
 

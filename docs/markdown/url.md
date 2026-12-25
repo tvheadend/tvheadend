@@ -7,7 +7,7 @@ Please, add `http://IP:Port` to complete the URL.
 Return the playlist in *xspf* or *m3u* format. If the agent is in the list
 of direct agents (like wget/curl/vlc), the stream is returned instead.
 
-The remain part can be any URL starting with /stream .
+The remaining part can be any URL starting with /stream .
 
 Option   | Explanation
 ---------|------------------------------------------
@@ -18,14 +18,14 @@ playlist | Playlist type, can be *xspf* or *m3u*
 ### /playlist[/AUTH][/TYPE][/WHAT][/IDENTIFIER]
 
 Return the m3u playlist in Enigma2 format. By default (if the rest of path
-is ommitted), an redirection answer will be sent where /channels remainder
+is omitted), a redirection answer will be sent where /channels remainder
 is used.
 
 TYPE          | Playlist type
 --------------|------------------------------------------------------------
 *empty*       | default - HTTP authentication
 ticket        | temporary ticket valid for 5 minutes
-auth          | pernament code which must be enabled in the password table
+auth          | permanent code which must be enabled in the password table
 
 TYPE          | Playlist type
 --------------|------------------------------------------------------------
@@ -61,7 +61,7 @@ name           | tag      | Tag name only
 
 ### /stream/WHAT/IDENTIFIER
 
-This URL scheme is used for streaming. The stream contents depends on the
+This URL scheme is used for streaming. The stream contents depend on the
 streaming profile. It might be MPEG-TS, Matroska or MP4.
 
 WHAT          | Stream for
@@ -85,7 +85,7 @@ pids       | (/mux only) list of subscribed PIDs (comma separated)
 ### /xmltv[/WHAT][/IDENTIFIER]
 
 Return the XMLTV EPG export. By default (if the rest of path
-is ommitted), an redirection answer will be sent where /channels remainder
+is omitted), a redirection answer will be sent where /channels remainder
 is used.
 
 WHAT          | Playlist contents
@@ -104,5 +104,5 @@ lcn        | Use _lcn_ tag instead _display-name_ (standard) for the channel num
 
 ### /special/srvid2
 
-Copy this contents to your oscam.srvid2 and start/restart
+Copy these contents to your oscam.srvid2 and start/restart
 the server.

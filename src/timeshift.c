@@ -212,8 +212,8 @@ const idclass_t timeshift_conf_class = {
       .id     = "ondemand",
       .name   = N_("On-demand (no first rewind)"),
       .desc   = N_("Only activate timeshift when the client makes the first "
-                   "rewind, fast-forward or pause request. Note, "
-                   "because there is no buffer on the first request "
+                   "rewind, fast-forward or pause request. Note that, "
+                   "because there is no buffer on the first request, "
                    "rewinding is not possible at that point."),
       .off    = offsetof(timeshift_conf_t, ondemand),
       .opts   = PO_EXPERT,
@@ -286,7 +286,7 @@ const idclass_t timeshift_conf_class = {
       .name   = N_("RAM only"),
       .desc   = N_("Keep timeshift buffers in RAM only. "
                    "With this option enabled, the amount of rewind time "
-                   "is limited by how much RAM TVHeadend is allowed."),
+                   "is limited by how much RAM Tvheadend is allowed."),
       .off    = offsetof(timeshift_conf_t, ram_only),
       .opts   = PO_ADVANCED,
     },

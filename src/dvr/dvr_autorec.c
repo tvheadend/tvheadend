@@ -417,6 +417,31 @@ dvr_autorec_cmp(dvr_autorec_entry_t *dae, epg_broadcast_t *e)
 /**
  *
  */
+int
+dvr_autorec_record_all_matches(epg_broadcast_t *e, const char *owner)
+{
+  dvr_autorec_entry_t *dae;
+  int record;
+
+  if (!e || !e->channel || !e->channel->ch_enabled)
+    return 0;
+
+  /* Check all rules: a shared timer may belong to a deduplicating rule. */
+  TAILQ_FOREACH(dae, &autorec_entries, dae_link) {
+    if (strcmp(dae->dae_owner ?: "", owner ?: ""))
+      continue;
+    record = dae->dae_record;
+    if (record == DVR_AUTOREC_RECORD_DVR_PROFILE && dae->dae_config)
+      record = dae->dae_config->dvr_autorec_dedup;
+    if (record == DVR_AUTOREC_RECORD_ALL && dvr_autorec_cmp(dae, e))
+      return 1;
+  }
+  return 0;
+}
+
+/**
+ *
+ */
 dvr_autorec_entry_t *
 dvr_autorec_create(const char *uuid, htsmsg_t *conf)
 {
@@ -1120,7 +1145,7 @@ PROP_DOC(autorec_directory)
   .desc     = N_("The category of the program to look for. The xmltv "\
                  "providers often supply detailed categories such as "\
                  "Sitcom, Movie, Track/field, etc. "                  \
-                 "This let you select from categories for current programmes. " \
+                 "This lets you select from categories for current programmes. " \
                  "It is then combined (AND) with other fields to limit to " \
                  "programmes that match all categories. "             \
                  "If this selection list is empty then it means your provider does not " \
@@ -1154,7 +1179,7 @@ const idclass_t dvr_autorec_entry_class = {
       .type     = PT_STR,
       .id       = "name",
       .name     = N_("Name"),
-      .desc     = N_("The name of the the rule."),
+      .desc     = N_("The name of the rule."),
       .off      = offsetof(dvr_autorec_entry_t, dae_name),
     },
 	  {
@@ -1442,7 +1467,7 @@ const idclass_t dvr_autorec_entry_class = {
     {
       .type     = PT_U32,
       .id       = "maxsched",
-      .name     = N_("Maximum schedules limit (0=default)"),
+      .name     = N_("Maximum schedule limit (0=default)"),
       .desc     = N_("The maximum number of recording entries this rule "
                      "can create."),
       .off      = offsetof(dvr_autorec_entry_t, dae_max_sched_count),

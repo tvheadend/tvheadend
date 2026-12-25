@@ -203,7 +203,6 @@ function rowLabel(row: Record<string, unknown>): string {
       :metrics="['in', 'out']"
       units="bytes"
       :row-label="rowLabel"
-      :noun="t('subscription')"
     />
   </div>
 </template>

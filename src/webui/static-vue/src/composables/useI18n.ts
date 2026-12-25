@@ -218,6 +218,8 @@ export function loadLocale(): Promise<void> {
       /* Bump the reactive ref so any reactive consumer of `t()`
        * re-evaluates against the new dict. */
       localeBump.value++
+      /* Screen readers choose their voice by the page language. */
+      document.documentElement.lang = currentLang().replace('_', '-') || 'en'
       resolve()
     }
     s.onerror = () => {
