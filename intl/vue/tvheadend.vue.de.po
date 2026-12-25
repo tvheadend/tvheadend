@@ -1192,7 +1192,7 @@ msgstr "Tschechisch"
 #: src/webui/static-vue/src/router/index.ts:521
 #: src/webui/static-vue/src/views/ConfigurationLayout.vue:79
 msgid "DVB Inputs"
-msgstr "DVB-Inputs"
+msgstr "DVB-Eingänge"
 
 #: src/webui/static-vue/src/router/index.ts:604
 msgid "DVR Profiles"
@@ -1499,7 +1499,7 @@ msgstr "Möchten Sie die ausgewählten Mux-Scheduler wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:295
 msgid "Do you really want to delete the selected muxes?"
-msgstr "Möchten Sie die ausgewählten Muxes wirklich löschen?"
+msgstr "Möchten Sie die ausgewählten Muxe wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:137
 msgid "Do you really want to delete the selected networks?"
@@ -1817,11 +1817,11 @@ msgstr "Ausgewählten Eintrag bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:485
 msgid "Edit the selected service"
-msgstr "Ausgewählten Service bearbeiten"
+msgstr "Ausgewählten Dienst bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:485
 msgid "Edit the selected services"
-msgstr "Die ausgewählten Services bearbeiten"
+msgstr "Die ausgewählten Dienste bearbeiten"
 
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:462
 #: src/webui/static-vue/src/views/configuration/EsfilterGridView.vue:204
@@ -2507,7 +2507,7 @@ msgstr "Inaktiv"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:92
 msgid "Inactive services"
-msgstr "Inaktive Services"
+msgstr "Inaktive Dienste"
 
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:543
 msgid "Include disabled"
@@ -2747,22 +2747,22 @@ msgstr "Wartungsoperationen"
 
 #: src/webui/static-vue/src/components/ServiceMapperDialog.vue:156
 msgid "Map Services to Channels"
-msgstr "Zuordnung von Services zu Kanälen"
+msgstr "Zuordnung von Diensten zu Kanälen"
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:425
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:428
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:466
 msgid "Map all services"
-msgstr "Alle Services zuordnen"
+msgstr "Alle Dienste zuordnen"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:429
 msgid "Map all services to channels"
-msgstr "Alle Services zu Kanälen zuordnen"
+msgstr "Alle Dienste zu Kanälen zuordnen"
 
 #: src/webui/static-vue/src/components/ServiceMapperDialog.vue:172
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:423
 msgid "Map services"
-msgstr "Services zuordnen"
+msgstr "Dienste zuordnen"
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:415
 msgid "Map services to channels"
@@ -2770,13 +2770,13 @@ msgstr "Services zu Kanälen zuordnen"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:434
 msgid "Map services…"
-msgstr "Zuordnung Services..."
+msgstr "Zuordnung Dienste..."
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:467
 msgid "Map {0} service"
 msgid_plural "Map {0} services"
 msgstr[0] "Zuordung {0} Service"
-msgstr[1] "Zuordung {0} Services"
+msgstr[1] "Zuordung {0} Dienste"
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:149
 msgid "Mapped"
@@ -2985,7 +2985,7 @@ msgstr "Mux-Planer"
 #: src/webui/static-vue/src/views/configuration/DvbInputsLayout.vue:50
 #: src/webui/static-vue/src/views/wizard/WizardStepStatus.vue:53
 msgid "Muxes"
-msgstr "Muxes"
+msgstr "Muxe"
 
 #: src/webui/static-vue/src/components/EnumNameCell.vue:258
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:322
@@ -3204,9 +3204,9 @@ msgid ""
 "No muxes defined. Add one against an existing network — or trigger a network"
 " scan from the Networks page to populate them automatically."
 msgstr ""
-"Es sind keine Muxes definiert. Fügen Sie einen zu einem bestehenden Netzwerk"
-" hinzu - oder starten Sie auf der Seite Netzwerke einen Netzwerkscan, um sie"
-" automatisch zu füllen."
+"Es sind keine Muxe definiert. Fügen Sie einen zu einem bestehenden Netzwerk "
+"hinzu - oder starten Sie auf der Seite Netzwerke einen Netzwerkscan, um sie "
+"automatisch zu füllen."
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:210
 msgid ""
@@ -3684,7 +3684,7 @@ msgstr "Portugiesisch"
 
 #: src/webui/static-vue/src/views/wizard/WizardProgress.vue:67
 msgid "Predefined Muxes"
-msgstr "Vordefinierte Muxes"
+msgstr "Vordefinierte Muxe"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:138
 msgid "Prepend to Description"
@@ -4447,44 +4447,44 @@ msgstr ""
 
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:96
 msgid "Service"
-msgstr "Service"
+msgstr "Dienst"
 
 #: src/webui/static-vue/src/router/index.ts:361
 #: src/webui/static-vue/src/views/StatusLayout.vue:27
 msgid "Service Mapper"
-msgstr "Service-Zuordner"
+msgstr "Dienst-Zuordner"
 
 #: src/webui/static-vue/src/views/wizard/WizardProgress.vue:69
 msgid "Service Mapping"
-msgstr "Service-Zuordnung"
+msgstr "Dienst-Zuordnung"
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:100
 msgid "Service Mapping Status"
-msgstr "Status der Service-Zuordnung"
+msgstr "Status der Dienst-Zuordnung"
 
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:72
 msgid "Service details"
-msgstr "Service-Details"
+msgstr "Dienst-Details"
 
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:70
 msgid "Service details: {0}"
-msgstr "Service-Details: {0}"
+msgstr "Dienst-Details: {0}"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:424
 msgid "Service-mapping shortcuts"
-msgstr "Tastenkombinationen für die Service-Zuordnung"
+msgstr "Tastenkombinationen für die Dienst-Zuordnung"
 
 #: src/webui/static-vue/src/router/index.ts:528
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:173
 #: src/webui/static-vue/src/views/configuration/DvbInputsLayout.vue:51
 #: src/webui/static-vue/src/views/wizard/WizardStepStatus.vue:54
 msgid "Services"
-msgstr "Services"
+msgstr "Dienste"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:169
 msgid "Services were found — map them to channels to start watching."
 msgstr ""
-"Services wurden gefunden – ordnen Sie diese den Kanälen zu, um mit dem "
+"Dienste wurden gefunden – ordnen Sie diese den Kanälen zu, um mit dem "
 "Anschauen zu beginnen."
 
 #: src/webui/static-vue/src/views/epg/TableView.vue:2687
@@ -4594,7 +4594,7 @@ msgstr "Zeige Stream Details"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:498
 msgid "Show stream details for the selected service"
-msgstr "Details zum Stream des ausgewählten Service anzeigen"
+msgstr "Details zum Stream des ausgewählten Dienstes anzeigen"
 
 #: src/webui/static-vue/src/views/home/HomeSearchCard.vue:115
 msgid "Showing first {0} of {1} match — refine to narrow."
@@ -4726,7 +4726,7 @@ msgstr "Start-Datum"
 
 #: src/webui/static-vue/src/components/ServiceMapperDialog.vue:173
 msgid "Start mapping the selected services to channels."
-msgstr "Beginnen Sie damit, die ausgewählten Services den Kanälen zuzuordnen."
+msgstr "Beginnen Sie damit, die ausgewählten Dienste den Kanälen zuzuordnen."
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:324
 msgid "Start setup wizard"
@@ -5619,7 +5619,7 @@ msgstr "Module"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:342
 msgid "muxes"
-msgstr "Muxes"
+msgstr "Muxe"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:203
 msgid "networks"
@@ -5658,7 +5658,7 @@ msgstr "Planer"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:560
 msgid "services"
-msgstr "Services"
+msgstr "Dienste"
 
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:154
 msgid "tags"
