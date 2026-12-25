@@ -51,8 +51,10 @@
  * split so visual behaviour there is unchanged.
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch, type Component } from 'vue'
+import Button from 'primevue/button'
 import Drawer from 'primevue/drawer'
 import Checkbox from 'primevue/checkbox'
+import { HelpCircle } from 'lucide-vue-next'
 import EntityPickerTable from './EntityPickerTable.vue'
 import { apiCall } from '@/api/client'
 import { cometClient } from '@/api/comet'
@@ -69,6 +71,7 @@ import { validateField } from './idnode-fields/validators'
 import { applyClassRules, isFieldRequired } from './idnode-fields/validationRules'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
 import { useErrorDialog } from '@/composables/useErrorDialog'
+import { useHelp } from '@/composables/useHelp'
 import { apiErrorMessage } from '@/utils/apiErrorMessage'
 import { buildMultiEditPayload } from '@/api/multiEditIdnode'
 import { useI18n } from '@/composables/useI18n'
@@ -1543,6 +1546,7 @@ function apply() {
 
 const confirmDialog = useConfirmDialog()
 const errorDialog = useErrorDialog()
+const help = useHelp()
 
 async function attemptClose() {
   /* Confirm-on-close when EITHER the field values are dirty
@@ -1589,7 +1593,8 @@ async function attemptPick(uuid: string) {
  *      attemptClose twice (double 'close' emit on a clean form;
  *      a doubled discard-confirm on a dirty one). ---- */
 function onKeyDown(ev: KeyboardEvent) {
-  if (ev.key === 'Escape' && visible.value) {
+  /* While the help is open over the editor, Esc closes only the help. */
+  if (ev.key === 'Escape' && visible.value && !help.isOpen.value) {
     attemptClose()
   }
 }
@@ -1622,14 +1627,14 @@ onBeforeUnmount(() => {
     :pt="{ root: { class: 'idnode-editor__root' } }"
   >
     <!--
-      Custom header: title left, view-level picker right (just before
-      PrimeVue's own close-X). Combining them into one row keeps the
+      Custom header: title left, view-level picker and Help right (just
+      before PrimeVue's own close-X). Combining them into one row keeps the
       editor compact — no separate full-width level row. The picker
       defaults to the level the calling grid was at; bumping it here
       only affects this edit session (re-inherits when opening the
       next row). Capped at access.uilevel when the user's level is
       admin-locked. Hidden when only one level is available — the
-      header then renders just the title.
+      header then renders just the title and Help.
     -->
     <template #header>
       <div class="idnode-editor__header">
@@ -1645,6 +1650,21 @@ onBeforeUnmount(() => {
             {{ levelLabel(l) }}
           </option>
         </select>
+        <Button
+          v-if="currentClass"
+          v-tooltip.bottom="t('Help')"
+          class="idnode-editor__help"
+          severity="secondary"
+          text
+          rounded
+          :aria-label="t('Help')"
+          :aria-pressed="help.isOpen.value"
+          @click="help.toggle(`class/${currentClass}`)"
+        >
+          <template #icon>
+            <HelpCircle :size="16" :stroke-width="2" />
+          </template>
+        </Button>
       </div>
     </template>
     <div class="idnode-editor__body">
@@ -1978,6 +1998,10 @@ onBeforeUnmount(() => {
 .idnode-editor__level-select:focus {
   outline: 2px solid var(--tvh-primary);
   outline-offset: 1px;
+}
+
+.idnode-editor__help {
+  flex: 0 0 auto;
 }
 
 /*
