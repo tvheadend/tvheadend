@@ -333,7 +333,8 @@ msgstr "A"
 #: src/dvr/dvr_autorec.c:1232
 msgid "A channel tag (e.g. a group of channels) to which this rule applies."
 msgstr ""
-"Ein Kanal-Tag (z.B. eine Gruppe von Kanälen) auf welche die Regel wirkt."
+"Ein Kanal-Schlagwort (z.B. eine Gruppe von Kanälen) auf welche die Regel "
+"wirkt."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_ca.c:685
 msgid "A delay before CAPMT after CAPMT query command (ms)."
@@ -1306,7 +1307,7 @@ msgstr ""
 
 #: src/descrambler/capmt.c:2821
 msgid "Byte index tag order"
-msgstr "Byte Index tag Sortierung"
+msgstr "Byte Index Markierungs-Sortierung"
 
 #: src/tvhlog.c:145
 msgid "CA (descrambling) Client"
@@ -1575,24 +1576,24 @@ msgstr "Kanalnummern von"
 
 #: src/dvr/dvr_autorec.c:1231
 msgid "Channel tag"
-msgstr "Kanal-Tag"
+msgstr "Kanal-Schlagwort"
 
 #: src/htsp_server.c:1931
 msgid "Channel tag does not exist"
-msgstr "Kanal-Tag existiert nicht"
+msgstr "Kanal-Schlagwort existiert nicht"
 
 #: src/bouquet.c:1259
 msgid "Channel tag reference"
-msgstr "Kanal-Tag Referenz"
+msgstr "Kanal-Schlagwort-Referenz"
 
 #: src/access.c:1772 src/access.c:2206 src/input/mpegts/iptv/iptv_mux.c:266
 msgid "Channel tags"
-msgstr "Kanal-Tags"
+msgstr "Kanal-Schlagwörter"
 
 #: src/access.c:2207
 msgid "Channel tags the user is allowed access to/excluded from."
 msgstr ""
-"Kanal-Tags auf die der Nutzer zugreifen darf bzw. von denen er "
+"Kanal-Schlagwörter auf die der Nutzer zugreifen darf bzw. von denen er "
 "ausgeschlossen ist."
 
 #: src/dvr/dvr_timerec.c:573
@@ -1613,7 +1614,7 @@ msgstr "Sender / EPG - Bouquets"
 
 #: src/channels.c:1775
 msgid "Channels / EPG - Channel Tags"
-msgstr "Sender / EPG - Sender-Tags"
+msgstr "Kanäle / EPG - Kanal-Schlagwörter"
 
 #: src/channels.c:420
 msgid "Channels / EPG - Channels"
@@ -2055,7 +2056,7 @@ msgstr "Land empfangen via OTA-EPG"
 
 #: src/service_mapper.c:660
 msgid "Create SDTV/HDTV/Radio tags."
-msgstr "SDTV/HDTV/Radio Tags anlegen."
+msgstr "SDTV/HDTV/Radio Kennzeichnungen anlegen."
 
 #: src/input/mpegts/mpegts_network.c:236
 msgid "Create a bouquet with all services in the network."
@@ -2093,19 +2094,23 @@ msgstr ""
 
 #: src/service_mapper.c:668
 msgid "Create a provider name tag."
-msgstr "Erstelle Anbieternamens-Tag."
+msgstr "Erstelle eine Anbieter-Kennzeichnung."
 
 #: src/wizard.c:1186
 msgid "Create and associate a network tag to created channels."
-msgstr "Ein Netzwerk-Tag anlegen und den erstellten Kanälen zuordnen."
+msgstr ""
+"Erstelle und assoziieren eine Netzwerk-Kennzeichnung zum Erstellen von "
+"Kanälen."
 
 #: src/wizard.c:1177
 msgid "Create and associate a provider tag to created channels."
-msgstr "Anbieter-Tag anlegen und den erstellten Kanälen zuordnen."
+msgstr ""
+"Erstelle und assoziieren eine Anbieter-Kennzeichnung zum Erstellen von "
+"Kanälen."
 
 #: src/bouquet.c:1246
 msgid "Create and link these tags to channels when mapping."
-msgstr "Erstelle und verknüpfe diese Tags mit dem Kanal beim Mappen."
+msgstr "Erstelle und verknüpfe diese Schlagworte mit Kanälen beim Zuordnen."
 
 #: src/input/mpegts/mpegts_network.c:235
 msgid "Create bouquet"
@@ -2113,7 +2118,7 @@ msgstr "Bouquet erstellen"
 
 #: src/bouquet.c:1025
 msgid "Create bouquet tag"
-msgstr "Erstelle Bouquet-Schlagwort-tag"
+msgstr "Erstelle Bouquet-Schlagwort"
 
 #: src/dvr/dvr_config.c:1242
 msgid "Create directories using these permissions."
@@ -2125,23 +2130,23 @@ msgstr "Erstelle Dateien mit diesen Berechtigungen."
 
 #: src/service_mapper.c:675 src/bouquet.c:1040
 msgid "Create network name tags"
-msgstr "Netzwerknamen-Tags anlegen"
+msgstr "Netzwerknamen-Kennzeichnungen anlegen"
 
 #: src/service_mapper.c:676
 msgid "Create network name tags (set by provider)."
-msgstr "Erstelle Netzwerknamen-Tags (vom Anbieter gesetzt)."
+msgstr "Erstelle Netzwerknamen-Kennzeichnungen (vom Anbieter gesetzt)."
 
 #: src/wizard.c:1185
 msgid "Create network tags"
-msgstr "Netzwerk-Tags anlegen"
+msgstr "Netzwerk-Kennzeichnungen anlegen"
 
 #: src/service_mapper.c:667 src/bouquet.c:1035
 msgid "Create provider name tags"
-msgstr "Anbietername-Tags anlegen"
+msgstr "Anbietername-Kennzeichnungen anlegen"
 
 #: src/wizard.c:1176
 msgid "Create provider tags"
-msgstr "Anbieter-Tags anlegen"
+msgstr "Anbieter-Kennzeichnungen anlegen"
 
 #: src/dvr/dvr_config.c:1471
 msgid "Create scene markers"
@@ -2157,19 +2162,19 @@ msgstr ""
 
 #: src/bouquet.c:1245
 msgid "Create tags"
-msgstr "Tags erstellen"
+msgstr "Schlagworte erstellen"
 
 #: src/dvr/dvr_config.c:1461
 msgid ""
 "Create tags in recordings using media containers that support metadata (if "
 "possible)."
 msgstr ""
-"Erstelle Tags in Aufnahmen unter Nutzung von Mediencontainern die Metadaten "
-"unterstützen (wenn möglich)."
+"Erstelle Schlagworte in Aufnahmen unter Nutzung von Mediencontainern die "
+"Metadaten unterstützen (wenn möglich)."
 
 #: src/service_mapper.c:659 src/bouquet.c:1030
 msgid "Create type-based tags"
-msgstr "Typbasierte Tags anlegen"
+msgstr "Typbasierte Schlagworte anlegen"
 
 #: src/input/mpegts/mpegts_mux.c:709 src/input/mpegts/mpegts_service.c:323
 msgid "Created"
@@ -2828,7 +2833,7 @@ msgstr "Deaktiviere UPnP Erkennung."
 
 #: src/satip/server.c:941
 msgid "Disable X_SATIPM3U tag"
-msgstr "Deaktiviere X_SATIPM3U tag"
+msgstr "Deaktiviere X_SATIPM3U Kennzeichnung"
 
 #: src/main.c:960
 msgid "Disable all access control checks"
@@ -3155,9 +3160,9 @@ msgid ""
 "Enable exclusion of user-config defined channel tags. This will prevent the "
 "user from accessing channels associated with the tags selected (below)."
 msgstr ""
-"Ausschluss von benutzerdefinierten Channel-Tags aktivieren Dies verhindert, "
-"dass der Benutzer auf Kanäle zugreift, die den ausgewählten Tags zugeordnet "
-"sind (siehe unten)."
+"Ausschluss von benutzerdefinierten Kanal-Schlagwörtern aktivieren Dies "
+"verhindert, dass der Benutzer auf Kanäle zugreift, die den ausgewählten "
+"Schlagwörtern zugeordnet sind (siehe unten)."
 
 #: src/input/mpegts/satip/satip.c:355
 msgid ""
@@ -3435,7 +3440,7 @@ msgstr "Aktiviere/deaktiviere Bewertungskennzeichnung."
 
 #: src/channels.c:1788
 msgid "Enable/disable the tag."
-msgstr "Aktiviere/deaktiviere den Tag."
+msgstr "Aktiviere/deaktiviere das Schlagwort."
 
 #: src/input/mpegts/mpegts_input.c:240
 msgid "Enable/disable tuner/adapter."
@@ -3617,7 +3622,7 @@ msgstr "Jeden Tag"
 
 #: src/access.c:2195
 msgid "Exclude channel tags"
-msgstr "Kanal-Tags ausschließen"
+msgstr "Kanal-Schlagwörter ausschließen"
 
 #: src/epg.c:2203
 msgid "Expeditions"
@@ -4186,7 +4191,7 @@ msgid ""
 "Full path to an icon used to depict the tag. This can be a TV network "
 "logotype, etc."
 msgstr ""
-"Voller Pfad zu einem Logo, das den Tag abbildet. Dies kann ein "
+"Voller Pfad zu einem Symbol, welches das Schlagwort abbildet. Dies kann ein "
 "Fernsehnetzwerk-Logotyp, etc. sein"
 
 #: src/dvr/dvr_autorec.c:1200
@@ -4772,8 +4777,8 @@ msgid ""
 "If set, presentation of the tag icon will not superimpose the tag name on "
 "top of the icon."
 msgstr ""
-"Wenn aktiviert, wird bei der Darstellung des Tag-Symbols der Tag-Name nicht "
-"über dem Symbol eingeblendet."
+"Wenn aktiviert, wird bei der Darstellung des Schlagwort-Symbols der "
+"Schlagwort-Name nicht über dem Symbol eingeblendet."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:184
 msgid ""
@@ -6101,7 +6106,7 @@ msgstr "Name des Profils."
 
 #: src/channels.c:1804
 msgid "Name of the tag."
-msgstr "Name des Tags."
+msgstr "Name des Schlagworts."
 
 #: src/wizard.c:623 src/wizard.c:631
 msgid "Name of the tuner."
@@ -6639,8 +6644,9 @@ msgid ""
 "Only allow users with this tag (or those with no tags at all) set in access "
 "configuration to use the tag."
 msgstr ""
-"Erlauben Sie nur Benutzern mit diesem Tag (oder Benutzern ohne Tags), die in"
-" der Zugriffskonfiguration festgelegt wurden, das Tag zu verwenden."
+"Erlauben Sie nur Benutzern mit diesem Schlagwort (oder Benutzern ohne "
+"Schlagwörtern), die in der Zugriffskonfiguration festgelegt wurden, das "
+"Schlagwort zu verwenden."
 
 #: src/epggrab/module/xmltv.c:1591
 msgid "Only digits"
@@ -8877,11 +8883,11 @@ msgid ""
 "this option is not ticked then we continue to map xmltv categories to genres"
 " and supply both to clients."
 msgstr ""
-"Einige XMTV-Anbieter stellen mehrere Kategorie-Tags bereit, allerdings ist "
-"die Zuordnung zu Genres ungenau, und für viele Kategorien gibt es überhaupt "
-"keine Genre-Zuordnung. Einige Frontends leiten Kategorien nur dann "
-"unverändert weiter, wenn kein Genre vorhanden ist; daher können wir bei "
-"diesen die Genre-Zuordnungen vermeiden und ausschließlich Kategorien "
+"Einige XMTV-Anbieter stellen mehrere Kategorie-Schlagworte bereit, "
+"allerdings ist die Zuordnung zu Genres ungenau, und für viele Kategorien "
+"gibt es überhaupt keine Genre-Zuordnung. Einige Frontends leiten Kategorien "
+"nur dann unverändert weiter, wenn kein Genre vorhanden ist; daher können wir"
+" bei diesen die Genre-Zuordnungen vermeiden und ausschließlich Kategorien "
 "verwenden. Ist diese Option nicht aktiviert, ordnen wir die XMTV-Kategorien "
 "weiterhin Genres zu und stellen den Clients beides zur Verfügung."
 
@@ -9507,15 +9513,15 @@ msgstr "TVHDHomeRun-Client"
 
 #: src/dvr/dvr_config.c:1460
 msgid "Tag files with metadata"
-msgstr "Dateien mit Metadaten taggen"
+msgstr "Dateien mit Metadaten markieren"
 
 #: src/channels.c:578
 msgid "Tags"
-msgstr "Tags"
+msgstr "Schlagwörter"
 
 #: src/channels.c:579
 msgid "Tags linked/to link to the channel."
-msgstr "Tags, die mit dem Kanal verlinkt sind."
+msgstr "Schlagwörter, welche mit dem Kanal verlinkt sind."
 
 #: src/epg.c:2094
 msgid "Talk show"
@@ -11441,7 +11447,7 @@ msgstr "Nur Universal LNB"
 
 #: src/descrambler/capmt.c:2822
 msgid "Universal tag order"
-msgstr "Universelle Schlagwort-Tag-Sortierung"
+msgstr "Universelle Schlagwort-Sortierung"
 
 #: src/satip/server.c:683
 msgid "Universally unique identifier. Read only."
@@ -11699,7 +11705,7 @@ msgstr "Dienst-IDs als Kanalnummern"
 
 #: src/channels.c:1811
 msgid "Use tag internally (don't expose to clients)."
-msgstr "Tag intern verwenden (nicht an Clients weitergeben)"
+msgstr "Schlagwort intern verwenden (nicht an Clients weitergeben)"
 
 #: src/input/mpegts/mpegts_network.c:287
 msgid "Use the provider's service IDs as channel numbers."
