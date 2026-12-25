@@ -242,7 +242,7 @@ msgstr "'Mux-Planer Einträge'"
 
 #: src/docs_inc.c:4273
 msgid "'Networks' Tab Screenshot"
-msgstr "Registerkarte 'Networks' Screenshot"
+msgstr "Registerkarte 'Fernsehnetze' Screenshot"
 
 #: src/docs_inc.c:4522
 msgid "'Newly learned rating labels list'"
@@ -669,7 +669,7 @@ msgstr "25"
 
 #: src/docs_inc.c:796
 msgid "3. Associate the Network with the Respective Tuner(s)"
-msgstr "3. Verbinde die Networks mit den betreffenden Tunern"
+msgstr "3. Verbinde die Fernsehnetze mit den betreffenden Empfängern"
 
 #: src/docs_inc.c:4642
 msgid "3. Export Your Networks"
@@ -2543,7 +2543,7 @@ msgstr "DVB EPG Tabelle"
 
 #: src/docs_inc.c:68 src/docs_inc.c:1934 src/docs_inc.c:4117
 msgid "DVB Inputs"
-msgstr "DVB-Inputs"
+msgstr "DVB-Eingänge"
 
 #: src/docs_inc.c:4514
 msgid "DVB OTA"
@@ -3898,7 +3898,7 @@ msgstr "IPTV Automatisches Netzwerk"
 
 #: src/docs_inc.c:4345
 msgid "IPTV Automatic Network - Don't Probe Services"
-msgstr "IPTV Automatic Network - Services nicht abfragen"
+msgstr "IPTV automatisches Fernsehnetz - Dienste nicht abfragen"
 
 #: src/docs_inc.c:3661
 msgid "IPTV PCR"
@@ -4589,7 +4589,7 @@ msgstr "Linux DVB CAM Client"
 
 #: src/docs_inc.c:3669
 msgid "LinuxDVB Input"
-msgstr "LinuxDVB Input"
+msgstr "LinuxDVB Eingang"
 
 #: src/docs_inc.c:5610
 msgid "List 100 items per page."
@@ -4746,7 +4746,7 @@ msgstr "MPEG-TS Datei"
 
 #: src/docs_inc.c:3729
 msgid "MPEG-TS Input Debug"
-msgstr "MPEG-TS Input Debug"
+msgstr "MPEG-TS-Eingabe-Fehlerbehebung"
 
 #: src/docs_inc.c:3517
 msgid "MPEG-TS Parser"
@@ -4754,7 +4754,7 @@ msgstr "MPEG-TS Analysierer"
 
 #: src/docs_inc.c:4450
 msgid "MPEG-TS Pass-through Profile"
-msgstr "MPEG-TS-Pass-Through-Profil"
+msgstr "MPEG-TS-Durchleitungs-Profil"
 
 #: src/docs_inc.c:4454
 msgid "MPEG-TS Spawn"
@@ -4765,7 +4765,7 @@ msgid ""
 "MPEG-TS pass-through, this is a simple profile that just passes on the data "
 "received, can be configured to remove unneeded data packets."
 msgstr ""
-"MPEG-TS-Pass-Through: Hierbei handelt es sich um ein einfaches Profil, das "
+"MPEG-TS-Durchleitung: Hierbei handelt es sich um ein einfaches Profil, das "
 "die empfangenen Daten lediglich weiterleitet; es kann so konfiguriert "
 "werden, dass nicht benötigte Datenpakete entfernt werden."
 
@@ -5752,7 +5752,7 @@ msgstr "Absätze im Vergleich zu Definitionslisten"
 
 #: src/docs_inc.c:3541
 msgid "Pass-through muxer"
-msgstr "Pass-Through-Multiplexer"
+msgstr "Durchschleif-Multiplexer"
 
 #: src/docs_inc.c:3501
 msgid "Passthrough Muxer SI Tables"
@@ -10015,10 +10015,10 @@ msgid ""
 "Tvheadend can use these to automatically manage and keep your channels up-"
 "to-date. If you would like to use bouquets see"
 msgstr ""
-"__Bouquets__: Viele Service-Anbieter - vor allem solche, die Satelliten "
-"nutzen - verwenden Bouquets-Programmpakete für die Kanalverwaltung, und "
-"genau wie eine herkömmliche Set-Top-Box kann Tvheadend diese nutzen, um Ihre"
-" Kanäle automatisch zu verwalten und auf dem neuesten Stand zu halten. Wenn "
+"__Bouquets__: Viele Dienste-Anbieter - vor allem solche, die Satelliten "
+"nutzen - verwenden Sender-Gruppen-Pakete für die Kanalverwaltung, und genau "
+"wie eine herkömmliche Set-Top-Box kann Tvheadend diese nutzen, um Ihre "
+"Kanäle automatisch zu verwalten und auf dem neuesten Stand zu halten. Wenn "
 "Sie Bouquets nutzen möchten, lesen Sie bitte"
 
 #: src/docs_inc.c:1708
@@ -10211,11 +10211,11 @@ msgstr "__Ignoriert__: Anzahl der ignorierten Services."
 
 #: src/docs_inc.c:1798
 msgid "__Input__ : Device used to receive the stream."
-msgstr "__Input__ : Gerät, das zum Empfang des Streams verwendet wird."
+msgstr "__Eingang__ : Gerät, das zum Empfang des Streams verwendet wird."
 
 #: src/docs_inc.c:1903
 msgid "__Input__ : The input data rate in kb/s."
-msgstr "__Input__: Die Eingangsdatenrate in kb/s."
+msgstr "__Eingabe__: Die Eingangsdatenrate in kb/s."
 
 #: src/docs_inc.c:4199
 msgid "__It does not have any user configurable options.__"
