@@ -467,20 +467,21 @@ const emit = defineEmits<{
 
 /* Effective default sort — what the grid will use when no
  * consumer-supplied `defaultSort` is in play. Always returns a
- * defined `{ key, dir }`, so every IdnodeGrid lands in a
- * sorted state on first mount (Classic ExtJS parity). When the
- * caller supplied `defaultSort`,
- * that wins. Otherwise pick the first column whose field is
- * not `enabled` — `enabled` is rarely a useful sort key (most
- * rows share the same value) so we skip past it. Falls back to
- * the literal first column, then to an empty key, only if the
- * grid has truly no columns. */
+ * defined `{ key, dir }`, so every IdnodeGrid with a sortable
+ * column lands in a sorted state on first mount (Classic ExtJS
+ * parity). When the caller supplied `defaultSort`,
+ * that wins. Otherwise pick the first sortable column whose field
+ * is not `enabled` — `enabled` is rarely a useful sort key (most
+ * rows share the same value) so we skip past it. A grid with no
+ * sortable column gets an empty key and keeps the order the server
+ * sends. */
 function pickFallbackSort(): { key: string; dir: 'ASC' | 'DESC' } {
   if (props.defaultSort) {
     return { key: props.defaultSort.key, dir: props.defaultSort.dir ?? 'ASC' }
   }
-  const firstUseful = props.columns.find((c) => c.field !== 'enabled')
-  return { key: firstUseful?.field ?? props.columns[0]?.field ?? '', dir: 'ASC' }
+  const sortable = props.columns.filter((c) => c.sortable)
+  const firstUseful = sortable.find((c) => c.field !== 'enabled')
+  return { key: firstUseful?.field ?? sortable[0]?.field ?? '', dir: 'ASC' }
 }
 const effectiveDefaultSort = pickFallbackSort()
 
@@ -1318,6 +1319,12 @@ function loadMore() {
 }
 
 /* ---- DataTable controlled state (sort + filter mapping). ---- */
+
+/* A sort saved while its column was still sortable has no control
+ * left to change it, so drop it. */
+if (!sortableColumns.value.some((c) => c.field === layout.getSortPref()?.field)) {
+  layout.clearSort()
+}
 
 /* Sort state is split between two paths:
  *
