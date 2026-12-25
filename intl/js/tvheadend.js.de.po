@@ -425,11 +425,11 @@ msgstr "Kanal / EPG"
 
 #: src/webui/static/app/cteditor.js:10
 msgid "Channel Tag"
-msgstr "Kanal-Tag"
+msgstr "Kanal-Schlagwort"
 
 #: src/webui/static/app/cteditor.js:11
 msgid "Channel Tags"
-msgstr "Kanal-Tags"
+msgstr "Kanal-Schlagwörter"
 
 #: src/webui/static/app/chconf.js:199
 msgid "Channel number operations"
@@ -2016,7 +2016,7 @@ msgstr "TV-Adapter"
 
 #: src/webui/static/app/epg.js:1540
 msgid "Tag"
-msgstr "Tag"
+msgstr "Schlagwort"
 
 #: src/webui/static/app/esfilter.js:60
 msgid "Teletext Stream Filter"
@@ -2124,15 +2124,15 @@ msgstr "Zeitplaner"
 
 #: src/webui/static/app/dvr.js:1142
 msgid "Timer"
-msgstr "Zeitschaltuhr"
+msgstr "Zeitgeber"
 
 #: src/webui/static/app/dvr.js:1143
 msgid "Timers"
-msgstr "Zeitschaltuhren"
+msgstr "Zeitgeber"
 
 #: src/webui/static/app/timeshift.js:18
 msgid "Timeshift"
-msgstr "Timeshift"
+msgstr "Zeitversetzte Aufnahme"
 
 #: src/webui/static/app/epg.js:787 src/webui/static/app/epg.js:788
 #: src/webui/static/app/epg.js:1538 src/webui/static/app/epgevent.js:96
