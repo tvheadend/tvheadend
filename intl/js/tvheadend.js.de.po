@@ -587,7 +587,7 @@ msgstr "Momentan wird das %d Ereignissen entsprechen (und aufnehmen)."
 
 #: src/webui/static/app/tvheadend.js:1166
 msgid "DVB Inputs"
-msgstr "DVB-Inputs"
+msgstr "DVB-Eingänge"
 
 #: src/webui/static/app/epg.js:588
 msgid "DVR"
@@ -1072,7 +1072,7 @@ msgstr "Eingang"
 
 #: src/webui/static/app/idnode.js:2015
 msgid "Inactive services"
-msgstr "Inaktive Services"
+msgstr "Inaktive Dienste"
 
 #: src/webui/static/app/mpegts.js:165
 msgid "Index"
@@ -1200,31 +1200,31 @@ msgstr "Ausgewählte zuordnen"
 
 #: src/webui/static/app/mpegts.js:291 src/webui/static/app/chconf.js:147
 msgid "Map all services"
-msgstr "Alle Services zuordnen"
+msgstr "Alle Dienste zuordnen"
 
 #: src/webui/static/app/mpegts.js:289 src/webui/static/app/chconf.js:145
 msgid "Map all services to channels"
-msgstr "Alle Services zu Kanälen zuordnen"
+msgstr "Alle Dienste zu Kanälen zuordnen"
 
 #: src/webui/static/app/mpegts.js:285 src/webui/static/app/chconf.js:141
 msgid "Map selected services"
-msgstr "Gewählte Services zuordnen"
+msgstr "Gewählte Dienste zuordnen"
 
 #: src/webui/static/app/mpegts.js:283 src/webui/static/app/chconf.js:139
 msgid "Map selected services to channels"
-msgstr "Gewählte Services zu Kanälen zuordnen"
+msgstr "Gewählte Dienste zu Kanälen zuordnen"
 
 #: src/webui/static/app/mpegts.js:296 src/webui/static/app/chconf.js:158
 #: src/webui/static/app/servicemapper.js:120
 #: src/webui/static/app/servicemapper.js:136
 msgid "Map services"
-msgstr "Services zuordnen"
+msgstr "Dienste zuordnen"
 
 #: src/webui/static/app/mpegts.js:294 src/webui/static/app/chconf.js:156
 #: src/webui/static/app/servicemapper.js:117
 #: src/webui/static/app/servicemapper.js:133
 msgid "Map services to channels"
-msgstr "Services zu Kanälen zuordnen"
+msgstr "Dienste zu Kanälen zuordnen"
 
 #: src/webui/static/app/servicemapper.js:9
 msgid "Mapped"
@@ -1336,7 +1336,7 @@ msgstr "Muxplaner"
 
 #: src/webui/static/app/mpegts.js:98
 msgid "Muxes"
-msgstr "Muxes"
+msgstr "Muxe"
 
 #: src/webui/static/app/mpegts.js:232
 msgid "Name"
@@ -1836,20 +1836,20 @@ msgstr "Server Port"
 
 #: src/webui/static/app/mpegts.js:393 src/webui/static/app/status.js:135
 msgid "Service"
-msgstr "Service"
+msgstr "Dienst"
 
 #: src/webui/static/app/servicemapper.js:33
 #: src/webui/static/app/servicemapper.js:49
 msgid "Service Mapper"
-msgstr "Service-Zuordner"
+msgstr "Dienst-Zuordner"
 
 #: src/webui/static/app/mpegts.js:260
 msgid "Service details for"
-msgstr "Servicedetails für"
+msgstr "Dienstdetails für"
 
 #: src/webui/static/app/mpegts.js:394
 msgid "Services"
-msgstr "Services"
+msgstr "Dienste"
 
 #: src/webui/static/app/idnode.js:1016
 msgid "Settings"
@@ -2184,7 +2184,7 @@ msgstr "Dienstag"
 #: src/webui/static/app/epggrab.js:27
 msgid "Tune to the over-the-air EPG muxes to grab new events now"
 msgstr ""
-"Auf over-the-air EPG Muxes einstellen, um jetzt neue Ereignisse abzurufen"
+"Auf over-the-air EPG Muxe einstellen, um jetzt neue Ereignisse abzurufen"
 
 #: src/webui/static/app/tvheadend.js:1534
 msgid "Tvheadend Web-Panel"
