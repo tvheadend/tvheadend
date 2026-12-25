@@ -864,11 +864,11 @@ msgstr "Experteneinstellungen"
 
 #: src/webui/static/app/epg.js:802 src/webui/static/app/epgevent.js:104
 msgid "Extra text"
-msgstr "Zusatz-Text"
+msgstr "Zusatztext"
 
 #: src/webui/static/app/epg.js:803 src/webui/static/app/epgevent.js:105
 msgid "Extra text: subtitle or summary or description"
-msgstr "Zusatz-Text: Untertitel oder Zusammenfassung oder Beschreibung."
+msgstr "Zusatztext: Untertitel oder Zusammenfassung oder Beschreibung."
 
 #: src/webui/static/app/epg.js:296
 msgid "FHDTV"
