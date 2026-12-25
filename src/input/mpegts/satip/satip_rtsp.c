@@ -178,7 +178,8 @@ satip_rtsp_setup( http_client_t *hc, int src, int fe,
   if (dmc->dmc_fe_delsys == DVB_SYS_DVBS ||
       dmc->dmc_fe_delsys == DVB_SYS_DVBS2) {
     satip_rtsp_add_val("freq", buf, dmc->dmc_fe_freq);
-    satip_rtsp_add_val("sr", buf, dmc->u.dmc_fe_qpsk.symbol_rate);
+    satip_rtsp_add_ival("sr", buf,
+                        (dmc->u.dmc_fe_qpsk.symbol_rate + 500) / 1000);
     ADD(dmc_fe_delsys, msys, "dvbs");
     if (dmc->dmc_fe_modulation != DVB_MOD_NONE &&
         dmc->dmc_fe_modulation != DVB_MOD_AUTO &&
@@ -215,7 +216,8 @@ satip_rtsp_setup( http_client_t *hc, int src, int fe,
   } else if (dmc->dmc_fe_delsys == DVB_SYS_DVBC_ANNEX_A ||
              dmc->dmc_fe_delsys == DVB_SYS_DVBC_ANNEX_C) {
     satip_rtsp_add_val("freq", buf, dmc->dmc_fe_freq / 1000);
-    satip_rtsp_add_val("sr", buf, dmc->u.dmc_fe_qam.symbol_rate);
+    satip_rtsp_add_ival("sr", buf,
+                        (dmc->u.dmc_fe_qam.symbol_rate + 500) / 1000);
     ADD(dmc_fe_delsys, msys, "dvbc");
     if (dmc->dmc_fe_modulation != DVB_MOD_AUTO &&
         dmc->dmc_fe_modulation != DVB_MOD_NONE &&
