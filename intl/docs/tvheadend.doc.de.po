@@ -162,7 +162,7 @@ msgstr "'Kanal-Listen'"
 
 #: src/docs_inc.c:3249
 msgid "'Channel tag'"
-msgstr "'Kanal-Tag'"
+msgstr "'Kanal-Schlagwort'"
 
 #: src/docs_inc.c:4502
 msgid "'Complete rating labels list'"
@@ -1243,8 +1243,8 @@ msgid ""
 "All channel data, channel groups/tags, EPG and TV streaming is carried over "
 "a single TCP connection."
 msgstr ""
-"Alle Kanaldaten, Kanalgruppen/Tags, EPG und TV-Streaming werden über eine "
-"einzige TCP-Verbindung übertragen."
+"Alle Kanaldaten, Kanalgruppen/Schlagwörter, EPG und TV-Streaming werden über"
+" eine einzige TCP-Verbindung übertragen."
 
 #: src/docs_inc.c:2161 src/docs_inc.c:2311
 msgid "All channels"
@@ -1291,7 +1291,9 @@ msgstr ""
 
 #: src/docs_inc.c:2165
 msgid "All tags, for Enigma2 - tags are converted to labels"
-msgstr "Alle Tags für Enigma2 - Tags werden in Beschriftungen umgewandelt"
+msgstr ""
+"Alle Schlagwörter für Enigma2 - Schlagwörter werden in Beschriftungen "
+"umgewandelt"
 
 #: src/docs_inc.c:1068
 msgid "All text is encoded in UTF-8 to provide full international support."
@@ -1500,7 +1502,7 @@ msgstr "Argument"
 
 #: src/docs_inc.c:880
 msgid "Arranging your channels into groups (channel tags)"
-msgstr "Kanäle in Gruppen einteilen (Kanal-Tags)"
+msgstr "Kanäle in Gruppen einteilen (Kanal-Schlagwörter)"
 
 #: src/docs_inc.c:870
 msgid "As required, you may now wish to look into:"
@@ -1974,7 +1976,7 @@ msgstr "Kanal / EPG"
 
 #: src/docs_inc.c:2428
 msgid "Channel Tags"
-msgstr "Kanal-Tags"
+msgstr "Kanal-Schlagwörter"
 
 #: src/docs_inc.c:2426
 msgid "Channel management"
@@ -2015,11 +2017,11 @@ msgstr "Kanal spezifiziert durch kurze Kanal ID"
 
 #: src/docs_inc.c:2430
 msgid "Channel tagging management"
-msgstr "Verwaltung der Kanal-Tags"
+msgstr "Verwaltung der Kanal-Schlagwörter"
 
 #: src/docs_inc.c:4936 src/docs_inc.c:4942
 msgid "Channel tags"
-msgstr "Kanal-Tags"
+msgstr "Kanal-Schlagwörter"
 
 #: src/docs_inc.c:2424 src/docs_inc.c:5052 src/docs_inc.c:5088
 msgid "Channels"
@@ -2401,31 +2403,31 @@ msgstr "Erstellen Sie mithilfe der Autorec-Funktion einen Pseudo-Serien-Link."
 #: src/docs_inc.c:4848
 msgid "Create a tag based on the channel type and link it to the channel."
 msgstr ""
-"Erstellen Sie ein Tag basierend auf dem Kanaltyp und verknüpfen Sie es mit "
-"dem Kanal."
+"Erstellen Sie ein Schlagwort basierend auf dem Kanaltyp und verknüpfen Sie "
+"es mit dem Kanal."
 
 #: src/docs_inc.c:4844
 msgid ""
 "Create a tag with the bouquet's name and link it to all channels created by "
 "the bouquet."
 msgstr ""
-"Erstelle ein Tag mit dem Namen des Bouquets und verknüpfe es mit allen "
-"Kanälen, die von diesem Bouquet erstellt wurden."
+"Erstelle ein Schlagwort mit dem Namen des Bouquets und verknüpfe es mit "
+"allen Kanälen, die von diesem Bouquet erstellt wurden."
 
 #: src/docs_inc.c:4852
 msgid ""
 "Create a tag with the channel provider's name and link it to the channel."
 msgstr ""
-"Erstellen Sie ein Tag mit dem Namen des Kanalbetreibers und verknüpfen Sie "
-"es mit dem Kanal."
+"Erstellen Sie ein Schlagwort mit dem Namen des Kanalbetreibers und "
+"verknüpfen Sie es mit dem Kanal."
 
 #: src/docs_inc.c:4856
 msgid ""
 "Create a tag with the network name and link it to all channels created by "
 "the bouquet."
 msgstr ""
-"Erstellen Sie ein Tag mit dem Netzwerknamen und verknüpfen Sie es mit allen "
-"Kanälen, die vom Bouquet erstellt wurden."
+"Erstellen Sie ein Schlagwort mit dem Netzwerknamen und verknüpfen Sie es mit"
+" allen Kanälen, die vom Bouquet erstellt wurden."
 
 #: src/docs_inc.c:1212
 msgid ""
@@ -2439,34 +2441,34 @@ msgstr ""
 #: src/docs_inc.c:750
 msgid "Create and link a network tag to the mapped channels."
 msgstr ""
-"Erstellen Sie ein Netzwerk-Tag und verknüpfen Sie es mit den zugeordneten "
-"Kanälen."
+"Erstellen Sie ein Netzwerk-Schlagwort und verknüpfen Sie es mit den "
+"zugeordneten Kanälen."
 
 #: src/docs_inc.c:746
 msgid "Create and link a provider tag to the mapped channels."
 msgstr ""
-"Erstellen Sie ein Anbieter-Tag und verknüpfen Sie es mit den zugeordneten "
-"Kanälen."
+"Erstellen Sie ein Anbieter-Schlagwort und verknüpfen Sie es mit den "
+"zugeordneten Kanälen."
 
 #: src/docs_inc.c:4842
 msgid "Create bouquet tag"
-msgstr "Bouquet erstellen"
+msgstr "Bouquet-Schlagwort erstellen"
 
 #: src/docs_inc.c:4854
 msgid "Create network name tags"
-msgstr "Netzwerknamen-Tags anlegen"
+msgstr "Netzwerknamen-Schlagwörter erstellen"
 
 #: src/docs_inc.c:748
 msgid "Create network tags"
-msgstr "Netzwerk-Tags anlegen"
+msgstr "Netzwerk-Schlagwörter erstellen"
 
 #: src/docs_inc.c:4850
 msgid "Create provider name tags"
-msgstr "Anbietername-Tags anlegen"
+msgstr "Anbietername-Schlagwörter erstellen"
 
 #: src/docs_inc.c:744
 msgid "Create provider tags"
-msgstr "Anbieter-Tags anlegen"
+msgstr "Anbieter-Schlagwörter erstellen"
 
 #: src/docs_inc.c:1004
 msgid "Create rule sets manually or based on EPG queries."
@@ -2475,7 +2477,7 @@ msgstr ""
 
 #: src/docs_inc.c:4846
 msgid "Create type-based tags"
-msgstr "Typbasierte Tags anlegen"
+msgstr "Typbasierte Schlagwörter erstellen"
 
 #: src/docs_inc.c:1194
 msgid "Creates an auto-recording rule based on the current filter criteria."
@@ -3203,7 +3205,7 @@ msgstr "Ausrufezeichen-Symbol"
 
 #: src/docs_inc.c:4938
 msgid "Exclude channel tags"
-msgstr "Kanal-Tags ausschließen"
+msgstr "Kanal-Schlagwörter ausschließen"
 
 #: src/docs_inc.c:2011
 msgid ""
@@ -3322,7 +3324,7 @@ msgstr "Dauer filtern..."
 
 #: src/docs_inc.c:322
 msgid "Filter tag..."
-msgstr "Tag filtern..."
+msgstr "Schlagwort filtern..."
 
 #: src/docs_inc.c:3991
 msgid "Filter type"
@@ -5004,9 +5006,9 @@ msgid ""
 msgstr ""
 "Die meisten DVB-Netzwerke ordnen ihre Sendungen in Inhaltsgruppen ein. Mit "
 "diesem Feld können Sie nach Inhaltstyp filtern (z. B. \"Sport\" oder "
-"\"Gameshow\"). Welche Tags unterstützt werden, hängt von Ihrem Sender ab. "
-"Auch hier gilt: Beginnen Sie einfach mit der Eingabe, um die Einträge zu "
-"filtern, wenn Sie eine lange Liste zur Auswahl haben."
+"\"Gameshow\"). Welche Schlagwörter unterstützt werden, hängt von Ihrem "
+"Sender ab. Auch hier gilt: Beginnen Sie einfach mit der Eingabe, um die "
+"Einträge zu filtern, wenn Sie eine lange Liste zur Auswahl haben."
 
 #: src/docs_inc.c:1452
 msgid ""
@@ -5560,8 +5562,8 @@ msgstr ""
 msgid ""
 "Only display events from channels which are included in the selected tag."
 msgstr ""
-"Nur Ereignisse aus Kanälen angezeigt werden, die unter dem ausgewählten Tag "
-"aufgeführt sind."
+"Nur Ereignisse aus Kanälen angezeigt werden, die unter dem ausgewählten "
+"Schlagwort aufgeführt sind."
 
 #: src/docs_inc.c:318
 msgid "Only display events from the selected channel."
@@ -5578,7 +5580,8 @@ msgstr ""
 #: src/docs_inc.c:330
 msgid "Only display events that match the given content type tag."
 msgstr ""
-"Nur Ereignisse anzeigen, die dem angegebenen Inhaltstyp-Tag entsprechen."
+"Nur Ereignisse anzeigen, die dem angegebenen Inhaltstyp-Schlagwort "
+"entsprechen."
 
 #: src/docs_inc.c:312
 msgid "Only display events that match the given title."
@@ -6813,11 +6816,11 @@ msgid ""
 "‘01:30:01 to 03:00:00’ in the _[Filter duration…]_ field."
 msgstr ""
 "Wenn Sie also nur Filme aus Ihren verfügbaren HD-Kanälen sehen möchten, "
-"wählen Sie im Feld _[Filter-Tag…]_ 'HDTV'und im Feld _[Filter-Inhaltstyp…]_ "
-"'Film / Drama' aus. Wenn Sie möchten, können Sie die Suche anschließend "
-"weiter auf Sendungen mit einer Dauer zwischen 90 Minuten und 3 Stunden "
-"eingrenzen, indem Sie im Feld _[Filter duration…]_ '01:30:01 bis 03:00:00' "
-"auswählen."
+"wählen Sie im Feld _[Filter-Schlagwort…]_ 'HDTV'und im Feld _[Filter-"
+"Inhaltstyp…]_ 'Film / Drama' aus. Wenn Sie möchten, können Sie die Suche "
+"anschließend weiter auf Sendungen mit einer Dauer zwischen 90 Minuten und 3 "
+"Stunden eingrenzen, indem Sie im Feld _[Filter duration…]_ '01:30:01 bis "
+"03:00:00' auswählen."
 
 #: src/docs_inc.c:1044
 msgid "Software-Based CSA Descrambling"
@@ -7179,25 +7182,29 @@ msgstr "Tabellen können wie folgt erstellt werden."
 
 #: src/docs_inc.c:2233
 msgid "Tag index as first key, tag name as second key"
-msgstr "Tag-Index als ersten Schlüssel, Tag-Name als zweiten Schlüssel"
+msgstr "Tag-Index als ersten Schlüssel, Schlagwort-Name als zweiten Schlüssel"
 
 #: src/docs_inc.c:2239
 msgid "Tag name only"
-msgstr "Nur Name des 'Tag'"
+msgstr "Nur Name des 'Schlagwort'"
 
 #: src/docs_inc.c:2185 src/docs_inc.c:2327
 msgid "Tagged channels specified by UUID or tag name"
 msgstr ""
-"Mit Tags versehene Kanäle, die durch eine UUID oder einen Tag-Namen "
+"Mit Tags versehene Kanäle, die durch eine UUID oder einen Schlagwort-Namen "
 "angegeben werden"
 
 #: src/docs_inc.c:2193 src/docs_inc.c:2335
 msgid "Tagged channels specified by short tag ID"
-msgstr "Mit einer kurzen Tag-ID angegebene, mit Tags versehene Kanäle"
+msgstr ""
+"Mit einer kurzen Schlagwort-ID angegebene, mit Schlagwörtern versehene "
+"Kanäle"
 
 #: src/docs_inc.c:2189 src/docs_inc.c:2331
 msgid "Tagged channels specified by tag name"
-msgstr "Mit Tags versehene Kanäle, die durch den Tag-Namen angegeben sind"
+msgstr ""
+"Mit Schlagwörtern versehene Kanäle, die durch den Schlagwort-Namen angegeben"
+" sind"
 
 #: src/docs_inc.c:326
 msgid ""
@@ -7205,9 +7212,9 @@ msgid ""
 "and are configured by the administrator. You can start typing a tag name to "
 "filter the list."
 msgstr ""
-"Tags dienen dazu, Kanäle zu gruppieren - beispielsweise 'Radio' oder 'HDTV' "
-"- und werden vom Administrator eingerichtet. Sie können mit der Eingabe "
-"eines Tag-Namens beginnen, um die Liste zu filtern."
+"Schlagwörter dienen dazu, Kanäle zu gruppieren - beispielsweise 'Radio' oder"
+" 'HDTV' - und werden vom Administrator eingerichtet. Sie können mit der "
+"Eingabe eines Schlagwort-Namens beginnen, um die Liste zu filtern."
 
 #: src/docs_inc.c:4003
 msgid "Teletext Stream Filters"
@@ -7403,16 +7410,16 @@ msgid ""
 "for all matching users having the change parameter flag set are added "
 "together."
 msgstr ""
-"Mit dem Flag _Parameter ändern_ können Sie steuern, welche Parameter "
-"(Berechtigungs-Kennzeichnungen, alle Arten von Profilen, Kanal-Tags und "
-"Bereiche) kombiniert werden, wenn mehrere Einträge mit einem "
-"Benutzernamen/Login übereinstimmen. Wenn Kennzeichnungs-Parameter ändern für"
-" einen Parameter aktiviert (angekreuzt) ist, überschreibt die Einstellung "
-"für diesen Benutzer alle vorherigen Einträge (kann jedoch wiederum durch "
-"einen späteren Eintrag überschrieben werden). Eine Ausnahme bildet die "
-"Option __rights__, bei der die Berechtigungen aller übereinstimmenden "
-"Benutzer, für die das Kennzeichnungs-Parameter ändern gesetzt ist, addiert "
-"werden."
+"Mit der Kennzeichnung _Parameter ändern_ können Sie steuern, welche "
+"Parameter (Berechtigungs-Kennzeichnungen, alle Arten von Profilen, Kanal-"
+"Schlagwörtern und Bereiche) kombiniert werden, wenn mehrere Einträge mit "
+"einem Benutzernamen/Login übereinstimmen. Wenn Kennzeichnungs-Parameter "
+"ändern für einen Parameter aktiviert (angekreuzt) ist, überschreibt die "
+"Einstellung für diesen Benutzer alle vorherigen Einträge (kann jedoch "
+"wiederum durch einen späteren Eintrag überschrieben werden). Eine Ausnahme "
+"bildet die Option __rights__, bei der die Berechtigungen aller "
+"übereinstimmenden Benutzer, für die das Kennzeichnungs-Parameter ändern "
+"gesetzt ist, addiert werden."
 
 #: src/docs_inc.c:5050
 msgid ""
@@ -7993,9 +8000,10 @@ msgid ""
 "You can control which parameters are merged, see _Change parameters_"
 msgstr ""
 "Die Berechtigungs-Kennzeichnungen, Streaming-Profile, DVR-"
-"Konfigurationsprofile, Kanal-Tags und Kanalnummernbereiche werden (für alle "
-"übereinstimmenden Zugriffseinträge) zusammengefasst. Sie können festlegen, "
-"welche Parameter zusammengeführt werden sollen; siehe _Parameter ändern_"
+"Konfigurationsprofile, Kanal-Schlagwörtern und Kanalnummernbereiche werden "
+"(für alle übereinstimmenden Zugriffseinträge) zusammengefasst. Sie können "
+"festlegen, welche Parameter zusammengeführt werden sollen; siehe _Parameter "
+"ändern_"
 
 #: src/docs_inc.c:221
 msgid "The program failed to record."
@@ -8524,11 +8532,11 @@ msgid ""
 "required by Tvheadend itself, but are useful in media applications such as "
 "Kodi and are a requirement for using Tvheadend with Movian."
 msgstr ""
-"Auf dieser Registerkarte können Sie Kanal-Tags konfigurieren. Tags dienen "
-"dazu, eine Gruppe von Kanälen zu definieren - um sie zu gruppieren, die "
-"Suche zu erleichtern und Ähnliches. Tags werden von Tvheadend selbst nicht "
-"benötigt, sind jedoch in Medienanwendungen wie Kodi nützlich und eine "
-"Voraussetzung für die Nutzung von Tvheadend mit Movian."
+"Auf dieser Registerkarte können Sie Kanal-Schlagwörter konfigurieren. "
+"Schlagwörter dienen dazu, eine Gruppe von Kanälen zu definieren - um sie zu "
+"gruppieren, die Suche zu erleichtern und Ähnliches. Schlagwörter werden von "
+"Tvheadend selbst nicht benötigt, sind jedoch in Medienanwendungen wie Kodi "
+"nützlich und eine Voraussetzung für die Nutzung von Tvheadend mit Movian."
 
 #: src/docs_inc.c:3767
 msgid ""
@@ -9305,8 +9313,8 @@ msgid ""
 "other customised genre tags into tags recognised by tvheadend."
 msgstr ""
 "Verwenden Sie diese Einstellung, um senderspezifische, länderspezifische "
-"oder andere benutzerdefinierte Genre-Tags in Tags zu übersetzen, die von "
-"tvheadend erkannt werden."
+"oder andere benutzerdefinierte Genre-Schlagwörter in Schlagwörter zu "
+"übersetzen, die von tvheadend erkannt werden."
 
 #: src/docs_inc.c:690
 msgid "Use tuners with .. in the name"
@@ -9764,7 +9772,8 @@ msgid ""
 "tvh_class_doc, tvh_include and tvh_class_items tags."
 msgstr ""
 "Sie können Dokumentation/Elemente aus anderen Markdown-Dateien einbinden, "
-"indem Sie die Tags tvh_class_doc, tvh_include und tvh_class_items verwenden."
+"indem Sie die Kennzeichnungen tvh_class_doc, tvh_include und tvh_class_items"
+" verwenden."
 
 #: src/docs_inc.c:3231
 msgid ""
@@ -9935,9 +9944,9 @@ msgid ""
 "configuration and on what your broadcaster sends. Options for the _Duration_"
 " are as follows:"
 msgstr ""
-"_Titel_, _Kanal_, _Tag_ und _Inhaltstyp_ hängen von Ihrer Konfiguration und "
-"den von Ihrem Sender übermittelten Daten ab. Für die _Dauer_ stehen folgende"
-" Optionen zur Verfügung:"
+"_Titel_, _Kanal_, _Schlagwort_ und _Inhaltstyp_ hängen von Ihrer "
+"Konfiguration und den von Ihrem Sender übermittelten Daten ab. Für die "
+"_Dauer_ stehen folgende Optionen zur Verfügung:"
 
 #: src/docs_inc.c:1796
 msgid "__ : Clear all \"Uncorrected Blocks\", \"BER\", etc stats."
@@ -9958,8 +9967,8 @@ msgid ""
 "or make adjustments to the channel, tag, or similar."
 msgstr ""
 "__ Registerkarte. Verwenden Sie diesen Editor, wenn Sie eine automatische "
-"Aufnahme vorübergehend deaktivieren oder Anpassungen am Kanal, am Tag oder "
-"Ähnlichem vornehmen möchten."
+"Aufnahme vorübergehend deaktivieren oder Anpassungen am Kanal, am Schlagwort"
+" oder Ähnlichem vornehmen möchten."
 
 #: src/docs_inc.c:1765
 msgid "__Active__ : Progress bar indicating mapping status."
@@ -10224,7 +10233,7 @@ msgstr "__Zuordnung von Dienste zu Kanälen__"
 
 #: src/docs_inc.c:1759
 msgid "__Mapped__ : Number of services mapped."
-msgstr "__Mapped__: Anzahl der zugeordneten Dienste."
+msgstr "__Zugeordnet__: Anzahl der zugeordneten Dienste."
 
 #: src/docs_inc.c:4536
 msgid ""
