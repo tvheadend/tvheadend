@@ -1401,7 +1401,7 @@ int
 dvb_nit_callback
   (mpegts_table_t *mt, const uint8_t *ptr, int len, int tableid)
 {
-  int save = 0, retry = 0;
+  int save = 0;
   int r, sect, last, ver;
   uint32_t priv = 0, priv2 = 0;
   uint8_t  dtag;
@@ -1581,8 +1581,6 @@ dvb_nit_callback
         if (priv == 0 && priv2)
           priv = priv2;
       }
-      if (mm == mux && mux->mm_onid == 0xffff && mux->mm_tsid == tsid)
-        retry = 1; /* keep rolling - perhaps SDT was not parsed yet */
     }
 
     if ((tableid == 0x40 || (mn->mn_nid && mn->mn_nid == nbid)) && priv == 0) {
@@ -1598,9 +1596,6 @@ dvb_nit_callback
   }
 
   /* End */
-  if (retry)
-    return 0;
-
   if (tableid == 0x40 || (mn->mn_nid && mn->mn_nid == nbid))
     eit_nit_callback(mt, nbid, name, priv);
 
