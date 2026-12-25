@@ -129,8 +129,8 @@ msgstr ""
 #: src/webui/static-vue/src/views/epg/TableView.vue:2286
 msgid "Active filter can't be saved (multi-tag rules not supported by server)"
 msgstr ""
-"Der aktive Filter kann nicht gespeichert werden (Multi-Tag-Regeln werden vom"
-" Server nicht unterstützt)"
+"Der aktive Filter kann nicht gespeichert werden (Multi-Schlagwort-Regeln "
+"werden vom Server nicht unterstützt)"
 
 #: src/webui/static-vue/src/views/epg/TableView.vue:2297
 msgid "Active filter can't be saved (not an exact channel name)"
@@ -176,7 +176,7 @@ msgstr "Kanal hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:175
 msgid "Add Channel Tag"
-msgstr "Kanal-Tag hinzufügen"
+msgstr "Kanal-Schlagwort hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:211
 #: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:254
@@ -223,7 +223,7 @@ msgstr "Stream-Profil hinzufügen"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:141
 msgid "Add Timer"
-msgstr "Zeitschaltuhr-Timer hinzufügen"
+msgstr "Zeitgeber hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/ConfigUsersIpBlockingView.vue:111
 msgid "Add a new IP blocking entry"
@@ -247,7 +247,7 @@ msgstr "Neuen Kanal hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:138
 msgid "Add a new channel tag"
-msgstr "Neues Kanal-Tag hinzufügen"
+msgstr "Neues Kanal-Schlagwort hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:325
 msgid "Add a new mux"
@@ -275,7 +275,7 @@ msgstr "Neue Aufnahme hinzufügen"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:108
 msgid "Add a new timer entry"
-msgstr "Neuen Zeitschaltuhr-Eintrag hinzufügen"
+msgstr "Neuen Zeitgeber-Eintrag hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/EsfilterGridView.vue:148
 msgid "Add a new {0} rule"
@@ -284,8 +284,8 @@ msgstr "Neue {0}-Regel hinzufügen"
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:451
 msgid "Add a tag to every selected channel (preserves existing tags)"
 msgstr ""
-"Jedem ausgewählten Kanal ein Tag hinzufügen (vorhandene Tags bleiben "
-"erhalten)"
+"Jedem ausgewählten Kanal ein Schlagwort hinzufügen (vorhandene Schlagwörter "
+"bleiben erhalten)"
 
 #: src/webui/static-vue/src/composables/useMasterDetailActions.ts:130
 #: src/webui/static-vue/src/composables/useMasterDetailActions.ts:135
@@ -298,7 +298,7 @@ msgstr "Hinzufügen fehlgeschlagen"
 #: src/webui/static-vue/src/components/EditableTagChipCell.vue:261
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:449
 msgid "Add tag"
-msgstr "Tag hinzufügen"
+msgstr "Schlagwort hinzufügen"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:304
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:307
@@ -696,7 +696,7 @@ msgstr "Kanal / EPG"
 #: src/webui/static-vue/src/router/index.ts:551
 #: src/webui/static-vue/src/views/configuration/ConfigChannelEpgLayout.vue:44
 msgid "Channel Tags"
-msgstr "Kanal-Tags"
+msgstr "Kanal-Schlagwörter"
 
 #: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:228
 msgid "Channel numbers"
@@ -705,12 +705,12 @@ msgstr "Kanalnummern"
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:549
 #: src/webui/static-vue/src/views/epg/TableView.vue:2317
 msgid "Channel tag"
-msgstr "Kanal-Tag"
+msgstr "Kanal-Schlagwort"
 
 #: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:229
 #: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:254
 msgid "Channel tags"
-msgstr "Kanal-Tags"
+msgstr "Kanal-Schlagwörter"
 
 #: src/webui/static-vue/src/components/CommandPalette.vue:306
 #: src/webui/static-vue/src/router/index.ts:550
@@ -1333,7 +1333,7 @@ msgstr "Entfernen..."
 
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:441
 msgid "Density"
-msgstr "Dichte"
+msgstr "Anzeigegröße"
 
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:107
 msgid "Descramble"
@@ -1480,7 +1480,7 @@ msgstr "Möchten Sie die ausgewählten Bouquets wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:126
 msgid "Do you really want to delete the selected channel tags?"
-msgstr "Möchten Sie die ausgewählten Kanal-Tags wirklich löschen?"
+msgstr "Möchten Sie die ausgewählten Kanal-Schlagwörter wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:287
 msgid "Do you really want to delete the selected channels?"
@@ -1531,7 +1531,7 @@ msgstr "Möchten Sie die ausgewählten Dienste wirklich löschen?"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:107
 msgid "Do you really want to delete the selected timer entries?"
-msgstr "Möchten Sie die ausgewählten Zeitschaltuhr-Einträge wirklich löschen?"
+msgstr "Möchten Sie die ausgewählten Zeitgeber-Einträge wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:92
 msgid "Do you really want to delete this CA client?"
@@ -1609,8 +1609,8 @@ msgstr "Zum Ändern der Größe ziehen · Zum Zurücksetzen doppelklicken"
 #: src/webui/static-vue/src/commands/commandRegistry.ts:406
 msgid "Drag-to-reorder channels, bulk tag, bulk enable/disable."
 msgstr ""
-"Kanäle per Drag & Drop neu anordnen, Tags in großen Mengen vergeben, in "
-"großen Mengen aktivieren/deaktivieren."
+"Kanäle per Drag & Drop neu anordnen, Schlagwörter in großen Mengen vergeben,"
+" in großen Mengen aktivieren/deaktivieren."
 
 #: src/webui/static-vue/src/views/status/ConnectionsView.vue:168
 msgid "Drop"
@@ -1734,7 +1734,7 @@ msgstr "Kanal bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:175
 msgid "Edit Channel Tag"
-msgstr "Kanal-Tag bearbeiten"
+msgstr "Kanal-Schlagwort bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:238
 msgid "Edit EPG Grabber Channel"
@@ -1778,7 +1778,7 @@ msgstr "Dienst bearbeiten"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:141
 msgid "Edit Timer"
-msgstr "Zeitschaltuhr-Timer bearbeiten"
+msgstr "Zeitgeber bearbeiten"
 
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3064
 msgid "Edit cells"
@@ -1932,7 +1932,7 @@ msgstr "Nur Ereignis-Steckplatz"
 
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:417
 msgid "Event tooltips"
-msgstr "Tooltips zu Ereignissen"
+msgstr "Ereignis-Kurzinfos"
 
 #: src/webui/static-vue/src/views/dvr/dvrFieldDefs.ts:175
 msgid "Every day"
@@ -1944,7 +1944,7 @@ msgstr "Alles läuft reibungslos"
 
 #: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:232
 msgid "Excluded channel tags"
-msgstr "Ausgeschlossene Kanal-Tags"
+msgstr "Ausgeschlossene Kanal-Schlagwörter"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldPerm.vue:148
 msgid "Execute — traverse directory / run as program"
@@ -2843,7 +2843,7 @@ msgstr "Mindestdauer in Minuten"
 
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:128
 msgid "Minuscule"
-msgstr "Winzig"
+msgstr "Minimal"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:123
 msgid "Missing In PAT/SDT"
@@ -3103,8 +3103,8 @@ msgid ""
 "No channel tags defined. Tags group channels for display ordering and "
 "access-control rules."
 msgstr ""
-"Es wurden keine Kanal-Tags definiert. Tags dienen dazu, Kanäle für die "
-"Anzeigereihenfolge und Zugriffskontrollregeln zu gruppieren."
+"Es wurden keine Kanal-Schlagwörter definiert. Schlagwörter dienen dazu, "
+"Kanäle für die Anzeigereihenfolge und Zugriffskontrollregeln zu gruppieren."
 
 #: src/webui/static-vue/src/views/epg/EpgTimeline.vue:732
 msgid "No channels available."
@@ -3281,8 +3281,8 @@ msgstr "Keine Streams."
 msgid ""
 "No timer entries. Click Add to schedule a recurring time-based recording."
 msgstr ""
-"Es sind keine Zeitschaltuhr-Einträge vorhanden. Klicken Sie auf Hinzufügen, "
-"um eine wiederkehrende zeitgesteuerte Aufnahme zu planen."
+"Es sind keine Zeitgeber-Einträge vorhanden. Klicken Sie auf Hinzufügen, um "
+"eine wiederkehrende zeitgesteuerte Aufnahme zu planen."
 
 #: src/webui/static-vue/src/components/IdnodePickClassDialog.vue:174
 msgid "No types available."
@@ -3465,7 +3465,7 @@ msgid ""
 "enable/disable)"
 msgstr ""
 "Öffnen Sie die spezielle Schublade zum Neuordnen (Per-Drag-Reihenfolge "
-"ändern, Tag in großen Mengen zuweisen, in großen Mengen "
+"ändern, Schlagwort in großen Mengen zuweisen, in großen Mengen "
 "aktivieren/deaktivieren)"
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:590
@@ -3604,9 +3604,9 @@ msgid ""
 "Pick a single genre and a single tag to create an AutoRec rule — multi-"
 "select filters can’t be saved as a rule."
 msgstr ""
-"Wählen Sie ein einzelnes Genre und ein einzelnes Tag aus, um eine AutoRec-"
-"Regel zu erstellen - Filter mit Mehrfachauswahl können nicht als Regel "
-"gespeichert werden."
+"Wählen Sie ein einzelnes Genre und ein einzelnes Schlagwort aus, um eine "
+"AutoRec-Regel zu erstellen - Filter mit Mehrfachauswahl können nicht als "
+"Regel gespeichert werden."
 
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:138
 msgid "Pie"
@@ -3976,7 +3976,7 @@ msgstr ""
 
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:459
 msgid "Remove a tag from every selected channel"
-msgstr "Ein Tag aus jedem ausgewählten Kanal entfernen"
+msgstr "Ein Schlagwort aus jedem ausgewählten Kanal entfernen"
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:448
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:538
@@ -3998,11 +3998,11 @@ msgstr ""
 #: src/webui/static-vue/src/components/EditableTagChipCell.vue:247
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:458
 msgid "Remove tag"
-msgstr "Tag entfernen"
+msgstr "Schlagwort entfernen"
 
 #: src/webui/static-vue/src/components/EditableTagChipCell.vue:248
 msgid "Remove tag {0}"
-msgstr "Tag entfernen {0}"
+msgstr "Schlagwort entfernen {0}"
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:303
 msgid "Remove the active column sort"
@@ -4058,7 +4058,8 @@ msgstr ""
 #: src/webui/static-vue/src/views/home/homeCards.ts:264
 msgid "Reorder, tag and enable channels in bulk."
 msgstr ""
-"Kanäle in großen Mengen neu anordnen, mit Tags versehen und aktivieren."
+"Kanäle in großen Mengen neu anordnen, mit Schlagwörtern versehen und "
+"aktivieren."
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:465
 msgid "Reorganize"
@@ -4492,8 +4493,8 @@ msgid ""
 "Set at least one filter (title, channel, genre, duration, tag, or “New "
 "only”) to create an AutoRec rule."
 msgstr ""
-"Legen Sie mindestens einen Filter fest (Titel, Kanal, Genre, Dauer, Tag oder"
-" \"Nur neue Videos\"), um eine AutoRec-Regel zu erstellen."
+"Legen Sie mindestens einen Filter fest (Titel, Kanal, Genre, Dauer, "
+"Schlagwort oder \"Nur neue Videos\"), um eine AutoRec-Regel zu erstellen."
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:158
 msgid "Set up live TV"
@@ -4937,18 +4938,18 @@ msgstr "Inhaltsverzeichnis"
 
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:542
 msgid "Tag"
-msgstr "Tag"
+msgstr "Schlagwort"
 
 #: src/webui/static-vue/src/views/epg/EpgTagFilterSection.vue:83
 msgid "Tag filter"
-msgstr "Tag-Filter"
+msgstr "Schlagwort-Filter"
 
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:119
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:209
 #: src/webui/static-vue/src/views/epg/EpgTagFilterSection.vue:75
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:354
 msgid "Tags"
-msgstr "Tags"
+msgstr "Schlagwörter"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:306
 msgid "Tail (on)"
@@ -5145,19 +5146,19 @@ msgstr "Zeit-Fenster"
 
 #: src/webui/static-vue/src/views/epg/EpgLayout.vue:26
 msgid "Timeline"
-msgstr "Zeitlinie"
+msgstr "Zeitleiste"
 
 #: src/webui/static-vue/src/router/index.ts:350
 #: src/webui/static-vue/src/views/DvrLayout.vue:58
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:121
 msgid "Timers"
-msgstr "Zeitschaltuhren"
+msgstr "Zeitgeber"
 
 #: src/webui/static-vue/src/commands/settingsSource.ts:63
 #: src/webui/static-vue/src/router/index.ts:605
 #: src/webui/static-vue/src/views/configuration/ConfigRecordingLayout.vue:41
 msgid "Timeshift"
-msgstr "Timeshift"
+msgstr "Zeitversetzte Aufnahme"
 
 #: src/webui/static-vue/src/components/EpgRelatedDialog.vue:211
 #: src/webui/static-vue/src/views/dvr/dvrFieldDefs.ts:420
@@ -5662,7 +5663,7 @@ msgstr "Dienste"
 
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:154
 msgid "tags"
-msgstr "Tags"
+msgstr "Schlagwörter"
 
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:468
 msgid "{0} ({1} entry)"
