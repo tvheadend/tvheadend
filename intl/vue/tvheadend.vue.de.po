@@ -1102,7 +1102,7 @@ msgstr "Diese Hilfeseite konnte nicht geladen werden."
 
 #: src/webui/static-vue/src/commands/actionHandlers.ts:100
 msgid "Could not refresh the TV guide"
-msgstr "Das Fernsehprogramm konnte nicht aktualisiert werden"
+msgstr "Der TV-Programmführer konnte nicht aktualisiert werden"
 
 #: src/webui/static-vue/src/commands/epgEventSource.ts:221
 msgid "Could not schedule recording"
@@ -3928,7 +3928,7 @@ msgstr "Aufnahmen am {0}"
 #: src/webui/static-vue/src/commands/commandRegistry.ts:314
 #: src/webui/static-vue/src/views/home/homeCards.ts:247
 msgid "Refresh TV guide"
-msgstr "Fernsehprogramm aktualisieren"
+msgstr "TV-Programmführer aktualisieren"
 
 #: src/webui/static-vue/src/commands/actionHandlers.ts:224
 #: src/webui/static-vue/src/components/StatusGrid.vue:359
@@ -4301,11 +4301,11 @@ msgstr "Suche fehlgeschlagen."
 
 #: src/webui/static-vue/src/views/home/HomeSearchCard.vue:82
 msgid "Search the TV guide"
-msgstr "Fernsehprogramm durchsuchen"
+msgstr "TV-Programmführer durchsuchen"
 
 #: src/webui/static-vue/src/views/home/HomeSearchCard.vue:81
 msgid "Search the TV guide…"
-msgstr "Fernsehprogramm durchsuchen..."
+msgstr "TV-Programmführer durchsuchen..."
 
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3021
 #: src/webui/static-vue/src/views/epg/TableView.vue:2615
@@ -4501,7 +4501,7 @@ msgstr "Live-TV einrichten"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:209
 msgid "Set up the TV guide"
-msgstr "Das Fernsehprogramm einrichten"
+msgstr "Den TV-Programmführer einrichten"
 
 #: src/webui/static-vue/src/components/CommandPalette.vue:310
 msgid "Settings"
@@ -4915,7 +4915,7 @@ msgstr "TV"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:189
 msgid "TV Guide"
-msgstr "Fernsehprogramm"
+msgstr "TV-Programmführer"
 
 #: src/webui/static-vue/src/router/index.ts:525
 #: src/webui/static-vue/src/views/configuration/DvbInputsLayout.vue:48
@@ -4924,7 +4924,7 @@ msgstr "TV-Adapter"
 
 #: src/webui/static-vue/src/commands/actionHandlers.ts:103
 msgid "TV guide refresh started."
-msgstr "Aktualisierung des Fernsehprogramms wurde gestartet."
+msgstr "Aktualisierung des TV-Programmführers wurde gestartet."
 
 #: src/webui/static-vue/src/views/epg/EpgLayout.vue:28
 msgid "Table"
