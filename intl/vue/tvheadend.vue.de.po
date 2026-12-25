@@ -1986,7 +1986,7 @@ msgstr "Exportiere PNG"
 
 #: src/webui/static-vue/src/components/EpgRelatedDialog.vue:212
 msgid "Extra text"
-msgstr "Zusatz-Text"
+msgstr "Zusatztext"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:131
 msgid "FHD TV"
@@ -3855,7 +3855,7 @@ msgstr "Diese Sendung aufnehmen"
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:688
 msgid "Record this program now"
-msgstr "Diese Sendung jetzt aufnehmen"
+msgstr "Diese Sendung jetzt zur Aufnahmen-Planung hinzufügen"
 
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:524
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:513
