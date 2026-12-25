@@ -6,10 +6,11 @@
  * behavior. Drives the editor via the `uuid` prop (null = closed,
  * string = open and load that uuid).
  */
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import PrimeVue from 'primevue/config'
 import IdnodeEditor from '../IdnodeEditor.vue'
+import { useHelp } from '@/composables/useHelp'
 import { useAccessStore } from '@/stores/access'
 import {
   TOOLTIP_DIRECTIVE_STUB,
@@ -34,6 +35,13 @@ vi.mock('@/composables/useConfirmDialog', () => ({
 }))
 
 setupApiMockReset(apiMock)
+
+/* The help state is shared by the whole app, so every test ends with
+ * the help closed. */
+afterEach(() => {
+  useHelp().close()
+  vi.unstubAllGlobals()
+})
 
 type UiLevel = 'basic' | 'advanced' | 'expert'
 
@@ -640,6 +648,54 @@ describe('IdnodeEditor', () => {
 
       expect(wrapper.emitted('close')).toHaveLength(1)
       wrapper.unmount()
+    })
+
+    it('Esc with the help open over the editor keeps the editor open', async () => {
+      const wrapper = mountForEsc()
+      await flushPromises()
+
+      useHelp().isOpen.value = true
+      document.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }),
+      )
+      await flushPromises()
+
+      expect(wrapper.emitted('close')).toBeUndefined()
+      wrapper.unmount()
+    })
+  })
+
+  describe('Help button', () => {
+    async function mountWithClass(entryClass?: string) {
+      apiMock.mockResolvedValueOnce({
+        entries: [{ uuid: 'x', class: entryClass, params: [] }],
+      })
+      const wrapper = mount(IdnodeEditor, {
+        props: { uuid: 'x', level: 'expert' },
+        global: {
+          directives: { tooltip: TOOLTIP_DIRECTIVE_STUB },
+          stubs: { Drawer: makeDrawerStub({ withHeader: true }) },
+        },
+      })
+      await flushPromises()
+      return wrapper
+    }
+
+    it("opens the docs of the entry's class", async () => {
+      const help = useHelp()
+      vi.stubGlobal('fetch', vi.fn(async () => new Response('# DVB-T Mux')))
+      const wrapper = await mountWithClass('dvb_mux_dvbt')
+
+      await wrapper.get('button[aria-label="Help"]').trigger('click')
+      await flushPromises()
+
+      expect(help.isOpen.value).toBe(true)
+      expect(help.currentPage.value).toBe('class/dvb_mux_dvbt')
+    })
+
+    it('is hidden when the class is not known', async () => {
+      const wrapper = await mountWithClass()
+      expect(wrapper.find('button[aria-label="Help"]').exists()).toBe(false)
     })
   })
 
