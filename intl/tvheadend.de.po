@@ -1488,7 +1488,7 @@ msgstr "Kategorie-Code XPath"
 
 #: src/access.c:2006
 msgid "Change parameters"
-msgstr "Ändere Parameter"
+msgstr "Parameter ändern"
 
 #: src/tvhlog.c:137 src/service.c:193 src/dvr/dvr_db.c:4671
 #: src/dvr/dvr_autorec.c:1218 src/dvr/dvr_timerec.c:572
@@ -1710,7 +1710,7 @@ msgstr "Klassische Musik"
 
 #: src/streaming.c:616
 msgid "Clean effects"
-msgstr "Nur Effekte"
+msgstr "Klare Effekte"
 
 #: src/descrambler/constcw.c:300
 msgid "Client"
@@ -3717,7 +3717,7 @@ msgstr "Extra Endzeit"
 
 #: src/dvr/dvr_db.c:4793
 msgid "Extra text"
-msgstr "Zusatz-Text"
+msgstr "Zusatztext"
 
 #: src/dvr/dvr_config.c:1581
 msgid "Extra warming up time (seconds)"
@@ -7128,7 +7128,7 @@ msgstr "Kommando zur Nachbearbeitung"
 
 #: src/channels.c:545 src/dvr/dvr_db.c:4644 src/dvr/dvr_config.c:1103
 msgid "Post-recording padding"
-msgstr "Nach-Aufname-Polster"
+msgstr "Nachlaufzeit"
 
 #: src/dvr/dvr_config.c:1571
 msgid "Post-remove command"
@@ -7168,7 +7168,7 @@ msgstr "Preprozessor-Kommando"
 
 #: src/channels.c:530 src/dvr/dvr_db.c:4616 src/dvr/dvr_config.c:1087
 msgid "Pre-recording padding"
-msgstr "Vor-Aufname-Polster"
+msgstr "Vorlaufzeit"
 
 #: src/epg.c:2128
 msgid "Pre-school children's programs"
@@ -9069,7 +9069,7 @@ msgid ""
 "seconds). If this isn't specified, any pre-recording padding as set in the "
 "channel or DVR entry will be used."
 msgstr ""
-"Die Aufnahme um x Minuten vor den Start laut EPG-Daten beginnen. Zum Beispiel: Ein Programm startet um 13:00 Uhr und du hast 5 Minuten Polster angegeben, so wird die Aufnahme 12:54:30 gestartet (30 Sekunden werden als Aufwärmzeit abgezogen)\n"
+"Die Aufnahme um x Minuten vor den Start laut EPG-Daten beginnen. Zum Beispiel: Ein Programm startet um 13:00 Uhr und du hast 5 Minuten Vorlaufzeit angegeben, so wird die Aufnahme 12:54:30 gestartet (30 Sekunden werden als Aufwärmzeit abgezogen)\n"
 "Wenn hier nichts angegeben wird, wird der angegebene Puffer vom jeweiligen Kanal genommen."
 
 #: src/dvr/dvr_db.c:4607
