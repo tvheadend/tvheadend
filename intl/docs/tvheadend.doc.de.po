@@ -306,7 +306,7 @@ msgstr "'Streamfilter'"
 
 #: src/docs_inc.c:4698
 msgid "'Timeshift Tab'"
-msgstr "Registerkarte 'Timeshift'"
+msgstr "Registerkarte 'Zeitversetzte Aufnahme'"
 
 #: src/docs_inc.c:4534
 msgid "'Updated rating label details'"
@@ -1630,7 +1630,7 @@ msgstr "Verfügbare CA-Client-Typen"
 
 #: src/docs_inc.c:3305
 msgid "Available debugging subsystems"
-msgstr "Verfügbare Debugging Subsysteme"
+msgstr "Verfügbare Debugging Teilsysteme"
 
 #: src/docs_inc.c:2800
 msgid "Available network types (with links to their Help page)"
@@ -2999,7 +2999,7 @@ msgstr ""
 "Jedes EPG-Ereignis verweist auf sein Bildmaterial unter `imagecache/<id>`. "
 "Auf der Festplatte bedeutet das Vorhandensein von `<imagecache>/data/<id>`, "
 "dass das Bild heruntergeladen wurde; `<imagecache>/meta/<id>` ist der "
-"zugehörige JSON-Datensatz. Das Tool führt beide zusammen und meldet pro "
+"zugehörige JSON-Datensatz. Das Werkzeug führt beide zusammen und meldet pro "
 "Ausstrahlungstag, auf wie viele verschiedene Bilder verwiesen wird und wie "
 "viele davon zwischengespeichert sind, noch heruntergeladen werden müssen "
 "oder fehlgeschlagen sind. Da dasselbe Plakat oft an mehreren Tagen "
@@ -4243,7 +4243,7 @@ msgstr "Bild-Cache"
 
 #: src/docs_inc.c:2026 src/docs_inc.c:4083
 msgid "Image cache audit tool"
-msgstr "Tool zur Überprüfung des Bild-Caches"
+msgstr "Werkzeug zur Überprüfung des Bild-Caches"
 
 #: src/docs_inc.c:1597
 msgid ""
@@ -4676,7 +4676,7 @@ msgid ""
 " be added to the"
 msgstr ""
 "Listet alle zeitgesteuerten Aufnahmeregeln auf. Ereignisse, die (durch eine "
-"Zeitschaltuhr-Regeln) abgeglichen werden, werden zur"
+"Zeitgeber-Regel) abgeglichen werden, werden zur"
 
 #: src/docs_inc.c:2630
 msgid ""
@@ -4826,9 +4826,9 @@ msgid ""
 "The _Tooltips_ option in __Configuration -> General -> Base__ (Advanced view"
 " level) can turn off the tool-tips that describe each setting."
 msgstr ""
-"Viele der Schaltflächen verfügen über Tooltips, die Ihnen einen Hinweis auf "
-"ihre Funktion geben. Über die Option _Tooltips_ unter __Konfiguration -> "
-"Allgemein -> Basis__ (erweiternte Ansichtsebene) können Sie die Tooltips "
+"Viele der Schaltflächen verfügen über Kurzinfos, die Ihnen einen Hinweis auf"
+" ihre Funktion geben. Über die Option _Kurzinfos_ unter __Konfiguration -> "
+"Allgemein -> Basis__ (erweiternte Ansichtsebene) können Sie die Kurzinfos "
 "deaktivieren, die die einzelnen Einstellungen beschreiben."
 
 #: src/docs_inc.c:752
@@ -5249,7 +5249,7 @@ msgstr "Nein, denn wir lassen die letzten beiden Komponenten außer Acht."
 
 #: src/docs_inc.c:3397
 msgid "Node subsystem"
-msgstr "Knotensubsystem"
+msgstr "Knoten-Teilsystem"
 
 #: src/docs_inc.c:5368 src/docs_inc.c:5424
 msgid "None"
@@ -6138,8 +6138,8 @@ msgid ""
 "Record only if no other timer or recording has the same EPG data including "
 "event ID."
 msgstr ""
-"Nur aufnehmen, wenn kein anderer Zeitschaltuhr-Timer oder keine andere "
-"Aufnahme dieselben EPG-Daten einschließlich der Ereignis-ID aufweist."
+"Nur aufnehmen, wenn kein anderer Zeitgeber oder keine andere Aufnahme "
+"dieselben EPG-Daten einschließlich der Ereignis-ID aufweist."
 
 #: src/docs_inc.c:463
 msgid "Record the displayed event."
@@ -6163,7 +6163,7 @@ msgstr "Aufnehmen des Programms/Ereignisses"
 
 #: src/docs_inc.c:1940
 msgid "Recording (Profiles/Timeshift)"
-msgstr "Aufnahme (Profile/Timeshift)"
+msgstr "Aufnahme (Profile/Zeitversetzt)"
 
 #: src/docs_inc.c:451
 msgid "Recording -"
@@ -8111,8 +8111,8 @@ msgid ""
 "The time-based \"Timers\" tab allows you to schedule multiple recordings "
 "based on time and/or day."
 msgstr ""
-"Über die Registerkarte „Zeitschaltuhr“ können Sie mehrere Aufnahmen nach "
-"Uhrzeit und/oder Wochentag planen."
+"Über die Registerkarte „Zeitgeber“ können Sie mehrere Aufnahmen nach Uhrzeit"
+" und/oder Wochentag planen."
 
 #: src/docs_inc.c:5032
 msgid "The transliterated channel name in URL encoded ASCII"
@@ -8569,7 +8569,8 @@ msgstr ""
 #: src/docs_inc.c:4694
 msgid "This tab is used to configure timeshift properties."
 msgstr ""
-"Auf dieser Registerkarte werden die Timeshift-Eigenschaften konfiguriert."
+"Auf dieser Registerkarte werden die zeitversetzten Aufnahme-Eigenschaften "
+"konfiguriert."
 
 #: src/docs_inc.c:3313
 msgid "This tab is used to configure various debugging options in Tvheadend."
@@ -8715,15 +8716,15 @@ msgstr "Zeitprofilierung"
 
 #: src/docs_inc.c:2652
 msgid "Time-based Recording (Timers)"
-msgstr "Zeitgesteuerte Aufname (Zeitschaltuhren)"
+msgstr "Zeitgesteuerte Aufname (Zeitgeber)"
 
 #: src/docs_inc.c:2852 src/docs_inc.c:3717
 msgid "Timeshift"
-msgstr "Timeshift"
+msgstr "Zeitversetzte Aufnahme"
 
 #: src/docs_inc.c:2854
 msgid "Timeshift settings"
-msgstr "Timeshift-Einstellungen"
+msgstr "Zeitversetzten Aufnahme-Einstellungen"
 
 #: src/docs_inc.c:2683
 msgid "Title"
@@ -10648,8 +10649,8 @@ msgstr ""
 "__zum Herunterladen__ fehlt noch die eindeutige, deduplizierte Anzahl; "
 "Bildanbieter begrenzen die Zugriffsrate in der Regel pro IP-Adresse, sodass "
 "das Ausfüllen eines umfangreichen Leitfadens zu Recht mehrere Stunden dauert"
-" - das Tool gibt eine grobe Schätzung auf Basis der nachhaltig möglichen "
-"Rate an."
+" - das Werkezeug gibt eine grobe Schätzung auf Basis der nachhaltig "
+"möglichen Rate an."
 
 #: src/docs_inc.c:5766
 msgid "`$2A` would insert `02` into the file name."
@@ -10672,8 +10673,9 @@ msgid ""
 "`tv_imagecache_audit.py` is a small command-line developer tool, shipped in "
 "the `support/` directory of the source tree, that cross-checks what the"
 msgstr ""
-"`tv_imagecache_audit.py` ist ein kleines Befehlszeilen-Entwicklertool, das "
-"im Verzeichnis `support/` des Quellcodes enthalten ist und überprüft, ob die"
+"`tv_imagecache_audit.py` ist ein kleines Befehlszeilen-Entwickler-Werkzeug, "
+"welches im Verzeichnis `support/` des Quellcodes enthalten ist und "
+"überprüft, ob die"
 
 #: src/docs_inc.c:3423
 msgid "access"
@@ -11619,7 +11621,7 @@ msgstr "Zeit"
 
 #: src/docs_inc.c:3715
 msgid "timeshift"
-msgstr "timeshift"
+msgstr "Zeitversetzte Aufnahme"
 
 #: src/docs_inc.c:5288
 msgid "tmdb"
