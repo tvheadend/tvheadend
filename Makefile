@@ -32,11 +32,14 @@ LANGUAGES ?= $(LANGUAGES_ALL)
 #
 
 # https://wiki.debian.org/Hardening
+# FORTIFY_SOURCE level 3 needs glibc >= 2.34; older glibc treats it as 2
+# and musl ignores it.
+FORTIFY_SOURCE ?= 3
 CFLAGS  += -g
 ifeq ($(CONFIG_CCDEBUG),yes)
 CFLAGS  += -O0
 else
-CFLAGS  += -O2 -D_FORTIFY_SOURCE=2
+CFLAGS  += -O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=$(FORTIFY_SOURCE)
 endif
 ifeq ($(CONFIG_PIE),yes)
 CFLAGS  += -fPIE
@@ -65,6 +68,22 @@ ifeq ($(CONFIG_PIE),yes)
 LDFLAGS += -pie
 endif
 LDFLAGS += -Wl,-z,now
+ifeq ($(PLATFORM), linux)
+LDFLAGS += -Wl,-z,relro -Wl,-z,noexecstack
+endif
+ifeq ($(CONFIG_F_STACK_PROTECTOR_STRONG),yes)
+CFLAGS  += -fstack-protector-strong
+endif
+ifeq ($(CONFIG_F_STACK_CLASH_PROTECTION),yes)
+CFLAGS  += -fstack-clash-protection
+endif
+ifeq ($(CONFIG_F_CF_PROTECTION),yes)
+CFLAGS  += -fcf-protection
+endif
+ifeq ($(CONFIG_BRANCH_PROTECTION),yes)
+# PAC/BTI: hint-space instructions, NOPs on CPUs without them
+CFLAGS  += -mbranch-protection=standard
+endif
 ifeq ($(CONFIG_LIBICONV),yes)
 LDFLAGS += -liconv
 endif
