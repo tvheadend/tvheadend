@@ -108,9 +108,7 @@ const gridRef = ref<{
  *     `caclient_get_status` (`caclient.c:389-396`). No filter
  *     surface — the 4-state vocabulary doesn't fit a boolean
  *     toggle and a per-state filter is overkill for typical
- *     small CA-client lists. Sort works on the raw enum string
- *     (alphabetic — Connected sorts before Disconnected before
- *     Idle (None) before Ready, which is acceptable).
+ *     small CA-client lists.
  *   - title: the resolved client name from idnode_get_title;
  *     `cac_name` if set, else "CA client N" per
  *     `caclient_class_get_title` in `caclient.c`.
@@ -121,7 +119,6 @@ const cols: ColumnDef[] = [
   {
     field: 'status',
     label: t('Status'),
-    sortable: true,
     width: 56,
     cellComponent: CaStatusCell,
     /* The C-side `status` property is `PO_HIDDEN | PO_NOUI`
@@ -139,7 +136,6 @@ const cols: ColumnDef[] = [
   {
     field: 'title',
     label: t('Name'),
-    sortable: true,
     filterType: 'string',
     width: 280,
     minVisible: 'phone',
@@ -230,7 +226,6 @@ const actions = computed<ActionDef[]>(() => [
           entity-class="caclient"
           :columns="cols"
           store-key="config-cas"
-          :default-sort="{ key: 'class', dir: 'ASC' }"
           :virtual-scroller-options="{ itemSize: 36, lazy: false }"
           :count-label="t('clients')"
           client-side-filter

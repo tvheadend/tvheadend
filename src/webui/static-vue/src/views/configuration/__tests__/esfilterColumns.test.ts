@@ -107,6 +107,15 @@ describe('esfilterColumns — phone visibility', () => {
   })
 })
 
+describe('esfilterColumns — rule order', () => {
+  /* The server runs the filters in list order, so the grids must not
+   * show another one. */
+  it('no column of any class is sortable', () => {
+    const all = [videoColumns, audioColumns, teletextColumns, subtitColumns, caColumns, otherColumns]
+    expect(all.flat().filter((c) => c.sortable)).toEqual([])
+  })
+})
+
 describe('esfilterColumns — enum wiring', () => {
   /* Deferred enums (not auto-resolved by class metadata) need
    * explicit cellComponent + enumSource. Pin the wiring so a

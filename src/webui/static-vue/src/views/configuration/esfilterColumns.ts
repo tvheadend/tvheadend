@@ -77,7 +77,6 @@ const SERVICE_ENUM = {
  * every non-rdonly cell to edit by default. */
 const enabledCol: ColumnDef = {
   field: 'enabled',
-  sortable: true,
   filterType: 'boolean',
   width: 100,
   minVisible: 'phone',
@@ -88,7 +87,6 @@ const enabledCol: ColumnDef = {
 
 const typeCol: ColumnDef = {
   field: 'type',
-  sortable: true,
   filterType: 'string',
   width: 200,
   minVisible: 'phone',
@@ -98,7 +96,6 @@ const typeCol: ColumnDef = {
 
 const languageCol: ColumnDef = {
   field: 'language',
-  sortable: true,
   filterType: 'string',
   width: 140,
   cellComponent: EnumNameCell,
@@ -108,7 +105,6 @@ const languageCol: ColumnDef = {
 
 const caidCol: ColumnDef = {
   field: 'CAid',
-  sortable: true,
   filterType: 'string',
   width: 140,
   editable: true,
@@ -116,7 +112,6 @@ const caidCol: ColumnDef = {
 
 const caproviderCol: ColumnDef = {
   field: 'CAprovider',
-  sortable: true,
   filterType: 'string',
   width: 160,
   editable: true,
@@ -124,7 +119,6 @@ const caproviderCol: ColumnDef = {
 
 const serviceCol: ColumnDef = {
   field: 'service',
-  sortable: true,
   filterType: 'string',
   width: 240,
   minVisible: 'phone',
@@ -136,7 +130,6 @@ const serviceCol: ColumnDef = {
 
 const sindexCol: ColumnDef = {
   field: 'sindex',
-  sortable: true,
   filterType: 'numeric',
   width: 120,
   editable: true,
@@ -144,7 +137,6 @@ const sindexCol: ColumnDef = {
 
 const pidCol: ColumnDef = {
   field: 'pid',
-  sortable: true,
   filterType: 'numeric',
   width: 100,
   editable: true,
@@ -152,7 +144,6 @@ const pidCol: ColumnDef = {
 
 const actionCol: ColumnDef = {
   field: 'action',
-  sortable: true,
   filterType: 'string',
   width: 140,
   minVisible: 'phone',
@@ -162,7 +153,6 @@ const actionCol: ColumnDef = {
 
 const logCol: ColumnDef = {
   field: 'log',
-  sortable: true,
   filterType: 'boolean',
   width: 80,
   cellComponent: BooleanCell,
@@ -171,7 +161,6 @@ const logCol: ColumnDef = {
 
 const commentCol: ColumnDef = {
   field: 'comment',
-  sortable: true,
   filterType: 'string',
   width: 280,
   editable: true,

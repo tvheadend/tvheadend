@@ -28,10 +28,9 @@
  * defaults. The Up/Down buttons are enabled only when exactly 1 row
  * is selected.
  *
- * Default sort: NONE — the server returns rows in storage order
- * (which is the order moveup/movedown reorders). Setting a default
- * sort would defeat the purpose. The user can still click headers
- * to sort, but should clear the sort before reordering.
+ * No sorting: the server returns rows in storage order, which is
+ * the order the entries apply in and the one moveup/movedown
+ * reorders.
  */
 import { ref } from 'vue'
 import IdnodeGrid from '@/components/IdnodeGrid.vue'
@@ -121,7 +120,6 @@ const CHANNEL_TAG_ENUM = {
 const cols: ColumnDef[] = [
   {
     field: 'enabled',
-    sortable: true,
     filterType: 'boolean',
     width: 120,
     minVisible: 'phone',
@@ -131,7 +129,6 @@ const cols: ColumnDef[] = [
   },
   {
     field: 'username',
-    sortable: true,
     filterType: 'string',
     width: 250,
     minVisible: 'phone',
@@ -140,7 +137,6 @@ const cols: ColumnDef[] = [
   },
   {
     field: 'prefix',
-    sortable: true,
     filterType: 'string',
     width: 350,
     minVisible: 'phone',
@@ -151,17 +147,16 @@ const cols: ColumnDef[] = [
    * arrays — `prop.list` enums; isInlineEditable strips them
    * (drawer-only). Column flagged editable for consistency with
    * the rest of the grid, but the cell stays read-only at runtime. */
-  { field: 'change', sortable: false, filterType: 'string', width: 350, editable: true },
+  { field: 'change', filterType: 'string', width: 350, editable: true },
   {
     field: 'lang',
-    sortable: true,
     filterType: 'string',
     width: 100,
     cellComponent: EnumNameCell,
     enumSource: LANGUAGE_ENUM,
     editable: true,
   },
-  { field: 'webui', sortable: true, filterType: 'string', width: 140, editable: true },
+  { field: 'webui', filterType: 'string', width: 140, editable: true },
   /* `uilevel` is PT_INT with strtab values
    * (`access.c:1477-1485`): Default(-1) / Basic(0) /
    * Advanced(1) / Expert(2). Without an explicit renderer
@@ -169,7 +164,6 @@ const cols: ColumnDef[] = [
    * inline enumSource resolves to the localized label. */
   {
     field: 'uilevel',
-    sortable: true,
     filterType: 'enum',
     width: 120,
     cellComponent: EnumNameCell,
@@ -188,7 +182,6 @@ const cols: ColumnDef[] = [
    * pattern as `uilevel` above. */
   {
     field: 'uilevel_nochange',
-    sortable: true,
     filterType: 'enum',
     width: 140,
     cellComponent: EnumNameCell,
@@ -201,7 +194,6 @@ const cols: ColumnDef[] = [
   },
   {
     field: 'admin',
-    sortable: true,
     filterType: 'boolean',
     width: 100,
     minVisible: 'phone',
@@ -209,24 +201,22 @@ const cols: ColumnDef[] = [
     cellComponent: BooleanCell,
     editable: true,
   },
-  { field: 'streaming', sortable: false, filterType: 'string', width: 350, editable: true },
+  { field: 'streaming', filterType: 'string', width: 350, editable: true },
   {
     field: 'profile',
-    sortable: true,
     filterType: 'string',
     width: 220,
     cellComponent: EnumNameCell,
     enumSource: PROFILE_ENUM,
     editable: true,
   },
-  { field: 'conn_limit_type', sortable: true, width: 160, editable: true },
-  { field: 'conn_limit', sortable: true, filterType: 'numeric', width: 160, editable: true },
-  { field: 'dvr', sortable: false, filterType: 'string', width: 350, editable: true },
+  { field: 'conn_limit_type', width: 160, editable: true },
+  { field: 'conn_limit', filterType: 'numeric', width: 160, editable: true },
+  { field: 'dvr', filterType: 'string', width: 350, editable: true },
   {
     /* Drill-down: 1 DVR profile → chevron opens that profile's
      * editor; 2+ profiles → picker drawer listing each. */
     field: 'dvr_config',
-    sortable: true,
     filterType: 'string',
     width: 220,
     cellComponent: EnumNameCell,
@@ -236,14 +226,13 @@ const cols: ColumnDef[] = [
     targetAccessKey: 'admin',
     pickerTitle: t('DVR profiles'),
   },
-  { field: 'channel_min', sortable: true, filterType: 'numeric', width: 160, editable: true },
-  { field: 'channel_max', sortable: true, filterType: 'numeric', width: 160, editable: true },
-  { field: 'channel_tag_exclude', sortable: true, filterType: 'boolean', width: 140, cellComponent: BooleanCell, editable: true },
+  { field: 'channel_min', filterType: 'numeric', width: 160, editable: true },
+  { field: 'channel_max', filterType: 'numeric', width: 160, editable: true },
+  { field: 'channel_tag_exclude', filterType: 'boolean', width: 140, cellComponent: BooleanCell, editable: true },
   {
     /* Drill-down: 1 tag → chevron opens that Channel Tag's
      * editor; 2+ tags → picker drawer listing each. */
     field: 'channel_tag',
-    sortable: true,
     filterType: 'string',
     width: 220,
     cellComponent: EnumNameCell,
@@ -253,7 +242,7 @@ const cols: ColumnDef[] = [
     targetAccessKey: 'admin',
     pickerTitle: t('Channel tags'),
   },
-  { field: 'comment', sortable: true, filterType: 'string', width: 250, editable: true },
+  { field: 'comment', filterType: 'string', width: 250, editable: true },
 ]
 
 /* Edit + create field list — `acleditor.js:13-18` `list2`, without
@@ -312,12 +301,7 @@ const remove = useBulkAction({
  * has this bug; we don't.
  *
  * Caveat: position is read from the grid's loaded `entries` array,
- * accurate when the grid is in natural (unsorted) order. If the
- * user has sorted by another column, the array position no longer
- * reflects the server's TAILQ position. Proper fix needs the server
- * to surface each row's TAILQ index in the grid response (the
- * `index` field that `access_entry_reindex` already maintains),
- * then read that instead of array position. The server's
+ * which lacks the rows that a filter hides. The server's
  * `access_entry_class_moveup/movedown` (`access.c:1262-1283`)
  * early-returns when there's no prev/next sibling, so even an
  * incorrect "enabled" state is harmless server-side. */
@@ -384,7 +368,6 @@ function buildActions(selection: BaseRow[], clearSelection: () => void): ActionD
     entity-class="access"
     :columns="cols"
     store-key="config-users-access"
-    :default-sort="{ key: 'index', dir: 'ASC' }"
     :virtual-scroller-options="{ itemSize: 36, lazy: false }"
     :count-label="t('entries')"
     edit-mode="cell"
