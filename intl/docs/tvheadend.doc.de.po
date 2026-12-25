@@ -138,7 +138,7 @@ msgstr "%x"
 
 #: src/docs_inc.c:3121
 msgid "'Accept/OK Icon'"
-msgstr "'Bestätigen/OK Icon'"
+msgstr "'Bestätigen/OK Symbol'"
 
 #: src/docs_inc.c:2997
 msgid "'Access Entries' Tab"
@@ -210,7 +210,7 @@ msgstr "Registerkarte 'Electronic Program Guide'"
 
 #: src/docs_inc.c:3125
 msgid "'Error Icon'"
-msgstr "'Fehler Icon'"
+msgstr "'Fehler Symbol'"
 
 #: src/docs_inc.c:3283
 msgid "'General Base'"
@@ -226,7 +226,7 @@ msgstr "'Bild-Cache'"
 
 #: src/docs_inc.c:4390
 msgid "'Information Icon'"
-msgstr "'Informations-Icon'"
+msgstr "'Informations-Symbol'"
 
 #: src/docs_inc.c:3045
 msgid "'Map All Services'"
@@ -266,11 +266,11 @@ msgstr "'SAT"
 
 #: src/docs_inc.c:4396
 msgid "'Service Information'"
-msgstr "'Serviceinformation'"
+msgstr "'Dienst-Information'"
 
 #: src/docs_inc.c:4674
 msgid "'Service mapper'"
-msgstr "'Servicezuordnung'"
+msgstr "'Dienst-Zuordnung'"
 
 #: src/docs_inc.c:4380
 msgid "'Services'"
@@ -282,7 +282,7 @@ msgstr "Registerkarte 'Verbindungsstatus'"
 
 #: src/docs_inc.c:1749
 msgid "'Status - Service mapper'"
-msgstr "'Status Servicezuordnung'"
+msgstr "'Status Dienst-Zuordnung'"
 
 #: src/docs_inc.c:1784 src/docs_inc.c:1794
 msgid "'Status - Stream' Tab"
@@ -294,7 +294,7 @@ msgstr "Registerkarte 'Abonnementsstatus'"
 
 #: src/docs_inc.c:3129
 msgid "'Stop/Disabled Icon'"
-msgstr "Icon 'Stopp/Deaktiviert'"
+msgstr "Symbol 'Stopp/Deaktiviert'"
 
 #: src/docs_inc.c:3267 src/docs_inc.c:4436
 msgid "'Stream Profiles'"
@@ -318,11 +318,11 @@ msgstr "(/mux only) Liste abonnierter PIDs (durch Komma getrennt)"
 
 #: src/docs_inc.c:2291
 msgid "(/service only) do not descramble (if set to 0)"
-msgstr "(/service only) nicht entschlüsseln (wenn auf 0 gesetzt)"
+msgstr "(/nur Dienst) nicht entschlüsseln (wenn auf 0 gesetzt)"
 
 #: src/docs_inc.c:2295
 msgid "(/service only) pass EMM to the stream (if set to 1)"
-msgstr "(/service only) EMM an den Stream weiterleiten (wenn auf 1 gesetzt)"
+msgstr "(/nur Dienst) EMM an den Stream weiterleiten (wenn auf 1 gesetzt)"
 
 #: src/docs_inc.c:4916
 msgid "(DVR),"
@@ -729,11 +729,11 @@ msgstr "6"
 
 #: src/docs_inc.c:848
 msgid "6. Map Services to Channels"
-msgstr "6. Service den Kanälen zuordnen"
+msgstr "6. Dienst den Kanälen zuordnen"
 
 #: src/docs_inc.c:728
 msgid "6. Service Mapping"
-msgstr "6. Servicezuordnung"
+msgstr "6. Dienst-Zuordnung"
 
 #: src/docs_inc.c:5862 src/docs_inc.c:5962 src/docs_inc.c:6070
 msgid "7"
@@ -1071,7 +1071,7 @@ msgstr ""
 "Beides akzeptieren, aber sobald der eigentliche TS-Zeitplan eines Dienstes "
 "in dieser Sitzung erkannt wurde, weitere other-TS-Daten für diesen Dienst "
 "verwerfen. Die grobe Beschreibung eines benachbarten Multiplexes darf den "
-"detaillierten Zeitplan des Service nicht überschreiben. Dienste, deren "
+"detaillierten Zeitplan des Dienst nicht überschreiben. Dienste, deren "
 "tatsächlicher TS-Zeitplan nie empfangen wird, verwenden weiterhin other-TS, "
 "sodass ein dedizierter EPG-Multiplex weiterhin funktioniert."
 
@@ -1085,7 +1085,7 @@ msgid ""
 msgstr ""
 "Beide akzeptieren, aber sobald der eigene actual-TS-Zeitplan dieses Dienstes"
 " in dieser Sitzung angezeigt wurde, weitere other-TS-Zeitpläne für diesen "
-"Service verwerfen. Die grobe Beschreibung eines Nachbar-Dienst kann den "
+"Dienst verwerfen. Die grobe Beschreibung eines Nachbar-Dienst kann den "
 "detaillierten Zeitplan des Dienstes nicht überschreiben, während Dienste, "
 "deren actual-TS nie empfangen wird, weiterhin other-TS verwenden (sodass ein"
 " dedizierter EPG-Multiplex weiterhin funktioniert)."
@@ -1100,7 +1100,7 @@ msgstr ""
 
 #: src/docs_inc.c:223
 msgid "Accept icon"
-msgstr "Icon 'Bestätigen'"
+msgstr "Symbol Bestätigen'"
 
 #: src/docs_inc.c:5378 src/docs_inc.c:5430
 msgid "Accept only actual-TS sub-tables ("
@@ -1451,7 +1451,7 @@ msgid ""
 "Any service can override this global default via its own _EIT processing_ "
 "setting."
 msgstr ""
-"Jeder Service kann diese globale Standardeinstellung über seine eigene "
+"Jeder Dienst kann diese globale Standardeinstellung über seine eigene "
 "Einstellung für die _EIT-Verarbeitung_ überschreiben."
 
 #: src/docs_inc.c:1950
@@ -2130,7 +2130,7 @@ msgstr "Client-Typen"
 
 #: src/docs_inc.c:207 src/docs_inc.c:382
 msgid "Clock icon"
-msgstr "Uhr Icon"
+msgstr "Uhr Symbol"
 
 #: src/docs_inc.c:1298
 msgid "Clone"
@@ -2788,7 +2788,7 @@ msgstr "Deaktivieren"
 
 #: src/docs_inc.c:6210
 msgid "Disable automatic service checking."
-msgstr "Deaktiviere die automatische Service-Prüfung."
+msgstr "Deaktiviere die automatische Dienst-Prüfung."
 
 #: src/docs_inc.c:5550
 msgid "Disable mux discovery."
@@ -2812,7 +2812,7 @@ msgstr "Entdecke ausschließlich neue Muxe."
 
 #: src/docs_inc.c:96
 msgid "Discovered service(s) management"
-msgstr "Verwaltung enteckter Service(s)"
+msgstr "Verwaltung enteckter Dienste"
 
 #: src/docs_inc.c:3673
 msgid "DiseqC"
@@ -3183,7 +3183,7 @@ msgstr "Beispiel: `file:///home/hts/picons`"
 #: src/docs_inc.c:5038
 #, c-format
 msgid "Example: `file:///tmp/icons/%C.png` or `http://example.com/%c.png`"
-msgstr "Beispiel: `file:///tmp/icons/%C.png` or `http://example.com/%c.png`"
+msgstr "Beispiel: `file:///tmp/logos/%C.png` or `http://example.com/%c.png`"
 
 #: src/docs_inc.c:5718
 msgid "Examples are:"
@@ -3199,7 +3199,7 @@ msgstr "Beispiele für `$3q` sind:"
 
 #: src/docs_inc.c:219 src/docs_inc.c:394
 msgid "Exclamation icon"
-msgstr "Ausrufezeichen-Icon"
+msgstr "Ausrufezeichen-Symbol"
 
 #: src/docs_inc.c:4938
 msgid "Exclude channel tags"
@@ -3318,7 +3318,7 @@ msgstr "Inhaltstyp filtern..."
 
 #: src/docs_inc.c:334
 msgid "Filter duration..."
-msgstr "Länge filtern..."
+msgstr "Dauer filtern..."
 
 #: src/docs_inc.c:322
 msgid "Filter tag..."
@@ -3938,7 +3938,7 @@ msgstr "Logo"
 
 #: src/docs_inc.c:1406
 msgid "Icon-only buttons"
-msgstr "Schaltflächen nur als Icon"
+msgstr "Schaltflächen nur als Symbol"
 
 #: src/docs_inc.c:810
 msgid ""
@@ -4387,7 +4387,7 @@ msgstr ""
 
 #: src/docs_inc.c:215
 msgid "Information icon"
-msgstr "Informations-Icon"
+msgstr "Informations-Symbol"
 
 #: src/docs_inc.c:1030
 msgid "Initial setup can be done by choosing one of the pre-defined"
@@ -5728,9 +5728,9 @@ msgid ""
 "the specified port number (standard port range starts with 9000). The "
 "following lines are required in"
 msgstr ""
-"PRELOAD / Wrapper-Hack. TVH überwacht einen Bereich von UDP-Ports, beginnend"
-" mit der angegebenen Portnummer (der Standard-Portbereich beginnt bei 9000)."
-" Die folgenden Zeilen sind erforderlich in"
+"PRELOAD / Wrapper-Hack. TVH lauscht auf einen Bereich von UDP-Ports, "
+"beginnend mit der angegebenen Portnummer (der Standard-Portbereich beginnt "
+"bei 9000). Die folgenden Zeilen sind erforderlich in"
 
 #: src/docs_inc.c:1814
 msgid "Packet Error Ratio"
@@ -5799,7 +5799,7 @@ msgstr "Abspielen"
 
 #: src/docs_inc.c:229
 msgid "Play icon"
-msgstr "Abspiel-Icon"
+msgstr "Abspiel-Symbol"
 
 #: src/docs_inc.c:1200
 msgid "Play the program."
@@ -6168,7 +6168,7 @@ msgstr "Aufnahme -"
 
 #: src/docs_inc.c:211 src/docs_inc.c:386
 msgid "Recording icon"
-msgstr "Aufnahme-Icon"
+msgstr "Aufnahme-Symbol"
 
 #: src/docs_inc.c:213
 msgid "Recording of the program is active and underway (current)."
@@ -7420,10 +7420,10 @@ msgid ""
 "note that changing the scheme will not update existing icons, you must "
 "select the channels and use the _[Reset Icon]_ button in the"
 msgstr ""
-"Der _Pfad zum Kanal-Icon_ (oben) muss festgelegt werden, damit die "
+"Der _Pfad zum Kanal-Logo_ (oben) muss festgelegt werden, damit die "
 "Dateinamen generiert werden können. Beachten Sie außerdem, dass durch eine "
-"Änderung des Schemas bereits vorhandene Icons nicht aktualisiert werden. Sie"
-" müssen die Kanäle auswählen und die Schaltfläche _[Icon zurücksetzen]_ im"
+"Änderung des Schemas bereits vorhandene Logos nicht aktualisiert werden. Sie"
+" müssen die Kanäle auswählen und die Schaltfläche _[Logo zurücksetzen]_ im"
 
 #: src/docs_inc.c:1496
 msgid ""
@@ -7580,8 +7580,8 @@ msgid ""
 "The cog (or gear) `⚙` icon allows you to enable/disable a more verbose "
 "output."
 msgstr ""
-"Über das Zahnrad-Icon `⚙` können Sie eine ausführlichere Ausgabe aktivieren "
-"bzw. deaktivieren."
+"Über das Zahnrad-Symbol `⚙` können Sie eine ausführlichere Ausgabe "
+"aktivieren bzw. deaktivieren."
 
 #: src/docs_inc.c:5908 src/docs_inc.c:5996 src/docs_inc.c:6096
 msgid ""
@@ -7791,8 +7791,8 @@ msgid ""
 "The icon next to each entry within the grid indicates the clients connection"
 " status."
 msgstr ""
-"Das Icon neben jedem Eintrag in der Tabelle zeigt den Verbindungsstatus des "
-"Clients an."
+"Das Symbol neben jedem Eintrag in der Tabelle zeigt den Verbindungsstatus "
+"des Clients an."
 
 #: src/docs_inc.c:1476
 msgid ""
@@ -9566,9 +9566,9 @@ msgid ""
 "Where you configure mux schedulers - schedule Tvheadend to tune to a "
 "specific mux to receive different types of data, EMMs, EIT etc"
 msgstr ""
-"Hier konfigurieren Sie die Mux-Scheduler - legen Sie fest, dass Tvheadend "
-"auf einen bestimmten Mux umschaltet, um verschiedene Arten von Daten wie "
-"EMMs, EIT usw. zu empfangen."
+"Hier konfigurieren Sie die Mux-Planer - legen Sie fest, dass Tvheadend auf "
+"einen bestimmten Mux umschaltet, um verschiedene Arten von Daten wie EMMs, "
+"EIT usw. zu empfangen."
 
 #: src/docs_inc.c:88
 msgid "Where you configure networks"
@@ -9776,7 +9776,7 @@ msgid ""
 "instead, you can do so by removing the /play/ path from the URL - see URL "
 "Syntax for more info."
 msgstr ""
-"Sie können einen Stream abspielen, indem Sie auf das Wiedergabe-Icon "
+"Sie können einen Stream abspielen, indem Sie auf das Wiedergabe-Symbol "
 "klicken. Dadurch wird automatisch ein geeigneter Player gestartet; "
 "andernfalls müssen Sie die Wiedergabeliste manuell öffnen, um die Wiedergabe"
 " zu starten (in der Regel durch einen Doppelklick auf die heruntergeladene "
@@ -10020,7 +10020,7 @@ msgstr ""
 
 #: src/docs_inc.c:1708
 msgid "__Cancel Icon !"
-msgstr "__Abbruch Icon !"
+msgstr "__Abbruch Symbol !"
 
 #: src/docs_inc.c:1863
 msgid "__Channel__ : The name of the"
@@ -10495,7 +10495,7 @@ msgstr ""
 
 #: src/docs_inc.c:1792
 msgid "__Sweep/Clean Icon !"
-msgstr "__Kehren/Reinigen Icon !"
+msgstr "__Kehren/Reinigen Symbol !"
 
 #: src/docs_inc.c:1621
 msgid "__This is definition list formatting__ : with a subsequent explanation"
@@ -11113,7 +11113,7 @@ msgstr "bezeichnet den Tuner (in diesem Fall"
 
 #: src/docs_inc.c:4392
 msgid "information icon will display service details."
-msgstr "Über das Informations-Icon werden Details zum Dienst angezeigt."
+msgstr "Über das Informations-Symbol werden Details zum Dienst angezeigt."
 
 #: src/docs_inc.c:3655
 msgid "iptv"
