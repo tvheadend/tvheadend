@@ -198,7 +198,7 @@ msgstr "Mux hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxSchedView.vue:211
 msgid "Add Mux Scheduler"
-msgstr "Mux-Scheduler hinzufügen"
+msgstr "Mux-Planer hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:220
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:232
@@ -255,7 +255,7 @@ msgstr "Neuen Mux hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxSchedView.vue:174
 msgid "Add a new mux scheduler"
-msgstr "Neuen Mux-Scheduler hinzufügen"
+msgstr "Neuen Mux-Planer hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:176
 msgid "Add a new network"
@@ -808,7 +808,7 @@ msgstr "Statistiken für ausgewählte Eingaben löschen"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:408
 msgid "Clear the icon URL for the selected channels"
-msgstr "Die Icon-URL für die ausgewählten Kanäle löschen"
+msgstr "Die Logo-URL für die ausgewählten Kanäle löschen"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:286
 msgid "Clear the visible log (does not affect server)"
@@ -1495,7 +1495,7 @@ msgstr "Möchten Sie die ausgewählten Einträge wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxSchedView.vue:158
 msgid "Do you really want to delete the selected mux schedulers?"
-msgstr "Möchten Sie die ausgewählten Mux-Scheduler wirklich löschen?"
+msgstr "Möchten Sie die ausgewählten Mux-Planer wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:295
 msgid "Do you really want to delete the selected muxes?"
@@ -1663,7 +1663,7 @@ msgstr "Verwerfen..."
 #: src/webui/static-vue/src/views/epg/TableView.vue:500
 #: src/webui/static-vue/src/views/epg/TableView.vue:2315
 msgid "Duration"
-msgstr "Länge"
+msgstr "Dauer"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:56
 msgid "Dutch"
@@ -1746,11 +1746,11 @@ msgstr "Eintrag zur IP-Sperrung bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:373
 msgid "Edit Mux"
-msgstr "Bearbeite Mux"
+msgstr "Mux bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxSchedView.vue:211
 msgid "Edit Mux Scheduler"
-msgstr "Mux-Scheduler bearbeiten"
+msgstr "Mux-Planer bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:232
 msgid "Edit Network"
@@ -2112,7 +2112,7 @@ msgstr "Unbekannte Dienste konnten nicht entfernt werden: {0}"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:347
 msgid "Failed to reset icon"
-msgstr "Zurücksetzen des Icon ist fehlgeschlagen"
+msgstr "Zurücksetzen des Logos ist fehlgeschlagen"
 
 #: src/webui/static-vue/src/components/PlayerRecordButton.vue:183
 #: src/webui/static-vue/src/components/PlayerRecordButton.vue:222
@@ -3196,7 +3196,7 @@ msgid ""
 "No mux schedulers defined. Add one to drive periodic mux tuning via a cron "
 "expression."
 msgstr ""
-"Es sind keine Mux-Scheduler definiert. Fügen Sie einen hinzu, um die "
+"Es sind keine Mux-Planer definiert. Fügen Sie einen hinzu, um die "
 "regelmäßige Mux-Optimierung über einen Cron-Ausdruck zu steuern."
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:350
@@ -3227,7 +3227,7 @@ msgid ""
 msgstr ""
 "Es wurden keine Alterskennzeichnungsbezeichnungen definiert. Ordnen Sie ein "
 "OTA-EPG-Paar (Land + Altersstufe) oder ein XMLTV-Paar (System + Altersstufe)"
-" einer Anzeige-Bezeichnung und einem Icon zu, die in den EPG-"
+" einer Anzeige-Bezeichnung und einem Symbol zu, die in den EPG-"
 "Veranstaltungsdetails angezeigt werden."
 
 #: src/webui/static-vue/src/components/PlayerRecordButton.vue:139
@@ -4099,7 +4099,7 @@ msgstr "Sortierreihenfolge zurücksetzen"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:321
 msgid "Reset the icon for the selected channel?"
-msgstr "Das Icon für den ausgewählten Kanal zurücksetzen?"
+msgstr "Das Logo für den ausgewählten Kanal zurücksetzen?"
 
 #: src/webui/static-vue/src/components/ColumnHeaderMenu.vue:480
 msgid "Reset to default width"
@@ -4952,19 +4952,19 @@ msgstr "Tags"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:306
 msgid "Tail (on)"
-msgstr "Tail (an)"
+msgstr "Monitoring (an)"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:306
 msgid "Tail (paused)"
-msgstr "Tail (pausiert)"
+msgstr "Monitoring (pausiert)"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:297
 msgid "Tail mode is on — new lines auto-scroll"
-msgstr "Tail-Modus ist an - Automatischer Bildlauf bei neuen Zeilen"
+msgstr "Monitoring-Modus ist an - Automatischer Bildlauf bei neuen Zeilen"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:298
 msgid "Tail mode is paused — click to resume"
-msgstr "Tail-Modus ist pausiert - Klicken zum Fortsetzen"
+msgstr "Monitoring-Modus ist pausiert - Klicken zum Fortsetzen"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:148
 msgid ""
