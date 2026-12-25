@@ -1312,7 +1312,7 @@ msgstr "Die ausgewählten Einträge löschen"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:505
 msgid "Delete the selected services"
-msgstr "Die ausgewählten Services löschen"
+msgstr "Die ausgewählten Dienste löschen"
 
 #: src/webui/static-vue/src/commands/autorecSource.ts:224
 #: src/webui/static-vue/src/commands/recordingSource.ts:202
@@ -1527,7 +1527,7 @@ msgstr ""
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:396
 msgid "Do you really want to delete the selected services?"
-msgstr "Möchten Sie die ausgewählten Services wirklich löschen?"
+msgstr "Möchten Sie die ausgewählten Dienste wirklich löschen?"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:107
 msgid "Do you really want to delete the selected timer entries?"
@@ -1623,24 +1623,24 @@ msgstr "Trenne Verbindungen"
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:539
 msgid "Drop every service not seen for at least 7 days"
 msgstr ""
-"Verwerfe jeden Service, die seit mindestens 7 Tagen nicht mehr aufgerufen "
+"Verwerfe jeden Dienst, die seit mindestens 7 Tagen nicht mehr aufgerufen "
 "wurden."
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:449
 msgid "Drop every service not seen for at least 7 days."
 msgstr ""
-"Jeden Service löschen, der seit mindestens 7 Tagen nicht mehr gesehen wurde."
+"Jeden Dienst löschen, der seit mindestens 7 Tagen nicht mehr gesehen wurde."
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:533
 msgid "Drop services not seen in PAT/SDT scans for at least 7 days"
 msgstr ""
-"Verwerfe Services, welche nicht gesehen wurden in PAT/SDT Scans für "
+"Verwerfe Dienste, welche nicht gesehen wurden in PAT/SDT Scans für "
 "mindestens 7 Tage."
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:439
 msgid "Drop services not seen in PAT/SDT scans for at least 7 days."
 msgstr ""
-"Services löschen, die seit mindestens 7 Tagen in den PAT-/SDT-Scans nicht "
+"Dienste löschen, die seit mindestens 7 Tagen in den PAT-/SDT-Scans nicht "
 "mehr gesehen wurden."
 
 #: src/webui/static-vue/src/views/status/ConnectionsView.vue:169
@@ -1774,7 +1774,7 @@ msgstr "Aufnahme bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:580
 msgid "Edit Service"
-msgstr "Service bearbeiten"
+msgstr "Dienst bearbeiten"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:141
 msgid "Edit Timer"
@@ -2588,7 +2588,7 @@ msgstr[0] ""
 "Beim letzten Durchlauf wurde {0} von {1} Service zugeordnet, {2} ist "
 "fehlgeschlagen, {3} wurde ignoriert."
 msgstr[1] ""
-"Beim letzten Durchlauf wurden {0} von {1} Services zugeordnet, {2} sind "
+"Beim letzten Durchlauf wurden {0} von {1} Diensten zugeordnet, {2} sind "
 "fehlgeschlagen, {3} wurden ignoriert."
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:65
@@ -2598,7 +2598,7 @@ msgstr[0] ""
 "Beim letzten Durchlauf wurde {0} von {1} Service zugeordnet, {2} "
 "fehlgeschlagen."
 msgstr[1] ""
-"Beim letzten Durchlauf wurden {0} von {1} Services zugeordnet, {2} wurden "
+"Beim letzten Durchlauf wurden {0} von {1} Diensten zugeordnet, {2} wurden "
 "fehlgeschlagen."
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:75
@@ -2608,14 +2608,14 @@ msgstr[0] ""
 "Beim letzten Durchlauf wurde {0} von {1} Service zugeordnet, {2} wurde "
 "ignoriert."
 msgstr[1] ""
-"Beim letzten Durchlauf wurden {0} von {1} Services zugeordnet, {2} wurden "
+"Beim letzten Durchlauf wurden {0} von {1} Diensten zugeordnet, {2} wurden "
 "ignoriert."
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:83
 msgid "Last run mapped {0} of {1} service."
 msgid_plural "Last run mapped {0} of {1} services."
 msgstr[0] "Beim letzten Durchlauf wurde {0} von {1} Service zugeordnet."
-msgstr[1] "Beim letzten Durchlauf wurden {0} von {1} Services zugeordnet."
+msgstr[1] "Beim letzten Durchlauf wurden {0} von {1} Diensten zugeordnet."
 
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:520
 msgid "Layout"
@@ -2766,7 +2766,7 @@ msgstr "Dienste zuordnen"
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:415
 msgid "Map services to channels"
-msgstr "Services zu Kanälen zuordnen"
+msgstr "Dienste zu Kanälen zuordnen"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:434
 msgid "Map services…"
@@ -2790,7 +2790,7 @@ msgstr "Zuordnung in Bearbeitung - wird gerade überprüft"
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:436
 msgid "Mapping started. Open Status → Service Mapper to monitor progress."
 msgstr ""
-"Zuordnung wurde gestartet. Öffne Status → Service Zuordner“, um den "
+"Zuordnung wurde gestartet. Öffne Status → Dienst-Zuordner“, um den "
 "Fortschritt zu überwachen."
 
 #: src/webui/static-vue/src/views/dvr/finishedActions.ts:83
@@ -3095,7 +3095,7 @@ msgid ""
 "network's services into channels en masse."
 msgstr ""
 "Es sind keine Bouquets definiert. Fügen Sie eines hinzu (oder importieren "
-"Sie es über eine externe URL), um die Services eines Netzwerks pauschal den "
+"Sie es über eine externe URL), um die Dienste eines Netzwerks pauschal den "
 "Kanälen zuzuordnen."
 
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:161
@@ -3116,7 +3116,7 @@ msgid ""
 "service mapper — adding manually here is rarely needed."
 msgstr ""
 "Es sind keine Kanäle definiert. Kanäle werden in der Regel über ein Bouquet "
-"oder einen Service-Zuordner angelegt - eine manuelle Hinzufügung ist hier "
+"oder einen Dienst-Zuordner angelegt - eine manuelle Hinzufügung ist hier "
 "selten erforderlich."
 
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:534
@@ -3255,7 +3255,7 @@ msgid ""
 "No services discovered yet. Trigger a network scan from the Networks page or"
 " wait for the scheduled scan to populate them."
 msgstr ""
-"Es wurden noch keine Services gefunden. Starten Sie einen Netzwerkscan über "
+"Es wurden noch keine Dienste gefunden. Starten Sie einen Netzwerkscan über "
 "die Seite Netzwerke oder warten Sie, bis der geplante Scan sie erfasst hat."
 
 #: src/webui/static-vue/src/components/VideoPlayerDialog.vue:192
@@ -3303,8 +3303,8 @@ msgstr ""
 msgid ""
 "No {0} rules. Add one to filter elementary streams of this type per service."
 msgstr ""
-"Keine {0} Regeln. Fügen Sie pro Service eine Regel hinzu, um Elementarströme"
-" dieses Typs zu filtern."
+"Keine {0} Regeln. Fügen Sie pro Dienst eine Regel hinzu, um Elementarströme "
+"dieses Typs zu filtern."
 
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:301
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:195
@@ -3401,7 +3401,7 @@ msgid ""
 "Services to start mapping."
 msgstr ""
 "Öffnen Sie Konfiguration → Kanäle/EPG → Kanäle oder Konfiguration → DVB-"
-"Eingänge → Services, um mit der Zuordnung zu beginnen."
+"Eingänge → Dienste, um mit der Zuordnung zu beginnen."
 
 #: src/webui/static-vue/src/components/VideoPlayerDialog.vue:234
 msgid "Open Status → Log to see whether the server logged a reason."
@@ -3437,26 +3437,26 @@ msgstr "Öffne Einstellung"
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:515
 msgid "Open the Service Mapper preselected with every service"
 msgstr ""
-"Öffnen Sie den Service-Zuordner, der bei jedem Service voreingestellt ist"
+"Öffnen Sie den Dienst-Zuordner, der bei jedem Dienst voreingestellt ist"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:514
 msgid "Open the Service Mapper preselected with the chosen services"
 msgstr ""
-"Öffnen Sie den Service-Zuordner, in dem die ausgewählten Services bereits "
+"Öffnen Sie den Dienst-Zuordner, in dem die ausgewählten Dienste bereits "
 "vorausgewählt sind"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:435
 msgid "Open the Service Mapper to add channels from services"
-msgstr "Öffnen Sie den Service-Zuordner, um Kanäle aus Services hinzuzufügen"
+msgstr "Öffnen Sie den Dienst-Zuordner, um Kanäle aus Diensten hinzuzufügen"
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:416
 msgid "Open the Service Mapper to add channels from services."
-msgstr "Öffnen Sie den Service-Zuordner, um Kanäle aus Services hinzuzufügen."
+msgstr "Öffnen Sie den Dienst-Zuordner, um Kanäle aus Diensten hinzuzufügen."
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:426
 msgid "Open the Service Mapper with every service preselected."
 msgstr ""
-"Öffnen Sie den Service-Zuordner, wobei jeder Service bereits vorausgewählt "
+"Öffnen Sie den Dienst-Zuordner, wobei jeder Dienst bereits vorausgewählt "
 "ist."
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:466
@@ -3971,8 +3971,8 @@ msgstr "Entfernen"
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:445
 msgid "Remove ALL services not seen for at least 7 days?"
 msgstr ""
-"Sollen ALLE Services entfernt werden, die seit mindestens 7 Tagen nicht mehr"
-" gesehen wurden?"
+"Sollen ALLE Dienste entfernt werden, die seit mindestens 7 Tagen nicht mehr "
+"gesehen wurden?"
 
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:459
 msgid "Remove a tag from every selected channel"
@@ -3981,7 +3981,7 @@ msgstr "Ein Tag aus jedem ausgewählten Kanal entfernen"
 #: src/webui/static-vue/src/commands/commandRegistry.ts:448
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:538
 msgid "Remove all unseen services (7+ days)"
-msgstr "Alle nicht gesehenen Services entfernen (7+ Tage)"
+msgstr "Alle nicht gesehenen Dienste entfernen (7+ Tage)"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:314
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:317
@@ -3992,7 +3992,7 @@ msgstr "Aus der Auswahl entfernen"
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:444
 msgid "Remove services not seen in PAT/SDT for at least 7 days?"
 msgstr ""
-"Services entfernen, die seit mindestens 7 Tagen nicht in PAT/SDT gesehen "
+"Dienste entfernen, die seit mindestens 7 Tagen nicht in PAT/SDT gesehen "
 "wurden?"
 
 #: src/webui/static-vue/src/components/EditableTagChipCell.vue:247
@@ -4024,7 +4024,7 @@ msgstr "Diese Aufnahme löschen"
 #: src/webui/static-vue/src/commands/commandRegistry.ts:438
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:532
 msgid "Remove unseen services (PAT/SDT, 7+ days)"
-msgstr "Entferne nicht gesehene Services (PAT/SDT, 7+ Tage)"
+msgstr "Entferne nicht gesehene Dienste (PAT/SDT, 7+ Tage)"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:213
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:214
@@ -5332,7 +5332,7 @@ msgstr "Ungespeicherte Änderugen"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:450
 msgid "Unseen services removed."
-msgstr "Nicht sichtbare Services wurden entfernt."
+msgstr "Nicht sichtbare Dienste wurden entfernt."
 
 #: src/webui/static-vue/src/views/home/HomeSearchCard.vue:131
 msgid "Untitled"
