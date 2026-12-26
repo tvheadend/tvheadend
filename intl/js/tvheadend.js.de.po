@@ -1036,11 +1036,11 @@ msgstr "Hilfe"
 
 #: src/webui/static/app/idnode.js:2032
 msgid "Hide"
-msgstr "Verstecken"
+msgstr "Ausblenden"
 
 #: src/webui/static/app/idnode.js:2480
 msgid "Hide passwords"
-msgstr "Passwörter verstecken"
+msgstr "Passwörter ausblenden"
 
 #: src/webui/static/app/status.js:95
 msgid "Hostname"
@@ -1052,11 +1052,11 @@ msgstr "ID"
 
 #: src/webui/static/app/acleditor.js:108
 msgid "IP Blocking Record"
-msgstr "IP-Sperreneintrag"
+msgstr "IP-Sperreintrag"
 
 #: src/webui/static/app/acleditor.js:109
 msgid "IP Blocking Records"
-msgstr "IP-Sperreneinträge"
+msgstr "IP-Sperreinträge"
 
 #: src/webui/static/app/servicemapper.js:17
 msgid "Ignored"
@@ -1068,7 +1068,7 @@ msgstr "Bild-Cache"
 
 #: src/webui/static/app/status.js:943
 msgid "In"
-msgstr "Eingang"
+msgstr "Rein"
 
 #: src/webui/static/app/idnode.js:2015
 msgid "Inactive services"
@@ -1455,7 +1455,7 @@ msgstr "Sonstige Streamfilter"
 
 #: src/webui/static/app/status.js:944
 msgid "Out"
-msgstr "Ausgang"
+msgstr "Raus"
 
 #: src/webui/static/app/status.js:211
 msgid "Output (kb/s)"
