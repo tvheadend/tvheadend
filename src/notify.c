@@ -29,8 +29,49 @@
 static tvh_cond_t             notify_cond;
 static tvh_mutex_t        notify_mutex;
 static htsmsg_t              *notify_queue;
+static RB_HEAD(,notify_id)    notify_ids;
 static pthread_t              notify_tid;
 static void*                  notify_thread(void* p);
+
+/*
+ * What waits in the queue, to find duplicates without a walk through its
+ * lists. They get long while the configuration is loaded.
+ */
+typedef struct notify_id {
+  RB_ENTRY(notify_id) link;
+  char                key[]; /* event/action/id */
+} notify_id_t;
+
+static int
+notify_id_cmp(const notify_id_t *a, const notify_id_t *b)
+{
+  return strcmp(a->key, b->key);
+}
+
+/* Remember an entry of the queue, returns 0 if the queue has it already */
+static int
+notify_id_add(const char *event, const char *action, const char *id)
+{
+  const size_t len = strlen(event) + strlen(action) + strlen(id) + 3;
+  notify_id_t *n = tvh_malloc(sizeof(*n) + len);
+
+  snprintf(n->key, len, "%s/%s/%s", event, action, id);
+  if (RB_INSERT_SORTED(&notify_ids, n, link, notify_id_cmp) == NULL)
+    return 1;
+  free(n);
+  return 0;
+}
+
+static void
+notify_id_flush(void)
+{
+  notify_id_t *n;
+
+  while ((n = RB_FIRST(&notify_ids)) != NULL) {
+    RB_REMOVE(&notify_ids, n, link);
+    free(n);
+  }
+}
 
 void
 notify_by_msg(const char *class, htsmsg_t *m, int isrestricted, int rewrite)
@@ -53,12 +94,15 @@ void
 notify_delayed(const char *id, const char *event, const char *action)
 {
   htsmsg_t *m = NULL, *e = NULL;
-  htsmsg_field_t *f;
 
   if (!tvheadend_is_running())
     return;
 
   tvh_mutex_lock(&notify_mutex);
+  if (!notify_id_add(event, action, id)) {
+    tvh_mutex_unlock(&notify_mutex);
+    return;
+  }
   if (notify_queue == NULL) {
     notify_queue = htsmsg_create_map();
   } else {
@@ -71,12 +115,8 @@ notify_delayed(const char *id, const char *event, const char *action)
   }
   if (e == NULL)
     e = htsmsg_add_msg(m, action, htsmsg_create_list());
-  HTSMSG_FOREACH(f, e)
-    if (strcmp(htsmsg_field_get_str(f) ?: "", id) == 0)
-      goto skip;
   htsmsg_add_str(e, NULL, id);
   tvh_cond_signal(&notify_cond, 0);
-skip:
   tvh_mutex_unlock(&notify_mutex);
 }
 
@@ -97,6 +137,7 @@ notify_thread ( void *p )
     }
     q            = notify_queue;
     notify_queue = NULL;
+    notify_id_flush();
     tvh_mutex_unlock(&notify_mutex);
 
     /* Process */
@@ -139,5 +180,6 @@ void notify_done( void )
   tvh_mutex_lock(&notify_mutex);
   htsmsg_destroy(notify_queue);
   notify_queue = NULL;
+  notify_id_flush();
   tvh_mutex_unlock(&notify_mutex);
 }
