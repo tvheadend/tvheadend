@@ -637,7 +637,7 @@ msgstr "2. Zugriffskontrolle"
 
 #: src/docs_inc.c:4638
 msgid "2. Export the Tuners"
-msgstr "2. Tuner exportieren"
+msgstr "2. Die Tuner exportieren"
 
 #: src/docs_inc.c:148
 msgid "2. Panasonic MN88472 #0 : DVB-T #0"
@@ -677,7 +677,7 @@ msgstr "3. Netzwerke exportieren"
 
 #: src/docs_inc.c:684
 msgid "3. Tuner and Network"
-msgstr "3. Empfänger und Netzwerk"
+msgstr "3. Tuner und Netzwerk"
 
 #: src/docs_inc.c:158
 msgid "3. Tvheadend:9983 cd33bf4ce5 - 192.168.1.3"
@@ -4845,8 +4845,8 @@ msgid ""
 "Many tuners are able to receive different signal types. If you receive your "
 "channels through an.."
 msgstr ""
-"Viele Receiver können verschiedene Signaltypen empfangen. Wenn Sie Ihre "
-"Kanäle über einen…"
+"Viele Tuner können verschiedene Signaltypen empfangen. Wenn Sie Ihre Kanäle "
+"über einen…"
 
 #: src/docs_inc.c:1226
 msgid "Map Services"
@@ -6796,8 +6796,7 @@ msgstr ""
 "unterschiedliche Dienste auf verschiedenen Muxen); es kann über mehr als "
 "eine Quelle empfangen werden (vielleicht über zwei verschiedene Satelliten);"
 " und es kann daher über mehr als ein Gerät empfangen werden (zwei "
-"Satellitenempfänger oder einen Satelliten- und einen terrestrischen "
-"Empfänger)."
+"Satelliten-Tuner oder einen Satelliten- und einen terrestrischen Tuner)."
 
 #: src/docs_inc.c:5668
 msgid "SkySport"
@@ -7464,7 +7463,7 @@ msgid ""
 msgstr ""
 "Die _SAT>IP-Quellennummer_ wird anhand des vom SAT>IP-Client angeforderten "
 "'src'-Parameters zugeordnet. In der Regel (und standardmäßig) ist dieser "
-"Wert 1. Bei Satellitenempfängern bestimmt dieser Wert die Satellitenquelle "
+"Wert 1. Bei Satelliten-Tunern bestimmt dieser Wert die Satellitenquelle "
 "(Satellitenschüssel). Gemäß der Spezifikation entspricht Position 1 = DiseqC"
 " AA, 2 = DiseqC AB, 3 = DiseqC BA und 4 = DiseqC BB."
 
