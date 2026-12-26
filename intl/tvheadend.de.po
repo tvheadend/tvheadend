@@ -1074,10 +1074,10 @@ msgid ""
 "matching). If you turn this option off, only the OTA EPG grabber will be "
 "used for this channel unless you've specifically set a different EPG Source."
 msgstr ""
-"Automatisch die EPG Daten mit dem Kanal verbinden (basierend auf dem "
-"Kanalnamen). Wenn Sie diese Option deaktivieren, wird für diesen Kanal "
-"ausschließlich der OTA EPG Graber verwendent, solange sie nicht explizit "
-"eine andere EPG Quelle angegeben haben."
+"EPG-Daten automatisch mit dem Sender verknüpfen (unter Verwendung des "
+"Sendernamens zum Abgleich). Wenn Sie diese Option deaktivieren, wird für "
+"diesen Sender ausschließlich der OTA-EPG-Grabber verwendet, es sei denn, Sie"
+" haben ausdrücklich eine andere EPG-Quelle festgelegt."
 
 #: src/channels.c:493
 msgid "Automatically map EPG source"
@@ -1117,7 +1117,7 @@ msgid ""
 "channel names."
 msgstr ""
 "Automatische Aktualisierung der Kanalnamen anhand der Daten des EPG-"
-"Providers. Hinweis: Die verursacht eventuell ungewünschte Änderungen an den "
+"Anbieters. Hinweis: Die verursacht eventuell ungewünschte Änderungen an den "
 "bestehenden Kanalnamen."
 
 #: src/epggrab.c:401
@@ -2234,7 +2234,7 @@ msgstr "Aktuelle Objektgröße"
 
 #: src/input/mpegts/satip/satip.c:461
 msgid "Current tuner configuration."
-msgstr "Tuner Konfiguration"
+msgstr "Aktuelle Tuner-Konfiguration."
 
 #: src/input/mpegts/iptv/iptv_mux.c:259
 msgid "Custom HTTP headers"
@@ -4480,7 +4480,7 @@ msgstr ""
 
 #: src/imagecache.c:136
 msgid "How frequently the upstream provider is checked for changes."
-msgstr "Wie oft der Upstream-Provider auf Änderungen überprüft wird."
+msgstr "Wie oft der Upstream-Anbieter auf Änderungen überprüft wird."
 
 #: src/dvr/dvr_config.c:1526
 msgid "How to handle duplicate recordings."
@@ -5701,7 +5701,7 @@ msgstr "Kampfsportarten"
 #: src/input/mpegts/satip/satip_frontend.c:494
 #: src/input/mpegts/satip/satip_frontend.c:535
 msgid "Master tuner"
-msgstr "Haupttuner"
+msgstr "Haupt-Tuner"
 
 #: src/profile.c:2312
 msgid "Matroska (mkv)/av-lib"
@@ -7388,7 +7388,7 @@ msgstr "Anbieter Netzwerkname"
 
 #: src/input/mpegts/mpegts_network.c:208
 msgid "Provider's network name."
-msgstr "Netzwerkname des Providers"
+msgstr "Netzwerkname des Anbieters"
 
 #: src/epg.c:2202
 msgid "Psychology"
@@ -8768,7 +8768,7 @@ msgstr "Überspringe TS Pakete (0-200)"
 msgid ""
 "Skip TSID checking. For when providers use invalid Transport Stream IDs."
 msgstr ""
-"Überspringen Sie die TSID-Prüfung. Wenn Provider ungültige Transport Stream-"
+"Überspringen Sie die TSID-Prüfung. Wenn Anbieter ungültige Transport Stream-"
 "IDs verwenden."
 
 #: src/dvr/dvr_config.c:1537
@@ -9635,7 +9635,7 @@ msgstr "Der MPEGTS Stream Typ ist nur für diesen Filter verfügbar."
 
 #: src/input/mpegts/mpegts_service.c:195
 msgid "The OpenTV channel number as set by the provider."
-msgstr "Die OpenTV-Kanalnummer, wie sie vom Provider gesetzt wurde."
+msgstr "Die OpenTV-Kanalnummer, wie sie vom Anbieter gesetzt wurde."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_ca.c:658
 msgid "The PIN to use."
@@ -9892,12 +9892,12 @@ msgid ""
 "The delivery system the mux uses. Make sure that your tuner supports the "
 "delivery system selected here."
 msgstr ""
-"Das Liefersystem, das der Mux verwendet. Stellen Sie sicher, dass Ihr Tuner "
-"das hier ausgewählte Liefersystem unterstützt."
+"Das Auslieferungssystem, welches der Mux verwendet. Stellen Sie sicher, dass"
+" Ihr Tuner das hier ausgewählte Auslieferungssystem unterstützt."
 
 #: src/input/mpegts/mpegts_mux_dvb.c:1119
 msgid "The delivery system used by the mux."
-msgstr "Das vom Mux verwendete Liefersystem."
+msgstr "Das vom Mux verwendete Auslieferungssystem."
 
 #: src/input/mpegts/mpegts_mux_dvb.c:309 src/input/mpegts/mpegts_mux_dvb.c:870
 msgid "The delivery system used by your cable provider."
@@ -9907,7 +9907,7 @@ msgstr "Das von Ihrem Kabelanbieter verwendete Übermittlungssystem."
 #: src/input/mpegts/mpegts_mux_dvb.c:642 src/input/mpegts/mpegts_mux_dvb.c:763
 #: src/input/mpegts/mpegts_mux_dvb.c:941
 msgid "The delivery system used by your provider."
-msgstr "Das von Ihrem Provider verwendete Liefersystem."
+msgstr "Das von Ihrem Anbieter verwendete Auslieferungssystem."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:121
 msgid "The demux path used by the device."
@@ -11148,15 +11148,15 @@ msgstr "Tuner und Netzwerk"
 
 #: src/input/mpegts/satip/satip_frontend.c:340
 msgid "Tuner bind IP address"
-msgstr "Tuner Bind IP-Adresse"
+msgstr "Tuner gebundene IP-Adresse"
 
 #: src/input/mpegts/satip/satip.c:269 src/input/mpegts/satip/satip.c:460
 msgid "Tuner configuration"
-msgstr "Tuner Konfiguration"
+msgstr "Tuner-Konfiguration"
 
 #: src/input/mpegts/satip/satip.c:270
 msgid "Tuner configuration."
-msgstr "Tuner Konfiguration."
+msgstr "Tuner-Konfiguration."
 
 #: src/streaming.c:483
 msgid "Tuning failed"
@@ -11712,7 +11712,7 @@ msgstr "Schlagwort intern verwenden (nicht an Clients weitergeben)"
 
 #: src/input/mpegts/mpegts_network.c:287
 msgid "Use the provider's service IDs as channel numbers."
-msgstr "Die Dienst-Kennung des Providers als Kanalnummer benutzen"
+msgstr "Die Dienst-Kennung des Anbieters als Kanalnummer benutzen"
 
 #: src/dvr/dvr_config.c:1262
 msgid "Use this character set when setting filenames."
