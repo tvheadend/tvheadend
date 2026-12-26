@@ -2495,7 +2495,7 @@ msgstr "Wichtig"
 
 #: src/webui/static-vue/src/components/BandwidthChartBody.vue:134
 msgid "In"
-msgstr "Eingang"
+msgstr "Rein"
 
 #: src/webui/static-vue/src/components/BandwidthChartBody.vue:194
 msgid "In (solid)"
@@ -3524,11 +3524,11 @@ msgstr "Andere schreiben"
 
 #: src/webui/static-vue/src/components/BandwidthChartBody.vue:142
 msgid "Out"
-msgstr "Ausgang"
+msgstr "Raus"
 
 #: src/webui/static-vue/src/components/BandwidthChartBody.vue:198
 msgid "Out (dashed)"
-msgstr "Aus (gestrichelt)"
+msgstr "Raus (gestrichelt)"
 
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:112
 msgid "Output (kb/s)"
