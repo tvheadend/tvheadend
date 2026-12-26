@@ -425,11 +425,11 @@ msgstr "Kanal / EPG"
 
 #: src/webui/static/app/cteditor.js:10
 msgid "Channel Tag"
-msgstr "Kanal-Tag"
+msgstr "Kanal-Schlagwort"
 
 #: src/webui/static/app/cteditor.js:11
 msgid "Channel Tags"
-msgstr "Kanal-Tags"
+msgstr "Kanal-Schlagwörter"
 
 #: src/webui/static/app/chconf.js:199
 msgid "Channel number operations"
@@ -457,7 +457,7 @@ msgstr "Leere Debug"
 
 #: src/webui/static/app/tvhlog.js:109
 msgid "Clear Trace"
-msgstr "Leere Trace"
+msgstr "Leere die Ablaufverfolgung"
 
 #: src/webui/static/app/tvhlog.js:102
 msgid "Clear all debug subsystems."
@@ -469,7 +469,7 @@ msgstr "Alle Statistiken zurücksetzen."
 
 #: src/webui/static/app/tvhlog.js:110
 msgid "Clear all trace subsystems."
-msgstr "Leere Trace aller Teilsysteme."
+msgstr "Leere die Ablaufverfolgung aller Teilsysteme."
 
 #: src/webui/static/app/status.js:327 src/webui/static/app/status.js:330
 msgid "Clear statistics"
@@ -529,7 +529,7 @@ msgstr "Kompressionsrate"
 
 #: src/webui/static/app/caclient.js:47
 msgid "Conditional Access Client"
-msgstr "Conditional Access Client"
+msgstr "Client für den bedingten Zugriff"
 
 #: src/webui/static/app/tvhlog.js:361 src/webui/static/app/tvheadend.js:1124
 msgid "Configuration"
@@ -587,7 +587,7 @@ msgstr "Momentan wird das %d Ereignissen entsprechen (und aufnehmen)."
 
 #: src/webui/static/app/tvheadend.js:1166
 msgid "DVB Inputs"
-msgstr "DVB-Inputs"
+msgstr "DVB-Eingänge"
 
 #: src/webui/static/app/epg.js:588
 msgid "DVR"
@@ -765,7 +765,7 @@ msgstr "Alle aktuellen Verbindungen trennen?"
 #: src/webui/static/app/epg.js:836 src/webui/static/app/epg.js:1542
 #: src/webui/static/app/dvr.js:94
 msgid "Duration"
-msgstr "Länge"
+msgstr "Dauer"
 
 #: src/webui/static/app/epggrab.js:41
 msgid "EPG Grabber"
@@ -864,11 +864,11 @@ msgstr "Experteneinstellungen"
 
 #: src/webui/static/app/epg.js:802 src/webui/static/app/epgevent.js:104
 msgid "Extra text"
-msgstr "Zusatz-Text"
+msgstr "Zusatztext"
 
 #: src/webui/static/app/epg.js:803 src/webui/static/app/epgevent.js:105
 msgid "Extra text: subtitle or summary or description"
-msgstr "Zusatz-Text: Untertitel oder Zusammenfassung oder Beschreibung."
+msgstr "Zusatztext: Untertitel oder Zusammenfassung oder Beschreibung."
 
 #: src/webui/static/app/epg.js:296
 msgid "FHDTV"
@@ -1036,11 +1036,11 @@ msgstr "Hilfe"
 
 #: src/webui/static/app/idnode.js:2032
 msgid "Hide"
-msgstr "Verstecken"
+msgstr "Ausblenden"
 
 #: src/webui/static/app/idnode.js:2480
 msgid "Hide passwords"
-msgstr "Passwörter verstecken"
+msgstr "Passwörter ausblenden"
 
 #: src/webui/static/app/status.js:95
 msgid "Hostname"
@@ -1052,11 +1052,11 @@ msgstr "ID"
 
 #: src/webui/static/app/acleditor.js:108
 msgid "IP Blocking Record"
-msgstr "IP-Sperreneintrag"
+msgstr "IP-Sperreintrag"
 
 #: src/webui/static/app/acleditor.js:109
 msgid "IP Blocking Records"
-msgstr "IP-Sperreneinträge"
+msgstr "IP-Sperreinträge"
 
 #: src/webui/static/app/servicemapper.js:17
 msgid "Ignored"
@@ -1068,11 +1068,11 @@ msgstr "Bild-Cache"
 
 #: src/webui/static/app/status.js:943
 msgid "In"
-msgstr "Eingang"
+msgstr "Rein"
 
 #: src/webui/static/app/idnode.js:2015
 msgid "Inactive services"
-msgstr "Inaktive Services"
+msgstr "Inaktive Dienste"
 
 #: src/webui/static/app/mpegts.js:165
 msgid "Index"
@@ -1200,31 +1200,31 @@ msgstr "Ausgewählte zuordnen"
 
 #: src/webui/static/app/mpegts.js:291 src/webui/static/app/chconf.js:147
 msgid "Map all services"
-msgstr "Alle Services zuordnen"
+msgstr "Alle Dienste zuordnen"
 
 #: src/webui/static/app/mpegts.js:289 src/webui/static/app/chconf.js:145
 msgid "Map all services to channels"
-msgstr "Alle Services zu Kanälen zuordnen"
+msgstr "Alle Dienste zu Kanälen zuordnen"
 
 #: src/webui/static/app/mpegts.js:285 src/webui/static/app/chconf.js:141
 msgid "Map selected services"
-msgstr "Gewählte Services zuordnen"
+msgstr "Gewählte Dienste zuordnen"
 
 #: src/webui/static/app/mpegts.js:283 src/webui/static/app/chconf.js:139
 msgid "Map selected services to channels"
-msgstr "Gewählte Services zu Kanälen zuordnen"
+msgstr "Gewählte Dienste zu Kanälen zuordnen"
 
 #: src/webui/static/app/mpegts.js:296 src/webui/static/app/chconf.js:158
 #: src/webui/static/app/servicemapper.js:120
 #: src/webui/static/app/servicemapper.js:136
 msgid "Map services"
-msgstr "Services zuordnen"
+msgstr "Dienste zuordnen"
 
 #: src/webui/static/app/mpegts.js:294 src/webui/static/app/chconf.js:156
 #: src/webui/static/app/servicemapper.js:117
 #: src/webui/static/app/servicemapper.js:133
 msgid "Map services to channels"
-msgstr "Services zu Kanälen zuordnen"
+msgstr "Dienste zu Kanälen zuordnen"
 
 #: src/webui/static/app/servicemapper.js:9
 msgid "Mapped"
@@ -1336,7 +1336,7 @@ msgstr "Muxplaner"
 
 #: src/webui/static/app/mpegts.js:98
 msgid "Muxes"
-msgstr "Muxes"
+msgstr "Muxe"
 
 #: src/webui/static/app/mpegts.js:232
 msgid "Name"
@@ -1455,7 +1455,7 @@ msgstr "Sonstige Streamfilter"
 
 #: src/webui/static/app/status.js:944
 msgid "Out"
-msgstr "Ausgang"
+msgstr "Raus"
 
 #: src/webui/static/app/status.js:211
 msgid "Output (kb/s)"
@@ -1563,7 +1563,7 @@ msgstr "Vorheriger Tag"
 
 #: src/webui/static/app/dvr.js:553
 msgid "Previously recorded"
-msgstr "Zuvor aufgezeichnet"
+msgstr "Zuvor aufgenommen"
 
 #: src/webui/static/app/status.js:143
 msgid "Profile"
@@ -1729,7 +1729,7 @@ msgstr "Debug wiederherstellen"
 
 #: src/webui/static/app/tvhlog.js:125
 msgid "Restore Trace"
-msgstr "Trace wiederherstellen"
+msgstr "Ablaufverfolgung wiederherstellen"
 
 #: src/webui/static/app/tvhlog.js:118
 msgid "Restore the debug subsystems to their initial state."
@@ -1737,7 +1737,7 @@ msgstr "Debug-Teilsysteme in ihren Ausgangzustand zurücksetzen."
 
 #: src/webui/static/app/tvhlog.js:126
 msgid "Restore the trace subsystems to their initial state."
-msgstr "Trace-Teilsysteme in ihren Ausgangszustand zurücksetzen."
+msgstr "Ablaufverfolgungs-Teilsysteme in ihren Ausgangszustand zurücksetzen."
 
 #: src/webui/static/app/idnode.js:1853 src/webui/static/app/idnode.js:2364
 #: src/webui/static/app/idnode.js:2911
@@ -1784,7 +1784,7 @@ msgstr "Programmierte Startzeit"
 
 #: src/webui/static/app/dvr.js:89
 msgid "Scheduled Stop Time"
-msgstr "Programmierte Stopzeit"
+msgstr "Programmierte Endzeit"
 
 #: src/webui/static/app/epg.js:952
 msgid "Search title…"
@@ -1836,20 +1836,20 @@ msgstr "Server Port"
 
 #: src/webui/static/app/mpegts.js:393 src/webui/static/app/status.js:135
 msgid "Service"
-msgstr "Service"
+msgstr "Dienst"
 
 #: src/webui/static/app/servicemapper.js:33
 #: src/webui/static/app/servicemapper.js:49
 msgid "Service Mapper"
-msgstr "Service Mapper"
+msgstr "Dienst-Zuordner"
 
 #: src/webui/static/app/mpegts.js:260
 msgid "Service details for"
-msgstr "Servicedetails für"
+msgstr "Dienstdetails für"
 
 #: src/webui/static/app/mpegts.js:394
 msgid "Services"
-msgstr "Services"
+msgstr "Dienste"
 
 #: src/webui/static/app/idnode.js:1016
 msgid "Settings"
@@ -1923,7 +1923,7 @@ msgstr "Status"
 
 #: src/webui/static/app/dvr.js:521 src/webui/static/app/tvheadend.js:995
 msgid "Stop"
-msgstr "Stop"
+msgstr "Stopp"
 
 #: src/webui/static/app/epg.js:395
 msgid "Stop recording"
@@ -2016,7 +2016,7 @@ msgstr "TV-Adapter"
 
 #: src/webui/static/app/epg.js:1540
 msgid "Tag"
-msgstr "Tag"
+msgstr "Schlagwort"
 
 #: src/webui/static/app/esfilter.js:60
 msgid "Teletext Stream Filter"
@@ -2120,19 +2120,19 @@ msgstr "Donnerstag"
 
 #: src/webui/static/app/dvr.js:138
 msgid "Time Scheduler"
-msgstr "Zeitaufnahmen"
+msgstr "Zeitplaner"
 
 #: src/webui/static/app/dvr.js:1142
 msgid "Timer"
-msgstr "Timer"
+msgstr "Zeitgeber"
 
 #: src/webui/static/app/dvr.js:1143
 msgid "Timers"
-msgstr "Timer"
+msgstr "Zeitgeber"
 
 #: src/webui/static/app/timeshift.js:18
 msgid "Timeshift"
-msgstr "Timeshift"
+msgstr "Zeitversetzte Aufnahme"
 
 #: src/webui/static/app/epg.js:787 src/webui/static/app/epg.js:788
 #: src/webui/static/app/epg.js:1538 src/webui/static/app/epgevent.js:96
@@ -2163,7 +2163,7 @@ msgstr "Gesamt"
 
 #: src/webui/static/app/tvhlog.js:164
 msgid "Trace"
-msgstr "Trace-Verfolgung"
+msgstr "Ablaufverfolgung"
 
 #: src/webui/static/app/status.js:482
 msgid "Transport Errors"
@@ -2184,7 +2184,7 @@ msgstr "Dienstag"
 #: src/webui/static/app/epggrab.js:27
 msgid "Tune to the over-the-air EPG muxes to grab new events now"
 msgstr ""
-"Auf over-the-air EPG Muxes einstellen, um jetzt neue Ereignisse abzurufen"
+"Auf over-the-air EPG Muxe einstellen, um jetzt neue Ereignisse abzurufen"
 
 #: src/webui/static/app/tvheadend.js:1534
 msgid "Tvheadend Web-Panel"

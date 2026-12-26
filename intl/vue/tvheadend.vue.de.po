@@ -129,8 +129,8 @@ msgstr ""
 #: src/webui/static-vue/src/views/epg/TableView.vue:2286
 msgid "Active filter can't be saved (multi-tag rules not supported by server)"
 msgstr ""
-"Der aktive Filter kann nicht gespeichert werden (Multi-Tag-Regeln werden vom"
-" Server nicht unterstützt)"
+"Der aktive Filter kann nicht gespeichert werden (Multi-Schlagwort-Regeln "
+"werden vom Server nicht unterstützt)"
 
 #: src/webui/static-vue/src/views/epg/TableView.vue:2297
 msgid "Active filter can't be saved (not an exact channel name)"
@@ -176,7 +176,7 @@ msgstr "Kanal hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:175
 msgid "Add Channel Tag"
-msgstr "Kanal-Tag hinzufügen"
+msgstr "Kanal-Schlagwort hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:211
 #: src/webui/static-vue/src/views/configuration/CodecProfilesView.vue:254
@@ -185,7 +185,7 @@ msgstr "Codec-Profil hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:263
 msgid "Add Conditional Access Client"
-msgstr "Conditional-Access-Client hinzufügen"
+msgstr "Client für den bedingten Zugriff hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/ConfigUsersIpBlockingView.vue:145
 msgid "Add IP Blocking Entry"
@@ -198,7 +198,7 @@ msgstr "Mux hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxSchedView.vue:211
 msgid "Add Mux Scheduler"
-msgstr "Mux-Scheduler hinzufügen"
+msgstr "Mux-Planer hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:220
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:232
@@ -223,7 +223,7 @@ msgstr "Stream-Profil hinzufügen"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:141
 msgid "Add Timer"
-msgstr "Timer hinzufügen"
+msgstr "Zeitgeber hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/ConfigUsersIpBlockingView.vue:111
 msgid "Add a new IP blocking entry"
@@ -247,7 +247,7 @@ msgstr "Neuen Kanal hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:138
 msgid "Add a new channel tag"
-msgstr "Neues Kanal-Tag hinzufügen"
+msgstr "Neues Kanal-Schlagwort hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:325
 msgid "Add a new mux"
@@ -255,7 +255,7 @@ msgstr "Neuen Mux hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxSchedView.vue:174
 msgid "Add a new mux scheduler"
-msgstr "Neuen Mux-Scheduler hinzufügen"
+msgstr "Neuen Mux-Planer hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:176
 msgid "Add a new network"
@@ -275,7 +275,7 @@ msgstr "Neue Aufnahme hinzufügen"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:108
 msgid "Add a new timer entry"
-msgstr "Neuen Timer-Eintrag hinzufügen"
+msgstr "Neuen Zeitgeber-Eintrag hinzufügen"
 
 #: src/webui/static-vue/src/views/configuration/EsfilterGridView.vue:148
 msgid "Add a new {0} rule"
@@ -284,8 +284,8 @@ msgstr "Neue {0}-Regel hinzufügen"
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:451
 msgid "Add a tag to every selected channel (preserves existing tags)"
 msgstr ""
-"Jedem ausgewählten Kanal ein Tag hinzufügen (vorhandene Tags bleiben "
-"erhalten)"
+"Jedem ausgewählten Kanal ein Schlagwort hinzufügen (vorhandene Schlagwörter "
+"bleiben erhalten)"
 
 #: src/webui/static-vue/src/composables/useMasterDetailActions.ts:130
 #: src/webui/static-vue/src/composables/useMasterDetailActions.ts:135
@@ -298,7 +298,7 @@ msgstr "Hinzufügen fehlgeschlagen"
 #: src/webui/static-vue/src/components/EditableTagChipCell.vue:261
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:449
 msgid "Add tag"
-msgstr "Tag hinzufügen"
+msgstr "Schlagwort hinzufügen"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:304
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:307
@@ -696,7 +696,7 @@ msgstr "Kanal / EPG"
 #: src/webui/static-vue/src/router/index.ts:551
 #: src/webui/static-vue/src/views/configuration/ConfigChannelEpgLayout.vue:44
 msgid "Channel Tags"
-msgstr "Kanal-Tags"
+msgstr "Kanal-Schlagwörter"
 
 #: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:228
 msgid "Channel numbers"
@@ -705,12 +705,12 @@ msgstr "Kanalnummern"
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:549
 #: src/webui/static-vue/src/views/epg/TableView.vue:2317
 msgid "Channel tag"
-msgstr "Kanal-Tag"
+msgstr "Kanal-Schlagwort"
 
 #: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:229
 #: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:254
 msgid "Channel tags"
-msgstr "Kanal-Tags"
+msgstr "Kanal-Schlagwörter"
 
 #: src/webui/static-vue/src/components/CommandPalette.vue:306
 #: src/webui/static-vue/src/router/index.ts:550
@@ -808,7 +808,7 @@ msgstr "Statistiken für ausgewählte Eingaben löschen"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:408
 msgid "Clear the icon URL for the selected channels"
-msgstr "Die Icon-URL für die ausgewählten Kanäle löschen"
+msgstr "Die Logo-URL für die ausgewählten Kanäle löschen"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:286
 msgid "Clear the visible log (does not affect server)"
@@ -826,7 +826,7 @@ msgstr "Leeren..."
 
 #: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:341
 msgid "Clears the rights above"
-msgstr "Löscht die oben genannten Rechte"
+msgstr "Löscht die oben genannten Berechtigungen"
 
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2864
 msgid "Click Edit cells to change this value"
@@ -923,7 +923,7 @@ msgstr "Codec-Profil gespeichert"
 #: src/webui/static-vue/src/components/L2Sidebar.vue:214
 #: src/webui/static-vue/src/components/NavRail.vue:75
 msgid "Collapse"
-msgstr "Zusammenklappen"
+msgstr "Einklappen"
 
 #: src/webui/static-vue/src/components/L2Sidebar.vue:207
 msgid "Collapse sidebar"
@@ -1102,7 +1102,7 @@ msgstr "Diese Hilfeseite konnte nicht geladen werden."
 
 #: src/webui/static-vue/src/commands/actionHandlers.ts:100
 msgid "Could not refresh the TV guide"
-msgstr "Das Fernsehprogramm konnte nicht aktualisiert werden"
+msgstr "Der TV-Programmführer konnte nicht aktualisiert werden"
 
 #: src/webui/static-vue/src/commands/epgEventSource.ts:221
 msgid "Could not schedule recording"
@@ -1192,7 +1192,7 @@ msgstr "Tschechisch"
 #: src/webui/static-vue/src/router/index.ts:521
 #: src/webui/static-vue/src/views/ConfigurationLayout.vue:79
 msgid "DVB Inputs"
-msgstr "DVB-Inputs"
+msgstr "DVB-Eingänge"
 
 #: src/webui/static-vue/src/router/index.ts:604
 msgid "DVR Profiles"
@@ -1312,7 +1312,7 @@ msgstr "Die ausgewählten Einträge löschen"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:505
 msgid "Delete the selected services"
-msgstr "Die ausgewählten Services löschen"
+msgstr "Die ausgewählten Dienste löschen"
 
 #: src/webui/static-vue/src/commands/autorecSource.ts:224
 #: src/webui/static-vue/src/commands/recordingSource.ts:202
@@ -1333,7 +1333,7 @@ msgstr "Entfernen..."
 
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:441
 msgid "Density"
-msgstr "Dichte"
+msgstr "Anzeigegröße"
 
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:107
 msgid "Descramble"
@@ -1480,7 +1480,7 @@ msgstr "Möchten Sie die ausgewählten Bouquets wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:126
 msgid "Do you really want to delete the selected channel tags?"
-msgstr "Möchten Sie die ausgewählten Kanal-Tags wirklich löschen?"
+msgstr "Möchten Sie die ausgewählten Kanal-Schlagwörter wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:287
 msgid "Do you really want to delete the selected channels?"
@@ -1495,11 +1495,11 @@ msgstr "Möchten Sie die ausgewählten Einträge wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxSchedView.vue:158
 msgid "Do you really want to delete the selected mux schedulers?"
-msgstr "Möchten Sie die ausgewählten Mux-Scheduler wirklich löschen?"
+msgstr "Möchten Sie die ausgewählten Mux-Planer wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:295
 msgid "Do you really want to delete the selected muxes?"
-msgstr "Möchten Sie die ausgewählten Muxes wirklich löschen?"
+msgstr "Möchten Sie die ausgewählten Muxe wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:137
 msgid "Do you really want to delete the selected networks?"
@@ -1527,11 +1527,11 @@ msgstr ""
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:396
 msgid "Do you really want to delete the selected services?"
-msgstr "Möchten Sie die ausgewählten Services wirklich löschen?"
+msgstr "Möchten Sie die ausgewählten Dienste wirklich löschen?"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:107
 msgid "Do you really want to delete the selected timer entries?"
-msgstr "Möchten Sie die ausgewählten Timer-Einträge wirklich löschen?"
+msgstr "Möchten Sie die ausgewählten Zeitgeber-Einträge wirklich löschen?"
 
 #: src/webui/static-vue/src/views/configuration/ConfigCasView.vue:92
 msgid "Do you really want to delete this CA client?"
@@ -1609,8 +1609,8 @@ msgstr "Zum Ändern der Größe ziehen · Zum Zurücksetzen doppelklicken"
 #: src/webui/static-vue/src/commands/commandRegistry.ts:406
 msgid "Drag-to-reorder channels, bulk tag, bulk enable/disable."
 msgstr ""
-"Kanäle per Drag & Drop neu anordnen, Tags in großen Mengen vergeben, in "
-"großen Mengen aktivieren/deaktivieren."
+"Kanäle per Drag & Drop neu anordnen, Schlagwörter in großen Mengen vergeben,"
+" in großen Mengen aktivieren/deaktivieren."
 
 #: src/webui/static-vue/src/views/status/ConnectionsView.vue:168
 msgid "Drop"
@@ -1623,24 +1623,24 @@ msgstr "Trenne Verbindungen"
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:539
 msgid "Drop every service not seen for at least 7 days"
 msgstr ""
-"Verwerfe jeden Service, die seit mindestens 7 Tagen nicht mehr aufgerufen "
+"Verwerfe jeden Dienst, die seit mindestens 7 Tagen nicht mehr aufgerufen "
 "wurden."
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:449
 msgid "Drop every service not seen for at least 7 days."
 msgstr ""
-"Jeden Service löschen, der seit mindestens 7 Tagen nicht mehr gesehen wurde."
+"Jeden Dienst löschen, der seit mindestens 7 Tagen nicht mehr gesehen wurde."
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:533
 msgid "Drop services not seen in PAT/SDT scans for at least 7 days"
 msgstr ""
-"Verwerfe Services, welche nicht gesehen wurden in PAT/SDT Scans für "
+"Verwerfe Dienste, welche nicht gesehen wurden in PAT/SDT Scans für "
 "mindestens 7 Tage."
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:439
 msgid "Drop services not seen in PAT/SDT scans for at least 7 days."
 msgstr ""
-"Services löschen, die seit mindestens 7 Tagen in den PAT-/SDT-Scans nicht "
+"Dienste löschen, die seit mindestens 7 Tagen in den PAT-/SDT-Scans nicht "
 "mehr gesehen wurden."
 
 #: src/webui/static-vue/src/views/status/ConnectionsView.vue:169
@@ -1663,7 +1663,7 @@ msgstr "Verwerfen..."
 #: src/webui/static-vue/src/views/epg/TableView.vue:500
 #: src/webui/static-vue/src/views/epg/TableView.vue:2315
 msgid "Duration"
-msgstr "Länge"
+msgstr "Dauer"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:56
 msgid "Dutch"
@@ -1734,7 +1734,7 @@ msgstr "Kanal bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:175
 msgid "Edit Channel Tag"
-msgstr "Kanal-Tag bearbeiten"
+msgstr "Kanal-Schlagwort bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:238
 msgid "Edit EPG Grabber Channel"
@@ -1746,11 +1746,11 @@ msgstr "Eintrag zur IP-Sperrung bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:373
 msgid "Edit Mux"
-msgstr "Bearbeite Mux"
+msgstr "Mux bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxSchedView.vue:211
 msgid "Edit Mux Scheduler"
-msgstr "Mux-Scheduler bearbeiten"
+msgstr "Mux-Planer bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:232
 msgid "Edit Network"
@@ -1774,11 +1774,11 @@ msgstr "Aufnahme bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:580
 msgid "Edit Service"
-msgstr "Service bearbeiten"
+msgstr "Dienst bearbeiten"
 
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:141
 msgid "Edit Timer"
-msgstr "Timer bearbeiten"
+msgstr "Zeitgeber bearbeiten"
 
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3064
 msgid "Edit cells"
@@ -1817,11 +1817,11 @@ msgstr "Ausgewählten Eintrag bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:485
 msgid "Edit the selected service"
-msgstr "Ausgewählten Service bearbeiten"
+msgstr "Ausgewählten Dienst bearbeiten"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:485
 msgid "Edit the selected services"
-msgstr "Die ausgewählten Services bearbeiten"
+msgstr "Die ausgewählten Dienste bearbeiten"
 
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:462
 #: src/webui/static-vue/src/views/configuration/EsfilterGridView.vue:204
@@ -1932,7 +1932,7 @@ msgstr "Nur Ereignis-Steckplatz"
 
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:417
 msgid "Event tooltips"
-msgstr "Tooltips zu Ereignissen"
+msgstr "Ereignis-Kurzinfos"
 
 #: src/webui/static-vue/src/views/dvr/dvrFieldDefs.ts:175
 msgid "Every day"
@@ -1944,7 +1944,7 @@ msgstr "Alles läuft reibungslos"
 
 #: src/webui/static-vue/src/views/configuration/AccessCheckDialog.vue:232
 msgid "Excluded channel tags"
-msgstr "Ausgeschlossene Kanal-Tags"
+msgstr "Ausgeschlossene Kanal-Schlagwörter"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldPerm.vue:148
 msgid "Execute — traverse directory / run as program"
@@ -1986,7 +1986,7 @@ msgstr "Exportiere PNG"
 
 #: src/webui/static-vue/src/components/EpgRelatedDialog.vue:212
 msgid "Extra text"
-msgstr "Zusatz-Text"
+msgstr "Zusatztext"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:131
 msgid "FHD TV"
@@ -2112,7 +2112,7 @@ msgstr "Unbekannte Dienste konnten nicht entfernt werden: {0}"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:347
 msgid "Failed to reset icon"
-msgstr "Zurücksetzen des Icon ist fehlgeschlagen"
+msgstr "Zurücksetzen des Logos ist fehlgeschlagen"
 
 #: src/webui/static-vue/src/components/PlayerRecordButton.vue:183
 #: src/webui/static-vue/src/components/PlayerRecordButton.vue:222
@@ -2177,7 +2177,7 @@ msgstr "Ausgewählte {0} Optionen filtern"
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:313
 msgid "Filter subsystems"
-msgstr "Filter-Subsysteme"
+msgstr "Filter Teilsysteme"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:329
 msgid "Filter visible lines"
@@ -2495,7 +2495,7 @@ msgstr "Wichtig"
 
 #: src/webui/static-vue/src/components/BandwidthChartBody.vue:134
 msgid "In"
-msgstr "Eingang"
+msgstr "Rein"
 
 #: src/webui/static-vue/src/components/BandwidthChartBody.vue:194
 msgid "In (solid)"
@@ -2507,7 +2507,7 @@ msgstr "Inaktiv"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:92
 msgid "Inactive services"
-msgstr "Inaktive Services"
+msgstr "Inaktive Dienste"
 
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:543
 msgid "Include disabled"
@@ -2588,7 +2588,7 @@ msgstr[0] ""
 "Beim letzten Durchlauf wurde {0} von {1} Service zugeordnet, {2} ist "
 "fehlgeschlagen, {3} wurde ignoriert."
 msgstr[1] ""
-"Beim letzten Durchlauf wurden {0} von {1} Services zugeordnet, {2} sind "
+"Beim letzten Durchlauf wurden {0} von {1} Diensten zugeordnet, {2} sind "
 "fehlgeschlagen, {3} wurden ignoriert."
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:65
@@ -2598,7 +2598,7 @@ msgstr[0] ""
 "Beim letzten Durchlauf wurde {0} von {1} Service zugeordnet, {2} "
 "fehlgeschlagen."
 msgstr[1] ""
-"Beim letzten Durchlauf wurden {0} von {1} Services zugeordnet, {2} wurden "
+"Beim letzten Durchlauf wurden {0} von {1} Diensten zugeordnet, {2} wurden "
 "fehlgeschlagen."
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:75
@@ -2608,14 +2608,14 @@ msgstr[0] ""
 "Beim letzten Durchlauf wurde {0} von {1} Service zugeordnet, {2} wurde "
 "ignoriert."
 msgstr[1] ""
-"Beim letzten Durchlauf wurden {0} von {1} Services zugeordnet, {2} wurden "
+"Beim letzten Durchlauf wurden {0} von {1} Diensten zugeordnet, {2} wurden "
 "ignoriert."
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:83
 msgid "Last run mapped {0} of {1} service."
 msgid_plural "Last run mapped {0} of {1} services."
 msgstr[0] "Beim letzten Durchlauf wurde {0} von {1} Service zugeordnet."
-msgstr[1] "Beim letzten Durchlauf wurden {0} von {1} Services zugeordnet."
+msgstr[1] "Beim letzten Durchlauf wurden {0} von {1} Diensten zugeordnet."
 
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:520
 msgid "Layout"
@@ -2747,36 +2747,36 @@ msgstr "Wartungsoperationen"
 
 #: src/webui/static-vue/src/components/ServiceMapperDialog.vue:156
 msgid "Map Services to Channels"
-msgstr "Zuordnung von Services zu Kanälen"
+msgstr "Zuordnung von Diensten zu Kanälen"
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:425
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:428
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:466
 msgid "Map all services"
-msgstr "Alle Services zuordnen"
+msgstr "Alle Dienste zuordnen"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:429
 msgid "Map all services to channels"
-msgstr "Alle Services zu Kanälen zuordnen"
+msgstr "Alle Dienste zu Kanälen zuordnen"
 
 #: src/webui/static-vue/src/components/ServiceMapperDialog.vue:172
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:423
 msgid "Map services"
-msgstr "Services zuordnen"
+msgstr "Dienste zuordnen"
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:415
 msgid "Map services to channels"
-msgstr "Services zu Kanälen zuordnen"
+msgstr "Dienste zu Kanälen zuordnen"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:434
 msgid "Map services…"
-msgstr "Zuordnung Services..."
+msgstr "Zuordnung Dienste..."
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:467
 msgid "Map {0} service"
 msgid_plural "Map {0} services"
 msgstr[0] "Zuordung {0} Service"
-msgstr[1] "Zuordung {0} Services"
+msgstr[1] "Zuordung {0} Dienste"
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:149
 msgid "Mapped"
@@ -2790,7 +2790,7 @@ msgstr "Zuordnung in Bearbeitung - wird gerade überprüft"
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:436
 msgid "Mapping started. Open Status → Service Mapper to monitor progress."
 msgstr ""
-"Zuordnung wurde gestartet. Öffne Status → Service Mapper“, um den "
+"Zuordnung wurde gestartet. Öffne Status → Dienst-Zuordner“, um den "
 "Fortschritt zu überwachen."
 
 #: src/webui/static-vue/src/views/dvr/finishedActions.ts:83
@@ -2843,7 +2843,7 @@ msgstr "Mindestdauer in Minuten"
 
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:128
 msgid "Minuscule"
-msgstr "Winzig"
+msgstr "Minimal"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:123
 msgid "Missing In PAT/SDT"
@@ -2979,13 +2979,13 @@ msgstr "Es müssen durch Punkte getrennte Zahlen sein"
 #: src/webui/static-vue/src/router/index.ts:529
 #: src/webui/static-vue/src/views/configuration/DvbInputsLayout.vue:52
 msgid "Mux Schedulers"
-msgstr "Muxplaner"
+msgstr "Mux-Planer"
 
 #: src/webui/static-vue/src/router/index.ts:527
 #: src/webui/static-vue/src/views/configuration/DvbInputsLayout.vue:50
 #: src/webui/static-vue/src/views/wizard/WizardStepStatus.vue:53
 msgid "Muxes"
-msgstr "Muxes"
+msgstr "Muxe"
 
 #: src/webui/static-vue/src/components/EnumNameCell.vue:258
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:322
@@ -3095,7 +3095,7 @@ msgid ""
 "network's services into channels en masse."
 msgstr ""
 "Es sind keine Bouquets definiert. Fügen Sie eines hinzu (oder importieren "
-"Sie es über eine externe URL), um die Services eines Netzwerks pauschal den "
+"Sie es über eine externe URL), um die Dienste eines Netzwerks pauschal den "
 "Kanälen zuzuordnen."
 
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:161
@@ -3103,8 +3103,8 @@ msgid ""
 "No channel tags defined. Tags group channels for display ordering and "
 "access-control rules."
 msgstr ""
-"Es wurden keine Kanal-Tags definiert. Tags dienen dazu, Kanäle für die "
-"Anzeigereihenfolge und Zugriffskontrollregeln zu gruppieren."
+"Es wurden keine Kanal-Schlagwörter definiert. Schlagwörter dienen dazu, "
+"Kanäle für die Anzeigereihenfolge und Zugriffskontrollregeln zu gruppieren."
 
 #: src/webui/static-vue/src/views/epg/EpgTimeline.vue:732
 msgid "No channels available."
@@ -3116,7 +3116,7 @@ msgid ""
 "service mapper — adding manually here is rarely needed."
 msgstr ""
 "Es sind keine Kanäle definiert. Kanäle werden in der Regel über ein Bouquet "
-"oder einen Service-Mapper angelegt - eine manuelle Hinzufügung ist hier "
+"oder einen Dienst-Zuordner angelegt - eine manuelle Hinzufügung ist hier "
 "selten erforderlich."
 
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:534
@@ -3196,7 +3196,7 @@ msgid ""
 "No mux schedulers defined. Add one to drive periodic mux tuning via a cron "
 "expression."
 msgstr ""
-"Es sind keine Mux-Scheduler definiert. Fügen Sie einen hinzu, um die "
+"Es sind keine Mux-Planer definiert. Fügen Sie einen hinzu, um die "
 "regelmäßige Mux-Optimierung über einen Cron-Ausdruck zu steuern."
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:350
@@ -3204,9 +3204,9 @@ msgid ""
 "No muxes defined. Add one against an existing network — or trigger a network"
 " scan from the Networks page to populate them automatically."
 msgstr ""
-"Es sind keine Muxes definiert. Fügen Sie einen zu einem bestehenden Netzwerk"
-" hinzu - oder starten Sie auf der Seite Netzwerke einen Netzwerkscan, um sie"
-" automatisch zu füllen."
+"Es sind keine Muxe definiert. Fügen Sie einen zu einem bestehenden Netzwerk "
+"hinzu - oder starten Sie auf der Seite Netzwerke einen Netzwerkscan, um sie "
+"automatisch zu füllen."
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:210
 msgid ""
@@ -3227,7 +3227,7 @@ msgid ""
 msgstr ""
 "Es wurden keine Alterskennzeichnungsbezeichnungen definiert. Ordnen Sie ein "
 "OTA-EPG-Paar (Land + Altersstufe) oder ein XMLTV-Paar (System + Altersstufe)"
-" einer Anzeige-Bezeichnung und einem Icon zu, die in den EPG-"
+" einer Anzeige-Bezeichnung und einem Symbol zu, die in den EPG-"
 "Veranstaltungsdetails angezeigt werden."
 
 #: src/webui/static-vue/src/components/PlayerRecordButton.vue:139
@@ -3255,7 +3255,7 @@ msgid ""
 "No services discovered yet. Trigger a network scan from the Networks page or"
 " wait for the scheduled scan to populate them."
 msgstr ""
-"Es wurden noch keine Services gefunden. Starten Sie einen Netzwerkscan über "
+"Es wurden noch keine Dienste gefunden. Starten Sie einen Netzwerkscan über "
 "die Seite Netzwerke oder warten Sie, bis der geplante Scan sie erfasst hat."
 
 #: src/webui/static-vue/src/components/VideoPlayerDialog.vue:192
@@ -3281,8 +3281,8 @@ msgstr "Keine Streams."
 msgid ""
 "No timer entries. Click Add to schedule a recurring time-based recording."
 msgstr ""
-"Es sind keine Timer-Einträge vorhanden. Klicken Sie auf Hinzufügen, um eine "
-"wiederkehrende zeitgesteuerte Aufnahme zu planen."
+"Es sind keine Zeitgeber-Einträge vorhanden. Klicken Sie auf Hinzufügen, um "
+"eine wiederkehrende zeitgesteuerte Aufnahme zu planen."
 
 #: src/webui/static-vue/src/components/IdnodePickClassDialog.vue:174
 msgid "No types available."
@@ -3303,8 +3303,8 @@ msgstr ""
 msgid ""
 "No {0} rules. Add one to filter elementary streams of this type per service."
 msgstr ""
-"Keine {0} Regeln. Fügen Sie pro Service eine Regel hinzu, um Elementarströme"
-" dieses Typs zu filtern."
+"Keine {0} Regeln. Fügen Sie pro Dienst eine Regel hinzu, um Elementarströme "
+"dieses Typs zu filtern."
 
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:301
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:195
@@ -3401,7 +3401,7 @@ msgid ""
 "Services to start mapping."
 msgstr ""
 "Öffnen Sie Konfiguration → Kanäle/EPG → Kanäle oder Konfiguration → DVB-"
-"Eingänge → Services, um mit der Zuordnung zu beginnen."
+"Eingänge → Dienste, um mit der Zuordnung zu beginnen."
 
 #: src/webui/static-vue/src/components/VideoPlayerDialog.vue:234
 msgid "Open Status → Log to see whether the server logged a reason."
@@ -3437,26 +3437,26 @@ msgstr "Öffne Einstellung"
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:515
 msgid "Open the Service Mapper preselected with every service"
 msgstr ""
-"Öffnen Sie den Service Mapper, der bei jedem Service voreingestellt ist"
+"Öffnen Sie den Dienst-Zuordner, der bei jedem Dienst voreingestellt ist"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:514
 msgid "Open the Service Mapper preselected with the chosen services"
 msgstr ""
-"Öffnen Sie den Service Mapper, in dem die ausgewählten Services bereits "
+"Öffnen Sie den Dienst-Zuordner, in dem die ausgewählten Dienste bereits "
 "vorausgewählt sind"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:435
 msgid "Open the Service Mapper to add channels from services"
-msgstr "Öffnen Sie den Service-Zuordner, um Kanäle aus Services hinzuzufügen"
+msgstr "Öffnen Sie den Dienst-Zuordner, um Kanäle aus Diensten hinzuzufügen"
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:416
 msgid "Open the Service Mapper to add channels from services."
-msgstr "Öffnen Sie den Service Mapper, um Kanäle aus Services hinzuzufügen."
+msgstr "Öffnen Sie den Dienst-Zuordner, um Kanäle aus Diensten hinzuzufügen."
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:426
 msgid "Open the Service Mapper with every service preselected."
 msgstr ""
-"Öffnen Sie den Service Mapper, wobei jeder Service bereits vorausgewählt "
+"Öffnen Sie den Dienst-Zuordner, wobei jeder Dienst bereits vorausgewählt "
 "ist."
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:466
@@ -3465,7 +3465,7 @@ msgid ""
 "enable/disable)"
 msgstr ""
 "Öffnen Sie die spezielle Schublade zum Neuordnen (Per-Drag-Reihenfolge "
-"ändern, Tag in großen Mengen zuweisen, in großen Mengen "
+"ändern, Schlagwort in großen Mengen zuweisen, in großen Mengen "
 "aktivieren/deaktivieren)"
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:590
@@ -3524,11 +3524,11 @@ msgstr "Andere schreiben"
 
 #: src/webui/static-vue/src/components/BandwidthChartBody.vue:142
 msgid "Out"
-msgstr "Ausgang"
+msgstr "Raus"
 
 #: src/webui/static-vue/src/components/BandwidthChartBody.vue:198
 msgid "Out (dashed)"
-msgstr "Aus (gestrichelt)"
+msgstr "Raus (gestrichelt)"
 
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:112
 msgid "Output (kb/s)"
@@ -3604,9 +3604,9 @@ msgid ""
 "Pick a single genre and a single tag to create an AutoRec rule — multi-"
 "select filters can’t be saved as a rule."
 msgstr ""
-"Wählen Sie ein einzelnes Genre und ein einzelnes Tag aus, um eine AutoRec-"
-"Regel zu erstellen - Filter mit Mehrfachauswahl können nicht als Regel "
-"gespeichert werden."
+"Wählen Sie ein einzelnes Genre und ein einzelnes Schlagwort aus, um eine "
+"AutoRec-Regel zu erstellen - Filter mit Mehrfachauswahl können nicht als "
+"Regel gespeichert werden."
 
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:138
 msgid "Pie"
@@ -3684,7 +3684,7 @@ msgstr "Portugiesisch"
 
 #: src/webui/static-vue/src/views/wizard/WizardProgress.vue:67
 msgid "Predefined Muxes"
-msgstr "Vordefinierte Muxes"
+msgstr "Vordefinierte Muxe"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:138
 msgid "Prepend to Description"
@@ -3709,7 +3709,7 @@ msgstr "Zurück"
 
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:575
 msgid "Previously recorded"
-msgstr "Zuvor aufgezeichnet"
+msgstr "Zuvor aufgenommen"
 
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:97
 msgid "Profile"
@@ -3855,7 +3855,7 @@ msgstr "Diese Sendung aufnehmen"
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:688
 msgid "Record this program now"
-msgstr "Diese Sendung jetzt aufnehmen"
+msgstr "Diese Sendung jetzt zur Aufnahmen-Planung hinzufügen"
 
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:524
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:513
@@ -3863,7 +3863,7 @@ msgid ""
 "Recorded the new airing, but could not cancel the original — both are now "
 "scheduled."
 msgstr ""
-"Die neue Ausstrahlung wurde aufgezeichnet, die ursprüngliche konnte jedoch "
+"Die neue Ausstrahlung wurde aufgenommen, die Ursprüngliche konnte jedoch "
 "nicht abgesagt werden - beide sind nun im Programm vorgesehen."
 
 #: src/webui/static-vue/src/commands/settingsSource.ts:63
@@ -3928,7 +3928,7 @@ msgstr "Aufnahmen am {0}"
 #: src/webui/static-vue/src/commands/commandRegistry.ts:314
 #: src/webui/static-vue/src/views/home/homeCards.ts:247
 msgid "Refresh TV guide"
-msgstr "Fernsehprogramm aktualisieren"
+msgstr "TV-Programmführer aktualisieren"
 
 #: src/webui/static-vue/src/commands/actionHandlers.ts:224
 #: src/webui/static-vue/src/components/StatusGrid.vue:359
@@ -3971,17 +3971,17 @@ msgstr "Entfernen"
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:445
 msgid "Remove ALL services not seen for at least 7 days?"
 msgstr ""
-"Sollen ALLE Services entfernt werden, die seit mindestens 7 Tagen nicht mehr"
-" gesehen wurden?"
+"Sollen ALLE Dienste entfernt werden, die seit mindestens 7 Tagen nicht mehr "
+"gesehen wurden?"
 
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:459
 msgid "Remove a tag from every selected channel"
-msgstr "Ein Tag aus jedem ausgewählten Kanal entfernen"
+msgstr "Ein Schlagwort aus jedem ausgewählten Kanal entfernen"
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:448
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:538
 msgid "Remove all unseen services (7+ days)"
-msgstr "Alle nicht gesehenen Services entfernen (7+ Tage)"
+msgstr "Alle nicht gesehenen Dienste entfernen (7+ Tage)"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:314
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:317
@@ -3992,17 +3992,17 @@ msgstr "Aus der Auswahl entfernen"
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:444
 msgid "Remove services not seen in PAT/SDT for at least 7 days?"
 msgstr ""
-"Services entfernen, die seit mindestens 7 Tagen nicht in PAT/SDT gesehen "
+"Dienste entfernen, die seit mindestens 7 Tagen nicht in PAT/SDT gesehen "
 "wurden?"
 
 #: src/webui/static-vue/src/components/EditableTagChipCell.vue:247
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:458
 msgid "Remove tag"
-msgstr "Tag entfernen"
+msgstr "Schlagwort entfernen"
 
 #: src/webui/static-vue/src/components/EditableTagChipCell.vue:248
 msgid "Remove tag {0}"
-msgstr "Tag entfernen {0}"
+msgstr "Schlagwort entfernen {0}"
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:303
 msgid "Remove the active column sort"
@@ -4024,7 +4024,7 @@ msgstr "Diese Aufnahme löschen"
 #: src/webui/static-vue/src/commands/commandRegistry.ts:438
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:532
 msgid "Remove unseen services (PAT/SDT, 7+ days)"
-msgstr "Entferne nicht gesehene Services (PAT/SDT, 7+ Tage)"
+msgstr "Entferne nicht gesehene Dienste (PAT/SDT, 7+ Tage)"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:213
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:214
@@ -4058,7 +4058,8 @@ msgstr ""
 #: src/webui/static-vue/src/views/home/homeCards.ts:264
 msgid "Reorder, tag and enable channels in bulk."
 msgstr ""
-"Kanäle in großen Mengen neu anordnen, mit Tags versehen und aktivieren."
+"Kanäle in großen Mengen neu anordnen, mit Schlagwörtern versehen und "
+"aktivieren."
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:465
 msgid "Reorganize"
@@ -4099,7 +4100,7 @@ msgstr "Sortierreihenfolge zurücksetzen"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:321
 msgid "Reset the icon for the selected channel?"
-msgstr "Das Icon für den ausgewählten Kanal zurücksetzen?"
+msgstr "Das Logo für den ausgewählten Kanal zurücksetzen?"
 
 #: src/webui/static-vue/src/components/ColumnHeaderMenu.vue:480
 msgid "Reset to default width"
@@ -4261,7 +4262,7 @@ msgstr "Programmierte Startzeit"
 
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:460
 msgid "Scheduled Stop Time"
-msgstr "Programmierte Stopzeit"
+msgstr "Programmierte Endzeit"
 
 #: src/webui/static-vue/src/utils/dvrState.ts:58
 msgid "Scheduled for recording"
@@ -4301,11 +4302,11 @@ msgstr "Suche fehlgeschlagen."
 
 #: src/webui/static-vue/src/views/home/HomeSearchCard.vue:82
 msgid "Search the TV guide"
-msgstr "Fernsehprogramm durchsuchen"
+msgstr "TV-Programmführer durchsuchen"
 
 #: src/webui/static-vue/src/views/home/HomeSearchCard.vue:81
 msgid "Search the TV guide…"
-msgstr "Fernsehprogramm durchsuchen..."
+msgstr "TV-Programmführer durchsuchen..."
 
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3021
 #: src/webui/static-vue/src/views/epg/TableView.vue:2615
@@ -4447,44 +4448,44 @@ msgstr ""
 
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:96
 msgid "Service"
-msgstr "Service"
+msgstr "Dienst"
 
 #: src/webui/static-vue/src/router/index.ts:361
 #: src/webui/static-vue/src/views/StatusLayout.vue:27
 msgid "Service Mapper"
-msgstr "Service Mapper"
+msgstr "Dienst-Zuordner"
 
 #: src/webui/static-vue/src/views/wizard/WizardProgress.vue:69
 msgid "Service Mapping"
-msgstr "Service-Zuordnung"
+msgstr "Dienst-Zuordnung"
 
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:100
 msgid "Service Mapping Status"
-msgstr "Status der Service-Zuordnung"
+msgstr "Status der Dienst-Zuordnung"
 
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:72
 msgid "Service details"
-msgstr "Service-Details"
+msgstr "Dienst-Details"
 
 #: src/webui/static-vue/src/components/ServiceStreamsDialog.vue:70
 msgid "Service details: {0}"
-msgstr "Service-Details: {0}"
+msgstr "Dienst-Details: {0}"
 
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:424
 msgid "Service-mapping shortcuts"
-msgstr "Tastenkombinationen für die Service-Zuordnung"
+msgstr "Tastenkombinationen für die Dienst-Zuordnung"
 
 #: src/webui/static-vue/src/router/index.ts:528
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:173
 #: src/webui/static-vue/src/views/configuration/DvbInputsLayout.vue:51
 #: src/webui/static-vue/src/views/wizard/WizardStepStatus.vue:54
 msgid "Services"
-msgstr "Services"
+msgstr "Dienste"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:169
 msgid "Services were found — map them to channels to start watching."
 msgstr ""
-"Services wurden gefunden – ordnen Sie diese den Kanälen zu, um mit dem "
+"Dienste wurden gefunden – ordnen Sie diese den Kanälen zu, um mit dem "
 "Anschauen zu beginnen."
 
 #: src/webui/static-vue/src/views/epg/TableView.vue:2687
@@ -4492,8 +4493,8 @@ msgid ""
 "Set at least one filter (title, channel, genre, duration, tag, or “New "
 "only”) to create an AutoRec rule."
 msgstr ""
-"Legen Sie mindestens einen Filter fest (Titel, Kanal, Genre, Dauer, Tag oder"
-" \"Nur neue Videos\"), um eine AutoRec-Regel zu erstellen."
+"Legen Sie mindestens einen Filter fest (Titel, Kanal, Genre, Dauer, "
+"Schlagwort oder \"Nur neue Videos\"), um eine AutoRec-Regel zu erstellen."
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:158
 msgid "Set up live TV"
@@ -4501,7 +4502,7 @@ msgstr "Live-TV einrichten"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:209
 msgid "Set up the TV guide"
-msgstr "Das Fernsehprogramm einrichten"
+msgstr "Den TV-Programmführer einrichten"
 
 #: src/webui/static-vue/src/components/CommandPalette.vue:310
 msgid "Settings"
@@ -4594,7 +4595,7 @@ msgstr "Zeige Stream Details"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:498
 msgid "Show stream details for the selected service"
-msgstr "Details zum Stream des ausgewählten Service anzeigen"
+msgstr "Details zum Stream des ausgewählten Dienstes anzeigen"
 
 #: src/webui/static-vue/src/views/home/HomeSearchCard.vue:115
 msgid "Showing first {0} of {1} match — refine to narrow."
@@ -4726,7 +4727,7 @@ msgstr "Start-Datum"
 
 #: src/webui/static-vue/src/components/ServiceMapperDialog.vue:173
 msgid "Start mapping the selected services to channels."
-msgstr "Beginnen Sie damit, die ausgewählten Services den Kanälen zuzuordnen."
+msgstr "Beginnen Sie damit, die ausgewählten Dienste den Kanälen zuzuordnen."
 
 #: src/webui/static-vue/src/commands/commandRegistry.ts:324
 msgid "Start setup wizard"
@@ -4762,7 +4763,7 @@ msgstr "Fixierte Titel"
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:561
 #: src/webui/static-vue/src/views/status/ServiceMapperView.vue:109
 msgid "Stop"
-msgstr "Stop"
+msgstr "Stopp"
 
 #: src/webui/static-vue/src/components/PlayerRecordButton.vue:329
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:658
@@ -4844,7 +4845,7 @@ msgstr "Teilsystem"
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:288
 msgid "Subsystem Output Settings"
-msgstr "Ausgabeeinstellungen für Subsysteme"
+msgstr "Ausgabeeinstellungen für Teilsysteme"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:353
 msgid "Subsystem filter"
@@ -4915,7 +4916,7 @@ msgstr "TV"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:189
 msgid "TV Guide"
-msgstr "Fernsehprogramm"
+msgstr "TV-Programmführer"
 
 #: src/webui/static-vue/src/router/index.ts:525
 #: src/webui/static-vue/src/views/configuration/DvbInputsLayout.vue:48
@@ -4924,7 +4925,7 @@ msgstr "TV-Adapter"
 
 #: src/webui/static-vue/src/commands/actionHandlers.ts:103
 msgid "TV guide refresh started."
-msgstr "Aktualisierung des Fernsehprogramms wurde gestartet."
+msgstr "Aktualisierung des TV-Programmführers wurde gestartet."
 
 #: src/webui/static-vue/src/views/epg/EpgLayout.vue:28
 msgid "Table"
@@ -4937,34 +4938,34 @@ msgstr "Inhaltsverzeichnis"
 
 #: src/webui/static-vue/src/views/epg/EpgTableOptions.vue:542
 msgid "Tag"
-msgstr "Tag"
+msgstr "Schlagwort"
 
 #: src/webui/static-vue/src/views/epg/EpgTagFilterSection.vue:83
 msgid "Tag filter"
-msgstr "Tag-Filter"
+msgstr "Schlagwort-Filter"
 
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:119
 #: src/webui/static-vue/src/views/configuration/ChannelsView.vue:209
 #: src/webui/static-vue/src/views/epg/EpgTagFilterSection.vue:75
 #: src/webui/static-vue/src/views/epg/EpgViewOptions.vue:354
 msgid "Tags"
-msgstr "Tags"
+msgstr "Schlagwörter"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:306
 msgid "Tail (on)"
-msgstr "Tail (an)"
+msgstr "Monitoring (an)"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:306
 msgid "Tail (paused)"
-msgstr "Tail (pausiert)"
+msgstr "Monitoring (pausiert)"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:297
 msgid "Tail mode is on — new lines auto-scroll"
-msgstr "Tail-Modus ist an - Automatischer Bildlauf bei neuen Zeilen"
+msgstr "Monitoring-Modus ist an - Automatischer Bildlauf bei neuen Zeilen"
 
 #: src/webui/static-vue/src/views/status/LogView.vue:298
 msgid "Tail mode is paused — click to resume"
-msgstr "Tail-Modus ist pausiert - Klicken zum Fortsetzen"
+msgstr "Monitoring-Modus ist pausiert - Klicken zum Fortsetzen"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:148
 msgid ""
@@ -5132,7 +5133,7 @@ msgstr "Zeit"
 
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:484
 msgid "Time Scheduler"
-msgstr "Zeitaufnahmen"
+msgstr "Zeitplaner"
 
 #: src/webui/static-vue/src/utils/dvrState.ts:68
 msgid "Time missed"
@@ -5145,19 +5146,19 @@ msgstr "Zeit-Fenster"
 
 #: src/webui/static-vue/src/views/epg/EpgLayout.vue:26
 msgid "Timeline"
-msgstr "Zeitlinie"
+msgstr "Zeitleiste"
 
 #: src/webui/static-vue/src/router/index.ts:350
 #: src/webui/static-vue/src/views/DvrLayout.vue:58
 #: src/webui/static-vue/src/views/dvr/TimersView.vue:121
 msgid "Timers"
-msgstr "Timer"
+msgstr "Zeitgeber"
 
 #: src/webui/static-vue/src/commands/settingsSource.ts:63
 #: src/webui/static-vue/src/router/index.ts:605
 #: src/webui/static-vue/src/views/configuration/ConfigRecordingLayout.vue:41
 msgid "Timeshift"
-msgstr "Timeshift"
+msgstr "Zeitversetzte Aufnahme"
 
 #: src/webui/static-vue/src/components/EpgRelatedDialog.vue:211
 #: src/webui/static-vue/src/views/dvr/dvrFieldDefs.ts:420
@@ -5196,7 +5197,7 @@ msgstr "Heutige Aufnahmen"
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:359
 msgid "Toggle both debug and trace for {0}"
-msgstr "Debug u. Trace ein-/ausschalten für {0}"
+msgstr "Fehlersuche u. Ablaufverfolgung ein-/ausschalten für {0}"
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:333
 msgid "Toggle debug for {0}"
@@ -5217,7 +5218,7 @@ msgstr "Den zuvor gespeicherten Zustand umschalten."
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:348
 msgid "Toggle trace for {0}"
-msgstr "Trace ein-/ausschalten für {0}"
+msgstr "Ablaufverfolgung ein-/ausschalten für {0}"
 
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:575
 #: src/webui/static-vue/src/views/dvr/dvrToolbarHelpers.ts:216
@@ -5237,7 +5238,7 @@ msgstr "Gesamt"
 
 #: src/webui/static-vue/src/views/configuration/ConfigDebuggingConfigView.vue:343
 msgid "Trace"
-msgstr "Trace-Verfolgung"
+msgstr "Ablaufverfolgung"
 
 #: src/webui/static-vue/src/views/status/StreamView.vue:160
 msgid "Transport Errors"
@@ -5332,7 +5333,7 @@ msgstr "Ungespeicherte Änderugen"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:450
 msgid "Unseen services removed."
-msgstr "Nicht sichtbare Services wurden entfernt."
+msgstr "Nicht sichtbare Dienste wurden entfernt."
 
 #: src/webui/static-vue/src/views/home/HomeSearchCard.vue:131
 msgid "Untitled"
@@ -5512,8 +5513,8 @@ msgstr[0] ""
 "In Zeile {0} gibt es ungespeicherte Zelländerungen. Möchten Sie diese "
 "verwerfen?"
 msgstr[1] ""
-"Sie haben in {0} Zeilen nicht gespeicherte Zelländerungen. Möchten Sie diese"
-" verwerfen?"
+"Sie haben ungespeicherte Zell-Änderungen in {0} Zeilen. Möchten Sie diese "
+"verwerfen?"
 
 #: src/webui/static-vue/src/views/home/homeCards.ts:200
 msgid "Your scheduled and finished recordings."
@@ -5619,7 +5620,7 @@ msgstr "Module"
 
 #: src/webui/static-vue/src/views/configuration/DvbMuxesView.vue:342
 msgid "muxes"
-msgstr "Muxes"
+msgstr "Muxe"
 
 #: src/webui/static-vue/src/views/configuration/DvbNetworksView.vue:203
 msgid "networks"
@@ -5658,11 +5659,11 @@ msgstr "Planer"
 
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:560
 msgid "services"
-msgstr "Services"
+msgstr "Dienste"
 
 #: src/webui/static-vue/src/views/configuration/ChannelTagsView.vue:154
 msgid "tags"
-msgstr "Tags"
+msgstr "Schlagwörter"
 
 #: src/webui/static-vue/src/components/IdnodeEditor.vue:468
 msgid "{0} ({1} entry)"

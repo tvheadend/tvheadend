@@ -41,11 +41,11 @@ msgstr "# Zugeordnete Kanäle"
 
 #: src/input/mpegts/mpegts_network.c:333
 msgid "# Muxes"
-msgstr "# Muxes"
+msgstr "# Muxe"
 
 #: src/input/mpegts/mpegts_network.c:341
 msgid "# Services"
-msgstr "# Services"
+msgstr "# Dienste"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:170
 msgid "# tune repeats"
@@ -53,7 +53,7 @@ msgstr "# Tune Wiederholungen"
 
 #: src/dvr/dvr_config.c:745
 msgid "(Default profile)"
-msgstr "(Standard Profil)"
+msgstr "(Standard-Profil)"
 
 #: src/webui/doc_md.c:129
 msgid "(Read-only)"
@@ -333,7 +333,8 @@ msgstr "A"
 #: src/dvr/dvr_autorec.c:1232
 msgid "A channel tag (e.g. a group of channels) to which this rule applies."
 msgstr ""
-"Ein Kanal-Tag (z.B. eine Gruppe von Kanälen) auf welche die Regel wirkt."
+"Ein Kanal-Schlagwort (z.B. eine Gruppe von Kanälen) auf welche die Regel "
+"wirkt."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_ca.c:685
 msgid "A delay before CAPMT after CAPMT query command (ms)."
@@ -535,11 +536,11 @@ msgstr "0 für TSID akzeptieren"
 
 #: src/access.c:1741
 msgid "Access"
-msgstr "Zugang"
+msgstr "Barrierefrei"
 
 #: src/tvhlog.c:104
 msgid "Access (ACL)"
-msgstr "Zugang (ACL)"
+msgstr "Zugriffskontrollliste (ACL)"
 
 #: src/wizard.c:521
 msgid "Access Control"
@@ -612,7 +613,7 @@ msgstr ""
 
 #: src/epggrab/channel.c:848
 msgid "Additional service names found in EPG data."
-msgstr "Zusätzliche Service Namen in den EPG Daten."
+msgstr "Weitere Dienstnamen, die in den EPG-Daten gefunden wurden."
 
 #: src/dvr/dvr_config.c:1582
 msgid ""
@@ -638,7 +639,7 @@ msgstr "Admin Benutzername"
 
 #: src/wizard.c:453
 msgid "Administrator login"
-msgstr "Administratorzugang"
+msgstr "Administrator-Anmeldung"
 
 #: src/epg.c:2063
 msgid "Adult movie"
@@ -674,7 +675,7 @@ msgstr "Werbung / Shopping"
 
 #: src/input/mpegts/iptv/iptv.c:827
 msgid "After creating the network scan it for services."
-msgstr "Nach dem erstellen des Netzwerks die Suche nach Services starten"
+msgstr "Nach dem Erstellen des Netzwerks, die Suche nach Diensten starten."
 
 #: src/ratinglabels.c:650
 msgid "Age"
@@ -772,8 +773,8 @@ msgid ""
 "Allow the combined size of all timeshift buffers to potentially grow "
 "unbounded until your storage media runs out of space."
 msgstr ""
-"Erlaube der kombinierten Größe aller Timeshift Puffer potentiell unbegrenzt "
-"zu wachsen bis das Speichermedium voll ist."
+"Erlaube der kombinierten Größe aller zeitversetzten Aufnahme-Puffer "
+"potentiell unbegrenzt zu wachsen bis das Speichermedium voll ist."
 
 #: src/input/mpegts/mpegts_input.c:290
 msgid ""
@@ -794,9 +795,9 @@ msgid ""
 "out of space. Warning, enabling this option may cause your system to slow "
 "down or crash completely!"
 msgstr ""
-"Erlaubt dem Timeshift Puffer unbegrenzt zu wachsen bis das Speichermedium "
-"voll ist. Achtung, das Aktivieren dieser Option kann das System verlangsamen"
-" oder komplett abstürzen lassen."
+"Erlaubt dem zeitversetzten Aufnahme-Puffer unbegrenzt zu wachsen bis das "
+"Speichermedium voll ist. Achtung, das Aktivieren dieser Option kann das "
+"System verlangsamen oder komplett abstürzen lassen."
 
 #: src/access.c:2152
 msgid "Allow/Disallow access to the 'Configuration' tab."
@@ -1073,10 +1074,10 @@ msgid ""
 "matching). If you turn this option off, only the OTA EPG grabber will be "
 "used for this channel unless you've specifically set a different EPG Source."
 msgstr ""
-"Automatisch die EPG Daten mit dem Kanal verbinden (basierend auf dem "
-"Kanalnamen). Wenn Sie diese Option deaktivieren, wird für diesen Kanal "
-"ausschließlich der OTA EPG Graber verwendent, solange sie nicht explizit "
-"eine andere EPG Quelle angegeben haben."
+"EPG-Daten automatisch mit dem Sender verknüpfen (unter Verwendung des "
+"Sendernamens zum Abgleich). Wenn Sie diese Option deaktivieren, wird für "
+"diesen Sender ausschließlich der OTA-EPG-Grabber verwendet, es sei denn, Sie"
+" haben ausdrücklich eine andere EPG-Quelle festgelegt."
 
 #: src/channels.c:493
 msgid "Automatically map EPG source"
@@ -1084,7 +1085,7 @@ msgstr "EPG Quelle automatisch zuordnen"
 
 #: src/wizard.c:1168
 msgid "Automatically map all available services to channels."
-msgstr "Automatisch alle verfügbaren Services zu Kanälen zuordnen."
+msgstr "Automatisch alle verfügbaren Dienste zu Kanälen zuordnen."
 
 #: src/bouquet.c:1222
 msgid "Automatically map channels defined within the bouquet."
@@ -1116,7 +1117,7 @@ msgid ""
 "channel names."
 msgstr ""
 "Automatische Aktualisierung der Kanalnamen anhand der Daten des EPG-"
-"Providers. Hinweis: Die verursacht eventuell ungewünschte Änderungen an den "
+"Anbieters. Hinweis: Die verursacht eventuell ungewünschte Änderungen an den "
 "bestehenden Kanalnamen."
 
 #: src/epggrab.c:401
@@ -1306,7 +1307,7 @@ msgstr ""
 
 #: src/descrambler/capmt.c:2821
 msgid "Byte index tag order"
-msgstr "Byte Index tag Sortierung"
+msgstr "Byte Index Markierungs-Sortierung"
 
 #: src/tvhlog.c:145
 msgid "CA (descrambling) Client"
@@ -1352,7 +1353,7 @@ msgstr "CAM-Steckplatznummer."
 
 #: src/descrambler/capmt.c:2833
 msgid "CAPMT (Linux Network DVBAPI)"
-msgstr "CAPMT (Linux Network DVBAPI)"
+msgstr "CAPMT (Linux Netzwerk DVBAPI)"
 
 #: src/tvhlog.c:147
 msgid "CAPMT CA Client"
@@ -1448,7 +1449,7 @@ msgstr "CableCARD Netzwerk"
 
 #: src/input/mpegts/mpegts_mux_dvb.c:679
 msgid "CableCARD multiplex"
-msgstr "CableCARD multiplex"
+msgstr "CableCARD Multiplex"
 
 #: src/dvr/dvr_config.c:1286
 msgid "Cache scheme"
@@ -1488,7 +1489,7 @@ msgstr "Kategorie-Code XPath"
 
 #: src/access.c:2006
 msgid "Change parameters"
-msgstr "Ändere Parameter"
+msgstr "Parameter ändern"
 
 #: src/tvhlog.c:137 src/service.c:193 src/dvr/dvr_db.c:4671
 #: src/dvr/dvr_autorec.c:1218 src/dvr/dvr_timerec.c:572
@@ -1503,7 +1504,7 @@ msgstr "Kanal existiert nicht"
 
 #: src/dvr/dvr_db.c:4682
 msgid "Channel icon"
-msgstr "Kanal-Icon"
+msgstr "Kanal-Logo"
 
 #: src/dvr/dvr_db.c:4683
 msgid "Channel icon URL."
@@ -1523,7 +1524,7 @@ msgstr "Kanallogo Pfad"
 
 #: src/config.c:2295
 msgid "Channel icon/Picon Settings"
-msgstr "Einstellungen für Kanal-Icon/Picon"
+msgstr "Einstellungen für Kanal-Logos/Picon"
 
 #: src/transcoding/codec/profile_audio_class.c:354
 msgid "Channel layout"
@@ -1575,24 +1576,24 @@ msgstr "Kanalnummern von"
 
 #: src/dvr/dvr_autorec.c:1231
 msgid "Channel tag"
-msgstr "Kanal-Tag"
+msgstr "Kanal-Schlagwort"
 
 #: src/htsp_server.c:1931
 msgid "Channel tag does not exist"
-msgstr "Kanal-Tag existiert nicht"
+msgstr "Kanal-Schlagwort existiert nicht"
 
 #: src/bouquet.c:1259
 msgid "Channel tag reference"
-msgstr "Kanal-Tag Referenz"
+msgstr "Kanal-Schlagwort-Referenz"
 
 #: src/access.c:1772 src/access.c:2206 src/input/mpegts/iptv/iptv_mux.c:266
 msgid "Channel tags"
-msgstr "Kanal-Tags"
+msgstr "Kanal-Schlagwörter"
 
 #: src/access.c:2207
 msgid "Channel tags the user is allowed access to/excluded from."
 msgstr ""
-"Kanal-Tags auf die der Nutzer zugreifen darf bzw. von denen er "
+"Kanal-Schlagwörter auf die der Nutzer zugreifen darf bzw. von denen er "
 "ausgeschlossen ist."
 
 #: src/dvr/dvr_timerec.c:573
@@ -1613,7 +1614,7 @@ msgstr "Sender / EPG - Bouquets"
 
 #: src/channels.c:1775
 msgid "Channels / EPG - Channel Tags"
-msgstr "Sender / EPG - Sender-Tags"
+msgstr "Kanäle / EPG - Kanal-Schlagwörter"
 
 #: src/channels.c:420
 msgid "Channels / EPG - Channels"
@@ -1670,10 +1671,10 @@ msgid ""
 " broadcasting (or can't be decrypted) will be ignored. Leave disabled if you"
 " want Tvheadend to also map offline services."
 msgstr ""
-"Services auf ihre Verfügbarkeit prüfen. Wenn aktiviert, werden Services "
-"welche aktuell nicht senden (oder nicht entschlüsselt werden können) "
-"ignoriert. Lass es deaktiviert, wenn auch Services gemappt werden sollen, "
-"die nicht senden."
+"Dienste auf ihre Verfügbarkeit prüfen. Wenn aktiviert, werden Dienste welche"
+" aktuell nicht senden (oder nicht entschlüsselt werden können) ignoriert. "
+"Lass es deaktiviert, wenn auch Dienste zugeordnet werden sollen, die nicht "
+"senden."
 
 #: src/profile.c:423
 msgid "Check the descrambling status after this timeout."
@@ -1710,7 +1711,7 @@ msgstr "Klassische Musik"
 
 #: src/streaming.c:616
 msgid "Clean effects"
-msgstr "Nur Effekte"
+msgstr "Klare Effekte"
 
 #: src/descrambler/constcw.c:300
 msgid "Client"
@@ -1868,7 +1869,7 @@ msgstr "Client für den bedingten Zugriff"
 #: src/descrambler/constcw.c:325 src/descrambler/constcw.c:398
 #: src/descrambler/constcw.c:471 src/descrambler/constcw.c:544
 msgid "Conditional Access Identification."
-msgstr "Zusätzliche Zugangsidentifikation."
+msgstr "Identifizierung des bedingten Zugriffs."
 
 #: src/config.c:2227
 msgid "Config-CAs"
@@ -2011,11 +2012,11 @@ msgstr "Fortfahren, wenn Entschlüsselung fehlschlägt"
 
 #: src/dvr/dvr_autorec.c:1312
 msgid "Continue recording for x minutes after scheduled stop time"
-msgstr "Aufnahme nach der geplanten Stop Zeit für x Minuten fortsetzen."
+msgstr "Aufnahme nach der geplanten Endzeit für x Minuten fortsetzen."
 
 #: src/channels.c:546 src/dvr/dvr_db.c:4645 src/dvr/dvr_config.c:1104
 msgid "Continue recording for x minutes after scheduled stop time."
-msgstr "Aufnahme nach der geplanten Stop Zeit für x Minuten fortsetzen."
+msgstr "Aufnahme nach der geplanten Endzeit für x Minuten fortsetzen."
 
 #: src/epggrab.c:448
 msgid ""
@@ -2055,11 +2056,11 @@ msgstr "Land empfangen via OTA-EPG"
 
 #: src/service_mapper.c:660
 msgid "Create SDTV/HDTV/Radio tags."
-msgstr "SDTV/HDTV/Radio Tags anlegen."
+msgstr "SDTV/HDTV/Radio Kennzeichnungen anlegen."
 
 #: src/input/mpegts/mpegts_network.c:236
 msgid "Create a bouquet with all services in the network."
-msgstr "Stellen Sie ein Bouquet aus allen Services des Netzwerks zusammen."
+msgstr "Stellen Sie ein Bouquet aus allen Diensten des TV-Netzes zusammen."
 
 #: src/dvr/dvr_config.c:1313
 msgid ""
@@ -2093,19 +2094,23 @@ msgstr ""
 
 #: src/service_mapper.c:668
 msgid "Create a provider name tag."
-msgstr "Erstelle Anbieternamens-Tag."
+msgstr "Erstelle eine Anbieter-Kennzeichnung."
 
 #: src/wizard.c:1186
 msgid "Create and associate a network tag to created channels."
-msgstr "Ein Netzwerk-Tag anlegen und den erstellten Kanälen zuordnen."
+msgstr ""
+"Erstelle und assoziieren eine Netzwerk-Kennzeichnung zum Erstellen von "
+"Kanälen."
 
 #: src/wizard.c:1177
 msgid "Create and associate a provider tag to created channels."
-msgstr "Anbieter-Tag anlegen und den erstellten Kanälen zuordnen."
+msgstr ""
+"Erstelle und assoziieren eine Anbieter-Kennzeichnung zum Erstellen von "
+"Kanälen."
 
 #: src/bouquet.c:1246
 msgid "Create and link these tags to channels when mapping."
-msgstr "Erstelle und verknüpfe diese Tags mit dem Kanal beim Mappen."
+msgstr "Erstelle und verknüpfe diese Schlagworte mit Kanälen beim Zuordnen."
 
 #: src/input/mpegts/mpegts_network.c:235
 msgid "Create bouquet"
@@ -2113,7 +2118,7 @@ msgstr "Bouquet erstellen"
 
 #: src/bouquet.c:1025
 msgid "Create bouquet tag"
-msgstr "Erstelle Bouquet-Schlagwort-tag"
+msgstr "Erstelle Bouquet-Schlagwort"
 
 #: src/dvr/dvr_config.c:1242
 msgid "Create directories using these permissions."
@@ -2125,23 +2130,23 @@ msgstr "Erstelle Dateien mit diesen Berechtigungen."
 
 #: src/service_mapper.c:675 src/bouquet.c:1040
 msgid "Create network name tags"
-msgstr "Netzwerknamen-Tags anlegen"
+msgstr "Netzwerknamen-Kennzeichnungen anlegen"
 
 #: src/service_mapper.c:676
 msgid "Create network name tags (set by provider)."
-msgstr "Erstelle Netzwerknamen-Tags (vom Anbieter gesetzt)."
+msgstr "Erstelle Netzwerknamen-Kennzeichnungen (vom Anbieter gesetzt)."
 
 #: src/wizard.c:1185
 msgid "Create network tags"
-msgstr "Netzwerk-Tags anlegen"
+msgstr "Netzwerk-Kennzeichnungen anlegen"
 
 #: src/service_mapper.c:667 src/bouquet.c:1035
 msgid "Create provider name tags"
-msgstr "Anbietername-Tags anlegen"
+msgstr "Anbietername-Kennzeichnungen anlegen"
 
 #: src/wizard.c:1176
 msgid "Create provider tags"
-msgstr "Anbieter-Tags anlegen"
+msgstr "Anbieter-Kennzeichnungen anlegen"
 
 #: src/dvr/dvr_config.c:1471
 msgid "Create scene markers"
@@ -2157,19 +2162,19 @@ msgstr ""
 
 #: src/bouquet.c:1245
 msgid "Create tags"
-msgstr "Tags erstellen"
+msgstr "Schlagworte erstellen"
 
 #: src/dvr/dvr_config.c:1461
 msgid ""
 "Create tags in recordings using media containers that support metadata (if "
 "possible)."
 msgstr ""
-"Erstelle Tags in Aufnahmen unter Nutzung von Mediencontainern die Metadaten "
-"unterstützen (wenn möglich)."
+"Erstelle Schlagworte in Aufnahmen unter Nutzung von Mediencontainern die "
+"Metadaten unterstützen (wenn möglich)."
 
 #: src/service_mapper.c:659 src/bouquet.c:1030
 msgid "Create type-based tags"
-msgstr "Typbasierte Tags anlegen"
+msgstr "Typbasierte Schlagworte anlegen"
 
 #: src/input/mpegts/mpegts_mux.c:709 src/input/mpegts/mpegts_service.c:323
 msgid "Created"
@@ -2229,7 +2234,7 @@ msgstr "Aktuelle Objektgröße"
 
 #: src/input/mpegts/satip/satip.c:461
 msgid "Current tuner configuration."
-msgstr "Tuner Konfiguration"
+msgstr "Aktuelle Tuner-Konfiguration."
 
 #: src/input/mpegts/iptv/iptv_mux.c:259
 msgid "Custom HTTP headers"
@@ -2313,7 +2318,7 @@ msgstr "DVB Eingänge - Multiplex"
 
 #: src/input/mpegts/mpegts_mux_sched.c:130
 msgid "DVB Inputs - Mux Schedulers"
-msgstr "DVB Eingänge - Mux Schedulers"
+msgstr "DVB Eingänge - Mux-Planer"
 
 #: src/input/mpegts/mpegts_network.c:181
 msgid "DVB Inputs - Networks"
@@ -2321,7 +2326,7 @@ msgstr "DVB Eingang - Netzwerke"
 
 #: src/input/mpegts/mpegts_service.c:138
 msgid "DVB Inputs - Services"
-msgstr "DVB-Eingänge - Services"
+msgstr "DVB-Eingänge - Dienste"
 
 #: src/tvhlog.c:117
 msgid "DVB SI Tables"
@@ -2409,7 +2414,7 @@ msgstr "DVR - Profile"
 
 #: src/dvr/dvr_timerec.c:524
 msgid "DVR - Time-based Recording (Timers)"
-msgstr "DVR - Zeitbasierte Aufnahmen (Timer)"
+msgstr "DVR - Zeitbasierte Aufnahmen (Zeitgeber)"
 
 #: src/tvhlog.c:152
 msgid "DVR Inotify"
@@ -2494,7 +2499,7 @@ msgstr "DVR-Entfernt"
 
 #: src/config.c:2220
 msgid "DVR-Timers"
-msgstr "DVR-Timers"
+msgstr "DVR-Zeitgeber"
 
 #: src/config.c:2215
 msgid "DVR-Upcoming/Current"
@@ -2578,7 +2583,7 @@ msgstr "Debug-Optionen"
 
 #: src/tvhlog.c:892
 msgid "Debug subsystems"
-msgstr "Debugsubsysteme"
+msgstr "Debug Teilsysteme"
 
 #: src/tvhlog.c:871
 msgid "Debug to syslog"
@@ -2586,7 +2591,7 @@ msgstr "Debug nach Syslog"
 
 #: src/tvhlog.c:880
 msgid "Debug trace (low-level)"
-msgstr "Debug Trace (systemnah)"
+msgstr "Fehler-Ablaufverfolgung (systemnah)"
 
 #: src/tvhlog.c:829
 msgid "Debugging"
@@ -2606,7 +2611,7 @@ msgid ""
 "Default EIT processing policy applied to services whose own \"EIT "
 "processing\" is set to Default. See Help for the full policy descriptions."
 msgstr ""
-"Standardrichtlinie zur EIT-Verarbeitung, die auf Services angewendet wird, "
+"Standardrichtlinie zur EIT-Verarbeitung, die auf Dienste angewendet wird, "
 "bei denen die eigene Einstellung \"EIT-Verarbeitung\" auf \"Standard\" "
 "gesetzt ist. Eine vollständige Beschreibung der Richtlinien finden Sie in "
 "der Hilfe."
@@ -2637,11 +2642,11 @@ msgstr "Standard Server-Konfiguration"
 
 #: src/access.c:1822 src/access.c:2058 src/config.c:2463
 msgid "Default tab"
-msgstr "Standard-Tab"
+msgstr "Standard-Registerkarte"
 
 #: src/access.c:2019
 msgid "Default user interface level."
-msgstr "Standard Ansichtsmodus."
+msgstr "Standard-Ebene der Benutzeroberfläche."
 
 #: src/config.c:2390
 msgid "Default view level"
@@ -2692,7 +2697,7 @@ msgstr "Demux Pfad"
 
 #: src/satip/server.c:738
 msgid "Descramble services (limit per mux)"
-msgstr "Entschlüssle Services (Limit pro Mux)"
+msgstr "Entschlüssle Dienste (Limit pro Mux)"
 
 #: src/tvhlog.c:143
 msgid "Descrambler"
@@ -2744,11 +2749,11 @@ msgid ""
 "This option does not usually need changing. See "
 "https://en.wikipedia.org/wiki/Differentiated_services for more information. "
 msgstr ""
-"Differentiated Services Code Point / Service-Typ: Legen Sie die Service-"
-"Klasse fest, die Tvheadend mit jedem Paket sendet. Je nach ausgewählter "
-"Option teilt dies Ihrem Router mit, welche Priorität er den von Tvheadend "
-"gesendeten Paketen zuweisen soll. Diese Option muss in der Regel nicht "
-"geändert werden. Weitere Informationen finden Sie unter "
+"Code-Punkt für differenzierte Dienste / Art der Dienstleistung: Legen Sie "
+"die Dienste-Klasse fest, die Tvheadend mit jedem Paket sendet. Je nach "
+"ausgewählter Option teilt dies Ihrem Router mit, welche Priorität er den von"
+" Tvheadend gesendeten Paketen zuweisen soll. Diese Option muss in der Regel "
+"nicht geändert werden. Weitere Informationen finden Sie unter "
 "https://en.wikipedia.org/wiki/Differentiated_services."
 
 #: src/config.c:2192
@@ -2828,7 +2833,7 @@ msgstr "Deaktiviere UPnP Erkennung."
 
 #: src/satip/server.c:941
 msgid "Disable X_SATIPM3U tag"
-msgstr "Deaktiviere X_SATIPM3U tag"
+msgstr "Deaktiviere X_SATIPM3U Kennzeichnung"
 
 #: src/main.c:960
 msgid "Disable all access control checks"
@@ -2862,7 +2867,7 @@ msgstr ""
 msgid ""
 "Discover more muxes using the Network Information Table (if available)."
 msgstr ""
-"Suche weitere Muxe unter Nutzung der Network Information Table (wenn "
+"Suche weitere Muxe unter Nutzung der Netzwerk-Informations-Tabelle (wenn "
 "verfügbar)."
 
 #: src/epg.c:2077
@@ -3140,7 +3145,7 @@ msgstr "Debug auf stderr aktivieren"
 
 #: src/main.c:947
 msgid "Enable debug subsystems"
-msgstr "Debug-Subsysteme aktivieren"
+msgstr "Debug Teilsysteme aktivieren"
 
 #: src/main.c:946
 msgid "Enable debug to file"
@@ -3155,9 +3160,9 @@ msgid ""
 "Enable exclusion of user-config defined channel tags. This will prevent the "
 "user from accessing channels associated with the tags selected (below)."
 msgstr ""
-"Ausschluss von benutzerdefinierten Channel-Tags aktivieren Dies verhindert, "
-"dass der Benutzer auf Kanäle zugreift, die den ausgewählten Tags zugeordnet "
-"sind (siehe unten)."
+"Ausschluss von benutzerdefinierten Kanal-Schlagwörtern aktivieren Dies "
+"verhindert, dass der Benutzer auf Kanäle zugreift, die den ausgewählten "
+"Schlagwörtern zugeordnet sind (siehe unten)."
 
 #: src/input/mpegts/satip/satip.c:355
 msgid ""
@@ -3165,7 +3170,7 @@ msgid ""
 "command for DVB-S2 muxes."
 msgstr ""
 "Aktiviere, wenn die SAT>IP-Box den \"plts=on\" Parameter im \"SETUP "
-"RTSP\"-Befehl für DVB-S2-Muxes anfordert."
+"RTSP\"-Befehl für DVB-S2-Muxe anfordert."
 
 #: src/input/mpegts/satip/satip.c:376
 msgid ""
@@ -3180,8 +3185,8 @@ msgid ""
 "Enable if the SAT>IP box requires ro= parameter in the SETUP RTSP command "
 "for DVB-S2 muxes."
 msgstr ""
-"Aktivieren, wenn die SAT>IP-Box für DVB-S2-Muxes den Parameter ro= im Befehl"
-" SETUP RTSP benötigt."
+"Aktivieren, wenn die SAT>IP-Box für DVB-S2-Muxe den Parameter ro= im Befehl "
+"SETUP RTSP benötigt."
 
 #: src/input/mpegts/satip/satip.c:335
 msgid "Enable if the SAT>IP box supports the addpids/delpids commands."
@@ -3257,7 +3262,7 @@ msgstr ""
 
 #: src/main.c:949
 msgid "Enable trace subsystems"
-msgstr "Trace-Subsysteme aktivieren"
+msgstr "Aktiviere Ablaufverfolgung von Teilsystemen"
 
 #: src/config.c:2934
 msgid "Enable vainfo detection"
@@ -3293,7 +3298,7 @@ msgstr "Aktiviere/Deaktiviere Netzwerk"
 
 #: src/service.c:173
 msgid "Enable/Disable service."
-msgstr "Aktiviere/deaktiviere Service."
+msgstr "Aktiviere/deaktiviere Dienst."
 
 #: src/config.c:2414
 msgid ""
@@ -3310,7 +3315,7 @@ msgstr "Eintrag aktivieren/deaktivieren."
 
 #: src/timeshift.c:207
 msgid "Enable/Disable timeshift."
-msgstr "Timeshift ein/ausschalten"
+msgstr "Zeitversetztes Aufnehmen aktivieren/deaktivieren"
 
 #: src/config.c:2382
 msgid "Enable/Disable web interface mouse-over tooltips."
@@ -3334,7 +3339,9 @@ msgstr "Aktiviere/deaktiviere Debugausgabe ins Syslog."
 
 #: src/tvhlog.c:881
 msgid "Enable/disable inclusion of low-level debug traces."
-msgstr "Aktiviere/deaktiviere die Einbeziehung des systemnahen Debug Trace"
+msgstr ""
+"Aktiviere/deaktiviere die Einbeziehung der systemnahen Fehler-"
+"Ablaufverfolgungen."
 
 #: src/tvhlog.c:920
 msgid "Enable/disable libav log output."
@@ -3433,7 +3440,7 @@ msgstr "Aktiviere/deaktiviere Bewertungskennzeichnung."
 
 #: src/channels.c:1788
 msgid "Enable/disable the tag."
-msgstr "Aktiviere/deaktiviere den Tag."
+msgstr "Aktiviere/deaktiviere das Schlagwort."
 
 #: src/input/mpegts/mpegts_input.c:240
 msgid "Enable/disable tuner/adapter."
@@ -3464,7 +3471,7 @@ msgstr "Verschlüsselt"
 
 #: src/htsp_server.c:914
 msgid "Encrypted service"
-msgstr "Verschlüsselter Service"
+msgstr "Verschlüsselter Dienst"
 
 #: src/wizard.c:507
 msgid "Enter a non-admin user password."
@@ -3499,7 +3506,7 @@ msgid ""
 "Enter comma-separated list of subsystems you want debugging output for (e.g."
 " linuxdvb,subscription,mpegts)."
 msgstr ""
-"Gib eine Komma getrennte Liste an subsystems an, für die die Debugging-"
+"Gib eine Komma getrennte Liste an Teilsystemen an, für die die Debugging-"
 "Ausgabe aktiviert werden soll (z.B. linuxdvb,subscriptions,mpegts)."
 
 #: src/tvhlog.c:905
@@ -3508,16 +3515,16 @@ msgid ""
 "linuxdvb,subscription,mpegts)."
 msgstr ""
 "Geben Sie eine durch Kommas getrennte Liste der Teilsysteme ein, für die Sie"
-" Traces abrufen möchten (z. B. linuxdvb,subscription,mpegts)."
+" Ablaufverfolgung abrufen möchten (z. B. linuxdvb,subscription,mpegts)."
 
 #: src/satip/server.c:774
 msgid ""
 "Enter external IP if behind Network address translation (NAT). Asterisk (*) "
 "means accept all IP addresses."
 msgstr ""
-"Gib die externe IP-Addresse an, wenn du hinter einem NAT (Network address "
-"translation) bist. Ein Sternchen (*) bedeutet, alle IP-Addressen zu "
-"akzeptieren."
+"Gib die externe IP-Addresse an, wenn du hinter einem NAT "
+"(Netzwerkadressübersetzung) bist. Ein Sternchen (*) bedeutet, alle IP-"
+"Addressen zu akzeptieren."
 
 #: src/satip/server.c:784
 msgid ""
@@ -3615,7 +3622,7 @@ msgstr "Jeden Tag"
 
 #: src/access.c:2195
 msgid "Exclude channel tags"
-msgstr "Kanal-Tags ausschließen"
+msgstr "Kanal-Schlagwörter ausschließen"
 
 #: src/epg.c:2203
 msgid "Expeditions"
@@ -3715,7 +3722,7 @@ msgstr "Extra Endzeit"
 
 #: src/dvr/dvr_db.c:4793
 msgid "Extra text"
-msgstr "Zusatz-Text"
+msgstr "Zusatztext"
 
 #: src/dvr/dvr_config.c:1581
 msgid "Extra warming up time (seconds)"
@@ -3770,7 +3777,7 @@ msgstr "Öffnen des Bildes fehlgeschlagen"
 
 #: src/access.c:1919
 msgid "Failed view"
-msgstr "Fehgeschlagene Wiedergabe"
+msgstr "Fehlgeschlagene Aufnahmen"
 
 #: src/dvr/dvr_db.c:4716
 msgid "Fanart image"
@@ -3824,7 +3831,7 @@ msgstr "Datei fehlt"
 
 #: src/ratinglabels.c:688
 msgid "File name for this rating's icon."
-msgstr "Dateiname für dieses Bewertungs-Icon."
+msgstr "Dateiname für dieses Bewertungs-Symbol."
 
 #: src/dvr/dvr_db.c:670
 msgid "File not created"
@@ -4043,7 +4050,7 @@ msgstr ""
 
 #: src/input/mpegts/mpegts_service.c:308
 msgid "Force usage of the entered CA ID on this service."
-msgstr "Die Verwendung der eingegebenen CA-ID für diesen Service erzwingen."
+msgstr "Die Verwendung der eingegebenen CA-ID für diesen Dienst erzwingen."
 
 #: src/streaming.c:453
 msgid "Forced OK"
@@ -4080,7 +4087,7 @@ msgstr "Muxe gefunden"
 
 #: src/wizard.c:1092
 msgid "Found services"
-msgstr "Services gefunden"
+msgstr "Dienste gefunden"
 
 #: src/transcoding/codec/profile_video_class.c:73
 msgid "Frame Rate"
@@ -4184,7 +4191,7 @@ msgid ""
 "Full path to an icon used to depict the tag. This can be a TV network "
 "logotype, etc."
 msgstr ""
-"Voller Pfad zu einem Logo, das den Tag abbildet. Dies kann ein "
+"Voller Pfad zu einem Symbol, welches das Schlagwort abbildet. Dies kann ein "
 "Fernsehnetzwerk-Logotyp, etc. sein"
 
 #: src/dvr/dvr_autorec.c:1200
@@ -4473,7 +4480,7 @@ msgstr ""
 
 #: src/imagecache.c:136
 msgid "How frequently the upstream provider is checked for changes."
-msgstr "Wie oft der Upstream-Provider auf Änderungen überprüft wird."
+msgstr "Wie oft der Upstream-Anbieter auf Änderungen überprüft wird."
 
 #: src/dvr/dvr_config.c:1526
 msgid "How to handle duplicate recordings."
@@ -4564,7 +4571,7 @@ msgstr "IPTV-Abonnement"
 
 #: src/input/mpegts/iptv/iptv.c:123
 msgid "IPTV input"
-msgstr "IPTV-Input"
+msgstr "IPTV-Eingang"
 
 #: src/satip/server.c:819
 msgid "IPTV signal level"
@@ -4629,7 +4636,7 @@ msgstr "Logo-Basis-URL"
 
 #: src/input/mpegts/iptv/iptv.c:896
 msgid "Icon base URL."
-msgstr "Icon base URL."
+msgstr "Basis-URL für Symbole."
 
 #: src/channels.c:1846
 msgid "Icon has title"
@@ -4727,7 +4734,7 @@ msgid ""
 " name chosen depends on the order the channels are mapped."
 msgstr ""
 "Wenn die Option \"Gleichnamige Kanäle zusammenführen\" aktiviert ist, werden"
-" Services mit demselben Namen zu einem Kanal zusammengefasst, wobei jedoch "
+" Dienste mit demselben Namen zu einem Kanal zusammengefasst, wobei jedoch "
 "eine Fuzzy-Logik angewendet wird, bei der Leerzeichen, Groß- und "
 "Kleinschreibung sowie bestimmte Kanal-Suffixe wie \"HD\" ignoriert werden. "
 "So würden beispielsweise 'Channel 5+1', 'Channel 5 +1', 'Channel 5+1HD' und "
@@ -4759,20 +4766,19 @@ msgid ""
 "to your Tvheadend installation until you create or edit\n"
 "the access control from within the Tvheadend web interface."
 msgstr ""
-"Erstellen eines Kontos ohne Benutzername\n"
-"und Passwort, wenn kein Benutzerkonto existiert.\n"
-"Beachten Sie, dass es weltweiten administrativen\n"
-"Zugriff zu Ihrer Tvheadend Installation erlaubt, bis\n"
-"Sie die Zugangskontrolle in der Tvheadend Weboberfläche \n"
-"anpassen."
+"Falls noch kein Benutzerkonto vorhanden ist, erstellen Sie eines\n"
+"ohne Benutzernamen und ohne Passwort. Gehen Sie dabei mit Bedacht vor, da\n"
+"dies weltweit administrativen Zugriff\n"
+"auf Ihre Tvheadend-Installation ermöglicht, bis Sie die Zugriffskontrolle\n"
+"über die Tvheadend-Weboberfläche einrichten oder bearbeiten."
 
 #: src/channels.c:1847
 msgid ""
 "If set, presentation of the tag icon will not superimpose the tag name on "
 "top of the icon."
 msgstr ""
-"Wenn aktiviert, wird bei der Darstellung des Tag-Symbols der Tag-Name nicht "
-"über dem Symbol eingeblendet."
+"Wenn aktiviert, wird bei der Darstellung des Schlagwort-Symbols der "
+"Schlagwort-Name nicht über dem Symbol eingeblendet."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:184
 msgid ""
@@ -4790,10 +4796,9 @@ msgid ""
 " Do not try to iterate through all inputs/tuners which are capable of "
 "receiving the service."
 msgstr ""
-"Sollte etwas nicht funktionieren, versuchen Sie, zu einem anderen Service in"
-" einem anderen Netzwerk zu wechseln. Versuchen Sie nicht, alle "
-"Eingänge/Tuner der Reihe nach durchzugehen, die diesen Service empfangen "
-"können."
+"Sollte etwas nicht funktionieren, versuchen Sie, zu einem anderen Dienst in "
+"einem anderen Netzwerk zu wechseln. Versuchen Sie nicht, alle Eingänge/Tuner"
+" der Reihe nach durchzugehen, die diesen Dienst empfangen können."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:693
 msgid ""
@@ -4839,7 +4844,7 @@ msgstr "Deskriptor 5 ignorieren"
 #: src/service_mapper.c:621
 msgid "Ignore encryption flag, include encrypted services anyway."
 msgstr ""
-"Verschlüsselungskennzeichnung ignorieren, verschlüsselte Services trotzdem "
+"Verschlüsselungskennzeichnung ignorieren, verschlüsselte Dienste trotzdem "
 "einbeziehen."
 
 #: src/imagecache.c:106
@@ -4923,8 +4928,9 @@ msgid ""
 "Include teletext in the timeshift buffer. Enabling this may cause issues "
 "with some services where the teletext DTS is invalid."
 msgstr ""
-"Teletext in den Timeshift-Puffer schreiben. Das Aktivieren kann Probleme mit"
-" einigen Services bereiten, bei denen der Telext DTS ungültige ist."
+"Teletext in den zeitversetzten Aufnahme-Puffer schreiben. Das Aktivieren "
+"kann Probleme mit einigen Diensten bereiten, bei denen der Telext DTS "
+"ungültige ist."
 
 #: src/dvr/dvr_config.c:1376
 msgid ""
@@ -4993,11 +4999,11 @@ msgstr ""
 
 #: src/input.c:29
 msgid "Input base"
-msgstr "Input Basis"
+msgstr "Eingabe-Basis"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:194
 msgid "Input buffer (bytes)"
-msgstr "Input-Puffer (Byte)"
+msgstr "Eingabepuffer (Bytes)"
 
 #: src/input.c:36
 msgid "Input instance"
@@ -5110,9 +5116,9 @@ msgid ""
 "Keep timeshift buffers in RAM only. With this option enabled, the amount of "
 "rewind time is limited by how much RAM Tvheadend is allowed."
 msgstr ""
-"Timeshift-Puffer nur im RAM speichern. Wenn diese Option aktiviert ist, wird"
-" die Länge des Rückspulbereichs durch die Tvheadend zugewiesene RAM-"
-"Kapazität begrenzt."
+"Den zeitversetzten Aufnahme-Puffer nur im RAM speichern. Wenn diese Option "
+"aktiviert ist, wird die Länge des Rückspulbereichs durch die Tvheadend "
+"zugewiesene RAM-Kapazität begrenzt."
 
 #: src/dvr/dvr_config.c:1222
 msgid "Keep x amount of storage space free."
@@ -5309,7 +5315,7 @@ msgstr "Freizeitbeschäftigungen"
 
 #: src/access.c:1739
 msgid "Light"
-msgstr "Leicht"
+msgstr "Hell"
 
 #: src/channels.c:506
 msgid "Limit EPG (days)"
@@ -5340,8 +5346,8 @@ msgstr "Limitiere Übertragungssystem"
 #: src/descrambler/dvbcam.c:862
 msgid "Limit of concurrent descrambled services (per one CAM)."
 msgstr ""
-"Begrenzung der Anzahl gleichzeitig empfangbarer entschlüsselter Services "
-"(pro CAM)."
+"Begrenzung der Anzahl gleichzeitig empfangbarer entschlüsselter Dienste (pro"
+" CAM)."
 
 #: src/input/mpegts/mpegts_network.c:216
 msgid "Limited/limit scanning to this network ID only."
@@ -5349,7 +5355,7 @@ msgstr "Beschränke das scannen auf diese Netzwerk-ID."
 
 #: src/input/mpegts/mpegts_input.c:348
 msgid "Linked input"
-msgstr "Verknüpfter Input"
+msgstr "Verknüpfter Eingang"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_ca.c:619
 msgid "Linux DVB CA"
@@ -5365,7 +5371,7 @@ msgstr "Linux DVB Frontend"
 
 #: src/tvhlog.c:165
 msgid "LinuxDVB Input"
-msgstr "LinuxDVB Input"
+msgstr "LinuxDVB Eingang"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:145
 msgid "LinuxDVB adapter"
@@ -5382,7 +5388,7 @@ msgstr ""
 
 #: src/main.c:951
 msgid "List subsystems"
-msgstr "Liste Subsysteme"
+msgstr "Auflistung Teilsysteme"
 
 #: src/descrambler/capmt.c:2857
 msgid "Listen / Connect port"
@@ -5390,7 +5396,7 @@ msgstr "Empfangs-/Verbindungsport"
 
 #: src/main.c:926
 msgid "Listen on IPv6"
-msgstr "Auf IPv6 hören"
+msgstr "Auf IPv6 lauschen"
 
 #: src/epg.c:2168
 msgid "Literature"
@@ -5551,7 +5557,7 @@ msgstr "MPEG-TS Datei"
 
 #: src/tvhlog.c:180
 msgid "MPEG-TS Input Debug"
-msgstr "MPEG-TS Input Debug"
+msgstr "MPEG-TS-Eingabe-Fehlerbehebung"
 
 #: src/tvhlog.c:127
 msgid "MPEG-TS Parser"
@@ -5559,7 +5565,7 @@ msgstr "MPEG-TS Analysierer"
 
 #: src/profile.c:1341
 msgid "MPEG-TS Pass-through/built-in"
-msgstr "MPEG-TS-Pass-Through/integriert"
+msgstr "MPEG-TS-Durchleitung/integriert"
 
 #: src/profile.c:1587
 msgid "MPEG-TS Spawn/built-in"
@@ -5567,7 +5573,7 @@ msgstr "MPEG-TS Spawn/integriert"
 
 #: src/input/mpegts/mpegts_input.c:224
 msgid "MPEG-TS input"
-msgstr "MPEG-TS-Input"
+msgstr "MPEG-TS-Eingabe"
 
 #: src/input/mpegts/mpegts_mux.c:46
 msgid "MPEG-TS multiplex PHY"
@@ -5575,7 +5581,7 @@ msgstr "MPEG-TS Multiplex PHY"
 
 #: src/input/mpegts/mpegts_service.c:1083
 msgid "MPEG-TS raw service"
-msgstr "MPEG-TS Unbearbeiteter Service"
+msgstr "MPEG-TS-Rohdatendienst"
 
 #: src/profile.c:2031 src/profile.c:2309
 msgid "MPEG-TS/av-lib"
@@ -5664,11 +5670,11 @@ msgstr "Herstellter Produktname"
 
 #: src/wizard.c:1167
 msgid "Map all services"
-msgstr "Alle Services zuordnen"
+msgstr "Alle Dienste zuordnen"
 
 #: src/service_mapper.c:620 src/bouquet.c:952
 msgid "Map encrypted services"
-msgstr "Verschlüsselte Services einschließen"
+msgstr "Verschlüsselte Dienste einschließen"
 
 #: src/bouquet.c:947
 msgid "Map radio channels"
@@ -5695,7 +5701,7 @@ msgstr "Kampfsportarten"
 #: src/input/mpegts/satip/satip_frontend.c:494
 #: src/input/mpegts/satip/satip_frontend.c:535
 msgid "Master tuner"
-msgstr "Haupttuner"
+msgstr "Haupt-Tuner"
 
 #: src/profile.c:2312
 msgid "Matroska (mkv)/av-lib"
@@ -5735,7 +5741,7 @@ msgstr "Maximale Kanalnummer"
 
 #: src/input/mpegts/iptv/iptv.c:868
 msgid "Maximum # input streams"
-msgstr "Maximale # von Input-Streams"
+msgstr "Maximale # von Eingangs-Streams"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:144
 #: src/input/mpegts/satip/satip.c:316
@@ -5772,7 +5778,7 @@ msgstr "Maximale Anzahl (0=Standard)"
 
 #: src/dvr/dvr_autorec.c:1345
 msgid "Maximum duration"
-msgstr "Maximale Länge"
+msgstr "Maximale Dauer"
 
 #: src/input/mpegts/iptv/iptv.c:878
 msgid "Maximum input bandwidth."
@@ -5835,7 +5841,7 @@ msgstr "Gleiche Namen zusammenführen"
 
 #: src/service_mapper.c:629
 msgid "Merge services with the same name into one channel."
-msgstr "Services mit dem gleichen Namen in einem Sender zusammenführen."
+msgstr "Dienste mit dem gleichen Namen in einem Kanal zusammenführen."
 
 #: src/dvr/dvr_autorec.c:1208
 msgid "Merge-text"
@@ -5859,7 +5865,7 @@ msgstr "Minimale Kanalnummer"
 
 #: src/dvr/dvr_autorec.c:1334
 msgid "Minimum duration"
-msgstr "Minimale Länge"
+msgstr "Minimale Dauer"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:713
 msgid "Minimum rotor time (seconds)"
@@ -6101,7 +6107,7 @@ msgstr "Name des Profils."
 
 #: src/channels.c:1804
 msgid "Name of the tag."
-msgstr "Name des Tags."
+msgstr "Name des Schlagworts."
 
 #: src/wizard.c:623 src/wizard.c:631
 msgid "Name of the tuner."
@@ -6165,7 +6171,7 @@ msgstr "Netzwerk UUID"
 
 #: src/wizard.c:449
 msgid "Network access"
-msgstr "Netzwerkzugang"
+msgstr "Netzwerkzugriff"
 
 #: src/input/mpegts/mpegts_network.c:223
 msgid "Network discovery"
@@ -6262,11 +6268,11 @@ msgstr "Neue Medien"
 
 #: src/input/mpegts/mpegts_network.c:156
 msgid "New muxes + changed muxes"
-msgstr "Neue und geänderte Muxes"
+msgstr "Neue und geänderte Muxe"
 
 #: src/input/mpegts/mpegts_network.c:155
 msgid "New muxes only"
-msgstr "Nur neue Muxes"
+msgstr "Nur neue Muxe"
 
 #: src/epg.c:2073 src/epg.c:2074
 msgid "News"
@@ -6340,11 +6346,11 @@ msgstr "Kein Schema"
 
 #: src/streaming.c:491
 msgid "No service assigned to channel"
-msgstr "Dem Kanal ist kein Service zugeordnet"
+msgstr "Dem Kanal ist kein Dienst zugeordnet"
 
 #: src/streaming.c:485
 msgid "No service enabled"
-msgstr "Kein Service aktiviert"
+msgstr "Kein Dienst aktiviert"
 
 #: src/streaming.c:489
 msgid "No source available"
@@ -6356,7 +6362,7 @@ msgstr "Knoten-ID"
 
 #: src/tvhlog.c:97
 msgid "Node subsystem"
-msgstr "Knotensubsystem"
+msgstr "Knoten-Teilsystem"
 
 #: src/tvhlog.c:82 src/epggrab.c:342 src/service.c:147 src/profile.c:273
 #: src/input/mpegts/mpegts_service.c:89 src/input/mpegts/mpegts_service.c:102
@@ -6498,7 +6504,7 @@ msgstr ""
 
 #: src/bouquet.c:1313
 msgid "Number of services."
-msgstr "Anzahl der Services"
+msgstr "Anzahl der Dienste"
 
 #: src/dvr/dvr_db.c:4846
 msgid "Number of times this recording was played."
@@ -6625,10 +6631,10 @@ msgid ""
 " or pause request. Note that, because there is no buffer on the first "
 "request, rewinding is not possible at that point."
 msgstr ""
-"Aktivieren Sie Timeshift nur, wenn der Client die erste Rücklauf-, Vorlauf- "
-"oder Pausenanforderung vornimmt. Beachten Sie, dass zu diesem Zeitpunkt kein"
-" Zurückspulen der ersten Anforderung möglich ist, da kein Puffer vorhanden "
-"ist."
+"Aktivieren Sie zeitversetztes Aufnehmen nur, wenn der Client die erste "
+"Rücklauf-, Vorlauf- oder Pausenanforderung vornimmt. Beachten Sie, dass zu "
+"diesem Zeitpunkt kein Zurückspulen der ersten Anforderung möglich ist, da "
+"kein Puffer vorhanden ist."
 
 #: src/webui/comet.c:423
 msgid "Only admin can watch the realtime log."
@@ -6639,8 +6645,9 @@ msgid ""
 "Only allow users with this tag (or those with no tags at all) set in access "
 "configuration to use the tag."
 msgstr ""
-"Erlauben Sie nur Benutzern mit diesem Tag (oder Benutzern ohne Tags), die in"
-" der Zugriffskonfiguration festgelegt wurden, das Tag zu verwenden."
+"Erlauben Sie nur Benutzern mit diesem Schlagwort (oder Benutzern ohne "
+"Schlagwörtern), die in der Zugriffskonfiguration festgelegt wurden, das "
+"Schlagwort zu verwenden."
 
 #: src/epggrab/module/xmltv.c:1591
 msgid "Only digits"
@@ -6719,7 +6726,7 @@ msgstr "Oscam-EXT"
 
 #: src/streaming.c:501
 msgid "Other service without A/V streams"
-msgstr "Anderer Service ohne A/V Streams"
+msgstr "Anderer Dienst ohne A/V Streams"
 
 #: src/epggrab.c:344 src/input/mpegts/mpegts_service.c:104
 msgid "Other transport stream only"
@@ -6887,7 +6894,7 @@ msgstr "HbbTV-Informationen auswerten"
 
 #: src/config.c:2890
 msgid "Parse HbbTV information from services."
-msgstr "HbbTV-Informationen aus Services auswerten."
+msgstr "HbbTV-Informationen aus Diensten auswerten."
 
 #: src/input/mpegts/satip/satip_frontend.c:332
 msgid "Pass Spectrum inversion to the SAT>IP server."
@@ -6911,7 +6918,7 @@ msgstr ""
 
 #: src/tvhlog.c:133
 msgid "Pass-through muxer"
-msgstr "Pass-Through-Multiplexer"
+msgstr "Durchschleif-Multiplexer"
 
 #: src/tvhlog.c:123
 msgid "Passthrough Muxer SI Tables"
@@ -6947,7 +6954,7 @@ msgid ""
 "either a local (file://) or remote (http://) image. See Help for more "
 "information."
 msgstr ""
-"Pfad zu einem Icon für diesen Kanal. Dieses kann beliebig benannt werden und"
+"Pfad zu einem Logo für diesen Kanal. Dieses kann beliebig benannt werden und"
 " kann entweder ein lokales (file://) oder ein entferntes (http://) Bild "
 "sein. Weitere Informationen finden Sie in der Hilfe."
 
@@ -6968,8 +6975,9 @@ msgid ""
 "Path to where the timeshift data will be stored. If nothing is specified "
 "this will default to CONF_DIR/timeshift/buffer."
 msgstr ""
-"Pfad, in dem die Timeshift-Daten gespeichert werden. Wenn nichts angegeben "
-"ist, wird standardmäßig CONF_DIR/timeshift/buffer verwendet."
+"Pfad, in dem die zeitversetzten Aufnahme-Daten gespeichert werden. Wenn "
+"nichts angegeben ist, wird standardmäßig CONF_DIR/timeshift/buffer "
+"verwendet."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_adapter.c:162
 #: src/input/mpegts/linuxdvb/linuxdvb_ca.c:702
@@ -7077,7 +7085,7 @@ msgstr "Politik"
 
 #: src/tvhlog.c:91
 msgid "Poll multiplexer"
-msgstr "Poll-Multiplexer"
+msgstr "Abfrage-Multiplexer"
 
 #: src/epg.c:2146
 msgid "Pop"
@@ -7097,7 +7105,7 @@ msgstr "Zu verbindender Prot"
 
 #: src/descrambler/capmt.c:2858
 msgid "Port to listen on or to connect to."
-msgstr "Port, auf dem gehorcht oder zu dem verbunden werden soll."
+msgstr "Port, auf dem gelauscht oder zu dem verbunden werden soll."
 
 #: src/config.c:2307
 msgid "Ports settings"
@@ -7128,7 +7136,7 @@ msgstr "Kommando zur Nachbearbeitung"
 
 #: src/channels.c:545 src/dvr/dvr_db.c:4644 src/dvr/dvr_config.c:1103
 msgid "Post-recording padding"
-msgstr "Nach-Aufname-Polster"
+msgstr "Nachlaufzeit"
 
 #: src/dvr/dvr_config.c:1571
 msgid "Post-remove command"
@@ -7168,7 +7176,7 @@ msgstr "Preprozessor-Kommando"
 
 #: src/channels.c:530 src/dvr/dvr_db.c:4616 src/dvr/dvr_config.c:1087
 msgid "Pre-recording padding"
-msgstr "Vor-Aufname-Polster"
+msgstr "Vorlaufzeit"
 
 #: src/epg.c:2128
 msgid "Pre-school children's programs"
@@ -7176,7 +7184,7 @@ msgstr "Vorschulkinderprogramme"
 
 #: src/wizard.c:1020
 msgid "Predefined Muxes"
-msgstr "Vordefinierte Muxes"
+msgstr "Vordefinierte Muxe"
 
 #: src/config.c:2539
 msgid "Prefer picons over channel icons"
@@ -7194,7 +7202,7 @@ msgstr "Bevorzugte Sprache der Tonspur"
 
 #: src/profile.c:445
 msgid "Preferred service video type"
-msgstr "Bevorzugter Service-Videotyp"
+msgstr "Bevorzugter Dienst-Videotyp"
 
 #: src/input/mpegts/mpegts_service.c:92
 msgid "Prepend to Description"
@@ -7237,7 +7245,7 @@ msgstr ""
 
 #: src/streaming.c:474
 msgid "Previously recorded"
-msgstr "Zuvor aufgezeichnet"
+msgstr "Zuvor aufgenommen"
 
 #: src/epggrab/module.c:179 src/dvr/dvr_db.c:4802 src/dvr/dvr_autorec.c:1390
 #: src/dvr/dvr_timerec.c:617 src/dvr/dvr_config.c:1034
@@ -7380,7 +7388,7 @@ msgstr "Anbieter Netzwerkname"
 
 #: src/input/mpegts/mpegts_network.c:208
 msgid "Provider's network name."
-msgstr "Netzwerkname des Providers"
+msgstr "Netzwerkname des Anbieters"
 
 #: src/epg.c:2202
 msgid "Psychology"
@@ -7488,11 +7496,11 @@ msgstr "Bewertungs-Land."
 
 #: src/dvr/dvr_db.c:5200
 msgid "Rating Icon"
-msgstr "Bewertungs-Icon"
+msgstr "Bewertungs-Symbol"
 
 #: src/dvr/dvr_db.c:5201
 msgid "Rating Icon URL."
-msgstr "Bewertungs-Icon-URL."
+msgstr "Bewertungs-Symbol-URL."
 
 #: src/dvr/dvr_db.c:5224
 msgid "Rating Label"
@@ -7548,7 +7556,7 @@ msgid ""
 "Real Time Streaming Protocol (RTSP) port the server should listen on (554 or"
 " 9983, 0 = disable)."
 msgstr ""
-"RTSP-Port (Real Time Streaming Protocol), den der Server überwachen soll "
+"Real Time Streaming Protocol (RTSP) Port auf dem der Server lauschen soll "
 "(554 oder 9983, 0 = deaktivieren)."
 
 #: src/config.c:2607
@@ -7565,7 +7573,7 @@ msgstr "Nur an diesen Tagen aufnehmen."
 
 #: src/dvr/dvr_config.c:1057
 msgid "Recorded file(s) retention period"
-msgstr "Aufbewahrungsfrist für aufgezeichnete Datei(en)"
+msgstr "Aufbewahrungsfrist für aufgenommene Datei(en)"
 
 #: src/dvr/dvr_db.c:5064
 msgid "Recording file size."
@@ -7741,9 +7749,9 @@ msgid ""
 "Service ID' is set to zero."
 msgstr ""
 "EIT-Pakete (Event Information Table) so umschreiben, dass sie nur "
-"Informationen über den aktuell gestreamten Service enthalten. Die "
-"Umschreibung kann nur deaktiviert werden, wenn 'Rewrite Service ID' auf Null"
-" gesetzt ist."
+"Informationen über den aktuell gestreamten Dienst enthalten. Die "
+"Umschreibung kann nur deaktiviert werden, wenn 'Dienst-ID umschreiben' auf "
+"Null gesetzt ist."
 
 #: src/profile.c:1348 src/profile.c:1598 src/profile.c:2511
 msgid "Rewrite MPEG-TS SI Table(s) Settings"
@@ -7759,10 +7767,10 @@ msgid ""
 "about the currently-streamed service. Rewrite can be unset only if 'Rewrite "
 "Service ID' is set to zero."
 msgstr ""
-"NIT-Pakete (Network Information Table) so umschreiben, dass sie nur "
-"Informationen über den aktuell gestreamten Service enthalten. Die "
-"Umschreibung kann nur deaktiviert werden, wenn 'Rewrite Service ID' auf Null"
-" gesetzt ist."
+"NIT-Pakete (Netzwerk-Informations-Tabelle) so umschreiben, dass sie nur "
+"Informationen über den aktuell gestreamten Dienst enthalten. Die "
+"Umschreibung kann nur deaktiviert werden, wenn 'Dienst-ID umschreiben' auf "
+"Null gesetzt ist."
 
 #: src/profile.c:1384 src/profile.c:1674
 msgid "Rewrite PAT"
@@ -7775,9 +7783,9 @@ msgid ""
 "Service ID' is set to zero."
 msgstr ""
 "PAT-Pakete (Program Association Table) so umschreiben, dass sie nur "
-"Informationen über den aktuell gestreamten Service enthalten. Die "
-"Umschreibung kann nur deaktiviert werden, wenn 'Rewrite Service ID' auf Null"
-" gesetzt ist."
+"Informationen über den aktuell gestreamten Dienst enthalten. Die "
+"Umschreibung kann nur deaktiviert werden, wenn 'Dienst-ID umschreiben' auf "
+"Null gesetzt ist."
 
 #: src/profile.c:1369 src/profile.c:1659 src/profile.c:2546
 #: src/satip/server.c:930
@@ -7791,8 +7799,8 @@ msgid ""
 "Service ID' is set to zero."
 msgstr ""
 "PMT-Pakete (Program Map Table) so umschreiben, dass sie nur Informationen "
-"über den aktuell ausgestrahlten Service enthalten. Die Umschreibung kann nur"
-" deaktiviert werden, wenn 'Rewrite Service ID' auf Null gesetzt ist."
+"über den aktuell ausgestrahlten Dienst enthalten. Die Umschreibung kann nur "
+"deaktiviert werden, wenn 'Dienst-ID umschreiben' auf Null gesetzt ist."
 
 #: src/satip/server.c:931
 msgid ""
@@ -7800,7 +7808,7 @@ msgid ""
 "the currently streamed service."
 msgstr ""
 "Umschreiben von PMT-Paketen (Program Map Table), um nur Informationen zum "
-"aktuell gestreamten Service zu enthalten."
+"aktuell gestreamten Dienst zu enthalten."
 
 #: src/profile.c:1399 src/profile.c:1689
 msgid "Rewrite SDT"
@@ -7813,20 +7821,20 @@ msgid ""
 "Service ID' is set to zero."
 msgstr ""
 "SDT-Pakete (Service Description Table) so umschreiben, dass sie nur "
-"Informationen über den aktuell gestreamten Service enthalten. Die "
-"Umschreibung kann nur deaktiviert werden, wenn 'Rewrite Service ID' auf Null"
-" gesetzt ist."
+"Informationen über den aktuell gestreamten Dienst enthalten. Die "
+"Umschreibung kann nur deaktiviert werden, wenn 'Dienst-ID umschreiben' auf "
+"Null gesetzt ist."
 
 #: src/profile.c:1357 src/profile.c:1647 src/profile.c:2533
 msgid "Rewrite Service ID"
-msgstr "Service-ID umschreiben"
+msgstr "Dienst-ID umschreiben"
 
 #: src/profile.c:1358 src/profile.c:1648
 msgid ""
 "Rewrite service identifier (SID) using the specified value (usually 1). Zero"
 " means no rewrite."
 msgstr ""
-"Die Service-Kennung (SID) wird mit dem angegebenen Wert (in der Regel 1) "
+"Die Dienst-Kennung (SID) wird mit dem angegebenen Wert (in der Regel 1) "
 "überschrieben. Der Wert Null bedeutet, dass keine Überschreibung erfolgt."
 
 #: src/profile.c:2534
@@ -7835,13 +7843,13 @@ msgid ""
 " means no rewrite; preserving MPEG-TS original network and transport stream "
 "IDs"
 msgstr ""
-"Die Service-Kennung (SID) wird mit dem angegebenen Wert (in der Regel 1) "
+"Die Dienst-Kennung (SID) wird mit dem angegebenen Wert (in der Regel 1) "
 "überschrieben. Der Wert 0 bedeutet, dass keine Überschreibung erfolgt; die "
 "ursprünglichen MPEG-TS-Netzwerk- und Transportstrom-IDs bleiben erhalten."
 
 #: src/access.c:1762
 msgid "Rights"
-msgstr "Rechte"
+msgstr "Berechtigungen"
 
 #: src/epg.c:2146
 msgid "Rock"
@@ -8004,7 +8012,7 @@ msgstr "START"
 
 #: src/tvhlog.c:84
 msgid "STOP"
-msgstr "STOP"
+msgstr "STOPP"
 
 #: src/config.c:2799
 msgid ""
@@ -8076,7 +8084,7 @@ msgstr "Gespeicherte Bewertung Land"
 
 #: src/dvr/dvr_db.c:5163
 msgid "Saved Rating Icon Path"
-msgstr "Pfad zum Icon für die gespeicherte Bewertung"
+msgstr "Pfad zum Symbol für die gespeicherte Bewertung"
 
 #: src/dvr/dvr_db.c:5155
 msgid "Saved Rating Label"
@@ -8103,7 +8111,7 @@ msgstr ""
 #: src/dvr/dvr_db.c:5164
 msgid "Saved parental rating icon for once recording is complete."
 msgstr ""
-"Icon für die Altersfreigabe wird gespeichert, sobald die Aufnahme "
+"Symbol für die Altersfreigabe wird gespeichert, sobald die Aufnahme "
 "abgeschlossen ist."
 
 #: src/transcoding/codec/profile_video_class.c:281
@@ -8164,15 +8172,15 @@ msgstr "Programmierte Startzeit"
 
 #: src/dvr/dvr_db.c:4655
 msgid "Scheduled stop time"
-msgstr "Programmierte Stopzeit"
+msgstr "Programmierte Endzeit"
 
 #: src/config.c:2563
 msgid ""
 "Scheme to generate the channel icon names (all lower-case, service name "
 "picons etc.)."
 msgstr ""
-"Schema zum Generieren der Kanal-Icon-Namen (alle Kleinbuchstaben, Service-"
-"Name-Picons usw.)."
+"Schema zum Generieren der Kanal-Logo-Namen (alle Kleinbuchstaben, "
+"Dienstname-Picons usw.)."
 
 #: src/epg.c:2131
 msgid "School programs"
@@ -8231,7 +8239,7 @@ msgid ""
 "filename available)."
 msgstr ""
 "Skript / Programm, das ausgeführt wird, wenn eine Aufnahme gestartet wird "
-"(Service ist abonniert, aber kein Dateiname verfügbar)."
+"(Dienst ist abonniert, aber kein Dateiname verfügbar)."
 
 #: src/dvr/dvr_db.c:4169
 msgid "Season"
@@ -8275,8 +8283,8 @@ msgstr "Wählen Sie die EPG-Sprache mit hoher Priorität (Standardeinstellung)."
 #: src/satip/server.c:749
 msgid "Select how Tvheadend should handle muxes. See Help for details."
 msgstr ""
-"Wähle aus, wie Tvheadend mit Muxes umgehen soll. Weitere Informationen "
-"finden sich in der Hilfe."
+"Wähle aus, wie Tvheadend mit Muxe umgehen soll. Weitere Informationen finden"
+" sich in der Hilfe."
 
 #: src/wizard.c:230
 msgid "Select low priority EPG language."
@@ -8291,8 +8299,8 @@ msgid ""
 "Select scheme to generate the picon names (standard, force service type to "
 "1)"
 msgstr ""
-"Schema zur Generierung der Picon-Namen auswählen (Standard, Service-Typ auf "
-"1 erzwingen)"
+"Schema zur Generierung der Picon-Namen auswählen (Standard, Dienst-Typ auf 1"
+" erzwingen)"
 
 #: src/profile.c:2622
 msgid "Select subtitle codec profile to use for transcoding."
@@ -8502,89 +8510,89 @@ msgstr "Server-Name"
 #: src/esfilter.c:850 src/esfilter.c:945 src/esfilter.c:1053
 #: src/esfilter.c:1149
 msgid "Service"
-msgstr "Service"
+msgstr "Dienst"
 
 #: src/input/mpegts/mpegts_mux.c:701 src/input/mpegts/mpegts_service.c:170
 #: src/input/mpegts/iptv/iptv.c:835 src/descrambler/constcw.c:354
 #: src/descrambler/constcw.c:427 src/descrambler/constcw.c:500
 #: src/descrambler/constcw.c:573
 msgid "Service ID"
-msgstr "Service-ID"
+msgstr "Dienst-ID"
 
 #: src/tvhlog.c:139
 msgid "Service Mapper"
-msgstr "Service Mapper"
+msgstr "Dienst-Zuordner"
 
 #: src/wizard.c:1197
 msgid "Service Mapping"
-msgstr "Service-Zuordnung"
+msgstr "Dienst-Zuordnung"
 
 #: src/service_mapper.c:589
 msgid "Service Mapping (Map services to channels)"
-msgstr "Servicezuordnung (Services zu Kanälen zuordnen)"
+msgstr "Dienstzuordnung (Dienste zu Kanälen zuordnen)"
 
 #: src/main.c:887
 msgid "Service configuration"
-msgstr "Servicekonfiguration"
+msgstr "Dienst-Konfiguration"
 
 #: src/bouquet.c:1160
 #, c-format
 msgid "Service count %zi"
-msgstr "Anzahl Services %zi"
+msgstr "Dienst-Anzahl %zi"
 
 #: src/descrambler/dvbcam.c:861
 msgid "Service limit"
-msgstr "Service-Limit"
+msgstr "Dienst-Limit"
 
 #: src/input/mpegts/mpegts_service.c:210 src/input/mpegts/iptv/iptv_mux.c:209
 msgid "Service name"
-msgstr "Servicename"
+msgstr "Dienstname"
 
 #: src/epggrab/channel.c:840
 msgid "Service name found in EPG data."
-msgstr "Servicename in den EPG-Daten gefunden."
+msgstr "Dienstname in den EPG-Daten gefunden."
 
 #: src/config.c:2172
 msgid "Service name picons"
-msgstr "Servicename Picon"
+msgstr "Dienstname Picon"
 
 #: src/service.c:205
 msgid ""
 "Service priority. Enter a value between -10 and 10. A higher value indicates"
 " a higher preference. See Help for more info."
 msgstr ""
-"Service-Priorität. Geben Sie einen Wert zwischen -10 und 10 ein. Ein höherer"
-" Wert zeigt eine höhere Präferenz an. Weitere Informationen finden Sie in "
-"der Hilfe."
+"Dienst-Priorität. Geben Sie einen Wert zwischen -10 und 10 ein. Ein höherer "
+"Wert zeigt eine höhere Präferenz an. Weitere Informationen finden Sie in der"
+" Hilfe."
 
 #: src/service.c:243
 msgid "Service raw"
-msgstr "Unbearbeiteter Service"
+msgstr "Dienst unverarbeitet"
 
 #: src/input/mpegts/mpegts_service.c:234
 msgid "Service type"
-msgstr "Servicetyp"
+msgstr "Diensttyp"
 
 #: src/service.c:231
 msgid ""
 "Service type override. This value will override the service type provided by"
 " the stream."
 msgstr ""
-"Servicetyp-Überschreibung. Der vom Stream empfangene Servicetyp wird mit "
+"Diensttyp-Überschreibung. Der vom Stream empfangene Diensttyp wird mit "
 "diesem Wert überschrieben. "
 
 #: src/channels.c:567 src/service_mapper.c:599 src/bouquet.c:1312
 #: src/bouquet.c:1330 src/input/mpegts/mpegts_mux.c:658
 msgid "Services"
-msgstr "Services"
+msgstr "Dienste"
 
 #: src/channels.c:568
 msgid "Services associated with the channel."
-msgstr "dem Kanal zugeordnete Services."
+msgstr "dem Kanal zugeordnete Dienste."
 
 #: src/bouquet.c:1322
 msgid "Services seen"
-msgstr "Gefundene Services"
+msgstr "Gefundene Dienste"
 
 #: src/profile.c:335
 msgid "Set as default profile."
@@ -8760,7 +8768,7 @@ msgstr "Überspringe TS Pakete (0-200)"
 msgid ""
 "Skip TSID checking. For when providers use invalid Transport Stream IDs."
 msgstr ""
-"Überspringen Sie die TSID-Prüfung. Wenn Provider ungültige Transport Stream-"
+"Überspringen Sie die TSID-Prüfung. Wenn Anbieter ungültige Transport Stream-"
 "IDs verwenden."
 
 #: src/dvr/dvr_config.c:1537
@@ -8877,11 +8885,11 @@ msgid ""
 "this option is not ticked then we continue to map xmltv categories to genres"
 " and supply both to clients."
 msgstr ""
-"Einige XMTV-Anbieter stellen mehrere Kategorie-Tags bereit, allerdings ist "
-"die Zuordnung zu Genres ungenau, und für viele Kategorien gibt es überhaupt "
-"keine Genre-Zuordnung. Einige Frontends leiten Kategorien nur dann "
-"unverändert weiter, wenn kein Genre vorhanden ist; daher können wir bei "
-"diesen die Genre-Zuordnungen vermeiden und ausschließlich Kategorien "
+"Einige XMTV-Anbieter stellen mehrere Kategorie-Schlagworte bereit, "
+"allerdings ist die Zuordnung zu Genres ungenau, und für viele Kategorien "
+"gibt es überhaupt keine Genre-Zuordnung. Einige Frontends leiten Kategorien "
+"nur dann unverändert weiter, wenn kein Genre vorhanden ist; daher können wir"
+" bei diesen die Genre-Zuordnungen vermeiden und ausschließlich Kategorien "
 "verwenden. Ist diese Option nicht aktiviert, ordnen wir die XMTV-Kategorien "
 "weiterhin Genres zu und stellen den Clients beides zur Verfügung."
 
@@ -8899,7 +8907,7 @@ msgstr "Quelle"
 
 #: src/profile.c:2610
 msgid "Source audio codec"
-msgstr "Source-Audio-Codec"
+msgstr "Quell-Audio-Codec"
 
 #: src/streaming.c:460
 msgid "Source deleted"
@@ -8915,11 +8923,11 @@ msgstr "Quelle neu konfiguriert"
 
 #: src/profile.c:2632
 msgid "Source subtitle codec"
-msgstr "Source-Untertitel-Codec"
+msgstr "Quell-Untertitel-Codec"
 
 #: src/profile.c:2588
 msgid "Source video codec"
-msgstr "Source-Video-Codec"
+msgstr "Quell-Video-Codec"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:738
 msgid "Southern hemisphere (latitude direction)"
@@ -9045,12 +9053,12 @@ msgid ""
 "30 seconds). If this isn't set the pre-recording padding if set in the DVR "
 "entry or DVR profile will be used."
 msgstr ""
-"Starten Sie die Aufnahme früher als die im EPG / Timer festgelegte Startzeit"
-" um x Minuten. Wenn ein Programm beispielsweise um 13:00 Uhr startet und Sie"
-" einen Abstand von 5 Minuten einstellen, beginnt die Aufnahme um 12:54:30 "
-"Uhr (einschließlich einer Aufwärmphase von 30 Sekunden). Ist dies nicht der "
-"Fall, wird der im DVR-Eintrag oder im DVR-Profil festgelegte Abstand vor der"
-" Aufnahme verwendet."
+"Starten Sie die Aufnahme früher als die im EPG / Zeitgeber festgelegte "
+"Startzeit um x Minuten. Wenn ein Programm beispielsweise um 13:00 Uhr "
+"startet und Sie einen Abstand von 5 Minuten einstellen, beginnt die Aufnahme"
+" um 12:54:30 Uhr (einschließlich einer Aufwärmphase von 30 Sekunden). Ist "
+"dies nicht der Fall, wird der im DVR-Eintrag oder im DVR-Profil festgelegte "
+"Abstand vor der Aufnahme verwendet."
 
 #: src/dvr/dvr_db.c:4617
 msgid ""
@@ -9069,12 +9077,12 @@ msgid ""
 "seconds). If this isn't specified, any pre-recording padding as set in the "
 "channel or DVR entry will be used."
 msgstr ""
-"Die Aufnahme um x Minuten vor den Start laut EPG-Daten beginnen. Zum Beispiel: Ein Programm startet um 13:00 Uhr und du hast 5 Minuten Polster angegeben, so wird die Aufnahme 12:54:30 gestartet (30 Sekunden werden als Aufwärmzeit abgezogen)\n"
+"Die Aufnahme um x Minuten vor den Start laut EPG-Daten beginnen. Zum Beispiel: Ein Programm startet um 13:00 Uhr und du hast 5 Minuten Vorlaufzeit angegeben, so wird die Aufnahme 12:54:30 gestartet (30 Sekunden werden als Aufwärmzeit abgezogen)\n"
 "Wenn hier nichts angegeben wird, wird der angegebene Puffer vom jeweiligen Kanal genommen."
 
 #: src/dvr/dvr_db.c:4607
 msgid "Start time"
-msgstr "Start Zeit"
+msgstr "Startzeit"
 
 #: src/config.c:2714
 msgid ""
@@ -9110,7 +9118,7 @@ msgstr "Status-Verbindungen"
 
 #: src/config.c:2232
 msgid "Status-Service Mapper"
-msgstr "Status-Service Mapper"
+msgstr "Status-Dienst-Zuordner"
 
 #: src/config.c:2229
 msgid "Status-Stream"
@@ -9126,11 +9134,11 @@ msgstr "Dennoch"
 
 #: src/dvr/dvr_timerec.c:593
 msgid "Stop"
-msgstr "Stop"
+msgstr "Stopp"
 
 #: src/dvr/dvr_db.c:4636
 msgid "Stop time"
-msgstr "Stop Zeit"
+msgstr "Endzeit"
 
 #: src/dvr/dvr_config.c:1211 src/timeshift.c:224
 msgid "Storage path"
@@ -9261,7 +9269,7 @@ msgstr ""
 
 #: src/main.c:964
 msgid "Subscribe to a service permanently"
-msgstr "Abonniere einen Service permanent"
+msgstr "Abonniere einen Dienst permanent"
 
 #: src/tvhlog.c:138
 msgid "Subscription"
@@ -9286,7 +9294,7 @@ msgstr "Substitute formatters"
 
 #: src/tvhlog.c:839
 msgid "Subsystem Output Settings"
-msgstr "Ausgabeeinstellungen für Subsysteme"
+msgstr "Ausgabeeinstellungen für Teilsysteme"
 
 #: src/dvr/dvr_db.c:4743 src/dvr/dvr_db.c:4751 src/epggrab/module/eit.c:1779
 msgid "Subtitle"
@@ -9349,7 +9357,7 @@ msgstr ""
 
 #: src/profile.c:432
 msgid "Switch to another service"
-msgstr "Zu einem anderen Service schalten"
+msgstr "Zu einem anderen Dienst umschalten"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:1590
 msgid "Switch type"
@@ -9507,15 +9515,15 @@ msgstr "TVHDHomeRun-Client"
 
 #: src/dvr/dvr_config.c:1460
 msgid "Tag files with metadata"
-msgstr "Dateien mit Metadaten taggen"
+msgstr "Dateien mit Metadaten markieren"
 
 #: src/channels.c:578
 msgid "Tags"
-msgstr "Tags"
+msgstr "Schlagwörter"
 
 #: src/channels.c:579
 msgid "Tags linked/to link to the channel."
-msgstr "Tags, die mit dem Kanal verlinkt sind."
+msgstr "Schlagwörter, welche mit dem Kanal verlinkt sind."
 
 #: src/epg.c:2094
 msgid "Talk show"
@@ -9580,7 +9588,7 @@ msgstr ""
 
 #: src/service.c:223
 msgid "The Conditional Access ID used for the service."
-msgstr "Die für den Service verwendete Zugangsberechtigungs-ID."
+msgstr "Die für den Dienst verwendete ID für den bedingten Zugriff."
 
 #: src/input/mpegts/mpegts_mux.c:619
 msgid "The Content reference identifier (CRID) authority."
@@ -9627,7 +9635,7 @@ msgstr "Der MPEGTS Stream Typ ist nur für diesen Filter verfügbar."
 
 #: src/input/mpegts/mpegts_service.c:195
 msgid "The OpenTV channel number as set by the provider."
-msgstr "Die OpenTV-Kanalnummer, wie sie vom Provider gesetzt wurde."
+msgstr "Die OpenTV-Kanalnummer, wie sie vom Anbieter gesetzt wurde."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_ca.c:658
 msgid "The PIN to use."
@@ -9678,7 +9686,7 @@ msgid ""
 "The URL to the icon to use/used for the channel. The local files are "
 "referred using file:/// URLs."
 msgstr ""
-"Die URL zu dem Icon, das für den Kanal verwendet werden soll. Die lokalen "
+"Die URL zum Logo, welches für den Kanal verwendet werden soll. Die lokalen "
 "Dateien werden mit file:/// URLs referenziert."
 
 #: src/input/mpegts/iptv/iptv.c:953
@@ -9806,7 +9814,7 @@ msgstr "Zeichenkodierung dieses Netzwerkes (z.B. UTF-8)."
 
 #: src/input/mpegts/mpegts_service.c:279
 msgid "The character encoding for this service (e.g. UTF-8)."
-msgstr "Zeichenkodierung für diesen Service (z.B. UTF-8)."
+msgstr "Zeichenkodierung für diesen Dienst (z.B. UTF-8)."
 
 #: src/input/mpegts/mpegts_mux.c:648
 msgid ""
@@ -9884,12 +9892,12 @@ msgid ""
 "The delivery system the mux uses. Make sure that your tuner supports the "
 "delivery system selected here."
 msgstr ""
-"Das Liefersystem, das der Mux verwendet. Stellen Sie sicher, dass Ihr Tuner "
-"das hier ausgewählte Liefersystem unterstützt."
+"Das Auslieferungssystem, welches der Mux verwendet. Stellen Sie sicher, dass"
+" Ihr Tuner das hier ausgewählte Auslieferungssystem unterstützt."
 
 #: src/input/mpegts/mpegts_mux_dvb.c:1119
 msgid "The delivery system used by the mux."
-msgstr "Das vom Mux verwendete Liefersystem."
+msgstr "Das vom Mux verwendete Auslieferungssystem."
 
 #: src/input/mpegts/mpegts_mux_dvb.c:309 src/input/mpegts/mpegts_mux_dvb.c:870
 msgid "The delivery system used by your cable provider."
@@ -9899,7 +9907,7 @@ msgstr "Das von Ihrem Kabelanbieter verwendete Übermittlungssystem."
 #: src/input/mpegts/mpegts_mux_dvb.c:642 src/input/mpegts/mpegts_mux_dvb.c:763
 #: src/input/mpegts/mpegts_mux_dvb.c:941
 msgid "The delivery system used by your provider."
-msgstr "Das von Ihrem Provider verwendete Liefersystem."
+msgstr "Das von Ihrem Anbieter verwendete Auslieferungssystem."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:121
 msgid "The demux path used by the device."
@@ -10006,12 +10014,12 @@ msgstr ""
 #: src/channels.c:485
 msgid "The imagecache path to the icon to use/used for the channel."
 msgstr ""
-"Der Imagecache-Pfad zum Icon, das für den Kanal verwendet werden soll."
+"Der Bild-Cache-Pfad zum Logo, welches für den Kanal verwendet werden soll."
 
 #: src/ratinglabels.c:695
 msgid "The imagecache path to the icon to use/used for the rating label."
 msgstr ""
-"Der Imagecache-Pfad zu dem Symbol-Icon, das für die Bewertungsbezeichnung "
+"Der Bild-Cache-Pfad zum Symbol, welches für die Bewertungsbezeichnung "
 "verwendet werden soll bzw. verwendet wurde."
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:113
@@ -10123,7 +10131,7 @@ msgid ""
 msgstr ""
 "Der zu vergleichende logische Stream-Index. Beachten Sie, dass dieser Index "
 "mit allen Filtern berechnet wird. Beispiel: Wenn der Filter auf AC3-Audiotyp"
-" und die Sprache auf 'eng' eingestellt ist und der Service zwei AC3-Streams "
+" und die Sprache auf 'eng' eingestellt ist und der Dienst zwei AC3-Streams "
 "'eng' enthält, kann der erste Stream anhand der Nummern 1 identifiziert "
 "werden und die zweite mit der Nummer 2."
 
@@ -10145,9 +10153,9 @@ msgid ""
 "buffers are available they are used for timeshift data in preference to "
 "using storage."
 msgstr ""
-"Die maximale RAM-Größe (Systemspeicher) für Timeshift-Puffer. Wenn freie "
-"RAM-Puffer verfügbar sind, werden sie für Timeshift-Daten verwendet, anstatt"
-" Speicher zu verwenden."
+"Die maximale RAM-Größe (Systemspeicher) für zeitversetzte Aufnahme-Puffer. "
+"Wenn freie RAM-Puffer verfügbar sind, werden sie für zeitversetzte Aufnahme-"
+"Daten verwendet, anstatt Speicher zu verwenden."
 
 #: src/epggrab.c:517
 msgid ""
@@ -10166,7 +10174,7 @@ msgid ""
 msgstr ""
 "Die maximale Zeit, die diesem Adapter für den Scanvorgang eines Mux zur "
 "Verfügung steht. Wenn trotz eines starken Signals fehlgeschlagene oder "
-"unvollständige Scans auftreten (z. B. fehlende Services), versuchen Sie, "
+"unvollständige Scans auftreten (z. B. fehlende Dienste), versuchen Sie, "
 "diesen Wert zu erhöhen. Wird bei DVB-S ignoriert."
 
 #: src/timeshift.c:254
@@ -10174,8 +10182,9 @@ msgid ""
 "The maximum combined size of all timeshift buffers. If you specify an "
 "unlimited period it's highly recommended you specify a value here."
 msgstr ""
-"Die maximale Gesamtgröße aller Timeshift-Puffer. Wenn Sie einen unbegrenzten"
-" Zeitraum angeben, wird dringend empfohlen, hier einen Wert anzugeben."
+"Die maximale Gesamtgröße aller zeitversetzten Aufnahme-Puffer. Wenn Sie "
+"einen unbegrenzten Zeitraum angeben, wird dringend empfohlen, hier einen "
+"Wert anzugeben."
 
 #: src/satip/server.c:921
 msgid ""
@@ -10211,7 +10220,7 @@ msgstr "Die maximale Anzahl von Aufnahmen, die geplant werden können."
 
 #: src/satip/server.c:739
 msgid "The maximum number of services to decrypt per mux."
-msgstr "Die maximale Anzahl von zu entschlüsselnden Services pro Mux."
+msgstr "Die maximale Anzahl von zu entschlüsselnden Diensten pro Mux."
 
 #: src/dvr/dvr_autorec.c:1437
 msgid "The maximum number of times this rule can be triggered."
@@ -10262,7 +10271,7 @@ msgstr "Die für diesen Mux benutzte Modulation."
 
 #: src/input/mpegts/mpegts_service.c:155
 msgid "The mux the service is on."
-msgstr "Der Mux in dem sich der Service befindet."
+msgstr "Der Mux in dem sich der Dienst befindet."
 
 #: src/input/mpegts/mpegts_mux_sched.c:149
 msgid "The mux to play when the entry is triggered."
@@ -10302,7 +10311,7 @@ msgstr "Das Netzwerk in dem sich der Mux befindet."
 
 #: src/input/mpegts/mpegts_service.c:147
 msgid "The network the service is on."
-msgstr "Das Netzwerk in dem sich der Service befindet."
+msgstr "Das Netzwerk in dem sich der Dienst befindet."
 
 #: src/input/mpegts/iptv/iptv.c:845
 msgid ""
@@ -10314,7 +10323,7 @@ msgstr ""
 
 #: src/input/mpegts/iptv/iptv.c:836
 msgid "The network's service ID"
-msgstr "Netzwerk-Service-ID"
+msgstr "Netzwerk-Dienst-ID"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_satconf.c:346
 msgid "The networks assigned to the device."
@@ -10422,7 +10431,7 @@ msgstr ""
 
 #: src/input/mpegts/mpegts_mux.c:667
 msgid "The number of services currently mapped to channels."
-msgstr "Die Anzahl an Services, die aktuell Kanälen zugeordnet sind."
+msgstr "Die Anzahl an Diensten, die aktuell Kanälen zugeordnet sind."
 
 #: src/input/mpegts/mpegts_mux_dvb.c:536
 msgid "The orbital position of the satellite the mux is on."
@@ -10525,7 +10534,7 @@ msgid ""
 "The scan state. New muxes will automatically be changed to the PEND state. "
 "You can change this to ACTIVE to queue a scan of this mux."
 msgstr ""
-"Der Scan-Status. Neue Muxes werden automatisch in den Status PEND versetzt. "
+"Der Scan-Status. Neue Muxe werden automatisch in den Status PEND versetzt. "
 "Sie können dies in ACTIVE ändern, um einen Scan dieses Mux in die "
 "Warteschlange zu stellen."
 
@@ -10552,7 +10561,7 @@ msgid ""
 "The selected video type should be preferred when multiple services are "
 "available for a channel."
 msgstr ""
-"Der ausgewählte Videotyp sollte bevorzugt werden, wenn mehrere Services für "
+"Der ausgewählte Videotyp sollte bevorzugt werden, wenn mehrere Dienste für "
 "einen Kanal verfügbar sind."
 
 #: src/config.c:2599
@@ -10571,20 +10580,20 @@ msgstr ""
 
 #: src/descrambler/constcw.c:574
 msgid "The service ID"
-msgstr "Die Service-ID"
+msgstr "Die Dienst-ID"
 
 #: src/input/mpegts/mpegts_service.c:171
 msgid "The service ID as set by the provider."
-msgstr "Die vom Anbieter gesetzte Service-ID."
+msgstr "Die vom Anbieter gesetzte Dienst-ID."
 
 #: src/descrambler/constcw.c:355 src/descrambler/constcw.c:428
 #: src/descrambler/constcw.c:501
 msgid "The service ID."
-msgstr "Die Service-ID."
+msgstr "Die Dienst-ID."
 
 #: src/input/mpegts/mpegts_service.c:211
 msgid "The service name as set by the provider."
-msgstr "Der vom Anbieter gesetzte Servicename."
+msgstr "Der vom Anbieter gesetzte Dienstname."
 
 #: src/esfilter.c:755 src/esfilter.c:851 src/esfilter.c:946
 #: src/esfilter.c:1054 src/esfilter.c:1150
@@ -10592,23 +10601,23 @@ msgid ""
 "The service the filter should apply to. Leave blank to apply the filter to "
 "all services."
 msgstr ""
-"Der Service, auf den der Filter angewendet werden soll. Leerlassen, um den "
-"Filter auf alle Services anzuwenden."
+"Der Dienst, auf den der Filter angewendet werden soll. Leerlassen, um den "
+"Filter auf alle Dienste anzuwenden."
 
 #: src/esfilter.c:660
 msgid ""
 "The service to which the filter should apply. Leave blank to apply the "
 "filter to all services."
 msgstr ""
-"Der Service, für den der Filter gelten soll. Lassen Sie dieses Feld leer, um"
-" den Filter auf alle Services anzuwenden."
+"Der Dienst, für den der Filter gelten soll. Lassen Sie dieses Feld leer, um "
+"den Filter auf alle Dienste anzuwenden."
 
 #: src/input/mpegts/mpegts_service.c:235
 msgid ""
 "The service type flag as defined by the DVB specifications (e.g. 0x02 = "
 "radio, 0x11 = MPEG2 HD TV, 0x19 = H.264 HD TV)"
 msgstr ""
-"Die in den DVB-Spezifikationen definierte Service-Typ-Kennzeichnung (z. B. "
+"Die in den DVB-Spezifikationen definierte Dienst-Typ-Kennzeichnung (z. B. "
 "0x02 = Radio, 0x11 = MPEG2 HD TV, 0x19 = H.264 HD TV)"
 
 #: src/input/mpegts/mpegts_service.c:187
@@ -10621,7 +10630,7 @@ msgstr "Die vom Anbieter gesetzte Kanalnummer."
 
 #: src/service.c:215
 msgid "The service's encryption status."
-msgstr "Verschlüsselungsstatus dieses Service"
+msgstr "Verschlüsselungsstatus dieses Dienstes"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:366
 #: src/input/mpegts/linuxdvb/linuxdvb_frontend.c:397
@@ -10724,7 +10733,7 @@ msgstr ""
 
 #: src/input/mpegts/mpegts_mux.c:659
 msgid "The total number of services found."
-msgstr "Die Gesamtanzahl an gefundenen Services."
+msgstr "Die Gesamtanzahl an gefundenen Diensten."
 
 #: src/dvr/dvr_db.c:4664
 msgid "The total scheduled duration."
@@ -10793,7 +10802,7 @@ msgstr "Die Videostream-Typen, auf die der Filter angewendet werden soll."
 
 #: src/access.c:1802 src/config.c:2358
 msgid "Theme"
-msgstr "Thema"
+msgstr "Designvorlage"
 
 #: src/input/mpegts/satip/satip.c:408
 msgid ""
@@ -10944,7 +10953,7 @@ msgstr "Zeitbasierte Auto-Aufnahme"
 
 #: src/tvhlog.c:177 src/timeshift.c:196
 msgid "Timeshift"
-msgstr "Timeshift"
+msgstr "Zeitversetzte Aufnahme"
 
 #: src/dvr/dvr_db.c:4726 src/dvr/dvr_db.c:4734 src/dvr/dvr_timerec.c:551
 msgid "Title"
@@ -10990,31 +10999,31 @@ msgstr "Zu viele Dateifehler"
 
 #: src/config.c:2381
 msgid "Tooltips"
-msgstr "Tool-Tipps"
+msgstr "Kurz-Infos"
 
 #: src/input/mpegts/mpegts_network.c:350
 msgid "Total number of mapped channels on this network."
-msgstr "Gesamtzahl der gemappten Kanäle dieses Netzwerks"
+msgstr "Gesamtzahl der zugeordneten Kanäle dieses Netzwerks"
 
 #: src/input/mpegts/mpegts_network.c:334
 msgid "Total number of muxes found on this network."
-msgstr "Anzahl der gefundenen Services auf diesem Netzwerk"
+msgstr "Anzahl der gefundenen Dienste auf diesem Netzwerk"
 
 #: src/input/mpegts/mpegts_network.c:342
 msgid "Total number of services found on this network."
-msgstr "Anzahl der gefundenen Services auf diesem Netzwerk"
+msgstr "Anzahl der gefundenen Dienste auf diesem Netzwerk"
 
 #: src/wizard.c:1093
 msgid "Total number of services found."
-msgstr "Anzahl der gefundenen Services"
+msgstr "Anzahl der gefundenen Dienste"
 
 #: src/bouquet.c:1323
 msgid "Total number of services seen."
-msgstr "Gesamtzahl der gesehenen Services."
+msgstr "Gesamtzahl der gesehenen Dienste"
 
 #: src/bouquet.c:1331
 msgid "Total number of services."
-msgstr "Gesamtzahl der Services."
+msgstr "Gesamtzahl der Dienste."
 
 #: src/epg.c:2218
 msgid "Tourism / Travel"
@@ -11022,7 +11031,7 @@ msgstr "Tourismus / Reisen"
 
 #: src/tvhlog.c:904
 msgid "Trace subsystems"
-msgstr "Tracesubsysteme"
+msgstr "Verfolge Teil-Systeme"
 
 #: src/epg.c:2167
 msgid "Traditional arts"
@@ -11139,15 +11148,15 @@ msgstr "Tuner und Netzwerk"
 
 #: src/input/mpegts/satip/satip_frontend.c:340
 msgid "Tuner bind IP address"
-msgstr "Tuner Bind IP-Adresse"
+msgstr "Tuner gebundene IP-Adresse"
 
 #: src/input/mpegts/satip/satip.c:269 src/input/mpegts/satip/satip.c:460
 msgid "Tuner configuration"
-msgstr "Tuner Konfiguration"
+msgstr "Tuner-Konfiguration"
 
 #: src/input/mpegts/satip/satip.c:270
 msgid "Tuner configuration."
-msgstr "Tuner Konfiguration."
+msgstr "Tuner-Konfiguration."
 
 #: src/streaming.c:483
 msgid "Tuning failed"
@@ -11441,7 +11450,7 @@ msgstr "Nur Universal LNB"
 
 #: src/descrambler/capmt.c:2822
 msgid "Universal tag order"
-msgstr "Universelle Schlagwort-Tag-Sortierung"
+msgstr "Universelle Schlagwort-Sortierung"
 
 #: src/satip/server.c:683
 msgid "Universally unique identifier. Read only."
@@ -11611,8 +11620,8 @@ msgid ""
 "Use a pre-defined list of DTMB muxes. Note: these lists can sometimes be "
 "outdated and may cause scanning to take longer than usual."
 msgstr ""
-"Verwende eine vordefinierte Liste von DTMB-Muxes. Hinweis: Diese Listen sind"
-" unter Umständen veraltet, was dazu führen kann, dass der Sendersuchlauf "
+"Verwende eine vordefinierte Liste von DTMB-Muxe. Hinweis: Diese Listen sind "
+"unter Umständen veraltet, was dazu führen kann, dass der Sendersuchlauf "
 "länger als gewöhnlich dauert."
 
 #: src/input/mpegts/mpegts_network_dvb.c:271
@@ -11674,7 +11683,7 @@ msgstr "Standardkonfiguration verwenden"
 #: src/service_mapper.c:635 src/bouquet.c:962
 msgid "Use fuzzy mapping if merging same name"
 msgstr ""
-"Bei der Zusammenführung gleichnamiger Einträge Fuzzy-Mapping verwenden"
+"Bei der Zusammenführung gleichnamiger Einträge Fuzzy-Zuordnung verwenden"
 
 #: src/transcoding/codec/profile_video_class.c:292
 msgid "Use hardware acceleration for decoding if available."
@@ -11687,7 +11696,7 @@ msgstr "Verwende höchstens die festgelegte Anzahl an Audiospuren."
 
 #: src/input/mpegts/mpegts_mux.c:702
 msgid "Use only this service ID, filter out others."
-msgstr "Nur diese Service-ID verwenden, andere herausfiltern."
+msgstr "Nur diese Dienst-ID verwenden, andere herausfiltern."
 
 #: src/transcoding/codec/profile_audio_class.c:206
 msgid "Use original"
@@ -11695,15 +11704,15 @@ msgstr "Benutze Original"
 
 #: src/input/mpegts/mpegts_network.c:286
 msgid "Use service IDs as channel numbers"
-msgstr "Service-IDs als Kanalnummern"
+msgstr "Dienst-IDs als Kanalnummern"
 
 #: src/channels.c:1811
 msgid "Use tag internally (don't expose to clients)."
-msgstr "Tag intern verwenden (nicht an Clients weitergeben)"
+msgstr "Schlagwort intern verwenden (nicht an Clients weitergeben)"
 
 #: src/input/mpegts/mpegts_network.c:287
 msgid "Use the provider's service IDs as channel numbers."
-msgstr "Die Servicekennung des Providers als Kanalnummer benutzen"
+msgstr "Die Dienst-Kennung des Anbieters als Kanalnummer benutzen"
 
 #: src/dvr/dvr_config.c:1262
 msgid "Use this character set when setting filenames."
@@ -11731,11 +11740,11 @@ msgstr "Benutzerzugriffsfehler"
 #: src/htsp_server.c:2580 src/htsp_server.c:2623 src/htsp_server.c:2631
 #: src/htsp_server.c:2684 src/htsp_server.c:2995
 msgid "User does not have access"
-msgstr "Benutzer hat keinen Zugang"
+msgstr "Benutzer hat keinen Zugriff"
 
 #: src/htsp_server.c:2223
 msgid "User does not have access to channel"
-msgstr "Benutzer hat keinen Zugang zu diesem Kanal"
+msgstr "Benutzer hat keinen Zugriff auf den Kanal"
 
 #: src/channels.c:474
 msgid "User icon"
@@ -11846,7 +11855,7 @@ msgstr "Video-Pixel-Format"
 
 #: src/access.c:2106
 msgid "Video recorder"
-msgstr "Video Rekorder"
+msgstr "Videorekorder"
 
 #: src/access.c:2107
 msgid ""
@@ -11875,7 +11884,7 @@ msgstr ""
 "Virtuelle DVB-S-Frequenz in kHz für SAT>IP-Clients. Wenn dieser Wert "
 "eingestellt ist, stellen sich SAT>IP-Clients über diese Frequenz auf diesen "
 "Mux ein, anstatt die tatsächliche Transponderfrequenz zu verwenden. "
-"Erforderlich für DVB-S2X-MIS-Muxes, die dieselbe physikalische Frequenz mit "
+"Erforderlich für DVB-S2X-MIS-Muxe, die dieselbe physikalische Frequenz mit "
 "unterschiedlichen ISI-Werten nutzen. Beispiel: 10701000 (= 10701 MHz)."
 
 #: src/streaming.c:618
@@ -11969,7 +11978,7 @@ msgstr "Aussehen der Weboberfläche"
 
 #: src/access.c:2067
 msgid "Web theme"
-msgstr "Web Theme"
+msgstr "Web-Designvorlage"
 
 #: src/dvr/dvr_autorec.c:918
 msgid "Wed"
@@ -12052,7 +12061,7 @@ msgid ""
 "issues for SAT>IP (limited number of PID filters)."
 msgstr ""
 "Wenn nichts anderes passiert, dreht sich Tvheadend kontinuierlich zwischen "
-"allen Muxes und stellt diese ein, um zu überprüfen, ob sie noch "
+"allen Muxe und stellt diese ein, um zu überprüfen, ob sie noch "
 "funktionieren, wenn die Eingänge nicht für das Streaming verwendet werden. "
 "Wenn Ihre Adapter Probleme mit vielen (endlosen) Optimierungen haben, "
 "deaktivieren Sie diese. Beachten Sie, dass diese Option für den normalen "
@@ -12070,11 +12079,11 @@ msgid ""
 msgstr ""
 "Bei der Planung einer automatischen Aufnahme versucht diese Option, den "
 "frühestmöglichen Zeitpunkt und den 'besten' Kanal (z. B. den Kanal mit den "
-"meisten Failover-Services) zu wählen. Dies ist nützlich, wenn mehrere "
-"Timeshift- und Wiederholungskanäle verfügbar sind. Ohne diese Option werden "
-"automatische Aufnahmen möglicherweise auf Timeshift-Kanälen statt auf "
-"Primärkanälen geplant. Diese Planung erfordert zusätzlichen Aufwand und ist "
-"daher standardmäßig deaktiviert."
+"meisten Failover-Dienste) zu wählen. Dies ist nützlich, wenn mehrere "
+"zeitversetzte Aufnahme- und Wiederholungskanäle verfügbar sind. Ohne diese "
+"Option werden automatische Aufnahmen möglicherweise auf zeitversetzten "
+"Aufnahme-Kanälen statt auf Primärkanälen geplant. Diese Planung erfordert "
+"zusätzlichen Aufwand und ist daher standardmäßig deaktiviert."
 
 #: src/dvr/dvr_autorec.c:1164
 msgid ""
@@ -12092,7 +12101,7 @@ msgid ""
 "When streaming a service (via http or htsp) Tvheadend will use the network "
 "with the highest streaming priority set here. See Help for details."
 msgstr ""
-"Beim Streamen eines Service (über HTTP oder HTSP) wird Tvheadend das "
+"Beim Streamen eines Dienstes (über HTTP oder HTSP) wird Tvheadend das "
 "Netzwerk mit der höchsten Priorität verwenden, die hier eingestellt ist. "
 "Siehe Hilfe für Details."
 
@@ -12118,11 +12127,11 @@ msgstr "Nachdem der Multiplexer erfolgreich gescannt wurde."
 
 #: src/input/mpegts/mpegts_service.c:324
 msgid "When the service was first identified and recorded."
-msgstr "Wann der Service das erste mal identifiziert und aufgezeichnet wurde."
+msgstr "Wann der Dienst das erste mal identifiziert und aufgenommen wurde."
 
 #: src/input/mpegts/mpegts_service.c:332
 msgid "When the service was last seen during a mux scan."
-msgstr "Wann der Service das letzte mal beim Mux Scan gefunden wurde."
+msgstr "Wann der Dienst das letzte mal beim Mux Scan gefunden wurde."
 
 #: src/config.c:2787
 msgid ""
@@ -12140,7 +12149,7 @@ msgid ""
 "Which EIT sub-tables are accepted for this service. Default defers to the "
 "global setting. See Help for the full policy descriptions."
 msgstr ""
-"Welche EIT-Untertabellen werden für diesen Service akzeptiert? Die "
+"Welche EIT-Untertabellen werden für diesen Dienst akzeptiert? Die "
 "Standardeinstellung richtet sich nach der globalen Einstellung. Eine "
 "vollständige Beschreibung der Richtlinien finden Sie in der Hilfe."
 
@@ -12428,7 +12437,7 @@ msgstr "Zur Deckung der Projektbetriebskosten."
 
 #: src/main.c:971
 msgid "tsfile input (mux file)"
-msgstr "tsfile-Input (Mux-Datei)"
+msgstr "tsfile-Eingabe (Mux-Datei)"
 
 #: src/input/mpegts/tvhdhomerun/tvhdhomerun.c:193
 msgid "tvhdhomerun client"

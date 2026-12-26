@@ -30,7 +30,7 @@ msgid ""
 " By default all URLs (in a playlist) with path component changes are treated as new services. This causes channels linked to them to be marked `{name-not-set}` due to the previously-used URL \"no longer existing\" in the playlist, they in fact do exist but have changed slightly."
 msgstr ""
 "\n"
-"Per Default werden alle URLs (in einer Wiedergabeliste), bei denen Änderungen an den Pfaden vorgenommen wurden, wie neue Services behandelt. Das führt dazu, dass bereits verbundene Kanäle als `{name-not-set}` markiert werden, da die zuvor genutzte URL aus der Wiedergabeliste geändert wurde und daher \"nicht länger existient\" ist."
+"Per Default werden alle URLs (in einer Wiedergabeliste), bei denen Änderungen an den Pfaden vorgenommen wurden, wie neue Dienste behandelt. Das führt dazu, dass bereits verbundene Kanäle als `{name-not-set}` markiert werden, da die zuvor genutzte URL aus der Wiedergabeliste geändert wurde und daher \"nicht länger existient\" ist."
 
 #: src/docs_inc.c:106 src/docs_inc.c:130 src/docs_inc.c:282 src/docs_inc.c:426
 #: src/docs_inc.c:652 src/docs_inc.c:770 src/docs_inc.c:934
@@ -138,7 +138,7 @@ msgstr "%x"
 
 #: src/docs_inc.c:3121
 msgid "'Accept/OK Icon'"
-msgstr "'Bestätigen/OK Icon'"
+msgstr "'Bestätigen/OK Symbol'"
 
 #: src/docs_inc.c:2997
 msgid "'Access Entries' Tab"
@@ -162,7 +162,7 @@ msgstr "'Kanal-Listen'"
 
 #: src/docs_inc.c:3249
 msgid "'Channel tag'"
-msgstr "'Kanal-Tag'"
+msgstr "'Kanal-Schlagwort'"
 
 #: src/docs_inc.c:4502
 msgid "'Complete rating labels list'"
@@ -210,7 +210,7 @@ msgstr "Registerkarte 'Electronic Program Guide'"
 
 #: src/docs_inc.c:3125
 msgid "'Error Icon'"
-msgstr "'Fehler Icon'"
+msgstr "'Fehler Symbol'"
 
 #: src/docs_inc.c:3283
 msgid "'General Base'"
@@ -226,11 +226,11 @@ msgstr "'Bild-Cache'"
 
 #: src/docs_inc.c:4390
 msgid "'Information Icon'"
-msgstr "'Informations-Icon'"
+msgstr "'Informations-Symbol'"
 
 #: src/docs_inc.c:3045
 msgid "'Map All Services'"
-msgstr "'Alle Services zuordnen'"
+msgstr "'Alle Dienste zuordnen'"
 
 #: src/docs_inc.c:4225
 msgid "'Mux List'"
@@ -242,7 +242,7 @@ msgstr "'Mux-Planer Einträge'"
 
 #: src/docs_inc.c:4273
 msgid "'Networks' Tab Screenshot"
-msgstr "Registerkarte 'Networks' Screenshot"
+msgstr "Registerkarte 'Netzwerke' Screenshot"
 
 #: src/docs_inc.c:4522
 msgid "'Newly learned rating labels list'"
@@ -266,15 +266,15 @@ msgstr "'SAT"
 
 #: src/docs_inc.c:4396
 msgid "'Service Information'"
-msgstr "'Serviceinformation'"
+msgstr "'Dienst-Information'"
 
 #: src/docs_inc.c:4674
 msgid "'Service mapper'"
-msgstr "'Servicezuordnung'"
+msgstr "'Dienst-Zuordnung'"
 
 #: src/docs_inc.c:4380
 msgid "'Services'"
-msgstr "'Services'"
+msgstr "'Dienste'"
 
 #: src/docs_inc.c:1700
 msgid "'Status - Connections' Tab"
@@ -282,7 +282,7 @@ msgstr "Registerkarte 'Verbindungsstatus'"
 
 #: src/docs_inc.c:1749
 msgid "'Status - Service mapper'"
-msgstr "'Status Servicezuordnung'"
+msgstr "'Status Dienst-Zuordnung'"
 
 #: src/docs_inc.c:1784 src/docs_inc.c:1794
 msgid "'Status - Stream' Tab"
@@ -294,7 +294,7 @@ msgstr "Registerkarte 'Abonnementsstatus'"
 
 #: src/docs_inc.c:3129
 msgid "'Stop/Disabled Icon'"
-msgstr "Icon 'Stopp/Deaktiviert'"
+msgstr "Symbol 'Stopp/Deaktiviert'"
 
 #: src/docs_inc.c:3267 src/docs_inc.c:4436
 msgid "'Stream Profiles'"
@@ -306,7 +306,7 @@ msgstr "'Streamfilter'"
 
 #: src/docs_inc.c:4698
 msgid "'Timeshift Tab'"
-msgstr "Registerkarte 'Timeshift'"
+msgstr "Registerkarte 'Zeitversetzte Aufnahme'"
 
 #: src/docs_inc.c:4534
 msgid "'Updated rating label details'"
@@ -318,11 +318,11 @@ msgstr "(/mux only) Liste abonnierter PIDs (durch Komma getrennt)"
 
 #: src/docs_inc.c:2291
 msgid "(/service only) do not descramble (if set to 0)"
-msgstr "(/service only) nicht entschlüsseln (wenn auf 0 gesetzt)"
+msgstr "(/nur Dienst) nicht entschlüsseln (wenn auf 0 gesetzt)"
 
 #: src/docs_inc.c:2295
 msgid "(/service only) pass EMM to the stream (if set to 1)"
-msgstr "(/service only) EMM an den Stream weiterleiten (wenn auf 1 gesetzt)"
+msgstr "(/nur Dienst) EMM an den Stream weiterleiten (wenn auf 1 gesetzt)"
 
 #: src/docs_inc.c:4916
 msgid "(DVR),"
@@ -449,7 +449,7 @@ msgid ""
 msgstr ""
 "- diese Angaben veralten jedoch, da Sender ihre Programme verlagern und "
 "nationale Behörden ganze Frequenzbereiche ändern. Daher sollten Sie die "
-"vordefinierten Werte ausprobieren, gegebenenfalls müssen Sie aber muxes "
+"vordefinierten Werte ausprobieren, gegebenenfalls müssen Sie aber Muxe "
 "manuell hinzufügen."
 
 #: src/docs_inc.c:5696
@@ -633,11 +633,11 @@ msgstr "2 Port konfigurieren."
 
 #: src/docs_inc.c:674
 msgid "2. Access Control"
-msgstr "2. Zugangskontrolle"
+msgstr "2. Zugriffskontrolle"
 
 #: src/docs_inc.c:4638
 msgid "2. Export the Tuners"
-msgstr "2. Tuner exportieren"
+msgstr "2. Die Tuner exportieren"
 
 #: src/docs_inc.c:148
 msgid "2. Panasonic MN88472 #0 : DVB-T #0"
@@ -669,7 +669,7 @@ msgstr "25"
 
 #: src/docs_inc.c:796
 msgid "3. Associate the Network with the Respective Tuner(s)"
-msgstr "3. Verbinde die Networks mit den betreffenden Tunern"
+msgstr "3. Verbinde die Netzwerke mit den betreffenden Tunern"
 
 #: src/docs_inc.c:4642
 msgid "3. Export Your Networks"
@@ -709,11 +709,11 @@ msgstr "4. Position #1 (AA)"
 
 #: src/docs_inc.c:706
 msgid "4. Predefined Muxes"
-msgstr "4. Vordefinierte Muxes"
+msgstr "4. Vordefinierte Muxe"
 
 #: src/docs_inc.c:840
 msgid "5. Scan for Services"
-msgstr "5. Nach Services suchen"
+msgstr "5. Nach Diensten suchen"
 
 #: src/docs_inc.c:718
 msgid "5. Scanning"
@@ -729,11 +729,11 @@ msgstr "6"
 
 #: src/docs_inc.c:848
 msgid "6. Map Services to Channels"
-msgstr "6. Service den Kanälen zuordnen"
+msgstr "6. Dienst den Kanälen zuordnen"
 
 #: src/docs_inc.c:728
 msgid "6. Service Mapping"
-msgstr "6. Servicezuordnung"
+msgstr "6. Dienst-Zuordnung"
 
 #: src/docs_inc.c:5862 src/docs_inc.c:5962 src/docs_inc.c:6070
 msgid "7"
@@ -884,7 +884,7 @@ msgstr ""
 "Sendern verwendet wird, um Ereignisse derselben Serie und "
 "Mehrfachausstrahlungen derselben Folge innerhalb einer Serie zu "
 "identifizieren. TVH bezeichnet diese als „SeriesLink“ und „EpisodeLink“. "
-"Mithilfe dieser Felder kann eine ganze Serie aufgezeichnet oder eine "
+"Mithilfe dieser Felder kann eine ganze Serie aufgenommen oder eine "
 "wiederholte Folge erkannt werden."
 
 #: src/docs_inc.c:3141 src/docs_inc.c:3169
@@ -1068,10 +1068,10 @@ msgid ""
 " actual-TS is never received keep using other-TS, so a dedicated EPG "
 "multiplex still works."
 msgstr ""
-"Beides akzeptieren, aber sobald der eigentliche TS-Zeitplan eines Services "
-"in dieser Sitzung erkannt wurde, weitere other-TS-Daten für diesen Service "
+"Beides akzeptieren, aber sobald der eigentliche TS-Zeitplan eines Dienstes "
+"in dieser Sitzung erkannt wurde, weitere other-TS-Daten für diesen Dienst "
 "verwerfen. Die grobe Beschreibung eines benachbarten Multiplexes darf den "
-"detaillierten Zeitplan des Service nicht überschreiben. Dienste, deren "
+"detaillierten Zeitplan des Dienst nicht überschreiben. Dienste, deren "
 "tatsächlicher TS-Zeitplan nie empfangen wird, verwenden weiterhin other-TS, "
 "sodass ein dedizierter EPG-Multiplex weiterhin funktioniert."
 
@@ -1083,10 +1083,10 @@ msgid ""
 "actual-TS is never received keep using other-TS (so a dedicated EPG "
 "multiplex still works)."
 msgstr ""
-"Beide akzeptieren, aber sobald der eigene actual-TS-Zeitplan dieses Services"
+"Beide akzeptieren, aber sobald der eigene actual-TS-Zeitplan dieses Dienstes"
 " in dieser Sitzung angezeigt wurde, weitere other-TS-Zeitpläne für diesen "
-"Service verwerfen. Die grobe Beschreibung eines Nachbar-Service kann den "
-"detaillierten Zeitplan des Services nicht überschreiben, während Services, "
+"Dienst verwerfen. Die grobe Beschreibung eines Nachbar-Dienst kann den "
+"detaillierten Zeitplan des Dienstes nicht überschreiben, während Dienste, "
 "deren actual-TS nie empfangen wird, weiterhin other-TS verwenden (sodass ein"
 " dedizierter EPG-Multiplex weiterhin funktioniert)."
 
@@ -1100,7 +1100,7 @@ msgstr ""
 
 #: src/docs_inc.c:223
 msgid "Accept icon"
-msgstr "Icon 'Bestätigen'"
+msgstr "Symbol Bestätigen'"
 
 #: src/docs_inc.c:5378 src/docs_inc.c:5430
 msgid "Accept only actual-TS sub-tables ("
@@ -1112,16 +1112,16 @@ msgstr "Nur other-TS Untertabellen akzeptieren ("
 
 #: src/docs_inc.c:6266
 msgid "Access"
-msgstr "Zugang"
+msgstr "Barrierefrei"
 
 #: src/docs_inc.c:3425
 msgid "Access (ACL)"
-msgstr "Zugang (ACL)"
+msgstr "Zugriffskontrollliste (ACL)"
 
 #: src/docs_inc.c:2966 src/docs_inc.c:5486 src/docs_inc.c:6276
 #: src/docs_inc.c:6334 src/docs_inc.c:6362
 msgid "Access Entries"
-msgstr "Zugangseinträge"
+msgstr "Zugriffseinträge"
 
 #: src/docs_inc.c:1042
 msgid ""
@@ -1243,8 +1243,8 @@ msgid ""
 "All channel data, channel groups/tags, EPG and TV streaming is carried over "
 "a single TCP connection."
 msgstr ""
-"Alle Kanaldaten, Kanalgruppen/Tags, EPG und TV-Streaming werden über eine "
-"einzige TCP-Verbindung übertragen."
+"Alle Kanaldaten, Kanalgruppen/Schlagwörter, EPG und TV-Streaming werden über"
+" eine einzige TCP-Verbindung übertragen."
 
 #: src/docs_inc.c:2161 src/docs_inc.c:2311
 msgid "All channels"
@@ -1264,7 +1264,7 @@ msgstr ""
 
 #: src/docs_inc.c:1000
 msgid "All original streams (multiple audio tracks, etc) are recorded."
-msgstr "Alle Originalstreams (mehrere Audiospuren usw.) werden aufgezeichnet."
+msgstr "Alle Originalstreams (mehrere Audiospuren usw.) werden aufgenommen."
 
 #: src/docs_inc.c:2169
 msgid "All recordings"
@@ -1291,7 +1291,9 @@ msgstr ""
 
 #: src/docs_inc.c:2165
 msgid "All tags, for Enigma2 - tags are converted to labels"
-msgstr "Alle Tags für Enigma2 - Tags werden in Beschriftungen umgewandelt"
+msgstr ""
+"Alle Schlagwörter für Enigma2 - Schlagwörter werden in Beschriftungen "
+"umgewandelt"
 
 #: src/docs_inc.c:1068
 msgid "All text is encoded in UTF-8 to provide full international support."
@@ -1394,7 +1396,7 @@ msgid ""
 "your client software think in terms of: _\"I'd like to watch BBC One now, "
 "please\"_ ."
 msgstr ""
-"Und schließlich werden Services __Kanälen__ zugeordnet. Das sind die "
+"Und schließlich werden Dienste __Kanälen__ zugeordnet. Das sind die "
 "Begriffe, in denen Sie und Ihre Client-Software denken: _\"Ich möchte jetzt "
 "bitte BBC One sehen\"_."
 
@@ -1404,8 +1406,8 @@ msgid ""
 "in this theme, so I'd suggest you don't do this as it's ugly:"
 msgstr ""
 "Und wenn du keine Kopfzeile möchtest, kannst du sie weglassen – allerdings "
-"bleiben die Zellen in diesem Theme erhalten, daher würde ich dir davon "
-"abraten, da es unschön aussieht:"
+"bleiben die Zellen in dieser Designvorlage erhalten, daher würde ich dir "
+"davon abraten, da es unschön aussieht:"
 
 #: src/docs_inc.c:1462
 msgid ""
@@ -1442,7 +1444,7 @@ msgid ""
 "Any changes (mapped services, number changes etc) to the channels can be "
 "lost if new changes in the bouquet override them."
 msgstr ""
-"Etwaige Änderungen (zugeordnete Services, Nummernänderungen usw.) an den "
+"Etwaige Änderungen (zugeordnete Dienste, Nummernänderungen usw.) an den "
 "Kanälen können verloren gehen, wenn neue Änderungen im Bouquet diese "
 "überschreiben."
 
@@ -1451,7 +1453,7 @@ msgid ""
 "Any service can override this global default via its own _EIT processing_ "
 "setting."
 msgstr ""
-"Jeder Service kann diese globale Standardeinstellung über seine eigene "
+"Jeder Dienst kann diese globale Standardeinstellung über seine eigene "
 "Einstellung für die _EIT-Verarbeitung_ überschreiben."
 
 #: src/docs_inc.c:1950
@@ -1500,7 +1502,7 @@ msgstr "Argument"
 
 #: src/docs_inc.c:880
 msgid "Arranging your channels into groups (channel tags)"
-msgstr "Kanäle in Gruppen einteilen (Kanal-Tags)"
+msgstr "Kanäle in Gruppen einteilen (Kanal-Schlagwörter)"
 
 #: src/docs_inc.c:870
 msgid "As required, you may now wish to look into:"
@@ -1536,8 +1538,8 @@ msgid ""
 "muxes, Tvheadend includes predefined mux lists. Please select an option from"
 " the list for each network."
 msgstr ""
-"Weisen Sie den Netzwerken vordefinierte Muxes zu. Um Ihnen die manuelle "
-"Eingabe von Muxes zu ersparen, enthält Tvheadend vordefinierte Mux-Listen. "
+"Weisen Sie den Netzwerken vordefinierte Muxe zu. Um Ihnen die manuelle "
+"Eingabe von Muxe zu ersparen, enthält Tvheadend vordefinierte Mux-Listen. "
 "Bitte wählen Sie für jedes Netzwerk eine Option aus der Liste aus."
 
 #: src/docs_inc.c:800
@@ -1628,7 +1630,7 @@ msgstr "Verfügbare CA-Client-Typen"
 
 #: src/docs_inc.c:3305
 msgid "Available debugging subsystems"
-msgstr "Verfügbare Debugging Subsysteme"
+msgstr "Verfügbare Debugging Teilsysteme"
 
 #: src/docs_inc.c:2800
 msgid "Available network types (with links to their Help page)"
@@ -1753,9 +1755,9 @@ msgid ""
 "scan when all muxes are discovered (manually using the rescan checkbox)."
 msgstr ""
 "Bouquets werden in der Regel während des Mux-Scans automatisch aus der DVB-"
-"Quelle abgerufen. Beachten Sie, dass Bouquets möglicherweise mehrere Muxes "
-"nutzen und nur Services aus den gescannten Muxes hinzugefügt werden. Der Mux"
-" mit Bouquets erfordert möglicherweise einen weiteren Scan, wenn alle Muxes "
+"Quelle abgerufen. Beachten Sie, dass Bouquets möglicherweise mehrere Muxe "
+"nutzen und nur Dienste aus den gescannten Muxe hinzugefügt werden. Der Mux "
+"mit Bouquets erfordert möglicherweise einen weiteren Scan, wenn alle Muxe "
 "erkannt wurden (manuell über das Kontrollkästchen \"Erneut scannen\")."
 
 #: src/docs_inc.c:390
@@ -1777,7 +1779,7 @@ msgid ""
 "Built in video recorder stores recorded programs as Transport Stream (.ts) "
 "or Matroska (.mkv) files."
 msgstr ""
-"Der integrierte Videorekorder speichert aufgezeichnete Sendungen als "
+"Der integrierte Videorekorder speichert aufgenommene Sendungen als "
 "Transportstrom-Dateien (.ts) oder Matroska-Dateien (.mkv)."
 
 #: src/docs_inc.c:4442
@@ -1974,7 +1976,7 @@ msgstr "Kanal / EPG"
 
 #: src/docs_inc.c:2428
 msgid "Channel Tags"
-msgstr "Kanal-Tags"
+msgstr "Kanal-Schlagwörter"
 
 #: src/docs_inc.c:2426
 msgid "Channel management"
@@ -2015,11 +2017,11 @@ msgstr "Kanal spezifiziert durch kurze Kanal ID"
 
 #: src/docs_inc.c:2430
 msgid "Channel tagging management"
-msgstr "Verwaltung der Kanal-Tags"
+msgstr "Verwaltung der Kanal-Schlagwörter"
 
 #: src/docs_inc.c:4936 src/docs_inc.c:4942
 msgid "Channel tags"
-msgstr "Kanal-Tags"
+msgstr "Kanal-Schlagwörter"
 
 #: src/docs_inc.c:2424 src/docs_inc.c:5052 src/docs_inc.c:5088
 msgid "Channels"
@@ -2130,7 +2132,7 @@ msgstr "Client-Typen"
 
 #: src/docs_inc.c:207 src/docs_inc.c:382
 msgid "Clock icon"
-msgstr "Uhr Icon"
+msgstr "Uhr Symbol"
 
 #: src/docs_inc.c:1298
 msgid "Clone"
@@ -2206,11 +2208,11 @@ msgstr ""
 
 #: src/docs_inc.c:1942
 msgid "Conditional Access (CA)"
-msgstr "Zugangsberechtigung (CA)"
+msgstr "Zugangssteuerung (CA)"
 
 #: src/docs_inc.c:4013
 msgid "Conditional Access (CA) stream filter."
-msgstr "Zugangsberechtigung (CA) Stream-Filter"
+msgstr "Zugangssteuerung (CA) Stream-Filter"
 
 #: src/docs_inc.c:2476
 msgid "Config parameters that affect the core Tvheadend functionality"
@@ -2236,7 +2238,7 @@ msgid ""
 "Services only."
 msgstr ""
 "Konfiguration -> Kanal / EPG -> Kanäle/Konfiguration -> DVB Eingänge -> nur "
-"Services."
+"Dienste."
 
 #: src/docs_inc.c:1278
 msgid "Configuration -> Channel / EPG -> EPG Grabber only."
@@ -2249,14 +2251,14 @@ msgstr "Konfiguration -> Kanal / EPG -> Nur EPG-Grabber/EPG-Grabber-Module."
 
 #: src/docs_inc.c:1308
 msgid "Configuration -> Conditional Access (CAs) only."
-msgstr "Konfiguration -> Nur Zugangsberechtigung (CAs)."
+msgstr "Konfiguration -> Nur Zugangssteuerung (CAs)."
 
 #: src/docs_inc.c:1302
 msgid ""
 "Configuration -> Conditional Access (CAs)/Configuration -> Stream -> "
 "Stream/Codec Profiles only."
 msgstr ""
-"Konfiguration -> Zugangsberechtigung (CAs)/Konfiguration -> Stream -> nur "
+"Konfiguration -> Zugangssteuerung (CAs)/Konfiguration -> Stream -> nur "
 "Stream/Codec-Profile."
 
 #: src/docs_inc.c:1224
@@ -2269,7 +2271,7 @@ msgstr ""
 
 #: src/docs_inc.c:1252
 msgid "Configuration -> DVB Inputs -> Services only."
-msgstr "Konfiguration -> DVB-Eingänge -> Nur Services."
+msgstr "Konfiguration -> DVB-Eingänge -> Nur Dienste."
 
 #: src/docs_inc.c:1384
 msgid "Configuration -> Debugging -> Configuration only."
@@ -2392,7 +2394,7 @@ msgid ""
 msgstr ""
 "Erstellen Sie hier ein Netzwerk des entsprechenden Typs. Sie können bei "
 "Bedarf mehrere Netzwerke desselben Typs anlegen, z. B. um zwei DVB-T-"
-"Netzwerke zu definieren, eines mit HD-Muxes und eines ohne."
+"Netzwerke zu definieren, eines mit HD-Muxe und eines ohne."
 
 #: src/docs_inc.c:480
 msgid "Create a pseudo-series link using the autorec feature."
@@ -2401,31 +2403,31 @@ msgstr "Erstellen Sie mithilfe der Autorec-Funktion einen Pseudo-Serien-Link."
 #: src/docs_inc.c:4848
 msgid "Create a tag based on the channel type and link it to the channel."
 msgstr ""
-"Erstellen Sie ein Tag basierend auf dem Kanaltyp und verknüpfen Sie es mit "
-"dem Kanal."
+"Erstellen Sie ein Schlagwort basierend auf dem Kanaltyp und verknüpfen Sie "
+"es mit dem Kanal."
 
 #: src/docs_inc.c:4844
 msgid ""
 "Create a tag with the bouquet's name and link it to all channels created by "
 "the bouquet."
 msgstr ""
-"Erstelle ein Tag mit dem Namen des Bouquets und verknüpfe es mit allen "
-"Kanälen, die von diesem Bouquet erstellt wurden."
+"Erstelle ein Schlagwort mit dem Namen des Bouquets und verknüpfe es mit "
+"allen Kanälen, die von diesem Bouquet erstellt wurden."
 
 #: src/docs_inc.c:4852
 msgid ""
 "Create a tag with the channel provider's name and link it to the channel."
 msgstr ""
-"Erstellen Sie ein Tag mit dem Namen des Kanalbetreibers und verknüpfen Sie "
-"es mit dem Kanal."
+"Erstellen Sie ein Schlagwort mit dem Namen des Kanalbetreibers und "
+"verknüpfen Sie es mit dem Kanal."
 
 #: src/docs_inc.c:4856
 msgid ""
 "Create a tag with the network name and link it to all channels created by "
 "the bouquet."
 msgstr ""
-"Erstellen Sie ein Tag mit dem Netzwerknamen und verknüpfen Sie es mit allen "
-"Kanälen, die vom Bouquet erstellt wurden."
+"Erstellen Sie ein Schlagwort mit dem Netzwerknamen und verknüpfen Sie es mit"
+" allen Kanälen, die vom Bouquet erstellt wurden."
 
 #: src/docs_inc.c:1212
 msgid ""
@@ -2439,34 +2441,34 @@ msgstr ""
 #: src/docs_inc.c:750
 msgid "Create and link a network tag to the mapped channels."
 msgstr ""
-"Erstellen Sie ein Netzwerk-Tag und verknüpfen Sie es mit den zugeordneten "
-"Kanälen."
+"Erstellen Sie ein Netzwerk-Schlagwort und verknüpfen Sie es mit den "
+"zugeordneten Kanälen."
 
 #: src/docs_inc.c:746
 msgid "Create and link a provider tag to the mapped channels."
 msgstr ""
-"Erstellen Sie ein Anbieter-Tag und verknüpfen Sie es mit den zugeordneten "
-"Kanälen."
+"Erstellen Sie ein Anbieter-Schlagwort und verknüpfen Sie es mit den "
+"zugeordneten Kanälen."
 
 #: src/docs_inc.c:4842
 msgid "Create bouquet tag"
-msgstr "Bouquet erstellen"
+msgstr "Bouquet-Schlagwort erstellen"
 
 #: src/docs_inc.c:4854
 msgid "Create network name tags"
-msgstr "Netzwerknamen-Tags anlegen"
+msgstr "Netzwerknamen-Schlagwörter erstellen"
 
 #: src/docs_inc.c:748
 msgid "Create network tags"
-msgstr "Netzwerk-Tags anlegen"
+msgstr "Netzwerk-Schlagwörter erstellen"
 
 #: src/docs_inc.c:4850
 msgid "Create provider name tags"
-msgstr "Anbietername-Tags anlegen"
+msgstr "Anbietername-Schlagwörter erstellen"
 
 #: src/docs_inc.c:744
 msgid "Create provider tags"
-msgstr "Anbieter-Tags anlegen"
+msgstr "Anbieter-Schlagwörter erstellen"
 
 #: src/docs_inc.c:1004
 msgid "Create rule sets manually or based on EPG queries."
@@ -2475,7 +2477,7 @@ msgstr ""
 
 #: src/docs_inc.c:4846
 msgid "Create type-based tags"
-msgstr "Typbasierte Tags anlegen"
+msgstr "Typbasierte Schlagwörter erstellen"
 
 #: src/docs_inc.c:1194
 msgid "Creates an auto-recording rule based on the current filter criteria."
@@ -2543,7 +2545,7 @@ msgstr "DVB EPG Tabelle"
 
 #: src/docs_inc.c:68 src/docs_inc.c:1934 src/docs_inc.c:4117
 msgid "DVB Inputs"
-msgstr "DVB-Inputs"
+msgstr "DVB-Eingänge"
 
 #: src/docs_inc.c:4514
 msgid "DVB OTA"
@@ -2714,7 +2716,7 @@ msgstr ""
 "Wenn Sie Kanäle aus einem Bouquet entfernen, werden keine weiteren Updates "
 "des Bouquets mehr bereitgestellt. Das bedeutet leider, dass Sie die "
 "Zuordnung manuell neu vornehmen müssen, sobald sich Änderungen an den "
-"Services ergeben (z. B. Verschiebungen im Mux, Einstellung der Ausstrahlung "
+"Diensten ergeben (z. B. Verschiebungen im Mux, Einstellung der Ausstrahlung "
 "usw.)."
 
 #: src/docs_inc.c:2046
@@ -2788,7 +2790,7 @@ msgstr "Deaktivieren"
 
 #: src/docs_inc.c:6210
 msgid "Disable automatic service checking."
-msgstr "Deaktiviere die automatische Service-Prüfung."
+msgstr "Deaktiviere die automatische Dienst-Prüfung."
 
 #: src/docs_inc.c:5550
 msgid "Disable mux discovery."
@@ -2804,15 +2806,15 @@ msgstr "Entdecke SAT"
 
 #: src/docs_inc.c:5558
 msgid "Discover new muxes and changes to existing muxes."
-msgstr "Entdecke neue Muxes und Änderungen an bestehenden Muxes."
+msgstr "Entdecke neue Muxe und Änderungen an bestehenden Muxen."
 
 #: src/docs_inc.c:5554
 msgid "Discover new muxes only."
-msgstr "Entdecke ausschließlich neue Muxes."
+msgstr "Entdecke ausschließlich neue Muxe."
 
 #: src/docs_inc.c:96
 msgid "Discovered service(s) management"
-msgstr "Verwaltung enteckter Service(s)"
+msgstr "Verwaltung enteckter Dienste"
 
 #: src/docs_inc.c:3673
 msgid "DiseqC"
@@ -2917,9 +2919,9 @@ msgid ""
 "increase. If this doesn't happen, check the connection(s) to your "
 "device(s).."
 msgstr ""
-"Während des Suchlaufs sollte sich die Anzahl der unten angezeigten Muxes und"
-" Services erhöhen. Sollte dies nicht der Fall sein, überprüfen Sie bitte die"
-" Verbindung(en) zu Ihrem/Ihren Gerät(en)."
+"Während des Suchlaufs sollte sich die Anzahl der unten angezeigten Muxe und "
+"Dienste erhöhen. Sollte dies nicht der Fall sein, überprüfen Sie bitte die "
+"Verbindung(en) zu Ihrem/Ihren Gerät(en)."
 
 #: src/docs_inc.c:5364
 msgid "EIT processing (default)"
@@ -2997,7 +2999,7 @@ msgstr ""
 "Jedes EPG-Ereignis verweist auf sein Bildmaterial unter `imagecache/<id>`. "
 "Auf der Festplatte bedeutet das Vorhandensein von `<imagecache>/data/<id>`, "
 "dass das Bild heruntergeladen wurde; `<imagecache>/meta/<id>` ist der "
-"zugehörige JSON-Datensatz. Das Tool führt beide zusammen und meldet pro "
+"zugehörige JSON-Datensatz. Das Werkzeug führt beide zusammen und meldet pro "
 "Ausstrahlungstag, auf wie viele verschiedene Bilder verwiesen wird und wie "
 "viele davon zwischengespeichert sind, noch heruntergeladen werden müssen "
 "oder fehlgeschlagen sind. Da dasselbe Plakat oft an mehreren Tagen "
@@ -3075,7 +3077,7 @@ msgstr "Aktiviert"
 
 #: src/docs_inc.c:6206
 msgid "Enable automatic service checking."
-msgstr "Aktiviere die automatische Service-Prüfung."
+msgstr "Aktiviere die automatische Dienst-Prüfung."
 
 #: src/docs_inc.c:4754
 msgid "Enable persistent authentication."
@@ -3183,7 +3185,7 @@ msgstr "Beispiel: `file:///home/hts/picons`"
 #: src/docs_inc.c:5038
 #, c-format
 msgid "Example: `file:///tmp/icons/%C.png` or `http://example.com/%c.png`"
-msgstr "Beispiel: `file:///tmp/icons/%C.png` or `http://example.com/%c.png`"
+msgstr "Beispiel: `file:///tmp/logos/%C.png` or `http://example.com/%c.png`"
 
 #: src/docs_inc.c:5718
 msgid "Examples are:"
@@ -3199,11 +3201,11 @@ msgstr "Beispiele für `$3q` sind:"
 
 #: src/docs_inc.c:219 src/docs_inc.c:394
 msgid "Exclamation icon"
-msgstr "Ausrufezeichen-Icon"
+msgstr "Ausrufezeichen-Symbol"
 
 #: src/docs_inc.c:4938
 msgid "Exclude channel tags"
-msgstr "Kanal-Tags ausschließen"
+msgstr "Kanal-Schlagwörter ausschließen"
 
 #: src/docs_inc.c:2011
 msgid ""
@@ -3318,11 +3320,11 @@ msgstr "Inhaltstyp filtern..."
 
 #: src/docs_inc.c:334
 msgid "Filter duration..."
-msgstr "Länge filtern..."
+msgstr "Dauer filtern..."
 
 #: src/docs_inc.c:322
 msgid "Filter tag..."
-msgstr "Tag filtern..."
+msgstr "Schlagwort filtern..."
 
 #: src/docs_inc.c:3991
 msgid "Filter type"
@@ -3497,7 +3499,7 @@ msgid ""
 "For visual verification of filtering, there is the service info dialog in "
 "the"
 msgstr ""
-"Zur visuellen Überprüfung der Filterung steht der Dialog Service-Info im"
+"Zur visuellen Überprüfung der Filterung steht der Dialog Dienst-Info im"
 
 #: src/docs_inc.c:1220
 msgid "Force Scan"
@@ -3529,7 +3531,7 @@ msgstr ""
 "Tvheadend während des Scans weiterhin nutzen, allerdings verlängert sich "
 "dadurch die Dauer des Vorgangs. Beachten Sie, dass die benötigte Zeit von "
 "verschiedenen Faktoren abhängt, beispielsweise davon, wie viele Tuner Ihnen "
-"zur Verfügung stehen und wie viele Muxes jeder einzelne davon enthält."
+"zur Verfügung stehen und wie viele Muxe jeder einzelne davon enthält."
 
 #: src/docs_inc.c:1222
 msgid "Forces a scan on the selected network(s) or bouquet(s)."
@@ -3557,7 +3559,7 @@ msgid ""
 msgstr ""
 "Bei Neuinstallationen ist standardmäßig __Either__ eingestellt, wodurch das "
 "bisherige Verhalten beibehalten wird. Wechseln Sie zu __Adaptive__, um die "
-"Heuristik actual-TS-precedence zu aktivieren, ohne die Services einzeln "
+"Heuristik actual-TS-precedence zu aktivieren, ohne die Dienste einzeln "
 "konfigurieren zu müssen."
 
 #: src/docs_inc.c:2514
@@ -3645,7 +3647,7 @@ msgstr "Gladiator (2000)"
 
 #: src/docs_inc.c:5730
 msgid "Gladiator (2000) (movie)"
-msgstr "Gladiator (2000) (movie)"
+msgstr "Gladiator (2000) (Film)"
 
 #: src/docs_inc.c:5754
 msgid "Gladiator (2000)/Gladiator (2000)"
@@ -3778,11 +3780,12 @@ msgstr ""
 
 #: src/docs_inc.c:676
 msgid "Here you enter the access control details to secure your system."
-msgstr "Hier geben Sie die Zugangsdaten ein, um Ihr System zu sichern."
+msgstr ""
+"Hier geben Sie die Zugriffskontroll-Details ein, um Ihr System abzusichern."
 
 #: src/docs_inc.c:730
 msgid "Here you map all discovered services to channels.."
-msgstr "Hier ordnen Sie alle entdeckten Services den Kanälen zu."
+msgstr "Hier ordnen Sie alle entdeckten Dienste den Kanälen zu."
 
 #: src/docs_inc.c:4656
 msgid ""
@@ -3792,7 +3795,7 @@ msgid ""
 msgstr ""
 "Hoffentlich (und sofern alles nach Plan verlaufen ist) sollte Ihr Client "
 "Tvheadend nun als SAT>IP-Server erkannt haben. Falls nicht, starten Sie ihn "
-"neu oder zwingen Sie ihn, eine Service-Ermittlung durchzuführen."
+"neu oder zwingen Sie ihn, eine Dienst-Ermittlung durchzuführen."
 
 #: src/docs_inc.c:2017
 msgid ""
@@ -3818,7 +3821,7 @@ msgstr "So richten Sie eine Aufnahme ein"
 
 #: src/docs_inc.c:2874
 msgid "How to display service information"
-msgstr "So zeigen Sie Service-Informationen an"
+msgstr "So zeigen Sie Dienst-Informationen an"
 
 #: src/docs_inc.c:1997
 msgid "How to set up a multi-profile installation (access)"
@@ -3857,7 +3860,7 @@ msgstr "INAKTIV"
 
 #: src/docs_inc.c:4738
 msgid "IGNORE"
-msgstr "IGNORIEREN"
+msgstr "IGNORIERE"
 
 #: src/docs_inc.c:2974
 msgid "IP Blocking Records"
@@ -3897,7 +3900,7 @@ msgstr "IPTV Automatisches Netzwerk"
 
 #: src/docs_inc.c:4345
 msgid "IPTV Automatic Network - Don't Probe Services"
-msgstr "IPTV Automatic Network - Services nicht abfragen"
+msgstr "IPTV Auto-Netzwerk - Dienste nicht abfragen"
 
 #: src/docs_inc.c:3661
 msgid "IPTV PCR"
@@ -3937,7 +3940,7 @@ msgstr "Logo"
 
 #: src/docs_inc.c:1406
 msgid "Icon-only buttons"
-msgstr "Schaltflächen nur als Icon"
+msgstr "Schaltflächen nur als Symbol"
 
 #: src/docs_inc.c:810
 msgid ""
@@ -3949,14 +3952,14 @@ msgid ""
 "automatic detection (network discovery) hasn't successfully found all the "
 "muxes over time)."
 msgstr ""
-"Im Idealfall sehen Sie hier eine Liste der vorab ausgefüllten Muxes, die bei"
-" der Einrichtung Ihres ursprünglichen Netzwerks erstellt wurden. Sollten "
-"jedoch Probleme auftreten, können Sie hier fehlende Muxes manuell "
-"hinzufügen. Sie müssen sich darüber eigentlich nur Gedanken machen, wenn die"
-" vordefinierte Liste nicht funktioniert hat (z. B. aufgrund veralteter "
-"Daten, da Sender ihre Services neu ordnen, oder weil die automatische "
-"Erkennung (Netzwerkerkennung) im Laufe der Zeit nicht alle Muxes erfolgreich"
-" gefunden hat)."
+"Im Idealfall sehen Sie hier eine Liste der vorab ausgefüllten Muxe, die bei "
+"der Einrichtung Ihres ursprünglichen Netzwerks erstellt wurden. Sollten "
+"jedoch Probleme auftreten, können Sie hier fehlende Muxe manuell hinzufügen."
+" Sie müssen sich darüber eigentlich nur Gedanken machen, wenn die "
+"vordefinierte Liste nicht funktioniert hat (z. B. aufgrund veralteter Daten,"
+" da Sender ihre Dienste neu ordnen, oder weil die automatische Erkennung "
+"(Netzwerkerkennung) im Laufe der Zeit nicht alle Muxe erfolgreich gefunden "
+"hat)."
 
 #: src/docs_inc.c:1889
 msgid "Idle"
@@ -3964,7 +3967,7 @@ msgstr "Leerlauf"
 
 #: src/docs_inc.c:1036
 msgid "Idle scanning for automatic detection of muxes and services."
-msgstr "Leerlauf-Scan zur automatischen Erkennung von Muxes und Services."
+msgstr "Leerlauf-Scan zur automatischen Erkennung von Muxen und Diensten."
 
 #: src/docs_inc.c:4027
 msgid ""
@@ -4069,7 +4072,7 @@ msgstr ""
 "Falls Sie doch etwas manuell hinzufügen müssen, müssen Sie im Internet nach "
 "Angaben zum entsprechenden Sender und den entsprechenden Einstellungen "
 "suchen: Satellitensender ändern sich in der Regel kaum und sind über ein "
-"großes Gebiet hinweg einheitlich, während terrestrische Muxes meist sehr "
+"großes Gebiet hinweg einheitlich, während terrestrische Muxe meist sehr "
 "lokal begrenzt sind und Sie wissen müssen, welchen konkreten Sender Sie "
 "gerade empfangen."
 
@@ -4078,7 +4081,7 @@ msgid ""
 "If you do not detach channel(s) before mapping additional services the "
 "following changes can occur.."
 msgstr ""
-"Wenn Sie Kanäle nicht trennen, bevor Sie weitere Services zuordnen, können "
+"Wenn Sie Kanäle nicht trennen, bevor Sie weitere Dienste zuordnen, können "
 "folgende Änderungen auftreten..."
 
 #: src/docs_inc.c:5278
@@ -4097,8 +4100,8 @@ msgid ""
 " and can be ignored."
 msgstr ""
 "Wenn überhaupt keine Signalinformationen angezeigt werden, die Anzahl der "
-"Muxes oder Services jedoch trotzdem zunimmt, übermittelt der von Ihrem Gerät"
-" verwendete Treiber keine Signalinformationen an Tvheadend. In den meisten "
+"Muxe oder Dienste jedoch trotzdem zunimmt, übermittelt der von Ihrem Gerät "
+"verwendete Treiber keine Signalinformationen an Tvheadend. In den meisten "
 "Fällen stellt dies kein Problem dar und kann ignoriert werden."
 
 #: src/docs_inc.c:1578
@@ -4120,7 +4123,7 @@ msgid ""
 "successfully and has a"
 msgstr ""
 "Wenn Sie die _Netzwerkerkennung_ aktiviert haben, stellt eine veraltete Mux-"
-"Liste in der Regel kein Problem dar, vorausgesetzt, einer der Muxes in der "
+"Liste in der Regel kein Problem dar, vorausgesetzt, einer der Muxe in der "
 "Liste wird erfolgreich gescannt und verfügt über eine"
 
 #: src/docs_inc.c:4550
@@ -4174,10 +4177,10 @@ msgid ""
 "_Detach selected channels from bouquet_ option from the _[Map services]_ "
 "button."
 msgstr ""
-"Wenn Sie einen anderen Service von einem Bouquet erstellten Kanal zuordnen "
+"Wenn Sie einen anderen Dienst von einem Bouquet erstellten Kanal zuordnen "
 "möchten, müssen Sie den Kanal zunächst abkoppeln, um unerwartete Änderungen "
 "zu vermeiden. Wählen Sie dazu die gewünschten Kanäle im Raster aus und "
-"klicken Sie anschließend über die Schaltfläche _[Service zuordnen]_ auf die "
+"klicken Sie anschließend über die Schaltfläche _[Dienst zuordnen]_ auf die "
 "Option _Ausgewählte Kanäle vom Bouquet abkoppeln_."
 
 #: src/docs_inc.c:609
@@ -4185,7 +4188,7 @@ msgid ""
 "If you're not seeing any service names at all this may indicate an issue "
 "with your hardware and/or configuration."
 msgstr ""
-"Wenn überhaupt keine Service-Namen angezeigt werden, könnte dies auf ein "
+"Wenn überhaupt keine Dienstnamen angezeigt werden, könnte dies auf ein "
 "Problem mit Ihrer Hardware und/oder Ihrer Konfiguration hindeuten."
 
 #: src/docs_inc.c:712
@@ -4214,13 +4217,12 @@ msgstr "EPG (EIT) ignorieren"
 #: src/docs_inc.c:5426
 msgid "Ignore all EIT for services set to Default."
 msgstr ""
-"Ignoriere alle EIT-Einstellungen für Services, die auf Standard gesetzt "
-"sind."
+"Ignoriere alle EIT-Einstellungen für Dienste, die auf Standard gesetzt sind."
 
 #: src/docs_inc.c:5370
 msgid "Ignore all EIT for this service. Equivalent to the legacy"
 msgstr ""
-"Ignoriere alle EIT-Meldungen für diesen Service. Entspricht dem bisherigen"
+"Ignoriere alle EIT-Meldungen für diesen Dienst. Entspricht dem bisherigen"
 
 #: src/docs_inc.c:4740
 msgid ""
@@ -4241,7 +4243,7 @@ msgstr "Bild-Cache"
 
 #: src/docs_inc.c:2026 src/docs_inc.c:4083
 msgid "Image cache audit tool"
-msgstr "Tool zur Überprüfung des Bild-Caches"
+msgstr "Werkzeug zur Überprüfung des Bild-Caches"
 
 #: src/docs_inc.c:1597
 msgid ""
@@ -4260,7 +4262,7 @@ msgid ""
 "see/play channels, you must first map discovered services to channels."
 msgstr ""
 "Damit Ihre Frontend-Client(s) (wie Kodi, Movian und ähnliche) Kanäle "
-"anzeigen bzw. abspielen können, müssen Sie zunächst die erkannten Services "
+"anzeigen bzw. abspielen können, müssen Sie zunächst die erkannten Dienste "
 "den Kanälen zuordnen."
 
 #: src/docs_inc.c:6456
@@ -4271,9 +4273,9 @@ msgid ""
 "option below."
 msgstr ""
 "Damit Ihre Frontend-Client(s) (wie Kodi, Movian und ähnliche) Kanäle "
-"anzeigen bzw. abspielen können, müssen Sie zunächst die erkannten Services "
+"anzeigen bzw. abspielen können, müssen Sie zunächst die erkannten Dienste "
 "den Kanälen zuordnen. Wenn Sie möchten, dass Tvheadend dies für Sie "
-"übernimmt, aktivieren Sie unten die Option 'Alle Services zuordnen'."
+"übernimmt, aktivieren Sie unten die Option 'Alle Dienste zuordnen'."
 
 #: src/docs_inc.c:292
 msgid ""
@@ -4387,7 +4389,7 @@ msgstr ""
 
 #: src/docs_inc.c:215
 msgid "Information icon"
-msgstr "Informations-Icon"
+msgstr "Informations-Symbol"
 
 #: src/docs_inc.c:1030
 msgid "Initial setup can be done by choosing one of the pre-defined"
@@ -4550,7 +4552,7 @@ msgstr "Lizenzierung"
 
 #: src/docs_inc.c:6250 src/docs_inc.c:6258
 msgid "Light"
-msgstr "Leicht"
+msgstr "Hell"
 
 #: src/docs_inc.c:5124
 msgid "Limit access to DVR functionality only."
@@ -4588,7 +4590,7 @@ msgstr "Linux DVB CAM Client"
 
 #: src/docs_inc.c:3669
 msgid "LinuxDVB Input"
-msgstr "LinuxDVB Input"
+msgstr "LinuxDVB Eingang"
 
 #: src/docs_inc.c:5610
 msgid "List 100 items per page."
@@ -4674,7 +4676,7 @@ msgid ""
 " be added to the"
 msgstr ""
 "Listet alle zeitgesteuerten Aufnahmeregeln auf. Ereignisse, die (durch eine "
-"Timer-Regel) abgeglichen werden, werden zur"
+"Zeitgeber-Regel) abgeglichen werden, werden zur"
 
 #: src/docs_inc.c:2630
 msgid ""
@@ -4745,7 +4747,7 @@ msgstr "MPEG-TS Datei"
 
 #: src/docs_inc.c:3729
 msgid "MPEG-TS Input Debug"
-msgstr "MPEG-TS Input Debug"
+msgstr "MPEG-TS-Eingabe-Fehlerbehebung"
 
 #: src/docs_inc.c:3517
 msgid "MPEG-TS Parser"
@@ -4753,7 +4755,7 @@ msgstr "MPEG-TS Analysierer"
 
 #: src/docs_inc.c:4450
 msgid "MPEG-TS Pass-through Profile"
-msgstr "MPEG-TS-Pass-Through-Profil"
+msgstr "MPEG-TS-Durchleitungs-Profil"
 
 #: src/docs_inc.c:4454
 msgid "MPEG-TS Spawn"
@@ -4764,7 +4766,7 @@ msgid ""
 "MPEG-TS pass-through, this is a simple profile that just passes on the data "
 "received, can be configured to remove unneeded data packets."
 msgstr ""
-"MPEG-TS-Pass-Through: Hierbei handelt es sich um ein einfaches Profil, das "
+"MPEG-TS-Durchleitung: Hierbei handelt es sich um ein einfaches Profil, das "
 "die empfangenen Daten lediglich weiterleitet; es kann so konfiguriert "
 "werden, dass nicht benötigte Datenpakete entfernt werden."
 
@@ -4802,13 +4804,13 @@ msgid ""
 "freq/mux in something like VLC."
 msgstr ""
 "Stellen Sie sicher, dass Sie über genügend freie Tuner verfügen, um mehrere "
-"Services aufzunehmen (und anzusehen); eine unzureichende Anzahl an Tunern "
+"Dienste aufzunehmen (und anzusehen); eine unzureichende Anzahl an Tunern "
 "kann dazu führen, dass Aufnahmen verpasst werden. Je nach Tuner sind die "
 "meisten jedoch in der Lage, einen vollständigen Mux zu empfangen, sodass Sie"
 " in der Regel nur einen pro Frequenz/Mux benötigen. Sie können schnell "
 "überprüfen, ob Ihr Tuner den 'Voll-Mux-Empfang' unterstützt, indem Sie auf "
-"die Registerkarte _Muxes_ wechseln und eine Frequenz/einen Mux "
-"beispielsweise mit VLC abspielen."
+"die Registerkarte _Muxe_ wechseln und eine Frequenz/einen Mux beispielsweise"
+" mit VLC abspielen."
 
 #: src/docs_inc.c:4337
 msgid "Manual IPTV input."
@@ -4824,9 +4826,9 @@ msgid ""
 "The _Tooltips_ option in __Configuration -> General -> Base__ (Advanced view"
 " level) can turn off the tool-tips that describe each setting."
 msgstr ""
-"Viele der Schaltflächen verfügen über Tooltips, die Ihnen einen Hinweis auf "
-"ihre Funktion geben. Über die Option _Tooltips_ unter __Konfiguration -> "
-"Allgemein -> Basis__ (erweiternte Ansichtsebene) können Sie die Tooltips "
+"Viele der Schaltflächen verfügen über Kurzinfos, die Ihnen einen Hinweis auf"
+" ihre Funktion geben. Über die Option _Kurzinfos_ unter __Konfiguration -> "
+"Allgemein -> Basis__ (erweiternte Ansichtsebene) können Sie die Kurzinfos "
 "deaktivieren, die die einzelnen Einstellungen beschreiben."
 
 #: src/docs_inc.c:752
@@ -4834,36 +4836,36 @@ msgid ""
 "Many providers include undesirable services - Teleshopping, Adult "
 "Entertainment, etc; using the 'Map all services' will include these."
 msgstr ""
-"Viele Anbieter bieten unerwünschte Services an - Teleshopping, "
-"Erotikangebote usw.; wenn Sie die Option 'Alle Services zuordnen' verwenden,"
-" werden diese ebenfalls einbezogen."
+"Viele Anbieter bieten unerwünschte Dienste an - Teleshopping, Erotikangebote"
+" usw.; wenn Sie die Option 'Alle Dienste zuordnen' verwenden, werden diese "
+"ebenfalls einbezogen."
 
 #: src/docs_inc.c:686
 msgid ""
 "Many tuners are able to receive different signal types. If you receive your "
 "channels through an.."
 msgstr ""
-"Viele Receiver können verschiedene Signaltypen empfangen. Wenn Sie Ihre "
-"Kanäle über einen…"
+"Viele Tuner können verschiedene Signaltypen empfangen. Wenn Sie Ihre Kanäle "
+"über einen…"
 
 #: src/docs_inc.c:1226
 msgid "Map Services"
-msgstr "Services zuordnen"
+msgstr "Dienste zuordnen"
 
 #: src/docs_inc.c:742
 msgid ""
 "Map all available services, including encrypted, data services and radio."
 msgstr ""
-"Alle verfügbaren Services zuordnen, einschließlich verschlüsselter Daten-"
-"Services und Radio."
+"Alle verfügbaren Dienste zuordnen, einschließlich verschlüsselter Daten-"
+"Dienste und Radio."
 
 #: src/docs_inc.c:740
 msgid "Map all services"
-msgstr "Alle Services zuordnen"
+msgstr "Alle Dienste zuordnen"
 
 #: src/docs_inc.c:4812
 msgid "Map encrypted services"
-msgstr "Verschlüsselte Services einschließen"
+msgstr "Verschlüsselte Dienste einschließen"
 
 #: src/docs_inc.c:4806
 msgid "Map radio channels"
@@ -4871,7 +4873,7 @@ msgstr "Radiokanäle zuordnen"
 
 #: src/docs_inc.c:1753
 msgid "Map services to channels"
-msgstr "Services zu Kanälen zuordnen"
+msgstr "Dienste zu Kanälen zuordnen"
 
 #: src/docs_inc.c:4802
 msgid "Map unnamed channels"
@@ -4987,7 +4989,7 @@ msgstr "Modus"
 
 #: src/docs_inc.c:5282
 msgid "Module"
-msgstr "Modul"
+msgstr "Module"
 
 #: src/docs_inc.c:5280
 msgid "Modules that are supplied with Tvheadend are listed below."
@@ -5004,9 +5006,9 @@ msgid ""
 msgstr ""
 "Die meisten DVB-Netzwerke ordnen ihre Sendungen in Inhaltsgruppen ein. Mit "
 "diesem Feld können Sie nach Inhaltstyp filtern (z. B. \"Sport\" oder "
-"\"Gameshow\"). Welche Tags unterstützt werden, hängt von Ihrem Sender ab. "
-"Auch hier gilt: Beginnen Sie einfach mit der Eingabe, um die Einträge zu "
-"filtern, wenn Sie eine lange Liste zur Auswahl haben."
+"\"Gameshow\"). Welche Schlagwörter unterstützt werden, hängt von Ihrem "
+"Sender ab. Auch hier gilt: Beginnen Sie einfach mit der Eingabe, um die "
+"Einträge zu filtern, wenn Sie eine lange Liste zur Auswahl haben."
 
 #: src/docs_inc.c:1452
 msgid ""
@@ -5026,11 +5028,11 @@ msgid ""
 "service's own."
 msgstr ""
 "Bei den meisten Installationen sollte diese Einstellung auf _Default_ "
-"belassen und die Richtlinie global festgelegt werden. Service spezifische "
+"belassen und die Richtlinie global festgelegt werden. Dienstspezifische "
 "Überschreibungen sind nützlich, um senderbezogene Eigenheiten zu "
-"diagnostizieren oder zu umgehen - beispielsweise bei einem Service, dessen "
+"diagnostizieren oder zu umgehen - beispielsweise bei einem Dienst, dessen "
 "eigene actual-TS EIT-Daten unregelmäßig verfügbar sind, oder bei einem "
-"Service, bei dem man den other-TS Daten des Nachbarn mehr vertraut als den "
+"Dienst, bei dem man den other-TS Daten des Nachbarn mehr vertraut als den "
 "eigenen."
 
 #: src/docs_inc.c:1292
@@ -5110,8 +5112,8 @@ msgid ""
 "Mux Schedulers enable Tvheadend to automatically play channels. This is "
 "useful to get EPG, services or access rights updates."
 msgstr ""
-"Mux-Scheduler ermöglichen es Tvheadend, Kanäle automatisch abzuspielen. Dies"
-" ist nützlich, um EPG-, Services- oder Zugriffsrechts-Updates zu erhalten."
+"Mux-Planer ermöglichen es Tvheadend, Kanäle automatisch abzuspielen. Dies "
+"ist nützlich, um EPG-, Dienste- oder Zugriffsrechts-Updates zu erhalten."
 
 #: src/docs_inc.c:2271
 msgid "Mux specified by mux UUID"
@@ -5123,7 +5125,7 @@ msgstr "Muxer"
 
 #: src/docs_inc.c:90
 msgid "Muxes"
-msgstr "Muxes"
+msgstr "Muxe"
 
 #: src/docs_inc.c:4221
 msgid ""
@@ -5133,11 +5135,11 @@ msgid ""
 "term ‘mux’ to describe a source for multiple IP streams - so an IP address, "
 "in effect."
 msgstr ""
-"Muxes sind Orte, an denen Services zu finden sind. In herkömmlichen "
-"Netzwerken (DVB-C, -T und -S) handelt es sich dabei um Trägersignale, auf "
-"denen die einzelnen Kanäle multiplexiert sind - daher der Name. Tvheadend "
-"verwendet den Begriff 'Mux' jedoch auch zur Bezeichnung einer Quelle für "
-"mehrere IP-Streams - also im Grunde genommen einer IP-Adresse."
+"Muxe sind Orte, an denen Dienste zu finden sind. In herkömmlichen Netzwerken"
+" (DVB-C, -T und -S) handelt es sich dabei um Trägersignale, auf denen die "
+"einzelnen Kanäle multiplexiert sind - daher der Name. Tvheadend verwendet "
+"den Begriff 'Mux' jedoch auch zur Bezeichnung einer Quelle für mehrere IP-"
+"Streams - also im Grunde genommen einer IP-Adresse."
 
 #: src/docs_inc.c:1100
 msgid ""
@@ -5146,14 +5148,14 @@ msgid ""
 "digital teletext, or they can be used as part of the control code for catch-"
 "up IPTV services."
 msgstr ""
-"Muxes transportieren dann __Services__. Dabei handelt es sich um einzelne "
+"Muxe transportieren dann __Dienste__. Dabei handelt es sich um einzelne "
 "Datenströme. Das können Fernseh- oder Radioprogramme sein, sie können Daten-"
-"Services wie digitalen Teletext bereitstellen oder als Teil des Steuercodes "
-"für Catch-up-IPTV-Services verwendet werden."
+"Dienste wie digitalen Teletext bereitstellen oder als Teil des Steuercodes "
+"für Catch-up-IPTV-Dienste verwendet werden."
 
 #: src/docs_inc.c:4714
 msgid "NONE"
-msgstr "Kein"
+msgstr "KEINE"
 
 #: src/docs_inc.c:6006
 msgid "Network Information Table (NIT)"
@@ -5165,8 +5167,7 @@ msgid ""
 " all available muxes and services."
 msgstr ""
 "Die Netzwerkerkennung (standardmäßig aktiviert) erhöht die "
-"Wahrscheinlichkeit, dass alle verfügbaren Muxes und Services empfangen "
-"werden."
+"Wahrscheinlichkeit, dass alle verfügbaren Muxe und Dienste empfangen werden."
 
 #: src/docs_inc.c:4283
 msgid "Network type"
@@ -5191,18 +5192,18 @@ msgid ""
 "signals rather than a single analogue one. These signals are multiplexed "
 "together, hence the name _mux_ ."
 msgstr ""
-"Netzwerke verfügen dann über __Muxes__. Dabei handelt es sich um die "
+"Netzwerke verfügen dann über __Muxe__. Dabei handelt es sich um die "
 "Trägerfrequenzen der alten analogen Kanäle, die zur Übertragung mehrerer "
 "digitaler Signale anstelle eines einzelnen analogen Signals genutzt werden. "
 "Diese Signale werden miteinander multiplexiert, daher der Name _Mux_."
 
 #: src/docs_inc.c:5556
 msgid "New muxes + changed muxes"
-msgstr "Neue und geänderte Muxes"
+msgstr "Neue und geänderte Muxe"
 
 #: src/docs_inc.c:5552
 msgid "New muxes only"
-msgstr "Nur neue Muxes"
+msgstr "Nur neue Muxe"
 
 #: src/docs_inc.c:5838 src/docs_inc.c:5946 src/docs_inc.c:6046
 msgid "News"
@@ -5248,7 +5249,7 @@ msgstr "Nein, denn wir lassen die letzten beiden Komponenten außer Acht."
 
 #: src/docs_inc.c:3397
 msgid "Node subsystem"
-msgstr "Knotensubsystem"
+msgstr "Knoten-Teilsystem"
 
 #: src/docs_inc.c:5368 src/docs_inc.c:5424
 msgid "None"
@@ -5278,7 +5279,7 @@ msgid ""
 msgstr ""
 "Hinweis: Wenn Sie eine ähnliche Nummer für mehrere Netzwerke verwenden, hat "
 "das erste gefundene Netzwerk, das den Mux mit den gewünschten Parametern "
-"enthält, Vorrang (gilt auch für unbekannte Muxes)."
+"enthält, Vorrang (gilt auch für unbekannte Muxe)."
 
 #: src/docs_inc.c:368
 msgid ""
@@ -5513,8 +5514,8 @@ msgid ""
 "channels so your client can actually request them (i.e. so you can watch or "
 "record)."
 msgstr ""
-"Sobald die Suche nach Services abgeschlossen ist, müssen Sie die Services "
-"den Kanälen zuordnen, damit Ihr Client sie tatsächlich abrufen kann (d. h., "
+"Sobald die Suche nach Diensten abgeschlossen ist, müssen Sie die Dienste den"
+" Kanälen zuordnen, damit Ihr Client sie tatsächlich abrufen kann (d. h., "
 "damit Sie sie ansehen oder aufnehmen können)."
 
 #: src/docs_inc.c:2197
@@ -5561,8 +5562,8 @@ msgstr ""
 msgid ""
 "Only display events from channels which are included in the selected tag."
 msgstr ""
-"Nur Ereignisse aus Kanälen angezeigt werden, die unter dem ausgewählten Tag "
-"aufgeführt sind."
+"Nur Ereignisse aus Kanälen angezeigt werden, die unter dem ausgewählten "
+"Schlagwort aufgeführt sind."
 
 #: src/docs_inc.c:318
 msgid "Only display events from the selected channel."
@@ -5579,7 +5580,8 @@ msgstr ""
 #: src/docs_inc.c:330
 msgid "Only display events that match the given content type tag."
 msgstr ""
-"Nur Ereignisse anzeigen, die dem angegebenen Inhaltstyp-Tag entsprechen."
+"Nur Ereignisse anzeigen, die dem angegebenen Inhaltstyp-Schlagwort "
+"entsprechen."
 
 #: src/docs_inc.c:312
 msgid "Only display events that match the given title."
@@ -5646,7 +5648,7 @@ msgstr "Ausgabe-Format für XMLTV"
 
 #: src/docs_inc.c:3859
 msgid "Over-the-air (OTA)"
-msgstr "Over-the-air (OTA)"
+msgstr "Terrestrisch vom Transponder (OTA)"
 
 #: src/docs_inc.c:4317
 msgid ""
@@ -5662,7 +5664,7 @@ msgid ""
 "10000000 for mux)"
 msgstr ""
 "Größe der Warteschlange in Byte überschreiben (Standardwert: 1500000 für "
-"Kanal/Service, 10000000 für Mux)"
+"Kanal/Dienst, 10000000 für Mux)"
 
 #: src/docs_inc.c:2205
 msgid ""
@@ -5711,7 +5713,7 @@ msgstr "Eigentümer dieser Aufnahme"
 
 #: src/docs_inc.c:3513
 msgid "PCR Clocks"
-msgstr "PCR Clocks"
+msgstr "PCR Uhren"
 
 #: src/docs_inc.c:3211
 msgid ""
@@ -5729,9 +5731,9 @@ msgid ""
 "the specified port number (standard port range starts with 9000). The "
 "following lines are required in"
 msgstr ""
-"PRELOAD / Wrapper-Hack. TVH überwacht einen Bereich von UDP-Ports, beginnend"
-" mit der angegebenen Portnummer (der Standard-Portbereich beginnt bei 9000)."
-" Die folgenden Zeilen sind erforderlich in"
+"PRELOAD / Wrapper-Hack. TVH lauscht auf einen Bereich von UDP-Ports, "
+"beginnend mit der angegebenen Portnummer (der Standard-Portbereich beginnt "
+"bei 9000). Die folgenden Zeilen sind erforderlich in"
 
 #: src/docs_inc.c:1814
 msgid "Packet Error Ratio"
@@ -5751,7 +5753,7 @@ msgstr "Absätze im Vergleich zu Definitionslisten"
 
 #: src/docs_inc.c:3541
 msgid "Pass-through muxer"
-msgstr "Pass-Through-Multiplexer"
+msgstr "Durchschleif-Multiplexer"
 
 #: src/docs_inc.c:3501
 msgid "Passthrough Muxer SI Tables"
@@ -5800,7 +5802,7 @@ msgstr "Abspielen"
 
 #: src/docs_inc.c:229
 msgid "Play icon"
-msgstr "Abspiel-Icon"
+msgstr "Abspiel-Symbol"
 
 #: src/docs_inc.c:1200
 msgid "Play the program."
@@ -5829,7 +5831,7 @@ msgstr ""
 
 #: src/docs_inc.c:3373
 msgid "Poll multiplexer"
-msgstr "Poll-Multiplexer"
+msgstr "Abfrage-Multiplexer"
 
 #: src/docs_inc.c:978
 msgid ""
@@ -5848,7 +5850,7 @@ msgid ""
 "information."
 msgstr ""
 "Vordefinierte Listen sind nicht immer auf dem neuesten Stand; dies stellt in"
-" der Regel kein Problem dar, solange einer der Muxes in der Liste aktiv ist "
+" der Regel kein Problem dar, solange einer der Muxe in der Liste aktiv ist "
 "und Netzwerkinformationen enthält."
 
 #: src/docs_inc.c:2677
@@ -5961,8 +5963,8 @@ msgid ""
 "Q: Tvheadend has scanned for services but some rows in the Service Name "
 "column are blank, is that normal?"
 msgstr ""
-"F: Tvheadend hat nach Services gesucht, aber einige Zeilen in der Spalte "
-"Service-Name sind leer. Ist das normal?"
+"F: Tvheadend hat nach Diensten gesucht, aber einige Zeilen in der Spalte "
+"Dienstname sind leer. Ist das normal?"
 
 #: src/docs_inc.c:601
 msgid "Q: Why am I getting a playlist when trying to view/stream a channel?"
@@ -5981,7 +5983,7 @@ msgid ""
 "Query an online service for more information on an event. Opens in new "
 "window."
 msgstr ""
-"Rufen Sie einen Online-Service auf, um weitere Informationen zu einem "
+"Rufen Sie einen Online-Dienst auf, um weitere Informationen zu einem "
 "Ereignis zu erhalten. Wird in einem neuen Fenster geöffnet."
 
 #: src/docs_inc.c:3361
@@ -6136,8 +6138,8 @@ msgid ""
 "Record only if no other timer or recording has the same EPG data including "
 "event ID."
 msgstr ""
-"Nur aufnehmen, wenn kein anderer Timer oder keine andere Aufnahme dieselben "
-"EPG-Daten einschließlich der Ereignis-ID aufweist."
+"Nur aufnehmen, wenn kein anderer Zeitgeber oder keine andere Aufnahme "
+"dieselben EPG-Daten einschließlich der Ereignis-ID aufweist."
 
 #: src/docs_inc.c:463
 msgid "Record the displayed event."
@@ -6161,7 +6163,7 @@ msgstr "Aufnehmen des Programms/Ereignisses"
 
 #: src/docs_inc.c:1940
 msgid "Recording (Profiles/Timeshift)"
-msgstr "Aufnahme (Profile/Timeshift)"
+msgstr "Aufnahme (Profile/Zeitversetzt)"
 
 #: src/docs_inc.c:451
 msgid "Recording -"
@@ -6169,7 +6171,7 @@ msgstr "Aufnahme -"
 
 #: src/docs_inc.c:211 src/docs_inc.c:386
 msgid "Recording icon"
-msgstr "Aufnahme-Icon"
+msgstr "Aufnahme-Symbol"
 
 #: src/docs_inc.c:213
 msgid "Recording of the program is active and underway (current)."
@@ -6193,11 +6195,11 @@ msgstr "Ähnliche Ereignisse"
 
 #: src/docs_inc.c:1114
 msgid "Relationship Between Tuners, Networks, Muxes, Services and Channels"
-msgstr "Zusammenhang zwischen Tunern, Netzwerken, Muxes, Services und Kanälen"
+msgstr "Zusammenhang zwischen Tunern, Netzwerken, Muxen, Diensten und Kanälen"
 
 #: src/docs_inc.c:1248
 msgid "Remove all unseen services"
-msgstr "Entferne allen nicht gesehenen Services"
+msgstr "Entferne allen nicht gesehenen Dienste"
 
 #: src/docs_inc.c:4830
 msgid "Remove common suffixes, e.g., HD/UHD."
@@ -6305,7 +6307,7 @@ msgstr ""
 
 #: src/docs_inc.c:4904
 msgid "Rights"
-msgstr "Rechte"
+msgstr "Berechtigungen"
 
 #: src/docs_inc.c:2594
 msgid "Rotor (GOTOX)"
@@ -6426,7 +6428,7 @@ msgstr "START"
 
 #: src/docs_inc.c:3343 src/docs_inc.c:3345
 msgid "STOP"
-msgstr "STOP"
+msgstr "STOPP"
 
 #: src/docs_inc.c:5042
 msgid ""
@@ -6590,67 +6592,67 @@ msgstr "Server Verbindung"
 
 #: src/docs_inc.c:3553
 msgid "Service"
-msgstr "Service"
+msgstr "Dienst"
 
 #: src/docs_inc.c:4386
 msgid "Service Information"
-msgstr "Service-Informationen"
+msgstr "Dienst-Informationen"
 
 #: src/docs_inc.c:1737 src/docs_inc.c:2914 src/docs_inc.c:3565
 #: src/docs_inc.c:4668
 msgid "Service Mapper"
-msgstr "Service Mapper"
+msgstr "Dienst-Zuordner"
 
 #: src/docs_inc.c:2876 src/docs_inc.c:2910
 msgid "Service Mapper Dialog"
-msgstr "Service Zuordnungs-Dialog"
+msgstr "Dienst-Zuordnungs-Dialog"
 
 #: src/docs_inc.c:2806 src/docs_inc.c:4360
 msgid "Service Probing (IPTV only)"
-msgstr "Service-Abfrage (nur IPTV)"
+msgstr "Dienst-Abfrage (nur IPTV)"
 
 #: src/docs_inc.c:9
 msgid "Service configuration"
-msgstr "Servicekonfiguration"
+msgstr "Dienst-Konfiguration"
 
 #: src/docs_inc.c:2872
 msgid "Service information"
-msgstr "Service-Information"
+msgstr "Dienst-Information"
 
 #: src/docs_inc.c:2912
 msgid "Service mapping dialog"
-msgstr "Service Zuordnungs-Dialog"
+msgstr "Dienst-Zuordnungs-Dialog"
 
 #: src/docs_inc.c:2878
 msgid "Service mapping option(s) dialog"
-msgstr "Service Zuordnungs-Option(en)-Dialog"
+msgstr "Dienst-Zuordnungs-Option(en)-Dialog"
 
 #: src/docs_inc.c:2916
 msgid "Service mapping status"
-msgstr "Status der Service-Zuordnung"
+msgstr "Status der Dienst-Zuordnung"
 
 #: src/docs_inc.c:5068
 msgid "Service name picons"
-msgstr "Servicename Picon"
+msgstr "Dienstname Picon"
 
 #: src/docs_inc.c:2808
 msgid "Service probing information (IPTV only)"
-msgstr "Service-Abfrage-Information (nur IPTV)"
+msgstr "Dienst-Abfrage-Information (nur IPTV)"
 
 #: src/docs_inc.c:2267
 msgid "Service specified by service UUID"
-msgstr "Service, der durch die Service-UUID angegeben wird"
+msgstr "Dienst, der durch die Dienst-UUID angegeben wird"
 
 #: src/docs_inc.c:94 src/docs_inc.c:856 src/docs_inc.c:4039
 #: src/docs_inc.c:4678
 msgid "Services"
-msgstr "Services"
+msgstr "Dienste"
 
 #: src/docs_inc.c:4376
 msgid ""
 "Services are automatically pulled from muxes and can be mapped to Channels."
 msgstr ""
-"Services werden automatisch aus den Muxes abgerufen und können Kanälen "
+"Dienste werden automatisch aus den Muxen abgerufen und können Kanälen "
 "zugeordnet werden."
 
 #: src/docs_inc.c:648
@@ -6791,11 +6793,10 @@ msgid ""
 msgstr ""
 "Ganz einfach, weil 'BBC One' an vielen verschiedenen Orten empfangen werden "
 "kann … es kann regionale Varianten auf mehreren Frequenzen geben (also "
-"unterschiedliche Services auf verschiedenen Muxes); es kann über mehr als "
+"unterschiedliche Dienste auf verschiedenen Muxen); es kann über mehr als "
 "eine Quelle empfangen werden (vielleicht über zwei verschiedene Satelliten);"
 " und es kann daher über mehr als ein Gerät empfangen werden (zwei "
-"Satellitenempfänger oder einen Satelliten- und einen terrestrischen "
-"Empfänger)."
+"Satelliten-Tuner oder einen Satelliten- und einen terrestrischen Tuner)."
 
 #: src/docs_inc.c:5668
 msgid "SkySport"
@@ -6814,11 +6815,11 @@ msgid ""
 "‘01:30:01 to 03:00:00’ in the _[Filter duration…]_ field."
 msgstr ""
 "Wenn Sie also nur Filme aus Ihren verfügbaren HD-Kanälen sehen möchten, "
-"wählen Sie im Feld _[Filter-Tag…]_ 'HDTV'und im Feld _[Filter-Inhaltstyp…]_ "
-"'Film / Drama' aus. Wenn Sie möchten, können Sie die Suche anschließend "
-"weiter auf Sendungen mit einer Dauer zwischen 90 Minuten und 3 Stunden "
-"eingrenzen, indem Sie im Feld _[Filter duration…]_ '01:30:01 bis 03:00:00' "
-"auswählen."
+"wählen Sie im Feld _[Filter-Schlagwort…]_ 'HDTV'und im Feld _[Filter-"
+"Inhaltstyp…]_ 'Film / Drama' aus. Wenn Sie möchten, können Sie die Suche "
+"anschließend weiter auf Sendungen mit einer Dauer zwischen 90 Minuten und 3 "
+"Stunden eingrenzen, indem Sie im Feld _[Filter duration…]_ '01:30:01 bis "
+"03:00:00' auswählen."
 
 #: src/docs_inc.c:1044
 msgid "Software-Based CSA Descrambling"
@@ -6933,7 +6934,7 @@ msgstr ""
 
 #: src/docs_inc.c:1310
 msgid "Stop"
-msgstr "Stop"
+msgstr "Stopp"
 
 #: src/docs_inc.c:5880 src/docs_inc.c:5976 src/docs_inc.c:6080
 msgid "Stop time stamp of recording, UNIX epoch"
@@ -7014,7 +7015,7 @@ msgid ""
 "for both live and recorded streams in various formats."
 msgstr ""
 "Je nach Leistungsfähigkeit Ihres Systems wird die Transkodierung in Echtzeit"
-" sowohl für Live- als auch für aufgezeichnete Streams in verschiedenen "
+" sowohl für Live- als auch für aufgenommene Streams in verschiedenen "
 "Formaten unterstützt."
 
 #: src/docs_inc.c:3561
@@ -7180,25 +7181,29 @@ msgstr "Tabellen können wie folgt erstellt werden."
 
 #: src/docs_inc.c:2233
 msgid "Tag index as first key, tag name as second key"
-msgstr "Tag-Index als ersten Schlüssel, Tag-Name als zweiten Schlüssel"
+msgstr "Tag-Index als ersten Schlüssel, Schlagwort-Name als zweiten Schlüssel"
 
 #: src/docs_inc.c:2239
 msgid "Tag name only"
-msgstr "Nur Name des 'Tag'"
+msgstr "Nur Name des 'Schlagwort'"
 
 #: src/docs_inc.c:2185 src/docs_inc.c:2327
 msgid "Tagged channels specified by UUID or tag name"
 msgstr ""
-"Mit Tags versehene Kanäle, die durch eine UUID oder einen Tag-Namen "
+"Mit Tags versehene Kanäle, die durch eine UUID oder einen Schlagwort-Namen "
 "angegeben werden"
 
 #: src/docs_inc.c:2193 src/docs_inc.c:2335
 msgid "Tagged channels specified by short tag ID"
-msgstr "Mit einer kurzen Tag-ID angegebene, mit Tags versehene Kanäle"
+msgstr ""
+"Mit einer kurzen Schlagwort-ID angegebene, mit Schlagwörtern versehene "
+"Kanäle"
 
 #: src/docs_inc.c:2189 src/docs_inc.c:2331
 msgid "Tagged channels specified by tag name"
-msgstr "Mit Tags versehene Kanäle, die durch den Tag-Namen angegeben sind"
+msgstr ""
+"Mit Schlagwörtern versehene Kanäle, die durch den Schlagwort-Namen angegeben"
+" sind"
 
 #: src/docs_inc.c:326
 msgid ""
@@ -7206,9 +7211,9 @@ msgid ""
 "and are configured by the administrator. You can start typing a tag name to "
 "filter the list."
 msgstr ""
-"Tags dienen dazu, Kanäle zu gruppieren - beispielsweise 'Radio' oder 'HDTV' "
-"- und werden vom Administrator eingerichtet. Sie können mit der Eingabe "
-"eines Tag-Namens beginnen, um die Liste zu filtern."
+"Schlagwörter dienen dazu, Kanäle zu gruppieren - beispielsweise 'Radio' oder"
+" 'HDTV' - und werden vom Administrator eingerichtet. Sie können mit der "
+"Eingabe eines Schlagwort-Namens beginnen, um die Liste zu filtern."
 
 #: src/docs_inc.c:4003
 msgid "Teletext Stream Filters"
@@ -7404,16 +7409,16 @@ msgid ""
 "for all matching users having the change parameter flag set are added "
 "together."
 msgstr ""
-"Mit dem Flag _Parameter ändern_ können Sie steuern, welche Parameter "
-"(Berechtigungs-Kennzeichnungen, alle Arten von Profilen, Kanal-Tags und "
-"Bereiche) kombiniert werden, wenn mehrere Einträge mit einem "
-"Benutzernamen/Login übereinstimmen. Wenn Kennzeichnungs-Parameter ändern für"
-" einen Parameter aktiviert (angekreuzt) ist, überschreibt die Einstellung "
-"für diesen Benutzer alle vorherigen Einträge (kann jedoch wiederum durch "
-"einen späteren Eintrag überschrieben werden). Eine Ausnahme bildet die "
-"Option __rights__, bei der die Berechtigungen aller übereinstimmenden "
-"Benutzer, für die das Kennzeichnungs-Parameter ändern gesetzt ist, addiert "
-"werden."
+"Mit der Kennzeichnung _Parameter ändern_ können Sie steuern, welche "
+"Parameter (Berechtigungs-Kennzeichnungen, alle Arten von Profilen, Kanal-"
+"Schlagwörtern und Bereiche) kombiniert werden, wenn mehrere Einträge mit "
+"einem Benutzernamen/Login übereinstimmen. Wenn Kennzeichnungs-Parameter "
+"ändern für einen Parameter aktiviert (angekreuzt) ist, überschreibt die "
+"Einstellung für diesen Benutzer alle vorherigen Einträge (kann jedoch "
+"wiederum durch einen späteren Eintrag überschrieben werden). Eine Ausnahme "
+"bildet die Option __rights__, bei der die Berechtigungen aller "
+"übereinstimmenden Benutzer, für die das Kennzeichnungs-Parameter ändern "
+"gesetzt ist, addiert werden."
 
 #: src/docs_inc.c:5050
 msgid ""
@@ -7421,10 +7426,10 @@ msgid ""
 "note that changing the scheme will not update existing icons, you must "
 "select the channels and use the _[Reset Icon]_ button in the"
 msgstr ""
-"Der _Pfad zum Kanal-Icon_ (oben) muss festgelegt werden, damit die "
+"Der _Pfad zum Kanal-Logo_ (oben) muss festgelegt werden, damit die "
 "Dateinamen generiert werden können. Beachten Sie außerdem, dass durch eine "
-"Änderung des Schemas bereits vorhandene Icons nicht aktualisiert werden. Sie"
-" müssen die Kanäle auswählen und die Schaltfläche _[Icon zurücksetzen]_ im"
+"Änderung des Schemas bereits vorhandene Logos nicht aktualisiert werden. Sie"
+" müssen die Kanäle auswählen und die Schaltfläche _[Logo zurücksetzen]_ im"
 
 #: src/docs_inc.c:1496
 msgid ""
@@ -7458,7 +7463,7 @@ msgid ""
 msgstr ""
 "Die _SAT>IP-Quellennummer_ wird anhand des vom SAT>IP-Client angeforderten "
 "'src'-Parameters zugeordnet. In der Regel (und standardmäßig) ist dieser "
-"Wert 1. Bei Satellitenempfängern bestimmt dieser Wert die Satellitenquelle "
+"Wert 1. Bei Satelliten-Tunern bestimmt dieser Wert die Satellitenquelle "
 "(Satellitenschüssel). Gemäß der Spezifikation entspricht Position 1 = DiseqC"
 " AA, 2 = DiseqC AB, 3 = DiseqC BA und 4 = DiseqC BB."
 
@@ -7581,8 +7586,8 @@ msgid ""
 "The cog (or gear) `⚙` icon allows you to enable/disable a more verbose "
 "output."
 msgstr ""
-"Über das Zahnrad-Icon `⚙` können Sie eine ausführlichere Ausgabe aktivieren "
-"bzw. deaktivieren."
+"Über das Zahnrad-Symbol `⚙` können Sie eine ausführlichere Ausgabe "
+"aktivieren bzw. deaktivieren."
 
 #: src/docs_inc.c:5908 src/docs_inc.c:5996 src/docs_inc.c:6096
 msgid ""
@@ -7792,8 +7797,8 @@ msgid ""
 "The icon next to each entry within the grid indicates the clients connection"
 " status."
 msgstr ""
-"Das Icon neben jedem Eintrag in der Tabelle zeigt den Verbindungsstatus des "
-"Clients an."
+"Das Symbol neben jedem Eintrag in der Tabelle zeigt den Verbindungsstatus "
+"des Clients an."
 
 #: src/docs_inc.c:1476
 msgid ""
@@ -7819,7 +7824,7 @@ msgstr ""
 "Die Benutzeroberfläche besteht aus verschachtelten Registerkarten, sodass "
 "ähnliche Funktionen zusammengefasst sind (z. B. alle Konfigurationselemente "
 "auf der obersten Ebene, darunter dann alle Konfigurationselemente zu einem "
-"bestimmten Thema). Beachten Sie, dass standardmäßig nicht alle "
+"bestimmten Themenbereich). Beachten Sie, dass standardmäßig nicht alle "
 "Registerkarten angezeigt werden; einige sind je nach aktueller"
 
 #: src/docs_inc.c:4053
@@ -7844,8 +7849,8 @@ msgid ""
 "the channel \"BBC One\" on channel number 1 it will be renamed \"MyTV\" with"
 " channel number 155."
 msgstr ""
-"Die Werte des zuletzt zugeordneten Services überschreiben die vom Bouquet "
-"festgelegten Kanalwerte. Wenn beispielsweise der Service 'MyTV' mit der "
+"Die Werte des zuletzt zugeordneten Dienste überschreiben die vom Bouquet "
+"festgelegten Kanalwerte. Wenn beispielsweise der Dienst 'MyTV' mit der "
 "Kanalnummer 155 dem Kanal 'BBC One' auf Kanalnummer 1 zugeordnet wird, wird "
 "dieser in 'MyTV' mit der Kanalnummer 155 umbenannt."
 
@@ -7886,8 +7891,8 @@ msgid ""
 "The map services to channels dialog allows you to control which services are"
 " mapped. The options selected here get passed to the"
 msgstr ""
-"Über das Dialogfeld „Services zu Kanälen zuordnen“ können Sie festlegen, "
-"welche Services zugeordnet werden sollen. Die hier ausgewählten Optionen "
+"Über das Dialogfeld „Dienste zu Kanälen zuordnen“ können Sie festlegen, "
+"welche Dienste zugeordnet werden sollen. Die hier ausgewählten Optionen "
 "werden an die"
 
 #: src/docs_inc.c:1661
@@ -7994,9 +7999,10 @@ msgid ""
 "You can control which parameters are merged, see _Change parameters_"
 msgstr ""
 "Die Berechtigungs-Kennzeichnungen, Streaming-Profile, DVR-"
-"Konfigurationsprofile, Kanal-Tags und Kanalnummernbereiche werden (für alle "
-"übereinstimmenden Zugriffseinträge) zusammengefasst. Sie können festlegen, "
-"welche Parameter zusammengeführt werden sollen; siehe _Parameter ändern_"
+"Konfigurationsprofile, Kanal-Schlagwörtern und Kanalnummernbereiche werden "
+"(für alle übereinstimmenden Zugriffseinträge) zusammengefasst. Sie können "
+"festlegen, welche Parameter zusammengeführt werden sollen; siehe _Parameter "
+"ändern_"
 
 #: src/docs_inc.c:221
 msgid "The program failed to record."
@@ -8067,7 +8073,7 @@ msgstr ""
 
 #: src/docs_inc.c:6214
 msgid "The service is no longer available on this mux."
-msgstr "Der Service ist auf diesem Mux nicht mehr verfügbar."
+msgstr "Der Dienst ist auf diesem Mux nicht mehr verfügbar."
 
 #: src/docs_inc.c:724
 msgid ""
@@ -8104,8 +8110,8 @@ msgid ""
 "The time-based \"Timers\" tab allows you to schedule multiple recordings "
 "based on time and/or day."
 msgstr ""
-"Über die Registerkarte „Timer“ können Sie mehrere Aufnahmen nach Uhrzeit "
-"und/oder Wochentag planen."
+"Über die Registerkarte „Zeitgeber“ können Sie mehrere Aufnahmen nach Uhrzeit"
+" und/oder Wochentag planen."
 
 #: src/docs_inc.c:5032
 msgid "The transliterated channel name in URL encoded ASCII"
@@ -8131,7 +8137,7 @@ msgstr ""
 
 #: src/docs_inc.c:5226
 msgid "The underlying service for the channel is no longer available."
-msgstr "Der dem Kanal zugrunde liegende Service ist nicht mehr verfügbar."
+msgstr "Der dem Kanal zugrunde liegende Dienst ist nicht mehr verfügbar."
 
 #: src/docs_inc.c:656
 msgid ""
@@ -8155,7 +8161,7 @@ msgstr ""
 
 #: src/docs_inc.c:4980 src/docs_inc.c:4982
 msgid "Theme"
-msgstr "Thema"
+msgstr "Designvorlage"
 
 #: src/docs_inc.c:1076
 msgid ""
@@ -8276,7 +8282,7 @@ msgid ""
 msgstr ""
 "Dies kann beliebig benannt werden, entweder als lokaler (file://) oder als "
 "entfernter (http://) Speicherort - beachten Sie jedoch, dass dabei auf ein "
-"Verzeichnis verwiesen wird, da die Picon-Namen automatisch aus den Service-"
+"Verzeichnis verwiesen wird, da die Picon-Namen automatisch aus den Dienst-"
 "Parametern wie Frequenz, Umlaufbahnposition (erforderlich) usw. generiert "
 "werden."
 
@@ -8359,7 +8365,7 @@ msgid ""
 "identifiers that describe the audio stream(s), the video stream(s), the "
 "subtitle stream(s) and language(s), and so on."
 msgstr ""
-"Hier werden die Services angezeigt, sobald Ihre Tuner die Muxes abstimmen, "
+"Hier werden die Dienste angezeigt, sobald Ihre Tuner die Muxe abstimmen, "
 "basierend auf dem Netzwerk, das Sie ihnen als Suchbereich vorgegeben haben. "
 "Denken Sie noch einmal daran, was hier geschieht: Tvheadend weist Ihre "
 "Tuner-Hardware (über die Treiber) an, nacheinander jeden ihr bekannten Mux "
@@ -8478,7 +8484,7 @@ msgid ""
 "accepted when building the EPG for this service."
 msgstr ""
 "Diese Einstellung legt fest, welche Untertabellen der Event Information "
-"Table (EIT) beim Erstellen des EPG für diesen Service berücksichtigt werden."
+"Table (EIT) beim Erstellen des EPG für diesen Dienst berücksichtigt werden."
 
 #: src/docs_inc.c:5410
 msgid ""
@@ -8487,8 +8493,8 @@ msgid ""
 " ."
 msgstr ""
 "Diese Einstellung ist die standardmäßige EIT-Verarbeitungsrichtlinie (Event "
-"Information Table), die auf jeden DVB-Service angewendet wird, dessen eigene"
-" _EIT-Verarbeitung_ auf _Standard_ eingestellt ist."
+"Information Table), die auf jeden DVB-Dienst angewendet wird, dessen eigene "
+"_EIT-Verarbeitung_ auf _Standard_ eingestellt ist."
 
 #: src/docs_inc.c:3985
 msgid ""
@@ -8525,11 +8531,11 @@ msgid ""
 "required by Tvheadend itself, but are useful in media applications such as "
 "Kodi and are a requirement for using Tvheadend with Movian."
 msgstr ""
-"Auf dieser Registerkarte können Sie Kanal-Tags konfigurieren. Tags dienen "
-"dazu, eine Gruppe von Kanälen zu definieren - um sie zu gruppieren, die "
-"Suche zu erleichtern und Ähnliches. Tags werden von Tvheadend selbst nicht "
-"benötigt, sind jedoch in Medienanwendungen wie Kodi nützlich und eine "
-"Voraussetzung für die Nutzung von Tvheadend mit Movian."
+"Auf dieser Registerkarte können Sie Kanal-Schlagwörter konfigurieren. "
+"Schlagwörter dienen dazu, eine Gruppe von Kanälen zu definieren - um sie zu "
+"gruppieren, die Suche zu erleichtern und Ähnliches. Schlagwörter werden von "
+"Tvheadend selbst nicht benötigt, sind jedoch in Medienanwendungen wie Kodi "
+"nützlich und eine Voraussetzung für die Nutzung von Tvheadend mit Movian."
 
 #: src/docs_inc.c:3767
 msgid ""
@@ -8562,7 +8568,8 @@ msgstr ""
 #: src/docs_inc.c:4694
 msgid "This tab is used to configure timeshift properties."
 msgstr ""
-"Auf dieser Registerkarte werden die Timeshift-Eigenschaften konfiguriert."
+"Auf dieser Registerkarte werden die zeitversetzten Aufnahme-Eigenschaften "
+"konfiguriert."
 
 #: src/docs_inc.c:3313
 msgid "This tab is used to configure various debugging options in Tvheadend."
@@ -8582,8 +8589,8 @@ msgid ""
 "This tab is where you configure/manage your adapters/input, networks, muxes "
 "and services."
 msgstr ""
-"Auf dieser Registerkarte können Sie Ihre Adapter/Eingänge, Netzwerke, Muxes "
-"und Services konfigurieren bzw. verwalten."
+"Auf dieser Registerkarte können Sie Ihre Adapter/Eingänge, Netzwerke, Muxe "
+"und Dienste konfigurieren bzw. verwalten."
 
 #: src/docs_inc.c:2740
 msgid ""
@@ -8629,7 +8636,7 @@ msgstr ""
 msgid "This tab shows information about current service mapping activity."
 msgstr ""
 "Auf dieser Registerkarte werden Informationen zu den aktuellen Aktivitäten "
-"im Bereich der Service-Zuordnung angezeigt."
+"im Bereich der Dienst-Zuordnung angezeigt."
 
 #: src/docs_inc.c:3865 src/docs_inc.c:3881
 msgid "This type of grabber executes an internal (local)"
@@ -8678,7 +8685,7 @@ msgstr ""
 
 #: src/docs_inc.c:3369
 msgid "Thread"
-msgstr "Thread"
+msgstr "Thema"
 
 #: src/docs_inc.c:4828
 msgid "Tidy channel name"
@@ -8708,15 +8715,15 @@ msgstr "Zeitprofilierung"
 
 #: src/docs_inc.c:2652
 msgid "Time-based Recording (Timers)"
-msgstr "Zeitgesteuerte Aufname (Timer)"
+msgstr "Zeitgesteuerte Aufname (Zeitgeber)"
 
 #: src/docs_inc.c:2852 src/docs_inc.c:3717
 msgid "Timeshift"
-msgstr "Timeshift"
+msgstr "Zeitversetzte Aufnahme"
 
 #: src/docs_inc.c:2854
 msgid "Timeshift settings"
-msgstr "Timeshift-Einstellungen"
+msgstr "Zeitversetzten Aufnahme-Einstellungen"
 
 #: src/docs_inc.c:2683
 msgid "Title"
@@ -8771,7 +8778,7 @@ msgid ""
 "To create services without probing, _Service ID_ must be set (usually to 1) "
 "and the _Scan after creation_ check box un-ticked."
 msgstr ""
-"Um Services Überprüfung zu erstellen, muss die _Service-ID_ festgelegt "
+"Um Dienste ohne Überprüfung zu erstellen, muss die _Dienst-ID_ festgelegt "
 "werden (in der Regel auf 1) und das Kontrollkästchen _Nach der Erstellung "
 "scannen_ deaktiviert werden."
 
@@ -8866,7 +8873,7 @@ msgid ""
 "To save you from manually entering muxes, Tvheadend includes predefined mux "
 "lists. Please select an option from the list for each network."
 msgstr ""
-"Um Ihnen die manuelle Eingabe von Muxes zu ersparen, enthält Tvheadend "
+"Um Ihnen die manuelle Eingabe von Muxen zu ersparen, enthält Tvheadend "
 "vordefinierte Mux-Listen. Bitte wählen Sie für jedes Netzwerk eine Option "
 "aus der Liste aus."
 
@@ -8875,8 +8882,8 @@ msgid ""
 "To use bouquets, make sure to add and scan all available muxes using the "
 "predefined muxes or manual configuration."
 msgstr ""
-"Um Bouquets zu nutzen, stellen Sie sicher, dass Sie alle verfügbaren Muxes "
-"mithilfe der vordefinierten Muxes oder durch manuelle Konfiguration "
+"Um Bouquets zu nutzen, stellen Sie sicher, dass Sie alle verfügbaren Muxe "
+"mithilfe der vordefinierten Muxe oder durch manuelle Konfiguration "
 "hinzufügen und scannen."
 
 #: src/docs_inc.c:5906 src/docs_inc.c:5994
@@ -8985,7 +8992,7 @@ msgid ""
 "You can download it from the webui at `http://IP:Port/playlist`, e.g. "
 "`http://192.168.0.2:9981/playlist`."
 msgstr ""
-"Tvheadend kann eine Wiedergabeliste aller Ihrer zugeordneten Services "
+"Tvheadend kann eine Wiedergabeliste aller Ihrer zugeordneten Dienste "
 "(Kanäle) erstellen. Sie können diese über die Web-Benutzeroberfläche unter "
 "`http://IP:Port/playlist` herunterladen, z. B. "
 "`http://192.168.0.2:9981/playlist`."
@@ -9018,15 +9025,16 @@ msgid ""
 "Tvheadend is a lightweight, easily-configured, general-purpose TV/video "
 "streaming server and recorder (PVR/DVR) for GNU/Linux, FreeBSD and Android."
 msgstr ""
-"Tvheadend ist ein TV-Streaming-Server und Recorder(PVR/DVR) für GNU/Linux, "
-"FreeBSD und Android."
+"Tvheadend ist ein schlanker, einfach zu konfigurierender, universell "
+"einsetzbarer TV-/Video-Streaming-Server und -Recorder (PVR/DVR) für "
+"GNU/Linux, FreeBSD und Android."
 
 #: src/docs_inc.c:6486
 msgid ""
 "Tvheadend is now scanning for available services. Please wait until the scan"
 " completes.."
 msgstr ""
-"Tvheadend sucht derzeit nach verfügbaren Services. Bitte warten Sie, bis der"
+"Tvheadend sucht derzeit nach verfügbaren Diensten. Bitte warten Sie, bis der"
 " Suchvorgang abgeschlossen ist."
 
 #: src/docs_inc.c:1118
@@ -9046,15 +9054,15 @@ msgstr ""
 
 #: src/docs_inc.c:1502
 msgid "Tvheadend log"
-msgstr "Tvheadend Log"
+msgstr "Tvheadend Protokoll"
 
 #: src/docs_inc.c:720
 msgid ""
 "Tvheadend should now be scanning for available services. Please wait until "
 "the scan completes."
 msgstr ""
-"Tvheadend sollte nun nach verfügbaren Services. Bitte warten Sie, bis der "
-"Suchvorgang abgeschlossen ist."
+"Tvheadend sollte nun nach verfügbaren Diensten suchen. Bitte warten Sie, bis"
+" der Suchvorgang abgeschlossen ist."
 
 #: src/docs_inc.c:3063
 msgid ""
@@ -9102,9 +9110,9 @@ msgid ""
 "limit) access, leading to scan failures."
 msgstr ""
 "Tvheadend überprüft standardmäßig jeden Eintrag in der Wiedergabeliste auf "
-"Service-Informationen. Einige Service-Anbieter lassen eine solche "
-"Überprüfung nicht zu und verweigern den Zugriff (oder begrenzen die "
-"Zugriffsrate), was zu Fehlern beim Scanvorgang führt."
+"Dienst-Informationen. Einige Dienst-Anbieter lassen eine solche Überprüfung "
+"nicht zu und verweigern den Zugriff (oder begrenzen die Zugriffsrate), was "
+"zu Fehlern beim Scanvorgang führt."
 
 #: src/docs_inc.c:6378 src/docs_inc.c:6406
 msgid "Tvheadend.org"
@@ -9253,7 +9261,7 @@ msgstr "Verwenden Sie die DVR-Profileinstellung."
 #: src/docs_inc.c:4820
 msgid "Use fuzzy mapping if merging same name"
 msgstr ""
-"Bei der Zusammenführung gleichnamiger Einträge Fuzzy-Mapping verwenden"
+"Bei der Zusammenführung gleichnamiger Einträge Fuzzy-Zuordnung verwenden"
 
 #: src/docs_inc.c:4822
 msgid "Use fuzzy name comparison when mapping - used with"
@@ -9270,7 +9278,7 @@ msgstr ""
 #: src/docs_inc.c:5062
 msgid "Use service name \"as is\" to generate the filename."
 msgstr ""
-"Verwende den Service-Namen „unverändert“, um den Dateinamen zu generieren."
+"Verwende den Dienstnamen \"unverändert\", um den Dateinamen zu generieren."
 
 #: src/docs_inc.c:5788
 msgid "Use the \"Persistent user interface level\" value as set in"
@@ -9290,10 +9298,10 @@ msgid ""
 "For example, when one AC3 elementary stream is marked to be used with ‘eng’ "
 "language and another rule with the ONE"
 msgstr ""
-"Verwenden Sie diesen Elementarstrom nur einmal pro Service-Typ (z. B. Video,"
-" Audio, Untertitel) und Sprache. Die erste Regel, die erfolgreich "
-"abgeglichen wurde, hat Vorrang. Wenn beispielsweise ein AC3-Elementarstrom "
-"für die Sprache 'eng' gekennzeichnet ist und eine andere Regel mit der EINEN"
+"Verwenden Sie diesen Elementarstrom nur einmal pro Dienst-Typ (z. B. Video, "
+"Audio, Untertitel) und Sprache. Die erste Regel, die erfolgreich abgeglichen"
+" wurde, hat Vorrang. Wenn beispielsweise ein AC3-Elementarstrom für die "
+"Sprache 'eng' gekennzeichnet ist und eine andere Regel mit der EINEN"
 
 #: src/docs_inc.c:4720
 msgid "Use this elementary stream."
@@ -9305,8 +9313,8 @@ msgid ""
 "other customised genre tags into tags recognised by tvheadend."
 msgstr ""
 "Verwenden Sie diese Einstellung, um senderspezifische, länderspezifische "
-"oder andere benutzerdefinierte Genre-Tags in Tags zu übersetzen, die von "
-"tvheadend erkannt werden."
+"oder andere benutzerdefinierte Genre-Schlagwörter in Schlagwörter zu "
+"übersetzen, die von tvheadend erkannt werden."
 
 #: src/docs_inc.c:690
 msgid "Use tuners with .. in the name"
@@ -9392,7 +9400,7 @@ msgstr "Vorbis"
 
 #: src/docs_inc.c:2155 src/docs_inc.c:2245 src/docs_inc.c:2305
 msgid "WHAT"
-msgstr "WHAT"
+msgstr "WAS"
 
 #: src/docs_inc.c:4866
 msgid ""
@@ -9566,9 +9574,9 @@ msgid ""
 "Where you configure mux schedulers - schedule Tvheadend to tune to a "
 "specific mux to receive different types of data, EMMs, EIT etc"
 msgstr ""
-"Hier konfigurieren Sie die Mux-Scheduler - legen Sie fest, dass Tvheadend "
-"auf einen bestimmten Mux umschaltet, um verschiedene Arten von Daten wie "
-"EMMs, EIT usw. zu empfangen."
+"Hier konfigurieren Sie die Mux-Planer - legen Sie fest, dass Tvheadend auf "
+"einen bestimmten Mux umschaltet, um verschiedene Arten von Daten wie EMMs, "
+"EIT usw. zu empfangen."
 
 #: src/docs_inc.c:88
 msgid "Where you configure networks"
@@ -9705,10 +9713,10 @@ msgid ""
 "usually hidden for a reason and are often used for things such as encrypted "
 "guide data for set-top boxes, interactive services, and so on."
 msgstr ""
-"Ja, nicht alle Services erhalten von den Anbietern einen Namen. Diese "
-"Services sind in der Regel aus gutem Grund verborgen und werden häufig für "
-"Zwecke wie verschlüsselte Programmdaten für Set-Top-Boxen, interaktive "
-"Services und Ähnliches genutzt."
+"Ja, nicht alle Dienste erhalten von den Anbietern einen Namen. Diese Dienste"
+" sind in der Regel aus gutem Grund verborgen und werden häufig für Zwecke "
+"wie verschlüsselte Programmdaten für Set-Top-Boxen, interaktive Dienste und "
+"Ähnliches genutzt."
 
 #: src/docs_inc.c:4530
 msgid ""
@@ -9764,7 +9772,8 @@ msgid ""
 "tvh_class_doc, tvh_include and tvh_class_items tags."
 msgstr ""
 "Sie können Dokumentation/Elemente aus anderen Markdown-Dateien einbinden, "
-"indem Sie die Tags tvh_class_doc, tvh_include und tvh_class_items verwenden."
+"indem Sie die Kennzeichnungen tvh_class_doc, tvh_include und tvh_class_items"
+" verwenden."
 
 #: src/docs_inc.c:3231
 msgid ""
@@ -9776,7 +9785,7 @@ msgid ""
 "instead, you can do so by removing the /play/ path from the URL - see URL "
 "Syntax for more info."
 msgstr ""
-"Sie können einen Stream abspielen, indem Sie auf das Wiedergabe-Icon "
+"Sie können einen Stream abspielen, indem Sie auf das Wiedergabe-Symbol "
 "klicken. Dadurch wird automatisch ein geeigneter Player gestartet; "
 "andernfalls müssen Sie die Wiedergabeliste manuell öffnen, um die Wiedergabe"
 " zu starten (in der Regel durch einen Doppelklick auf die heruntergeladene "
@@ -9935,9 +9944,9 @@ msgid ""
 "configuration and on what your broadcaster sends. Options for the _Duration_"
 " are as follows:"
 msgstr ""
-"_Titel_, _Kanal_, _Tag_ und _Inhaltstyp_ hängen von Ihrer Konfiguration und "
-"den von Ihrem Sender übermittelten Daten ab. Für die _Dauer_ stehen folgende"
-" Optionen zur Verfügung:"
+"_Titel_, _Kanal_, _Schlagwort_ und _Inhaltstyp_ hängen von Ihrer "
+"Konfiguration und den von Ihrem Sender übermittelten Daten ab. Für die "
+"_Dauer_ stehen folgende Optionen zur Verfügung:"
 
 #: src/docs_inc.c:1796
 msgid "__ : Clear all \"Uncorrected Blocks\", \"BER\", etc stats."
@@ -9958,8 +9967,8 @@ msgid ""
 "or make adjustments to the channel, tag, or similar."
 msgstr ""
 "__ Registerkarte. Verwenden Sie diesen Editor, wenn Sie eine automatische "
-"Aufnahme vorübergehend deaktivieren oder Anpassungen am Kanal, am Tag oder "
-"Ähnlichem vornehmen möchten."
+"Aufnahme vorübergehend deaktivieren oder Anpassungen am Kanal, am Schlagwort"
+" oder Ähnlichem vornehmen möchten."
 
 #: src/docs_inc.c:1765
 msgid "__Active__ : Progress bar indicating mapping status."
@@ -9971,8 +9980,7 @@ msgid ""
 "service's _own_ multiplex. Describes the service itself."
 msgstr ""
 "__EIT des eigentlichen Transportstroms__ (`0x4e` / `0x50–0x5f`) – wird vom "
-"_eigenen_ Multiplex des Dienstes ausgestrahlt. Beschreibt den Service "
-"selbst."
+"_eigenen_ Multiplex des Dienstes ausgestrahlt. Beschreibt den Dienst selbst."
 
 #: src/docs_inc.c:418
 msgid "__Age__ : Age rating of the program."
@@ -9980,7 +9988,7 @@ msgstr "__Age__: Altersfreigabe der Sendung."
 
 #: src/docs_inc.c:6464
 msgid "__Assign Predefined Muxes to Networks__"
-msgstr "__Vordefinierte Muxes Netzwerken zuweisen__"
+msgstr "__Vordefinierte Muxe an Netzwerke zuweisen__"
 
 #: src/docs_inc.c:6270
 msgid ""
@@ -10013,15 +10021,15 @@ msgid ""
 "Tvheadend can use these to automatically manage and keep your channels up-"
 "to-date. If you would like to use bouquets see"
 msgstr ""
-"__Bouquets__: Viele Service-Anbieter - vor allem solche, die Satelliten "
-"nutzen - verwenden Bouquets-Programmpakete für die Kanalverwaltung, und "
-"genau wie eine herkömmliche Set-Top-Box kann Tvheadend diese nutzen, um Ihre"
-" Kanäle automatisch zu verwalten und auf dem neuesten Stand zu halten. Wenn "
+"__Bouquets__: Viele Dienste-Anbieter - vor allem solche, die Satelliten "
+"nutzen - verwenden Sender-Gruppen-Pakete für die Kanalverwaltung, und genau "
+"wie eine herkömmliche Set-Top-Box kann Tvheadend diese nutzen, um Ihre "
+"Kanäle automatisch zu verwalten und auf dem neuesten Stand zu halten. Wenn "
 "Sie Bouquets nutzen möchten, lesen Sie bitte"
 
 #: src/docs_inc.c:1708
 msgid "__Cancel Icon !"
-msgstr "__Abbruch Icon !"
+msgstr "__Abbruch Symbol !"
 
 #: src/docs_inc.c:1863
 msgid "__Channel__ : The name of the"
@@ -10055,7 +10063,7 @@ msgstr "__Client-Port__: Der Port des Client-Geräts."
 
 #: src/docs_inc.c:808
 msgid "__Configuration -> DVB Inputs -> Muxes__"
-msgstr "__Konfiguration -> DVB-Eingänge -> Muxes__"
+msgstr "__Konfiguration -> DVB-Eingänge -> Muxe__"
 
 #: src/docs_inc.c:782
 msgid "__Configuration -> DVB Inputs -> Networks__"
@@ -10063,7 +10071,7 @@ msgstr "__Konfiguration -> DVB-Eingänge -> Netzwerke__"
 
 #: src/docs_inc.c:842 src/docs_inc.c:850
 msgid "__Configuration -> DVB Inputs -> Services__"
-msgstr "__Konfiguration -> DVB-Eingänge -> Services__"
+msgstr "__Konfiguration -> DVB-Eingänge -> Dienste__"
 
 #: src/docs_inc.c:764 src/docs_inc.c:798
 msgid "__Configuration -> DVB Inputs -> TV Adapters__"
@@ -10164,7 +10172,7 @@ msgstr ""
 #: src/docs_inc.c:1763
 msgid "__Failed__ : Number of services that failed to be mapped."
 msgstr ""
-"__Fehlgeschlagen__: Anzahl der Services, deren Zuordnung fehlgeschlagen ist."
+"__Fehlgeschlagen__: Anzahl der Dienste, deren Zuordnung fehlgeschlagen ist."
 
 #: src/docs_inc.c:1090
 msgid ""
@@ -10205,15 +10213,15 @@ msgstr ""
 
 #: src/docs_inc.c:1761
 msgid "__Ignored__ : Number of services ignored."
-msgstr "__Ignoriert__: Anzahl der ignorierten Services."
+msgstr "__Ignoriert__: Anzahl der ignorierten Dienste."
 
 #: src/docs_inc.c:1798
 msgid "__Input__ : Device used to receive the stream."
-msgstr "__Input__ : Gerät, das zum Empfang des Streams verwendet wird."
+msgstr "__Eingang__ : Gerät, das zum Empfang des Streams verwendet wird."
 
 #: src/docs_inc.c:1903
 msgid "__Input__ : The input data rate in kb/s."
-msgstr "__Input__: Die Eingangsdatenrate in kb/s."
+msgstr "__Eingabe__: Die Eingangsdatenrate in kb/s."
 
 #: src/docs_inc.c:4199
 msgid "__It does not have any user configurable options.__"
@@ -10221,11 +10229,11 @@ msgstr "__Es gibt keine vom Benutzer konfigurierbaren Optionen.__"
 
 #: src/docs_inc.c:6454
 msgid "__Map Services to Channels__"
-msgstr "__Zuordnung von Services zu Kanälen__"
+msgstr "__Zuordnung von Dienste zu Kanälen__"
 
 #: src/docs_inc.c:1759
 msgid "__Mapped__ : Number of services mapped."
-msgstr "__Mapped__: Anzahl der zugeordneten Services."
+msgstr "__Zugeordnet__: Anzahl der zugeordneten Dienste."
 
 #: src/docs_inc.c:4536
 msgid ""
@@ -10295,7 +10303,7 @@ msgstr ""
 "\"actual-TS observed\" gilt pro Sitzung und wird beim Neustart von tvheadend"
 " zurückgesetzt. Für einen kurzen Zeitraum beim Start kann other-TS den "
 "detaillierten EPG kurzzeitig überschreiben, bis der eigene actual-TS "
-"Zeitplan jedes Services in der neuen Sitzung erneut erfasst wird. DVR-"
+"Zeitplan jedes Dienstes in der neuen Sitzung erneut erfasst wird. DVR-"
 "Einträge, deren Verknüpfung zu einem EPG-Ereignis vor dem Neustart "
 "hergestellt wurde, werden durch den bestehenden Fuzzy-Match-Fallback in "
 "`dvr_entry_fuzzy_match` wiederhergestellt, sobald die actual-TS Daten "
@@ -10336,7 +10344,7 @@ msgstr ""
 "Platzhalter zugeordnet und nicht dem fortgesetzten Eintrag, sodass die "
 "Aufnahme zur ursprünglich geplanten Zeit endet. Im Normalbetrieb (ohne "
 "Neustart) korrigiert sich Adaptive nach dem Eintreffen der ersten actual-TS "
-"Daten selbst, und der Platzhalter wird anschließend für diesen Service "
+"Daten selbst, und der Platzhalter wird anschließend für diesen Dienst "
 "dauerhaft herausgefiltert."
 
 #: src/docs_inc.c:5416
@@ -10441,7 +10449,7 @@ msgstr ""
 
 #: src/docs_inc.c:1869
 msgid "__Service__ : The service used by the subscription."
-msgstr "__Service__: Der vom Abonnement genutzte Service."
+msgstr "__Dienst__: Der vom Abonnement genutzte Dienst."
 
 #: src/docs_inc.c:1828
 msgid ""
@@ -10496,7 +10504,7 @@ msgstr ""
 
 #: src/docs_inc.c:1792
 msgid "__Sweep/Clean Icon !"
-msgstr "__Kehren/Reinigen Icon !"
+msgstr "__Kehren/Reinigen Symbol !"
 
 #: src/docs_inc.c:1621
 msgid "__This is definition list formatting__ : with a subsequent explanation"
@@ -10608,7 +10616,7 @@ msgid ""
 "to channels manually.__"
 msgstr ""
 "__Sie können diesen Schritt überspringen (aktivieren Sie das "
-"Kontrollkästchen \"Alle Services zuordnen\" nicht) und die Services manuell "
+"Kontrollkästchen \"Alle Dienste zuordnen\" nicht) und die Dienste manuell "
 "den Kanälen zuordnen.__"
 
 #: src/docs_inc.c:6458
@@ -10617,7 +10625,7 @@ msgid ""
 "to channels manually.__"
 msgstr ""
 "__Sie können diesen Schritt überspringen (aktivieren Sie nicht das "
-"Kontrollkästchen „Alle Services zuordnen“) und die Services manuell den "
+"Kontrollkästchen „Alle Dienste zuordnen“) und die Dienste manuell den "
 "Kanälen zuordnen.__"
 
 #: src/docs_inc.c:2082
@@ -10640,8 +10648,8 @@ msgstr ""
 "__zum Herunterladen__ fehlt noch die eindeutige, deduplizierte Anzahl; "
 "Bildanbieter begrenzen die Zugriffsrate in der Regel pro IP-Adresse, sodass "
 "das Ausfüllen eines umfangreichen Leitfadens zu Recht mehrere Stunden dauert"
-" - das Tool gibt eine grobe Schätzung auf Basis der nachhaltig möglichen "
-"Rate an."
+" - das Werkezeug gibt eine grobe Schätzung auf Basis der nachhaltig "
+"möglichen Rate an."
 
 #: src/docs_inc.c:5766
 msgid "`$2A` would insert `02` into the file name."
@@ -10664,12 +10672,13 @@ msgid ""
 "`tv_imagecache_audit.py` is a small command-line developer tool, shipped in "
 "the `support/` directory of the source tree, that cross-checks what the"
 msgstr ""
-"`tv_imagecache_audit.py` ist ein kleines Befehlszeilen-Entwicklertool, das "
-"im Verzeichnis `support/` des Quellcodes enthalten ist und überprüft, ob die"
+"`tv_imagecache_audit.py` ist ein kleines Befehlszeilen-Entwickler-Werkzeug, "
+"welches im Verzeichnis `support/` des Quellcodes enthalten ist und "
+"überprüft, ob die"
 
 #: src/docs_inc.c:3423
 msgid "access"
-msgstr "Zugang"
+msgstr "Zugriff"
 
 #: src/docs_inc.c:1060 src/docs_inc.c:4920 src/docs_inc.c:4930
 #: src/docs_inc.c:4940 src/docs_inc.c:4962 src/docs_inc.c:6252
@@ -10713,7 +10722,7 @@ msgid ""
 "available. Tvheadend will parse the NIT then add the newly discovered muxes "
 "automatically."
 msgstr ""
-"verfügbar. Tvheadend wertet die NIT aus und fügt die neu erkannten Muxes "
+"verfügbar. Tvheadend wertet die NIT aus und fügt die neu erkannten Muxe "
 "anschließend automatisch hinzu."
 
 #: src/docs_inc.c:1086
@@ -10761,7 +10770,7 @@ msgstr "caclient"
 
 #: src/docs_inc.c:3813
 msgid "capabilities."
-msgstr "Fähigkeiten"
+msgstr "Fähigkeiten."
 
 #: src/docs_inc.c:3595
 msgid "capmt"
@@ -10863,7 +10872,7 @@ msgstr "Entschlüsselungs-EMM"
 
 #: src/docs_inc.c:1755
 msgid "dialog determines how services are mapped."
-msgstr "Dialogfeld legt fest, wie Services zugeordnet werden."
+msgstr "Dialogfeld legt fest, wie Dienste zugeordnet werden."
 
 #: src/docs_inc.c:1170
 msgid "dialog."
@@ -10883,7 +10892,7 @@ msgstr "Dokumentation"
 
 #: src/docs_inc.c:6388 src/docs_inc.c:6416
 msgid "donate"
-msgstr "Spenden"
+msgstr "spenden"
 
 #: src/docs_inc.c:3635
 msgid "dvb"
@@ -10959,7 +10968,7 @@ msgstr "für britische DVB-T-Sender"
 
 #: src/docs_inc.c:858
 msgid "for a detailed look into service mapping."
-msgstr "für einen detaillierten Einblick in das Service-Mapping."
+msgstr "für einen detaillierten Einblick in die Dienst-Zuordnung."
 
 #: src/docs_inc.c:942
 msgid "for a full list."
@@ -10979,7 +10988,7 @@ msgstr "für Details."
 
 #: src/docs_inc.c:4680
 msgid "for more details on service mapping."
-msgstr "für mehr Details zur Service-Zuordnung."
+msgstr "für mehr Details zur Dienst-Zuordnung."
 
 #: src/docs_inc.c:237
 msgid "for more info."
@@ -10995,7 +11004,7 @@ msgstr "für weltweite Satelliteninformationen."
 
 #: src/docs_inc.c:5100
 msgid "force service type to 1"
-msgstr "erzwinge Service-Typ auf 1"
+msgstr "erzwinge Dienst-Typ auf 1"
 
 #: src/docs_inc.c:5268
 msgid "format."
@@ -11114,7 +11123,7 @@ msgstr "bezeichnet den Tuner (in diesem Fall"
 
 #: src/docs_inc.c:4392
 msgid "information icon will display service details."
-msgstr "Über das Informations-Icon werden Details zum Service angezeigt."
+msgstr "Über das Informations-Symbol werden Details zum Dienst angezeigt."
 
 #: src/docs_inc.c:3655
 msgid "iptv"
@@ -11422,17 +11431,17 @@ msgstr "Abschnitt in der Datei oscam.conf:"
 
 #: src/docs_inc.c:2265 src/docs_inc.c:3551
 msgid "service"
-msgstr "service"
+msgstr "Dienst"
 
 #: src/docs_inc.c:3563
 msgid "service-mapper"
-msgstr "Service Mapper"
+msgstr "Dienst-Zuordner"
 
 #: src/docs_inc.c:5366
 msgid "setting under EPG Grabber → OTA. Use this for most services."
 msgstr ""
 "Einstellung unter EPG Grabber → „OTA“. Verwenden Sie diese Einstellung für "
-"die meisten Services."
+"die meisten Dienste."
 
 #: src/docs_inc.c:3415
 msgid "settings"
@@ -11465,8 +11474,8 @@ msgstr "Registerkarte, um sie neu zu generieren."
 #: src/docs_inc.c:4670
 msgid "tab when you press the _[Map services]_ button."
 msgstr ""
-"Registerkarte, die angezeigt wird, wenn Sie auf die Schaltfläche _[Karten-"
-"Services]_ klicken."
+"Registerkarte, die angezeigt wird, wenn Sie auf die Schaltfläche _[Dienst-"
+"Zuordnung]_ klicken."
 
 #: src/docs_inc.c:6234
 msgid ""
@@ -11582,8 +11591,8 @@ msgid ""
 "the subscription is using - if the subscription is streaming a service/mux "
 "this cell will be blank."
 msgstr ""
-"das Abonnement nutzt - wenn das Abonnement einen Service/Mux streamt, bleibt"
-" dieses Feld leer."
+"das Abonnement nutzt - wenn das Abonnement einen Dienst/Mux streamt, bleibt "
+"dieses Feld leer."
 
 #: src/docs_inc.c:1875
 msgid "the subscription is using."
@@ -11611,7 +11620,7 @@ msgstr "Zeit"
 
 #: src/docs_inc.c:3715
 msgid "timeshift"
-msgstr "timeshift"
+msgstr "Zeitversetzte Aufnahme"
 
 #: src/docs_inc.c:5288
 msgid "tmdb"
