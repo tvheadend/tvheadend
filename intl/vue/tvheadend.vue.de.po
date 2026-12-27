@@ -3474,7 +3474,7 @@ msgstr "Öffne den Live-Kanal in deinem externen Media-Player"
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:612
 msgid "Open the recording in your external media player"
-msgstr "Öffne die Aufnahme in deinem externen Medienplayer."
+msgstr "Öffne die Aufnahme in deinem externen Media-Player."
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:734
 msgid "Open this event's DVR entry"
@@ -4548,7 +4548,7 @@ msgstr "Kurzveranstaltungen"
 
 #: src/webui/static-vue/src/components/BandwidthChartBody.vue:127
 msgid "Show"
-msgstr "Show"
+msgstr "Anzeigen"
 
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:583
 msgid "Show EPG events related to the selected upcoming recording"
@@ -5523,7 +5523,7 @@ msgstr "Ihre geplanten und abgeschlossenen Aufnahmen."
 #: src/webui/static-vue/src/views/status/StreamView.vue:72
 #: src/webui/static-vue/src/views/status/SubscriptionsView.vue:50
 msgid "all"
-msgstr "Alle"
+msgstr "alle"
 
 #: src/webui/static-vue/src/views/AboutView.vue:237
 #: src/webui/static-vue/src/views/AboutView.vue:263
