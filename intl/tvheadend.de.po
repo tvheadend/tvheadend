@@ -758,7 +758,7 @@ msgstr ""
 
 #: src/transcoding/codec/profile_video_class.c:282
 msgid "Allow control for scaling Up&Down, Up or Down"
-msgstr "Steurung erlauben für Skalierung Hoch&Runter, Hoch oder Runter"
+msgstr "Steuerung erlauben für Skalierung Hoch & Herunter, Hoch oder Herunter"
 
 #: src/input/mpegts/linuxdvb/linuxdvb_ca.c:642
 msgid "Allow high bitrate mode (CI+ CAMs only)."
@@ -2447,7 +2447,7 @@ msgstr "DVR Log Aufbewahrung"
 
 #: src/profile.c:261
 msgid "DVR override: high"
-msgstr "DVR Überschreibung Hoch"
+msgstr "DVR Überschreibung: Hoch"
 
 #: src/profile.c:260
 msgid "DVR override: important"
@@ -2665,11 +2665,11 @@ msgstr ""
 
 #: src/transcoding/codec/profile_video_class.c:310
 msgid "Deinterlace"
-msgstr "Entflechten"
+msgstr "Zeilenentflechtung"
 
 #: src/transcoding/codec/profile_video_class.c:351
 msgid "Deinterlace fields only"
-msgstr "Nur Felder entflechten"
+msgstr "Nur Halbbilder entflechten"
 
 #: src/transcoding/codec/profile_video_class.c:335
 msgid "Deinterlace rate type"
@@ -2677,7 +2677,7 @@ msgstr "Art der Deinterlacing-Rate"
 
 #: src/transcoding/codec/profile_video_class.c:311
 msgid "Deinterlace."
-msgstr "Entflechten."
+msgstr "Zeilenentflechtung."
 
 #: src/input/mpegts/mpegts_mux_dvb.c:211 src/input/mpegts/mpegts_mux_dvb.c:308
 #: src/input/mpegts/mpegts_mux_dvb.c:465 src/input/mpegts/mpegts_mux_dvb.c:600
@@ -2963,7 +2963,7 @@ msgstr "Kanalnummern des Anbieters nicht benutzen."
 
 #: src/transcoding/codec/profile_video_class.c:31
 msgid "Down (only)"
-msgstr "Abwärts (nur)"
+msgstr "Herunter (nur)"
 
 #: src/epg.c:2055 src/epg.c:2062 src/epg.c:2063
 msgid "Drama"
@@ -11489,11 +11489,11 @@ msgstr "Zurücksetzen (Standard)"
 
 #: src/transcoding/codec/profile_video_class.c:29
 msgid "Up & Down"
-msgstr "Hoch & Runter"
+msgstr "Hoch & Herunter"
 
 #: src/transcoding/codec/profile_video_class.c:30
 msgid "Up (only)"
-msgstr "Aufwärts (nur)"
+msgstr "Hoch (nur)"
 
 #: src/descrambler/cclient.c:1424
 msgid "Update Entitlement Management Messages from one mux only."
