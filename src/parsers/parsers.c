@@ -1046,6 +1046,403 @@ static void parse_pes_ac3(parser_t *t, parser_es_t *st,
 
 
 /**
+ * AC-4 audio parser (ETSI TS 103 190-2)
+ */
+
+/* frame duration (90kHz clock) by frame_rate_index at 48kHz, 0 = reserved */
+static const uint16_t ac4_duration_tab[16] = {
+  3754, 3750, 3600, 3003, 3000, 1877, 1875, 1800,
+  1502, 1500, 900,  751,  750,  3840, 0,    0
+};
+
+/* channel_mode: prefix code, its length and the number of channels */
+static const struct {
+  uint16_t code;
+  uint8_t  bits;
+  uint8_t  channels;
+} ac4_channel_mode_tab[] = {
+  { 0x000, 1, 1  }, { 0x002, 2, 2  }, { 0x00c, 4, 3  }, { 0x00d, 4, 5  },
+  { 0x00e, 4, 6  }, { 0x078, 7, 7  }, { 0x079, 7, 8  }, { 0x07a, 7, 7  },
+  { 0x07b, 7, 8  }, { 0x07c, 7, 7  }, { 0x07d, 7, 8  }, { 0x0fc, 8, 11 },
+  { 0x0fd, 8, 12 }, { 0x1fc, 9, 13 }, { 0x1fd, 9, 14 }, { 0x1fe, 9, 24 },
+};
+
+/**
+ * Sync word of an AC-4 sync frame: 0xAC40, or 0xAC41 when a CRC word
+ * follows the frame
+ */
+static int
+ac4_sync_word(const uint8_t *buf)
+{
+  return buf[0] == 0xac && (buf[1] & 0xfe) == 0x40;
+}
+
+/**
+ * Size of the AC-4 sync frame at buf (7 bytes): the sync word, the frame
+ * size in 16 bits or, after 0xFFFF, in 24, the frame and the CRC word.
+ * Returns 0 when there is no sync word.
+ */
+static int
+ac4_sync_frame(const uint8_t *buf, int *hlen)
+{
+  int size;
+
+  if (!ac4_sync_word(buf))
+    return 0;
+  size = (buf[2] << 8) | buf[3];
+  *hlen = 4;
+  if (size == 0xffff) {
+    size = (buf[4] << 16) | (buf[5] << 8) | buf[6];
+    *hlen = 7;
+  }
+  if (size == 0)
+    return 0;
+  return *hlen + size + (buf[1] & 1) * 2;
+}
+
+static uint32_t
+ac4_variable_bits(bitstream_t *bs, int n)
+{
+  uint32_t v = 0;
+  int i;
+
+  for (i = 0; i < 8; i++) {
+    v += read_bits(bs, n);
+    if (!read_bits1(bs))
+      break;
+    v = (v << n) + (1 << n);
+  }
+  return v;
+}
+
+static void
+ac4_emdf_info(bitstream_t *bs)
+{
+  static const uint8_t protection_bits[4] = { 0, 8, 32, 128 };
+  int primary;
+  int secondary;
+
+  if (read_bits(bs, 2) == 3)          // emdf_version
+    ac4_variable_bits(bs, 2);
+  if (read_bits(bs, 3) == 7)          // key_id
+    ac4_variable_bits(bs, 3);
+  if (read_bits1(bs) && read_bits(bs, 2) == 3) // substream_index
+    ac4_variable_bits(bs, 2);
+  primary   = read_bits(bs, 2);
+  secondary = read_bits(bs, 2);
+  skip_bits(bs, protection_bits[primary] + protection_bits[secondary]);
+}
+
+static void
+ac4_sgi_specifier(bitstream_t *bs)
+{
+  if (read_bits(bs, 3) == 7)          // group_index
+    ac4_variable_bits(bs, 2);
+}
+
+/**
+ * frame_rate_multiply_info(), returns the frame_rate_factor
+ */
+static int
+ac4_frame_rate_factor(bitstream_t *bs, int frame_rate_index)
+{
+  if (frame_rate_index >= 2 && frame_rate_index <= 4) {
+    if (!read_bits1(bs))              // b_multiplier
+      return 1;
+    return read_bits1(bs) ? 4 : 2;    // multiplier_bit
+  }
+  if (frame_rate_index <= 1 ||
+      (frame_rate_index >= 7 && frame_rate_index <= 9))
+    return read_bits1(bs) ? 2 : 1;    // b_multiplier
+  return 1;
+}
+
+/**
+ * frame_rate_multiply_info() and frame_rate_fractions_info()
+ */
+static void
+ac4_frame_rate_info(bitstream_t *bs, int frame_rate_index)
+{
+  int factor = ac4_frame_rate_factor(bs, frame_rate_index);
+
+  if (frame_rate_index >= 5 && frame_rate_index <= 9 && factor == 1)
+    skip_bits1(bs);                   // b_frame_rate_fraction
+  if (frame_rate_index >= 10 && frame_rate_index <= 12 && read_bits1(bs))
+    skip_bits1(bs);                   // b_frame_rate_fraction_is_4
+}
+
+/**
+ * The substream groups of a presentation, returns 0 for a
+ * presentation_config that carries other data
+ */
+static int
+ac4_presentation_groups(bitstream_t *bs, int single, int config)
+{
+  int i;
+  int n;
+
+  if (single) {
+    ac4_sgi_specifier(bs);
+    return 1;
+  }
+  skip_bits1(bs);                     // b_multi_pid
+  if (config > 5)
+    return 0;                         // presentation_config_ext_info
+  n = config <= 2 ? 2 : 3;
+  if (config == 5) {
+    n = read_bits(bs, 2) + 2;         // n_substream_groups
+    if (n == 5)
+      n += ac4_variable_bits(bs, 2);
+  }
+  for (i = 0; i < n && !bs_eof(bs); i++)
+    ac4_sgi_specifier(bs);
+  return 1;
+}
+
+static void
+ac4_add_emdf_substreams(bitstream_t *bs)
+{
+  int i;
+  int n;
+
+  n = read_bits(bs, 2);               // n_add_emdf_substreams
+  if (n == 0)
+    n = ac4_variable_bits(bs, 2) + 4;
+  for (i = 0; i < n && !bs_eof(bs); i++)
+    ac4_emdf_info(bs);
+}
+
+/**
+ * ac4_presentation_v1_info(), returns 0 when it cannot be skipped
+ */
+static int
+ac4_presentation_v1_info(bitstream_t *bs, int frame_rate_index)
+{
+  int single;
+  int config = 0;
+  int more;
+  int add_emdf;
+
+  single = read_bits1(bs);            // b_single_substream_group
+  if (!single) {
+    config = read_bits(bs, 3);        // presentation_config
+    if (config == 7)
+      config += ac4_variable_bits(bs, 2);
+  }
+  do {
+    more = read_bits1(bs);            // presentation_version
+  } while (more);
+  if (!single && config == 6) {
+    ac4_add_emdf_substreams(bs);
+    return 1;
+  }
+  skip_bits(bs, 3);                   // mdcompat
+  if (read_bits1(bs))                 // b_presentation_id
+    ac4_variable_bits(bs, 2);
+  ac4_frame_rate_info(bs, frame_rate_index);
+  ac4_emdf_info(bs);
+  if (read_bits1(bs))                 // b_presentation_filter
+    skip_bits1(bs);                   // b_enable_presentation
+  if (!ac4_presentation_groups(bs, single, config))
+    return 0;
+  skip_bits1(bs);                     // b_pre_virtualized
+  add_emdf = read_bits1(bs);          // b_add_emdf_substreams
+  skip_bits(bs, 2);                   // b_alternative, b_pres_ndot
+  if (read_bits(bs, 2) == 3)          // substream_index
+    ac4_variable_bits(bs, 2);
+  if (add_emdf)
+    ac4_add_emdf_substreams(bs);
+  return 1;
+}
+
+/**
+ * ac4_substream_group_info() up to b_channel_coded, returns that flag
+ */
+static int
+ac4_substream_group_channel_coded(bitstream_t *bs)
+{
+  skip_bits(bs, 2);                   // b_substreams_present, b_hsf_ext
+  if (!read_bits1(bs) &&              // b_single_substream
+      read_bits(bs, 2) + 2 == 5)      // n_lf_substreams
+    ac4_variable_bits(bs, 2);
+  return read_bits1(bs);              // b_channel_coded
+}
+
+/**
+ * channel_mode of ac4_substream_info_chan(), returns the channels or 0
+ */
+static int
+ac4_channel_mode(bitstream_t *bs)
+{
+  static const uint8_t top_channels[4] = { 0, 2, 2, 4 };
+  int bits;
+  int code = 0;
+  int channels = 0;
+  size_t i;
+
+  for (bits = 1; bits <= 9 && !channels; bits++) {
+    code = (code << 1) | read_bits1(bs);
+    for (i = 0; i < ARRAY_SIZE(ac4_channel_mode_tab); i++)
+      if (ac4_channel_mode_tab[i].bits == bits &&
+          ac4_channel_mode_tab[i].code == code)
+        channels = ac4_channel_mode_tab[i].channels;
+  }
+  if (channels < 11 || channels > 14)
+    return channels;
+  /* 7.x.4 and 9.x.4: which of the channels are present */
+  if (!read_bits1(bs))                // b_4_back_channels_present
+    channels -= 2;
+  if (!read_bits1(bs))                // b_centre_present
+    channels -= 1;
+  return channels - (4 - top_channels[read_bits(bs, 2)]);
+}
+
+/**
+ * Channels of the first substream group of the frame, 0 when the table
+ * of contents does not tell them (objects, bitstream versions 0 and 1)
+ */
+static int
+ac4_channels(bitstream_t *bs, int version, int frame_rate_index,
+             int presentations)
+{
+  int i;
+
+  if (version <= 1)
+    return 0;
+  if (read_bits1(bs)) {               // b_program_id
+    skip_bits(bs, 16);                // short_program_id
+    if (read_bits1(bs))               // b_program_uuid_present
+      skip_bits(bs, 128);
+  }
+  for (i = 0; i < presentations; i++)
+    if (bs_eof(bs) || !ac4_presentation_v1_info(bs, frame_rate_index))
+      return 0;
+  if (!ac4_substream_group_channel_coded(bs) || bs_eof(bs))
+    return 0;
+  return ac4_channel_mode(bs);
+}
+
+/**
+ * Frame duration (90kHz clock), 0 for a reserved frame rate
+ */
+static int
+ac4_frame_duration(int rate, int frame_rate_index)
+{
+  if (rate == 48000)
+    return ac4_duration_tab[frame_rate_index];
+  /* 44.1kHz has the one frame rate: 2048 samples per frame */
+  return frame_rate_index == 13 ? 90000 * 2048 / 44100 : 0;
+}
+
+/**
+ * Inspect ac4_toc() of the frame: sample rate, frame duration, channels
+ */
+static int
+ac4_toc(const uint8_t *buf, int len, int *rate, int *duration, int *channels)
+{
+  bitstream_t bs;
+  int version;
+  int frame_rate_index;
+  int presentations = 1;
+
+  init_rbits(&bs, buf, len * 8);
+  version = read_bits(&bs, 2);        // bitstream_version
+  if (version == 3)
+    version += ac4_variable_bits(&bs, 2);
+  skip_bits(&bs, 10);                 // sequence_counter
+  if (read_bits1(&bs) &&              // b_wait_frames
+      read_bits(&bs, 3) > 0)          // wait_frames
+    skip_bits(&bs, 2);                // br_code
+  *rate = read_bits1(&bs) ? 48000 : 44100; // fs_index
+  frame_rate_index = read_bits(&bs, 4);
+  skip_bits1(&bs);                    // b_iframe_global
+  if (!read_bits1(&bs))               // b_single_presentation
+    presentations = read_bits1(&bs) ? ac4_variable_bits(&bs, 2) + 2 : 0;
+  if (read_bits1(&bs) &&              // b_payload_base
+      read_bits(&bs, 5) + 1 == 0x20)  // payload_base_minus1
+    ac4_variable_bits(&bs, 3);
+  if (bs_eof(&bs))
+    return 0;
+
+  *duration = ac4_frame_duration(*rate, frame_rate_index);
+  if (*duration == 0)
+    return 0;
+
+  /* objects have no channel layout: taken as stereo */
+  *channels = ac4_channels(&bs, version, frame_rate_index, presentations);
+  if (*channels == 0)
+    *channels = 2;
+  return 1;
+}
+
+/**
+ * The AC-4 frame at buf: its size when the next sync word follows it or
+ * it ends the data, 0 when there is none
+ */
+static int
+ac4_frame(const uint8_t *buf, int len, int *hlen)
+{
+  int fsize = ac4_sync_frame(buf, hlen);
+
+  if (fsize == 0 || fsize > len || len == fsize + 1)
+    return 0;
+  if (len > fsize && !ac4_sync_word(buf + fsize))
+    return 0;
+  return fsize;
+}
+
+static int
+parse_ac4(parser_t *t, parser_es_t *st, size_t ilen,
+          uint32_t next_startcode, int sc_offset)
+{
+  int i;
+  int len;
+  int hlen;
+  int fsize;
+  int rate;
+  int duration;
+  int channels;
+  int64_t dts;
+  const uint8_t *buf;
+  const uint8_t *p;
+
+  i = depacketize(t, st, ilen, next_startcode, sc_offset);
+  if (i != PARSER_APPEND)
+    return i;
+
+  buf = st->es_buf_a.sb_data;
+  len = st->es_buf_a.sb_ptr;
+
+  /* A PES packet holds whole AC-4 frames from its first byte on (ETSI
+   * TS 103 190-2 annex D, TS 101 154): nothing waits for the next one */
+  for (i = 0; i + 7 <= len; i++) {
+    p = buf + i;
+    fsize = ac4_frame(p, len - i, &hlen);
+    if (fsize == 0)
+      continue;
+    i += fsize - 1;
+    if (!ac4_toc(p + hlen, fsize - hlen, &rate, &duration, &channels))
+      continue;
+
+    dts = st->es_curdts;
+    if (dts == PTS_UNSET)
+      dts = st->es_nextdts;
+    if (dts != PTS_UNSET)
+      makeapkt(t, st, p, fsize, dts, duration, channels, rate_to_sri(rate));
+  }
+  sbuf_cut(&st->es_buf_a, len);
+
+  return PARSER_RESET;
+}
+
+static void parse_pes_ac4(parser_t *t, parser_es_t *st,
+                          const uint8_t *data, int len, int start)
+{
+  return parse_pes(t, st, data, len, start, parse_ac4);
+}
+
+
+/**
  *
  * MPEG2 video parser
  *
@@ -2042,6 +2439,10 @@ parse_mpeg_ts(parser_t *t, parser_es_t *st, const uint8_t *data,
   case SCT_AC3:
   case SCT_EAC3:
     st->es_parse_callback = parse_pes_ac3;
+    break;
+
+  case SCT_AC4:
+    st->es_parse_callback = parse_pes_ac4;
     break;
 
   case SCT_DVBSUB:
