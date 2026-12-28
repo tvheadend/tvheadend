@@ -219,6 +219,8 @@ dvr_config_create(const char *name, const char *uuid, htsmsg_t *conf)
   cfg->dvr_pathname = tvh_strdup("$t$n.$x");
   cfg->dvr_cleanup_threshold_free = 1000; // keep 1000 MiB of free space on disk by default
   cfg->dvr_cleanup_threshold_used = 0;    // disabled
+  cfg->dvr_cleanup_min_age = 2;
+  cfg->dvr_cleanup_dry_run = 1;
   cfg->dvr_autorec_max_count = 50;
   cfg->dvr_format_tvmovies_subdir = tvh_strdup("tvmovies");
   cfg->dvr_format_tvshows_subdir = tvh_strdup("tvshows");
@@ -585,6 +587,10 @@ dvr_config_changed(dvr_config_t *cfg)
   dvr_config_storage_check(cfg);
   if (cfg->dvr_cleanup_threshold_free < 50)
     cfg->dvr_cleanup_threshold_free = 50; // as checking is only periodically, lower is not save
+  if (cfg->dvr_cleanup_free_percent > 50)
+    cfg->dvr_cleanup_free_percent = 50; // guard against typos emptying the disk
+  cfg->dvr_cleanup_next = 0;
+  cfg->dvr_cleanup_deleted = 0;
   if (cfg->dvr_removal_days > DVR_RET_REM_FOREVER)
     cfg->dvr_removal_days = DVR_RET_REM_FOREVER;
   if (cfg->dvr_retention_days > DVR_RET_REM_FOREVER)
@@ -860,6 +866,16 @@ dvr_config_class_retention_list ( void *o, const char *lang )
     { N_("Forever"),            DVR_RET_REM_FOREVER },
   };
   return strtab2htsmsg_u32(tab, 1, lang);
+}
+
+static htsmsg_t *
+dvr_config_class_cleanup_order_list ( void *o, const char *lang )
+{
+  static const struct strtab tab[] = {
+    { N_("Most of the keep time used first"), DVR_CLEANUP_KEEP_TIME_USED },
+    { N_("Oldest recording first"),           DVR_CLEANUP_OLDEST },
+  };
+  return strtab2htsmsg(tab, 1, lang);
 }
 
 static htsmsg_t *
@@ -1233,6 +1249,74 @@ const idclass_t dvr_config_class = {
       .off      = offsetof(dvr_config_t, dvr_cleanup_threshold_used),
       .def.i    = 0,
       .opts     = PO_EXPERT,
+      .group    = 2,
+    },
+    {
+      .type     = PT_U32,
+      .id       = "cleanup-free-percent",
+      .name     = N_("Free space target in % (0=disabled)"),
+      .desc     = N_("Delete finished recordings of this configuration "
+                     "early while less than this percentage of the file "
+                     "system of its storage path is free (at most 50). "
+                     "Recordings of other configurations are not deleted. "
+                     "Removal periods and the storage space limits in MiB "
+                     "keep working as before."),
+      .off      = offsetof(dvr_config_t, dvr_cleanup_free_percent),
+      .def.u32  = 0,
+      .opts     = PO_ADVANCED,
+      .group    = 2,
+    },
+    {
+      .type     = PT_INT,
+      .id       = "cleanup-order",
+      .name     = N_("Free space target: order of deletion"),
+      .desc     = N_("Most of the keep time used first: the recording which "
+                     "has passed the largest share of the time it is to be "
+                     "kept. Oldest recording first: by recording date, "
+                     "however long it is to be kept. In both cases recordings "
+                     "kept until space is needed are deleted first and those "
+                     "kept forever, if allowed, last."),
+      .off      = offsetof(dvr_config_t, dvr_cleanup_order),
+      .def.i    = DVR_CLEANUP_KEEP_TIME_USED,
+      .list     = dvr_config_class_cleanup_order_list,
+      .opts     = PO_ADVANCED | PO_DOC_NLIST,
+      .group    = 2,
+    },
+    {
+      .type     = PT_BOOL,
+      .id       = "cleanup-forever",
+      .name     = N_("Free space target: also delete recordings kept forever"),
+      .desc     = N_("Delete recordings which are to be kept forever if "
+                     "deleting all others is not enough."),
+      .off      = offsetof(dvr_config_t, dvr_cleanup_forever),
+      .def.i    = 0,
+      .opts     = PO_ADVANCED,
+      .group    = 2,
+    },
+    {
+      .type     = PT_U32,
+      .id       = "cleanup-min-age",
+      .name     = N_("Free space target: no early deletion before age (days)"),
+      .desc     = N_("The free space target does not delete recordings "
+                     "younger than this. It does not extend the removal "
+                     "period: a recording with a shorter period is still "
+                     "removed when that period ends. It does not apply to "
+                     "the storage space limits in MiB, which delete "
+                     "recordings kept until space is needed at any age."),
+      .off      = offsetof(dvr_config_t, dvr_cleanup_min_age),
+      .def.u32  = 2,
+      .opts     = PO_ADVANCED,
+      .group    = 2,
+    },
+    {
+      .type     = PT_BOOL,
+      .id       = "cleanup-dry-run",
+      .name     = N_("Free space target: only log, delete nothing"),
+      .desc     = N_("Write to the log which recordings the free space "
+                     "target would delete, but do not delete them."),
+      .off      = offsetof(dvr_config_t, dvr_cleanup_dry_run),
+      .def.i    = 1,
+      .opts     = PO_ADVANCED,
       .group    = 2,
     },
     {
