@@ -72,6 +72,22 @@ static char *until_eol(char *d)
 }
 
 /*
+ * Append a "Key=Value" HTTP header to the item's header list
+ */
+static void m3u_add_http_header(htsmsg_t *item, const char *hdr)
+{
+  htsmsg_t *t = htsmsg_get_list(item, "m3u-http-headers");
+
+  if (t) {
+    htsmsg_add_str(t, NULL, hdr);
+  } else {
+    t = htsmsg_create_list();
+    htsmsg_add_str(t, NULL, hdr);
+    htsmsg_add_msg(item, "m3u-http-headers", t);
+  }
+}
+
+/*
  *
  */
 static int is_full_url(const char *url)
@@ -244,6 +260,16 @@ multi:
         item = htsmsg_create_map();
       htsmsg_add_s64(item, "vlc-program", strtoll(data + 19, NULL, 10));
       data = until_eol(data + 19);
+    } else if (strncmp(data, "#EXTVLCOPT:http-user-agent=", 27) == 0) {
+      if (item == NULL)
+        item = htsmsg_create_map();
+      p = data + 27;
+      data = until_eol(p);
+      if (*p) {
+        snprintf(buf, sizeof(buf), "User-Agent=%s", p);
+        m3u_add_http_header(item, buf);
+      }
+      continue;
     } else if (strncmp(data, "#EXT", 4) == 0) {
       data = until_eol(data + 4);
       continue;
@@ -262,20 +288,14 @@ multi:
         x = p;
         while (*x && *x != ' ' && *x != '|') x++;
         if (*x) { delim = *x; *x = '\0'; x++; }
-        t = NULL;
         while (*x) {
           while (*x && *x <= ' ') x++;
           y = x;
           while (*x && *x != delim && *x != '&') x++;
           if (*x) { *x = '\0'; x++; }
-          if (*y) {
-            if (t == NULL)
-              t = htsmsg_create_list();
-            htsmsg_add_str(t, NULL, y);
-          }
+          if (*y)
+            m3u_add_http_header(item, y);
         }
-        if (t)
-          htsmsg_add_msg(item, "m3u-http-headers", t);
       }
 
       htsmsg_add_str(item, "m3u-url", get_url(buf, sizeof(buf), p, url));
