@@ -270,7 +270,7 @@ msgstr "'Dienst-Information'"
 
 #: src/docs_inc.c:4674
 msgid "'Service mapper'"
-msgstr "'Dienst-Zuordnung'"
+msgstr "'Dienst-Zuordner'"
 
 #: src/docs_inc.c:4380
 msgid "'Services'"
@@ -282,7 +282,7 @@ msgstr "Registerkarte 'Verbindungsstatus'"
 
 #: src/docs_inc.c:1749
 msgid "'Status - Service mapper'"
-msgstr "'Status Dienst-Zuordnung'"
+msgstr "'Status - Dienst-Zuordner'"
 
 #: src/docs_inc.c:1784 src/docs_inc.c:1794
 msgid "'Status - Stream' Tab"
@@ -729,7 +729,7 @@ msgstr "6"
 
 #: src/docs_inc.c:848
 msgid "6. Map Services to Channels"
-msgstr "6. Dienst den Kanälen zuordnen"
+msgstr "6. Dienste Kanälen zuordnen"
 
 #: src/docs_inc.c:728
 msgid "6. Service Mapping"
@@ -815,11 +815,11 @@ msgstr ": Erhöhen der ausgewählten Kanalnummer(n) um 1."
 
 #: src/docs_inc.c:1234
 msgid ": Map all services to channels."
-msgstr ": Alle Dienste den Kanälen zuordnen."
+msgstr ": Alle Dienste Kanälen zuordnen."
 
 #: src/docs_inc.c:1230
 msgid ": Map the selected services to channels."
-msgstr ": Ausgewählte Dienste den Kanälen zuordnen."
+msgstr ": Ausgewählte Dienste Kanälen zuordnen."
 
 #: src/docs_inc.c:231
 msgid ""
@@ -4180,7 +4180,7 @@ msgstr ""
 "Wenn Sie einen anderen Dienst von einem Bouquet erstellten Kanal zuordnen "
 "möchten, müssen Sie den Kanal zunächst abkoppeln, um unerwartete Änderungen "
 "zu vermeiden. Wählen Sie dazu die gewünschten Kanäle im Raster aus und "
-"klicken Sie anschließend über die Schaltfläche _[Dienst zuordnen]_ auf die "
+"klicken Sie anschließend über die Schaltfläche _[Dienste zuordnen]_ auf die "
 "Option _Ausgewählte Kanäle vom Bouquet abkoppeln_."
 
 #: src/docs_inc.c:609
@@ -4676,7 +4676,7 @@ msgid ""
 " be added to the"
 msgstr ""
 "Listet alle zeitgesteuerten Aufnahmeregeln auf. Ereignisse, die (durch eine "
-"Zeitgeber-Regel) abgeglichen werden, werden zur"
+"Timer-Programmierungs-Regel) abgeglichen werden, werden zur"
 
 #: src/docs_inc.c:2630
 msgid ""
@@ -4873,7 +4873,7 @@ msgstr "Radiokanäle zuordnen"
 
 #: src/docs_inc.c:1753
 msgid "Map services to channels"
-msgstr "Dienste zu Kanälen zuordnen"
+msgstr "Dienste Kanälen zuordnen"
 
 #: src/docs_inc.c:4802
 msgid "Map unnamed channels"
@@ -6138,8 +6138,8 @@ msgid ""
 "Record only if no other timer or recording has the same EPG data including "
 "event ID."
 msgstr ""
-"Nur aufnehmen, wenn kein anderer Zeitgeber oder keine andere Aufnahme "
-"dieselben EPG-Daten einschließlich der Ereignis-ID aufweist."
+"Nur aufnehmen, wenn keine andere Timer-Programmierung oder keine andere "
+"Aufnahme dieselben EPG-Daten einschließlich der Ereignis-ID aufweist."
 
 #: src/docs_inc.c:463
 msgid "Record the displayed event."
@@ -7891,9 +7891,9 @@ msgid ""
 "The map services to channels dialog allows you to control which services are"
 " mapped. The options selected here get passed to the"
 msgstr ""
-"Über das Dialogfeld „Dienste zu Kanälen zuordnen“ können Sie festlegen, "
-"welche Dienste zugeordnet werden sollen. Die hier ausgewählten Optionen "
-"werden an die"
+"Über das Dialogfeld „Dienste Kanälen zuordnen“ können Sie festlegen, welche "
+"Dienste zugeordnet werden sollen. Die hier ausgewählten Optionen werden an "
+"die"
 
 #: src/docs_inc.c:1661
 msgid "The markup code:"
@@ -8110,8 +8110,8 @@ msgid ""
 "The time-based \"Timers\" tab allows you to schedule multiple recordings "
 "based on time and/or day."
 msgstr ""
-"Über die Registerkarte „Zeitgeber“ können Sie mehrere Aufnahmen nach Uhrzeit"
-" und/oder Wochentag planen."
+"Über die Registerkarte \"Timer\" können Sie mehrere Aufnahmen nach Uhrzeit "
+"und/oder Wochentag planen bzw. programmieren."
 
 #: src/docs_inc.c:5032
 msgid "The transliterated channel name in URL encoded ASCII"
@@ -8715,7 +8715,7 @@ msgstr "Zeitprofilierung"
 
 #: src/docs_inc.c:2652
 msgid "Time-based Recording (Timers)"
-msgstr "Zeitgesteuerte Aufname (Zeitgeber)"
+msgstr "Zeitbasierte Aufname (Timer-Programmierung)"
 
 #: src/docs_inc.c:2852 src/docs_inc.c:3717
 msgid "Timeshift"
@@ -10229,7 +10229,7 @@ msgstr "__Es gibt keine vom Benutzer konfigurierbaren Optionen.__"
 
 #: src/docs_inc.c:6454
 msgid "__Map Services to Channels__"
-msgstr "__Zuordnung von Dienste zu Kanälen__"
+msgstr "__Dienste Kanälen zuordnen__"
 
 #: src/docs_inc.c:1759
 msgid "__Mapped__ : Number of services mapped."
@@ -11474,7 +11474,7 @@ msgstr "Registerkarte, um sie neu zu generieren."
 #: src/docs_inc.c:4670
 msgid "tab when you press the _[Map services]_ button."
 msgstr ""
-"Registerkarte, die angezeigt wird, wenn Sie auf die Schaltfläche _[Dienst-"
+"Registerkarte, die angezeigt wird, wenn Sie auf die Schaltfläche _[Dienste-"
 "Zuordnung]_ klicken."
 
 #: src/docs_inc.c:6234
