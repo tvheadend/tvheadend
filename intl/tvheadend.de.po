@@ -1085,7 +1085,7 @@ msgstr "EPG Quelle automatisch zuordnen"
 
 #: src/wizard.c:1168
 msgid "Automatically map all available services to channels."
-msgstr "Automatisch alle verfügbaren Dienste zu Kanälen zuordnen."
+msgstr "Automatisch alle verfügbaren Dienste Kanälen zuordnen."
 
 #: src/bouquet.c:1222
 msgid "Automatically map channels defined within the bouquet."
@@ -1532,7 +1532,7 @@ msgstr "Kanalaufbau"
 
 #: src/bouquet.c:1231
 msgid "Channel mapping options"
-msgstr "Kanalzuordnung-Optionen"
+msgstr "Kanalzuordnungs-Optionen"
 
 #: src/dvr/dvr_db.c:4690
 msgid "Channel name"
@@ -2414,7 +2414,7 @@ msgstr "DVR - Profile"
 
 #: src/dvr/dvr_timerec.c:524
 msgid "DVR - Time-based Recording (Timers)"
-msgstr "DVR - Zeitbasierte Aufnahmen (Zeitgeber)"
+msgstr "DVR - Zeitbasierte Aufnahme (Timer-Programmierung)"
 
 #: src/tvhlog.c:152
 msgid "DVR Inotify"
@@ -2499,7 +2499,7 @@ msgstr "DVR-Entfernt"
 
 #: src/config.c:2220
 msgid "DVR-Timers"
-msgstr "DVR-Zeitgeber"
+msgstr "DVR-Timer-Programmierung"
 
 #: src/config.c:2215
 msgid "DVR-Upcoming/Current"
@@ -6693,7 +6693,7 @@ msgstr "Oper"
 
 #: src/bouquet.c:1232
 msgid "Options to use/used when mapping - see Help for details."
-msgstr "Genutze Kanalzuordnung-Optionen - Siehe Hilfe für details"
+msgstr "Genutze Kanalzuordnungs-Optionen - Siehe Hilfe für Details."
 
 #: src/epggrab/channel.c:897
 msgid "Options used when updating channels."
@@ -8529,7 +8529,7 @@ msgstr "Dienst-Zuordnung"
 
 #: src/service_mapper.c:589
 msgid "Service Mapping (Map services to channels)"
-msgstr "Dienstzuordnung (Dienste zu Kanälen zuordnen)"
+msgstr "Dienst-Zuordnung (Dienste Kanälen zuordnen)"
 
 #: src/main.c:887
 msgid "Service configuration"
@@ -9053,12 +9053,12 @@ msgid ""
 "30 seconds). If this isn't set the pre-recording padding if set in the DVR "
 "entry or DVR profile will be used."
 msgstr ""
-"Starten Sie die Aufnahme früher als die im EPG / Zeitgeber festgelegte "
-"Startzeit um x Minuten. Wenn ein Programm beispielsweise um 13:00 Uhr "
-"startet und Sie einen Abstand von 5 Minuten einstellen, beginnt die Aufnahme"
-" um 12:54:30 Uhr (einschließlich einer Aufwärmphase von 30 Sekunden). Ist "
-"dies nicht der Fall, wird der im DVR-Eintrag oder im DVR-Profil festgelegte "
-"Abstand vor der Aufnahme verwendet."
+"Starten Sie die Aufnahme früher als die im EPG oder in der Timer-"
+"Programmierung festgelegte Startzeit um x Minuten. Wenn ein Programm "
+"beispielsweise um 13:00 Uhr startet und Sie einen Abstand von 5 Minuten "
+"einstellen, beginnt die Aufnahme um 12:54:30 Uhr (einschließlich einer "
+"Aufwärmphase von 30 Sekunden). Ist dies nicht der Fall, wird der im DVR-"
+"Eintrag oder im DVR-Profil festgelegte Abstand vor der Aufnahme verwendet."
 
 #: src/dvr/dvr_db.c:4617
 msgid ""
