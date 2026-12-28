@@ -1204,7 +1204,7 @@ msgstr "Alle Dienste zuordnen"
 
 #: src/webui/static/app/mpegts.js:289 src/webui/static/app/chconf.js:145
 msgid "Map all services to channels"
-msgstr "Alle Dienste zu Kanälen zuordnen"
+msgstr "Alle Dienste Kanälen zuordnen"
 
 #: src/webui/static/app/mpegts.js:285 src/webui/static/app/chconf.js:141
 msgid "Map selected services"
@@ -1212,7 +1212,7 @@ msgstr "Gewählte Dienste zuordnen"
 
 #: src/webui/static/app/mpegts.js:283 src/webui/static/app/chconf.js:139
 msgid "Map selected services to channels"
-msgstr "Gewählte Dienste zu Kanälen zuordnen"
+msgstr "Gewählte Dienste Kanälen zuordnen"
 
 #: src/webui/static/app/mpegts.js:296 src/webui/static/app/chconf.js:158
 #: src/webui/static/app/servicemapper.js:120
@@ -1224,7 +1224,7 @@ msgstr "Dienste zuordnen"
 #: src/webui/static/app/servicemapper.js:117
 #: src/webui/static/app/servicemapper.js:133
 msgid "Map services to channels"
-msgstr "Dienste zu Kanälen zuordnen"
+msgstr "Dienste Kanälen zuordnen"
 
 #: src/webui/static/app/servicemapper.js:9
 msgid "Mapped"
@@ -2124,11 +2124,11 @@ msgstr "Zeitplaner"
 
 #: src/webui/static/app/dvr.js:1142
 msgid "Timer"
-msgstr "Zeitgeber"
+msgstr "Timer"
 
 #: src/webui/static/app/dvr.js:1143
 msgid "Timers"
-msgstr "Zeitgeber"
+msgstr "Timer"
 
 #: src/webui/static/app/timeshift.js:18
 msgid "Timeshift"
