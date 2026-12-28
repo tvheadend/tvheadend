@@ -92,6 +92,31 @@ idnode_root_class(const idclass_t *idc)
 }
 
 /**
+ * Find a node of a root class by its short UUID. That is the start of the
+ * UUID without the top bit, so there are two places in the tree to look at.
+ */
+static idnode_t *
+idnode_find_by_short_uuid(const idclass_t *idc, uint32_t u32)
+{
+  const uint32_t start[2] = { u32, u32 | 0x80000000 };
+  idnode_t skel;
+  idnode_t *in;
+  int i;
+
+  for (i = 0; i < 2; i++) {
+    memset(&skel.in_uuid, 0, sizeof(skel.in_uuid));
+    memcpy(skel.in_uuid.bin, &start[i], sizeof(start[i]));
+    in = RB_FIND_GE(&idnodes, &skel, in_link, in_cmp);
+    while (in && !memcmp(in->in_uuid.bin, &start[i], sizeof(start[i]))) {
+      if (idnode_root_class(in->in_class) == idc)
+        return in;
+      in = RB_NEXT(in, in_link);
+    }
+  }
+  return NULL;
+}
+
+/**
  *
  */
 int
@@ -122,12 +147,7 @@ idnode_insert(idnode_t *in, const char *uuid, const idclass_t *class, int flags)
     if (flags & IDNODE_SHORT_UUID) {
       u32 = idnode_get_short_uuid(in);
       idc = idnode_root_class(in->in_class);
-      RB_FOREACH(c, &idnodes, in_link) {
-        if (idc != idnode_root_class(c->in_class))
-          continue;
-        if (idnode_get_short_uuid(c) == u32)
-          break;
-      }
+      c = idnode_find_by_short_uuid(idc, u32);
     }
 
     if (c == NULL)
