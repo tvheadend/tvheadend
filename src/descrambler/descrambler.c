@@ -702,7 +702,8 @@ descrambler_keys ( th_descrambler_t *td, int type, uint16_t pid,
   char pidname[16];
   const char *ktype;
   uint16_t pid2;
-  int j, changed = 0, insert = 0;
+  int j, changed = 0, insert = 0, received = 0;
+  int64_t now;
 
   if (t == NULL || (dr = t->s_descramble) == NULL) {
     descrambler_change_keystate(td, DS_FORBIDDEN, 1);
@@ -764,6 +765,7 @@ descrambler_keys ( th_descrambler_t *td, int type, uint16_t pid,
     if (tvhcsa_set_type(&tk->key_csa, (mpegts_service_t *)t, type) < 0)
       goto end;
     tk->key_valid = 0;
+    tk->key_pending = 0;
   }
 
 cont:
@@ -785,43 +787,85 @@ cont:
       goto end;
     }
 
+  now = mclk();
   if (even && memcmp(empty, even, tk->key_csa.csa_keylen)) {
-    memcpy(tk->key_data[0], even, tk->key_csa.csa_keylen);
-    tk->key_pid = pid;
-    changed |= 1;
-    if (tk->key_timestamp[0] == 0 ||
-        descrambler_data_key_check(dr, 0x80, dr->dr_queue_total) >= 0)
-      insert |= 1;
-    tk->key_timestamp[0] = mclk();
-    if (dr->dr_ecm_start[0] < dr->dr_ecm_start[1]) {
-      dr->dr_ecm_start[0] = dr->dr_ecm_start[1];
-      tvhdebug(LS_DESCRAMBLER,
-               "Both keys received, marking ECM start for even key%s for service \"%s\"",
+    int active_end = !dr->dr_key_const &&
+                     tk->key_index == 0x00 &&
+                     (tk->key_valid & 0x40) &&
+                     tk->key_start != 0 &&
+                     now >= tk->key_start + (int64_t)tk->key_interval - dr->dr_ecm_key_margin &&
+                     now <= tk->key_start + (int64_t)tk->key_interval + dr->dr_ecm_key_margin;
+    received |= 1;
+    if (active_end &&
+        memcmp(tk->key_data[0], even, tk->key_csa.csa_keylen) != 0) {
+      memcpy(tk->key_pending_data[0], even, tk->key_csa.csa_keylen);
+      tk->key_pid = pid;
+      tk->key_pending |= 1;
+      tvhtrace(LS_DESCRAMBLER,
+               "Deferring even key%s for service \"%s\" (parity still active)",
                pidname, ((mpegts_service_t *)t)->s_dvb_svcname);
+    } else if (active_end && (tk->key_pending & 1)) {
+      /* Active even key repeated while a newer even key is pending */
+    } else {
+      memcpy(tk->key_data[0], even, tk->key_csa.csa_keylen);
+      tk->key_pid = pid;
+      tk->key_pending &= ~1;
+      changed |= 1;
+      if (tk->key_timestamp[0] == 0 ||
+          descrambler_data_key_check(dr, 0x80, dr->dr_queue_total) >= 0)
+        insert |= 1;
+      tk->key_timestamp[0] = mclk();
+      if (dr->dr_ecm_start[0] < dr->dr_ecm_start[1]) {
+        dr->dr_ecm_start[0] = dr->dr_ecm_start[1];
+        tvhdebug(LS_DESCRAMBLER,
+                 "Both keys received, marking ECM start for even key%s for service \"%s\"",
+                 pidname, ((mpegts_service_t *)t)->s_dvb_svcname);
+      }
     }
   } else {
     even = empty;
   }
   if (odd && memcmp(empty, odd, tk->key_csa.csa_keylen)) {
-    memcpy(tk->key_data[1], odd, tk->key_csa.csa_keylen);
-    tk->key_pid = pid;
-    changed |= 2;
-    if (tk->key_timestamp[1] == 0 ||
-        descrambler_data_key_check(dr, 0xc0, dr->dr_queue_total) >= 0)
-      insert |= 2;
-    tk->key_timestamp[1] = mclk();
-    if (dr->dr_ecm_start[1] < dr->dr_ecm_start[0]) {
-      dr->dr_ecm_start[1] = dr->dr_ecm_start[0];
-      tvhdebug(LS_DESCRAMBLER,
-               "Both keys received, marking ECM start for odd key%s for service \"%s\"",
+    int active_end = !dr->dr_key_const &&
+                     tk->key_index == 0x40 &&
+                     (tk->key_valid & 0x80) &&
+                     tk->key_start != 0 &&
+                     now >= tk->key_start + (int64_t)tk->key_interval - dr->dr_ecm_key_margin &&
+                     now <= tk->key_start + (int64_t)tk->key_interval + dr->dr_ecm_key_margin;
+    received |= 2;
+    if (active_end &&
+        memcmp(tk->key_data[1], odd, tk->key_csa.csa_keylen) != 0) {
+      memcpy(tk->key_pending_data[1], odd, tk->key_csa.csa_keylen);
+      tk->key_pid = pid;
+      tk->key_pending |= 2;
+      tvhtrace(LS_DESCRAMBLER,
+               "Deferring odd key%s for service \"%s\" (parity still active)",
                pidname, ((mpegts_service_t *)t)->s_dvb_svcname);
+    } else if (active_end && (tk->key_pending & 2)) {
+      /* Active odd key repeated while a newer odd key is pending */
+    } else {
+      memcpy(tk->key_data[1], odd, tk->key_csa.csa_keylen);
+      tk->key_pid = pid;
+      tk->key_pending &= ~2;
+      changed |= 2;
+      if (tk->key_timestamp[1] == 0 ||
+          descrambler_data_key_check(dr, 0xc0, dr->dr_queue_total) >= 0)
+        insert |= 2;
+      tk->key_timestamp[1] = mclk();
+      if (dr->dr_ecm_start[1] < dr->dr_ecm_start[0]) {
+        dr->dr_ecm_start[1] = dr->dr_ecm_start[0];
+        tvhdebug(LS_DESCRAMBLER,
+                 "Both keys received, marking ECM start for odd key%s for service \"%s\"",
+                 pidname, ((mpegts_service_t *)t)->s_dvb_svcname);
+      }
     }
   } else {
     odd = empty;
   }
 
-  if (changed) {
-    descrambler_data_add_key(dr, tk, changed, insert);
+  if (received) {
+    if (changed)
+      descrambler_data_add_key(dr, tk, changed, insert);
     if (td->td_keystate != DS_RESOLVED)
       tvhdebug(LS_DESCRAMBLER,
                "Obtained %s keys%s from %s for service \"%s\"%s",
@@ -889,11 +933,39 @@ descrambler_flush_table_data( service_t *t )
   tvh_mutex_unlock(&mux->mm_descrambler_lock);
 }
 
+static void
+key_flush( th_descrambler_runtime_t *dr, th_descrambler_key_t *tk, uint8_t changed, service_t *t );
+
+static inline void
+key_promote_pending( th_descrambler_runtime_t *dr, th_descrambler_key_t *tk,
+                     uint8_t pending, service_t *t, int64_t now )
+{
+  int p = (pending & 1) ? 0 : 1;
+  memcpy(tk->key_data[p], tk->key_pending_data[p], tk->key_csa.csa_keylen);
+  tk->key_pending &= ~pending;
+  tk->key_timestamp[p] = now;
+  key_flush(dr, tk, pending, t);
+}
+
+static inline void
+key_promote_expired( th_descrambler_runtime_t *dr, th_descrambler_key_t *tk,
+                     uint8_t ki, service_t *t, int64_t now )
+{
+  uint8_t pending = tk->key_pending & ((ki & 0x40) ? 2 : 1);
+  if (pending && tk->key_start != 0 &&
+      now > tk->key_start + (int64_t)tk->key_interval + dr->dr_ecm_key_margin)
+    key_promote_pending(dr, tk, pending, t, now);
+}
+
 static inline void 
 key_update( service_t *t, th_descrambler_key_t *tk, uint8_t key, int64_t timestamp )
 {
+  uint8_t pending;
   /* set the even (0) or odd (0x40) key index */
   tk->key_index = key & 0x40;
+  pending = tk->key_pending & (tk->key_index ? 1 : 2);
+  if (pending)
+    key_promote_pending(t->s_descramble, tk, pending, t, mclk());
   if (tk->key_start) {
     /* don't change key interval for fast rolling keys */
     if (tk->key_initial_interval > 2000000) {
@@ -1019,6 +1091,7 @@ ecm_reset( service_t *t, th_descrambler_runtime_t *dr )
       for (i = 0; i < DESCRAMBLER_MAX_KEYS; i++) {
         tk = &dr->dr_keys[i];
         tk->key_valid = 0;
+        tk->key_pending = 0;
         if (tk->key_pid == 0)
           break;
       }
@@ -1148,6 +1221,8 @@ descrambler_descramble ( service_t *t,
         if ((ki & 0x80) != 0x00) {
           if (key_valid(tk, ki) == 0)
             goto queue;
+          if (tk->key_pending)
+            key_promote_expired(dr, tk, ki, t, dd->dd_timestamp);
           if (key_changed(dr, tk, ki, dd->dd_timestamp)) {
             r = descrambler_data_analyze(dr, dd, ki);
             if (r == 0) {
@@ -1207,6 +1282,8 @@ dd_destroy:
                    (ki & 0x40) ? "odd" : "even", extractpid(tsb));
         goto next;
       }
+      if (tk->key_pending)
+        key_promote_expired(dr, tk, ki, t, mclk());
       if (key_changed(dr, tk, ki, mclk())) {
         /* postpone the key change */
         descrambler_data_append(dr, tsb, len);
@@ -1377,8 +1454,10 @@ descrambler_table_callback
               ki = 1 << (j + 6); /* 0x40 = even, 0x80 = odd */
               for (i = 0; i < DESCRAMBLER_MAX_KEYS; i++) {
                 tk = &dr->dr_keys[i];
-                if (dr->dr_quick_ecm)
+                if (dr->dr_quick_ecm) {
                   tk->key_valid &= ~ki;
+                  tk->key_pending &= ~(1 << j);
+                }
                 TAILQ_FOREACH(st, &mt->mt_service->s_components.set_filter, es_filter_link) {
                   if (st->es_pid != mt->mt_pid) continue;
                     LIST_FOREACH(ca, &st->es_caids, link) {

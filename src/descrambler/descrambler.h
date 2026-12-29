@@ -73,6 +73,7 @@ typedef struct th_descrambler {
 
 typedef struct th_descrambler_key {
   uint8_t  key_data[2][16]; /* 0 = even, 1 = odd, max 16-byte key */
+  uint8_t  key_pending_data[2][16];
   tvhcsa_t key_csa;
   uint16_t key_pid;         /* keys are assigned to this pid (when multipid is set) */
   uint64_t key_interval;
@@ -81,6 +82,7 @@ typedef struct th_descrambler_key {
   int64_t  key_timestamp[2];
   uint8_t  key_index;
   uint8_t  key_valid;
+  uint8_t  key_pending;     /* bit 0 = even, bit 1 = odd */
   uint8_t  key_type_overwritten;
   tvhlog_limit_t key_loglimit;
 } th_descrambler_key_t;
