@@ -48,6 +48,7 @@ import { fmtDateFull, fmtDateOnly } from '@/utils/formatTime'
 import { openPlay } from '@/utils/playUrl'
 import { classifyRating } from '@/views/epg/epgClassification'
 import { categoriseCredits } from '@/views/epg/epgCredits'
+import { formatEpisode } from '@/views/epg/epgEpisode'
 import { iconUrl } from '@/views/epg/epgGridShared'
 import { fmtDuration, fmtSize } from './dvrFieldDefs'
 import { loadDvrEntryDetail, type DvrEntryDetail } from './dvrEntryDetail'
@@ -319,11 +320,26 @@ const rating = computed(() => {
   })
 })
 
+const episodeLabel = computed(() => {
+  const d = detail.value
+  if (!d) return ''
+  return formatEpisode({
+    seasonNumber: d.seasonNumber,
+    seasonCount: d.seasonCount,
+    episodeNumber: d.episodeNumber,
+    episodeCount: d.episodeCount,
+    partNumber: d.partNumber,
+    partCount: d.partCount,
+    fallback: d.episode,
+  })
+})
+
 const hasClassification = computed(() => {
   const d = detail.value
   if (!d) return false
   return Boolean(
-    d.ratingIcon ||
+    episodeLabel.value ||
+      d.ratingIcon ||
       d.ratingLabel ||
       d.ageRating ||
       d.genre.length ||
@@ -442,10 +458,6 @@ const image = computed(() => {
                 {{ statusText }}
               </span>
             </div>
-            <div v-if="detail.episode" class="ifld">
-              <span class="ifld__label">{{ t('Episode') }}</span>
-              <span class="ifld__value">{{ detail.episode }}</span>
-            </div>
             <div v-if="summary" class="ifld">
               <span class="ifld__label">{{ t('Summary') }}</span>
               <span class="ifld__value">
@@ -503,6 +515,10 @@ const image = computed(() => {
         <details v-if="hasClassification" class="dvr-entry-drawer__group" open>
           <summary class="dvr-entry-drawer__group-title">{{ t('Classification') }}</summary>
           <div class="dvr-entry-drawer__group-body">
+            <div v-if="episodeLabel" class="ifld">
+              <span class="ifld__label">{{ t('Episode') }}</span>
+              <span class="ifld__value">{{ episodeLabel }}</span>
+            </div>
             <div v-if="rating.showIcon" class="ifld">
               <span class="ifld__label">{{ t('Parental rating') }}</span>
               <span class="ifld__value">

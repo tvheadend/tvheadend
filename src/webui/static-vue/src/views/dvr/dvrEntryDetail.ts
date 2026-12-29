@@ -25,6 +25,12 @@ export const DVR_DETAIL_FIELDS = [
   'disp_summary',
   'disp_description',
   'episode_disp',
+  'season_num',
+  'season_cnt',
+  'episode_num',
+  'episode_cnt',
+  'part_num',
+  'part_cnt',
   'channelname',
   'channel_icon',
   'start_real',
@@ -59,6 +65,12 @@ export interface DvrEntryDetail {
   summary: string
   description: string
   episode: string
+  seasonNumber: number
+  seasonCount: number
+  episodeNumber: number
+  episodeCount: number
+  partNumber: number
+  partCount: number
   channelName: string
   channelIcon: string
   /* Start and stop with the padding, epoch seconds. */
@@ -144,6 +156,12 @@ export function parseDvrEntryDetail(uuid: string, params: IdnodeParam[]): DvrEnt
     summary: str(byId.get('disp_summary')),
     description: str(byId.get('disp_description')),
     episode: str(byId.get('episode_disp')),
+    seasonNumber: num(byId.get('season_num')),
+    seasonCount: num(byId.get('season_cnt')),
+    episodeNumber: num(byId.get('episode_num')),
+    episodeCount: num(byId.get('episode_cnt')),
+    partNumber: num(byId.get('part_num')),
+    partCount: num(byId.get('part_cnt')),
     channelName: str(byId.get('channelname')),
     channelIcon: str(byId.get('channel_icon')),
     start: num(byId.get('start_real')),

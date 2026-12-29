@@ -27,6 +27,12 @@ const UPCOMING = [
   { id: 'disp_summary', value: '' },
   { id: 'disp_description', value: 'The northern lights bring visitors.' },
   { id: 'episode_disp', value: 'Season 2.Episode 7' },
+  { id: 'season_num', value: 2 },
+  { id: 'season_cnt', value: 5 },
+  { id: 'episode_num', value: 7 },
+  { id: 'episode_cnt', value: 12 },
+  { id: 'part_num', value: 0 },
+  { id: 'part_cnt', value: 0 },
   { id: 'channelname', value: 'Demo SD' },
   { id: 'channel_icon', value: 'imagecache/1' },
   { id: 'start_real', value: 1796495370 },
@@ -63,6 +69,12 @@ describe('parseDvrEntryDetail', () => {
       summary: '',
       description: 'The northern lights bring visitors.',
       episode: 'Season 2.Episode 7',
+      seasonNumber: 2,
+      seasonCount: 5,
+      episodeNumber: 7,
+      episodeCount: 12,
+      partNumber: 0,
+      partCount: 0,
       channelName: 'Demo SD',
       channelIcon: 'imagecache/1',
       start: 1796495370,
@@ -100,6 +112,9 @@ describe('parseDvrEntryDetail', () => {
     const d = parseDvrEntryDetail('u2', [{ id: 'disp_title', value: 'Only a title' }])
     expect(d.title).toBe('Only a title')
     expect(d.description).toBe('')
+    expect(d.seasonNumber).toBe(0)
+    expect(d.episodeNumber).toBe(0)
+    expect(d.partNumber).toBe(0)
     expect(d.fileSize).toBe(0)
     expect(d.genre).toEqual([])
     expect(d.category).toEqual([])
@@ -147,7 +162,19 @@ describe('loadDvrEntryDetail', () => {
 
   it('asks for every property it maps', () => {
     /* The server leaves PO_NOUI properties out unless they are named. */
-    for (const id of ['filename', 'autorec_caption', 'timerec_caption', 'credits', 'channel_icon']) {
+    for (const id of [
+      'filename',
+      'autorec_caption',
+      'timerec_caption',
+      'credits',
+      'channel_icon',
+      'season_num',
+      'season_cnt',
+      'episode_num',
+      'episode_cnt',
+      'part_num',
+      'part_cnt',
+    ]) {
       expect(DVR_DETAIL_FIELDS).toContain(id)
     }
     expect(new Set(DVR_DETAIL_FIELDS).size).toBe(DVR_DETAIL_FIELDS.length)

@@ -97,6 +97,13 @@ export function useEpgViewWrapper(
       subtitle: e.subtitle,
       summary: e.summary,
       description: e.description,
+      episodeOnscreen: e.episodeOnscreen,
+      seasonNumber: e.seasonNumber,
+      seasonCount: e.seasonCount,
+      episodeNumber: e.episodeNumber,
+      episodeCount: e.episodeCount,
+      partNumber: e.partNumber,
+      partCount: e.partCount,
     })),
   )
 
