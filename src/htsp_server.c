@@ -4220,6 +4220,7 @@ htsp_stream_deliver(htsp_subscription_t *hs, th_pkt_t *pkt)
   if (pkt->pkt_err)
     hs->hs_data_errors += pkt->pkt_err;
   if(pkt->pkt_payload == NULL) {
+    pkt_ref_dec(pkt);
     return;
   }
 
