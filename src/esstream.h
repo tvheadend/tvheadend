@@ -93,7 +93,7 @@ struct elementary_info {
   int16_t es_pid;
   int es_type;
 
-  int es_frame_duration;
+  int64_t es_frame_duration;
 
   int es_width;
   int es_height;
