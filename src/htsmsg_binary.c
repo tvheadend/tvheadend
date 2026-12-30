@@ -30,7 +30,7 @@
  *
  */
 static int
-htsmsg_binary_des0(htsmsg_t *msg, const uint8_t *buf, size_t len)
+htsmsg_binary_des0(htsmsg_t *msg, const uint8_t *buf, size_t len, int depth)
 {
   uint_fast32_t type, namelen, datalen;
   size_t tlen, nlen;
@@ -59,6 +59,8 @@ htsmsg_binary_des0(htsmsg_t *msg, const uint8_t *buf, size_t len)
     if (type == HMF_STR) {
       tlen += datalen + 1;
     } else if (type == HMF_LIST || type == HMF_MAP) {
+      if (depth >= HTSMSG_MAX_DEPTH)
+        return -1;
       tlen += sizeof(htsmsg_t);
     } else if (type == HMF_UUID) {
       if (datalen != UUID_BIN_SIZE)
@@ -118,12 +120,10 @@ htsmsg_binary_des0(htsmsg_t *msg, const uint8_t *buf, size_t len)
       sub->hm_data = NULL;
       sub->hm_data_size = 0;
       sub->hm_islist = type == HMF_LIST;
-      i = htsmsg_binary_des0(sub, buf, datalen);
+      i = htsmsg_binary_des0(sub, buf, datalen, depth + 1);
       if (i < 0) {
-#if ENABLE_SLOW_MEMORYINFO
-        memoryinfo_free(&htsmsg_field_memoryinfo, tlen);
-#endif
-        free(f);
+        /* The caller destroys msg, including what was decoded into sub */
+        TAILQ_INSERT_TAIL(&msg->hm_fields, f, hmf_link);
         return -1;
       }
       if (i > 0)
@@ -159,7 +159,7 @@ htsmsg_binary_deserialize0(const void *data, size_t len, const void *buf)
   int r;
 
   msg = htsmsg_create_map();
-  r = htsmsg_binary_des0(msg, data, len);
+  r = htsmsg_binary_des0(msg, data, len, 0);
   if (r < 0) {
     free((void *)buf);
     htsmsg_destroy(msg);

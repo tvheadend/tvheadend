@@ -47,6 +47,12 @@ typedef struct htsmsg {
 } htsmsg_t;
 
 
+/*
+ * Maximum nesting of maps and lists accepted by the binary and JSON
+ * parsers. They recurse once per level, so this bounds their stack usage.
+ */
+#define HTSMSG_MAX_DEPTH 64
+
 #define HMF_MAP  1
 #define HMF_S64  2
 #define HMF_STR  3
