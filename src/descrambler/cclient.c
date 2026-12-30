@@ -960,7 +960,7 @@ cc_table_input(void *opaque, int pid, const uint8_t *data, int len, int emm)
   elementary_stream_t *st;
   mpegts_service_t *t = (mpegts_service_t*)ct->td_service;
   cclient_t *cc = ct->cs_client;
-  int section, ecm;
+  int section, ecm, was_pending;
   cc_ecm_pid_t *ep;
   cc_ecm_section_t *es;
   char chaninfo[40];
@@ -1100,6 +1100,9 @@ found:
       goto end;
     }
 
+    /* a section with a request in flight stays pending if this ECM is only
+       queued (busy): the reply to the request in flight must still match it */
+    was_pending = es->es_pending;
     es->es_pending = 1;
     es->es_resolved = 0;
 
@@ -1110,7 +1113,8 @@ found:
                ep->ep_last_section, t->s_dvb_svcname, es->es_seq);
       es->es_time = getfastmonoclock();
     } else {
-      es->es_pending = 0;
+      if (!was_pending)
+        es->es_pending = 0;
     }
   } else {
     if (cc->cc_forward_emm && data[0] >= 0x82 && data[0] <= 0x92) {

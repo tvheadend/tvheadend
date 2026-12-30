@@ -112,6 +112,7 @@ typedef struct cccam {
   uint8_t cccam_hold;           /* busy kept after the last service stopped */
   int64_t cccam_hold_since;
   int64_t cccam_busy_since;
+  int ack_rx_count;             /* EMM ACKs received on this connection (log only) */
 
   /* ECM requests that found the busy slot taken (like oscam's ecmtask list) */
   int ecmq_n;
@@ -172,7 +173,7 @@ static inline int cccam_set_busy(cccam_t *cccam, int ecm)
   if (cccam->cccam_extended)
     return 0;
   if (cccam->cccam_busy) {
-    tvhinfo(cccam->cc_subsys, "%s: busy age %lld ms at %s request, holder %s",
+    tvhdebug(cccam->cc_subsys, "%s: busy age %lld ms at %s request, holder %s",
             cccam->cc_name,
             (long long)((mclk() - cccam->cccam_busy_since) / 1000),
             ecm ? "ECM" : "EMM", cccam->cccam_busy_ecm ? "ECM" : "EMM");
@@ -564,9 +565,8 @@ cccam_running_reply(cccam_t *cccam, uint8_t *buf, int len)
     case MSG_EMM_REQUEST:   /* emm ack */
       tvhtrace(cccam->cc_subsys, "%s: EMM message ACK received", cccam->cc_name);
       {
-        static int ack_rx_count;
         tvhdebug(cccam->cc_subsys, "%s: EMM ACK rx #%d busy=%d hold=%d drain=%d",
-                cccam->cc_name, ++ack_rx_count, cccam->cccam_busy,
+                cccam->cc_name, ++cccam->ack_rx_count, cccam->cccam_busy,
                 cccam->cccam_hold, cccam->cccam_drain);
       }
       if (cccam->cccam_hold) {
