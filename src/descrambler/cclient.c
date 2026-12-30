@@ -876,6 +876,23 @@ cc_emm_set_allowed(cclient_t *cc, int emm_allowed)
   cc->cc_forward_emm = !!emm_allowed;
 }
 
+/* EMM allowed for this card? CA-systems in the list (by high byte) need a serial or an SA;
+ * all other CA-systems are always allowed. Applies to all EMM types. */
+static int
+cc_emm_card_allowed(cc_card_data_t *pcard)
+{
+  int i;
+  uint8_t hi = pcard->cs_ra.caid >> 8;
+  if (!(hi == 0x0D || hi == 0x05 || hi == 0x01 || hi == 0x0B || hi == 0x06 || hi == 0x09 || hi == 0x18))
+    return 1;
+  if (!cc_check_empty(pcard->cs_ra.ua, 8))
+    return 1;
+  for (i = 0; i < pcard->cs_ra.providers_count; i++)
+    if (!cc_check_empty(pcard->cs_ra.providers[i].sa, 8))
+      return 1;
+  return 0;
+}
+
 /**
  *
  */
@@ -885,9 +902,15 @@ cc_emm_send(void *aux, const uint8_t *radata, int ralen, void *mux)
   cc_card_data_t *pcard = aux;
   cclient_t *cc = pcard->cs_client;
 
+  if (!cc_emm_card_allowed(pcard)) {
+    tvhdebug(cc->cc_subsys, "%s: EMM drop: card %08X caid %04X has no serial and no SA", cc->cc_name, pcard->cs_id, pcard->cs_ra.caid);
+    return;
+  }
+
   tvhtrace(cc->cc_subsys, "%s: sending EMM for %04x mux %p",
            cc->cc_name, pcard->cs_ra.caid, mux);
   tvhlog_hexdump(cc->cc_subsys, radata, ralen);
+  tvhdebug(cc->cc_subsys, "%s: EMM out caid %04X len %d type %02X card %08X serial %02X%02X%02X%02X%02X%02X%02X%02X", cc->cc_name, pcard->cs_ra.caid, ralen, radata[0], pcard->cs_id, pcard->cs_ra.ua[0], pcard->cs_ra.ua[1], pcard->cs_ra.ua[2], pcard->cs_ra.ua[3], pcard->cs_ra.ua[4], pcard->cs_ra.ua[5], pcard->cs_ra.ua[6], pcard->cs_ra.ua[7]);
   cc->cc_send_emm(cc, NULL, pcard, 0, radata, ralen);
 }
 
@@ -910,6 +933,8 @@ cc_emm(void *opaque, int pid, const uint8_t *data, int len, int emm)
   cc = pcard->cs_client;
   tvh_mutex_lock(&cc->cc_mutex);
   mux = pcard->cs_mux;
+  if (!(pcard->cs_running && cc->cc_forward_emm && cc->cc_write_running))
+    tvhtrace(cc->cc_subsys, "EMM skip: card %08X running %d forward %d write %d", pcard->cs_id, pcard->cs_running, cc->cc_forward_emm, cc->cc_write_running);
   if (pcard->cs_running && cc->cc_forward_emm && cc->cc_write_running) {
     if (cc->cc_emmex) {
       if (cc->cc_emm_mux && cc->cc_emm_mux != mux) {

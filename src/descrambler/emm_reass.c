@@ -441,6 +441,8 @@ emm_nds
     match = 1;
   }
 
+  if (!match)
+    tvhdebug(ra->subsys, "NDS EMM dropped: type %d len %d caid %04X", emmtype, len, ra->caid);
   if (match)
     send(aux, data, len, mux);
 }

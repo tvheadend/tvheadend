@@ -565,7 +565,7 @@ cccam_running_reply(cccam_t *cccam, uint8_t *buf, int len)
       tvhtrace(cccam->cc_subsys, "%s: EMM message ACK received", cccam->cc_name);
       {
         static int ack_rx_count;
-        tvhinfo(cccam->cc_subsys, "%s: EMM ACK rx #%d busy=%d hold=%d drain=%d",
+        tvhdebug(cccam->cc_subsys, "%s: EMM ACK rx #%d busy=%d hold=%d drain=%d",
                 cccam->cc_name, ++ack_rx_count, cccam->cccam_busy,
                 cccam->cccam_hold, cccam->cccam_drain);
       }
@@ -1142,10 +1142,10 @@ cccam_send_emm(void *cc, cc_service_t *ct, cc_card_data_t *pcard,
       cccam->emmq[n].card_id = pcard->cs_id;
       cccam->emmq[n].len = len;
       memcpy(cccam->emmq[n].data, msg, len);
-      tvhinfo(cccam->cc_subsys, "%s: EMM %02X queued (%d waiting, server busy)",
+      tvhdebug(cccam->cc_subsys, "%s: EMM %02X queued (%d waiting, server busy)",
               cccam->cc_name, msg[0], cccam->emmq_n);
     } else {
-      tvhinfo(cccam->cc_subsys, "%s: Ignore EMM request %02X (queue full)",
+      tvhtrace(cccam->cc_subsys, "%s: Ignore EMM request %02X (queue full)",
               cccam->cc_name, msg[0]);
     }
     cccam_busy_timeout(cccam);
