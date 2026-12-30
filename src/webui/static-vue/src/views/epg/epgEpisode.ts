@@ -8,8 +8,9 @@
  *
  * Numeric fields are formatted as `S02E07` (optional counts as
  * `S02/05`, `E07/12`, optional part as `P2` or `P2/3`). When no
- * positive structured numbers are present, falls back to the trimmed
- * server-supplied display string (`episodeOnscreen` or `episode_disp`).
+ * season or episode number is present, prefers the trimmed
+ * server-supplied display string (`episodeOnscreen` or `episode_disp`)
+ * over a part-only label.
  */
 
 export interface EpisodeFields {
@@ -40,8 +41,10 @@ export function formatEpisode(input: EpisodeFields): string {
   const season = formatSegment('S', input.seasonNumber, input.seasonCount, true)
   const episode = formatSegment('E', input.episodeNumber, input.episodeCount, true)
   const main = `${season}${episode}`
+  const fallback = input.fallback?.trim() ?? ''
+  if (!main && fallback) return fallback
   const part = formatSegment('P', input.partNumber, input.partCount, false)
   const structured = [main, part].filter(Boolean).join(' ')
   if (structured) return structured
-  return input.fallback?.trim() ?? ''
+  return fallback
 }

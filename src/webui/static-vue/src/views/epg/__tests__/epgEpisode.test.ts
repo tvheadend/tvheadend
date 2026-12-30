@@ -59,6 +59,11 @@ describe('formatEpisode', () => {
     ).toBe('Pilot')
   })
 
+  it('prefers fallback text over part-only metadata', () => {
+    expect(formatEpisode({ partNumber: 1, partCount: 2, fallback: 'Pilot' })).toBe('Pilot')
+    expect(formatEpisode({ partNumber: 1, partCount: 2, fallback: '   ' })).toBe('P1/2')
+  })
+
   it('prefers structured numbers over fallback text', () => {
     expect(formatEpisode({ seasonNumber: 2, episodeNumber: 7, fallback: 'Season 2.Episode 7' })).toBe(
       'S02E07',
