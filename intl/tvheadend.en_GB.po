@@ -771,6 +771,10 @@ msgid ""
 "should have this setting turned on. See also 'Skip Startup Scan' in the "
 "network settings for further details."
 msgstr ""
+"Allow the initial scan tuning on this device (scan when Tvheadend starts or "
+"when a new multiplex is added automatically). At least one tuner or input "
+"should have this setting turned on. See also 'Skip Startup Scan' in the "
+"network settings for further details."
 
 #: src/timeshift.c:243
 msgid ""
@@ -2584,7 +2588,7 @@ msgstr "Default server config"
 
 #: src/access.c:1822 src/access.c:2058 src/config.c:2463
 msgid "Default tab"
-msgstr ""
+msgstr "Default tab"
 
 #: src/access.c:2019
 msgid "Default user interface level."
@@ -10016,7 +10020,7 @@ msgstr "The name of the profile."
 
 #: src/dvr/dvr_autorec.c:1157
 msgid "The name of the rule."
-msgstr ""
+msgstr "The name of the rule."
 
 #: src/access.c:2713
 msgid ""

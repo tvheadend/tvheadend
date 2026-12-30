@@ -24,38 +24,38 @@ msgstr ""
 
 #: src/webui/static-vue/src/commands/autorecSource.ts:126
 msgid "(Unnamed autorec)"
-msgstr ""
+msgstr "(Unnamed autorec)"
 
 #: src/webui/static-vue/src/commands/epgEventSource.ts:154
 #: src/webui/static-vue/src/commands/recordingSource.ts:129
 msgid "(Untitled)"
-msgstr ""
+msgstr "(Untitled)"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:288
 msgid "(all selected)"
-msgstr ""
+msgstr "(all selected)"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMulti.vue:169
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:288
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:379
 msgid "(no options available)"
-msgstr ""
+msgstr "(no options available)"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnumMultiOrdered.vue:379
 msgid "(none selected)"
-msgstr ""
+msgstr "(none selected)"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldEnum.vue:133
 msgid "(none)"
-msgstr ""
+msgstr "(none)"
 
 #: src/webui/static-vue/src/components/idnode-fields/IdnodeFieldLangStr.vue:226
 msgid "+ Add language"
-msgstr ""
+msgstr "+ Add language"
 
 #: src/webui/static-vue/src/components/idnode-fields/StartWindowRangePicker.vue:394
 msgid "+1d"
-msgstr ""
+msgstr "+1d"
 
 #: src/webui/static-vue/src/components/DataGrid.vue:1757
 #: src/webui/static-vue/src/views/epg/TableView.vue:2500
@@ -64,11 +64,11 @@ msgstr ", grouped by {0}"
 
 #: src/webui/static-vue/src/components/idnode-fields/StartWindowRangePicker.vue:238
 msgid "0 min · matches only events starting at exactly {0}"
-msgstr ""
+msgstr "0 min · matches only events starting at exactly {0}"
 
 #: src/webui/static-vue/src/views/epg/EpgEventDrawer.vue:852
 msgid "16:9"
-msgstr ""
+msgstr "16:9"
 
 #: src/webui/static-vue/src/views/dvr/UpcomingView.vue:568
 msgid "Abort"
