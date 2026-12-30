@@ -188,13 +188,13 @@ describe('EpgEventDrawer Record confirmation', () => {
   )
 })
 
-describe('EpgEventDrawer Classification episode', () => {
-  function classificationGroup(wrapper: ReturnType<typeof mountDrawer>) {
-    return wrapper
-      .findAll('.epg-event-drawer__group')
-      .find((g) => g.find('.epg-event-drawer__group-title').text() === 'Classification')
-  }
+function classificationGroup(wrapper: ReturnType<typeof mountDrawer>) {
+  return wrapper
+    .findAll('.epg-event-drawer__group')
+    .find((g) => g.find('.epg-event-drawer__group-title').text() === 'Classification')
+}
 
+describe('EpgEventDrawer Classification episode', () => {
   it('shows formatted episode as the first row in Classification', () => {
     const w = mountDrawer(
       future({
