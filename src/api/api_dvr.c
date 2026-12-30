@@ -142,6 +142,9 @@ api_dvr_entry_create
   if (dvr_entry_verify_images(conf, perm))
     return EPERM;
 
+  if (access_verify2(perm, ACCESS_ADMIN) && htsmsg_field_find(conf, "files"))
+    return EPERM;
+
   tvh_mutex_lock(&global_lock);
   s1 = htsmsg_get_str(conf, "config_name");
   cfg = dvr_config_find_by_list(perm->aa_dvrcfgs, s1);
