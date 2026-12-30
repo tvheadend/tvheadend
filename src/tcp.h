@@ -138,6 +138,10 @@ int tcp_server_onall(void *server);
 
 int tcp_read(int fd, void *buf, size_t len);
 
+/* Longest line accepted by tcp_read_line(). HTTP and RTSP request lines are
+ * copied to the thread stack, so keep this well below the stack size. */
+#define TCP_MAX_LINE_LENGTH (64*1024)
+
 char *tcp_read_line(int fd, htsbuf_queue_t *spill);
 
 int tcp_read_data(int fd, char *buf, const size_t bufsize,

@@ -323,11 +323,16 @@ tcp_fill_htsbuf_from_fd(int fd, htsbuf_queue_t *hq)
 
 
 /**
+ * Read one line, without the line terminator.
  *
+ * Returns NULL if the connection fails or if the line is longer than
+ * TCP_MAX_LINE_LENGTH. The caller is expected to close the connection.
  */
 char *
 tcp_read_line(int fd, htsbuf_queue_t *spill)
 {
+  htsbuf_data_t *hd;
+  size_t pending;
   int len;
   char *buf;
 
@@ -335,10 +340,19 @@ tcp_read_line(int fd, htsbuf_queue_t *spill)
     len = htsbuf_find(spill, 0xa);
 
     if(len == -1) {
+      /* hq_size is not exact after a partial read, count the bytes */
+      pending = 0;
+      TAILQ_FOREACH(hd, &spill->hq_q, hd_link)
+        pending += hd->hd_data_len - hd->hd_data_off;
+      if(pending > TCP_MAX_LINE_LENGTH)
+        return NULL;
       if(tcp_fill_htsbuf_from_fd(fd, spill) < 0)
         return NULL;
     }
   } while (len == -1);
+
+  if(len > TCP_MAX_LINE_LENGTH)
+    return NULL;
 
   buf = tvh_malloc(len+1);
   
