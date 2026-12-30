@@ -72,8 +72,8 @@ const UPCOMING: Params = {
   disp_summary: 'A stranger arrives.',
   disp_description: 'The northern lights bring visitors.',
   episode_disp: 'Season 2.Episode 7',
-  season_num: 2,
-  episode_num: 7,
+  season_number: 2,
+  episode_number: 7,
   channelname: 'Demo SD',
   channel_icon: 'imagecache/1',
   start_real: 1796495370,
@@ -330,8 +330,8 @@ describe('DvrEntryDrawer — what is shown when', () => {
     serve({
       u1: {
         ...UPCOMING,
-        season_num: 0,
-        episode_num: 0,
+        season_number: 0,
+        episode_number: 0,
         episode_disp: 'Special Episode',
       },
     })

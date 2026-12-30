@@ -5062,7 +5062,7 @@ const idclass_t dvr_entry_class = {
     },
     {
       .type     = PT_U16,
-      .id       = "season_num",
+      .id       = "season_number",
       .name     = N_("Season number"),
       .desc     = N_("Season number."),
       .off      = offsetof(dvr_entry_t, de_epnum.s_num),
@@ -5070,7 +5070,7 @@ const idclass_t dvr_entry_class = {
     },
     {
       .type     = PT_U16,
-      .id       = "season_cnt",
+      .id       = "season_count",
       .name     = N_("Season count"),
       .desc     = N_("Total number of seasons."),
       .off      = offsetof(dvr_entry_t, de_epnum.s_cnt),
@@ -5078,7 +5078,7 @@ const idclass_t dvr_entry_class = {
     },
     {
       .type     = PT_U16,
-      .id       = "episode_num",
+      .id       = "episode_number",
       .name     = N_("Episode number"),
       .desc     = N_("Episode number."),
       .off      = offsetof(dvr_entry_t, de_epnum.e_num),
@@ -5086,7 +5086,7 @@ const idclass_t dvr_entry_class = {
     },
     {
       .type     = PT_U16,
-      .id       = "episode_cnt",
+      .id       = "episode_count",
       .name     = N_("Episode count"),
       .desc     = N_("Total number of episodes."),
       .off      = offsetof(dvr_entry_t, de_epnum.e_cnt),
@@ -5094,7 +5094,7 @@ const idclass_t dvr_entry_class = {
     },
     {
       .type     = PT_U16,
-      .id       = "part_num",
+      .id       = "part_number",
       .name     = N_("Part number"),
       .desc     = N_("Part number."),
       .off      = offsetof(dvr_entry_t, de_epnum.p_num),
@@ -5102,7 +5102,7 @@ const idclass_t dvr_entry_class = {
     },
     {
       .type     = PT_U16,
-      .id       = "part_cnt",
+      .id       = "part_count",
       .name     = N_("Part count"),
       .desc     = N_("Total number of parts."),
       .off      = offsetof(dvr_entry_t, de_epnum.p_cnt),
