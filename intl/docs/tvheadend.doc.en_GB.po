@@ -2507,7 +2507,7 @@ msgstr "Default format (title, unique number, extension)"
 
 #: src/docs_inc.c:5004
 msgid "Default tab"
-msgstr ""
+msgstr "Default tab"
 
 #: src/docs_inc.c:5006
 msgid "Default tab on the Web interface"
