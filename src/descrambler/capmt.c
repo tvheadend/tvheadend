@@ -2323,7 +2323,14 @@ capmt_caid_change(th_descrambler_t *td)
 
   if (change) {
     if (capmt_oscam_netproto(capmt))
-      capmt_send_stop_descrambling(capmt, ct->ct_adapter);
+      /*
+       * OSCam keeps the ECM PIDs of a program it already knows when the
+       * program comes again in a FIRST/MORE/LAST list, so tell it that
+       * this program changed. A CA_STOP does not help here: OSCam
+       * matches it against the demux index from the CA PMT (normally
+       * 0), not against the adapter number.
+       */
+      capmt_send_request(ct, CAPMT_LIST_UPDATE);
     else
       capmt_send_stop(ct);
   }
