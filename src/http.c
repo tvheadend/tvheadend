@@ -94,7 +94,7 @@ http_resolve(http_connection_t *hc, http_path_t *_hp,
 {
   http_path_t *hp;
   int n = 0, cut = 0;
-  char *v, *path = tvh_strdupa(hc->hc_url);
+  char *v, *path = tvh_strdup(hc->hc_url);
   char *npath;
 
   /* Canocalize path (or at least remove excess slashes) */
@@ -126,8 +126,10 @@ http_resolve(http_connection_t *hc, http_path_t *_hp,
     }
     tvh_mutex_unlock(hc->hc_paths_mutex);
 
-    if(hp == NULL)
+    if(hp == NULL) {
+      free(path);
       return 0;
+    }
 
     cut += hp->hp_len;
 
@@ -138,10 +140,12 @@ http_resolve(http_connection_t *hc, http_path_t *_hp,
     if(npath == NULL)
       break;
 
-    path = tvh_strdupa(npath);
-    free(npath);
+    free(path);
+    path = npath;
 
   }
+
+  free(path);
 
   v = hc->hc_url + n + cut;
 
