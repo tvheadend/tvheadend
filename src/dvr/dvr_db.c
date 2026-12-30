@@ -198,6 +198,29 @@ dvr_entry_verify(dvr_entry_t *de, access_t *a, int readonly)
   return 0;
 }
 
+/**
+ *
+ */
+int
+dvr_entry_verify_images(htsmsg_t *conf, access_t *a)
+{
+  static const char *ids[] = { "image", "fanart_image", "rating_icon_saved" };
+  const char *s;
+  int i;
+
+  if (!access_verify2(a, ACCESS_ADMIN))
+    return 0;
+
+  for (i = 0; i < ARRAY_SIZE(ids); i++)
+    if ((s = htsmsg_get_str(conf, ids[i])) && !strncasecmp(s, "file://", 7))
+      return -1;
+  for (i = 0; i < EPG_IMAGE_TYPE_COUNT; i++)
+    if ((s = htsmsg_get_str(conf, epg_image_types[i].dvr)) &&
+        !strncasecmp(s, "file://", 7))
+      return -1;
+  return 0;
+}
+
 /*
  *
  */
@@ -3425,6 +3448,8 @@ dvr_entry_class_perm(idnode_t *self, access_t *a, htsmsg_t *msg_to_write)
   if (!access_verify2(a, ACCESS_ADMIN))
     return 0;
   if (dvr_entry_verify(de, a, msg_to_write == NULL ? 1 : 0))
+    return -1;
+  if (msg_to_write && dvr_entry_verify_images(msg_to_write, a))
     return -1;
   return 0;
 }

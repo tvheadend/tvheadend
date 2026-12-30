@@ -139,6 +139,8 @@ api_dvr_entry_create
 
   if (!(conf = htsmsg_get_map(args, "conf")))
     return EINVAL;
+  if (dvr_entry_verify_images(conf, perm))
+    return EPERM;
 
   tvh_mutex_lock(&global_lock);
   s1 = htsmsg_get_str(conf, "config_name");
