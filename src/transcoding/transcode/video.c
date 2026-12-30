@@ -476,28 +476,13 @@ tvh_video_context_wrap(TVHContext *self, AVPacket *avpkt, th_pkt_t *pkt)
 {   
     enum AVPictureType pict_type = self->oavframe->pict_type;
 
-    if (pict_type == AV_PICTURE_TYPE_NONE && avpkt->flags & AV_PKT_FLAG_KEY) {
+    // the encoder can delay its output, so the last input frame does not
+    // tell whether this packet is a key frame
+    if (avpkt->flags & AV_PKT_FLAG_KEY) {
         pict_type = AV_PICTURE_TYPE_I;
     }
-    if (pict_type == AV_PICTURE_TYPE_NONE) {
-        // some codecs do not set pict_type but set AV_FRAME_FLAG_KEY, in this case,
-        // we assume that when AV_FRAME_FLAG_KEY is set the frame is an I-frame
-        // (all the others are assumed to be P-frames)
-#if LIBAVUTIL_VERSION_MAJOR > 58 || (LIBAVUTIL_VERSION_MAJOR == 58 && LIBAVUTIL_VERSION_MINOR > 2)
-        if (self->oavframe->flags & AV_FRAME_FLAG_KEY) {
-            pict_type = AV_PICTURE_TYPE_I;
-        }
-        else {
-            pict_type = AV_PICTURE_TYPE_P;
-        }
-#else
-        if (self->oavframe->key_frame) {
-            pict_type = AV_PICTURE_TYPE_I;
-        }
-        else {
-            pict_type = AV_PICTURE_TYPE_P;
-        }
-#endif
+    else if (pict_type == AV_PICTURE_TYPE_NONE || pict_type == AV_PICTURE_TYPE_I) {
+        pict_type = AV_PICTURE_TYPE_P;
     }
 
     switch (pict_type) {
