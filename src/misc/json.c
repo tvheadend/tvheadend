@@ -66,7 +66,8 @@ json_parse_string(const char *s, const char **endp,
       esc = 1;
       /* skip the escape */
       s++;
-      if (*s == 'u') s += 4;
+      if (*s == 0) continue;
+      if (*s == 'u') s += strnlen(s + 1, 4);
       // Note: we could detect the lack of support here!
     } else if(*s == '"') {
 
@@ -178,13 +179,16 @@ json_parse_map(const char *s, const char **endp, const json_deserializer_t *jd,
     while(1) {
       name = json_parse_string(s, &s2, failp, failmsg);
       if(name == NOT_THIS_TYPE) {
+        jd->jd_destroy_obj(opaque, r);
         *failmsg = "Expected string";
         *failp = s;
         return NULL;
       }
 
-      if(name == NULL)
+      if(name == NULL) {
+        jd->jd_destroy_obj(opaque, r);
         return NULL;
+      }
 
       /* htsmsg_field_add() asserts on longer names */
       if(strlen(name) > 255) {
