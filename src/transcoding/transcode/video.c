@@ -520,6 +520,7 @@ tvh_video_context_wrap(TVHContext *self, AVPacket *avpkt, th_pkt_t *pkt)
     pkt->v.pkt_field      = (self->oavctx->field_order > AV_FIELD_PROGRESSIVE);
     pkt->v.pkt_aspect_num = self->src_pkt->v.pkt_aspect_num;
     pkt->v.pkt_aspect_den = self->src_pkt->v.pkt_aspect_den;
+    pkt->v.pkt_sample_aspect_ratio = self->oavctx->sample_aspect_ratio;
     return 0;
 }
 

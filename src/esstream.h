@@ -20,8 +20,12 @@
 #ifndef ESSTREAM_H__
 #define ESSTREAM_H__
 
+#include "build.h"
 #include "descrambler/descrambler.h"
 #include "input/mpegts/dvb.h"
+#if ENABLE_LIBAV
+#include <libavutil/rational.h>
+#endif
 
 /**
  *
@@ -100,6 +104,9 @@ struct elementary_info {
 
   uint16_t es_aspect_num;
   uint16_t es_aspect_den;
+#if ENABLE_LIBAV
+  AVRational es_sample_aspect_ratio; /* of a pixel; es_aspect_* is the picture's */
+#endif
 
   char es_lang[4];           /* ISO 639 2B 3-letter language code */
   uint8_t es_audio_type;     /* Audio type */
