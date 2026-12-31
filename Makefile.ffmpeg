@@ -38,10 +38,11 @@ COMPONENTS     = avutil avcodec avformat swscale swresample avfilter
 PROTOCOLS      = file http https hls mmsh mmst rtmp rtmpe rtmps rtmpt rtmpte rtmpts \
                  ffrtmpcrypt ffrtmphttp rtp srtp tcp udp udplite unix crypto
 DECODERS       = mpeg2video mp2 aac vorbis ac3 eac3 aac_latm opus h264 hevc theora flac
+PARSERS        = mpegvideo h264 hevc mpegaudio aac ac3 dvbsub
 ENCODERS       = mpeg2video mp2 aac vorbis flac
 MUXERS         = mpegts matroska mp4
 DEMUXERS       = mpegts matroska hls flv live_flv
-BSFS           = h264_mp4toannexb hevc_mp4toannexb
+BSFS           = h264_mp4toannexb hevc_mp4toannexb extract_extradata
 FILTERS        = yadif format hwupload hwdownload scale null aresample anull
 HWACCELS       =
 
@@ -710,6 +711,7 @@ $(LIB_ROOT)/$(FFMPEG)/.tvh_build: \
 		$(foreach component,$(COMPONENTS),--enable-$(component)) \
 		$(foreach extlib,$(EXTLIBS),--enable-$(extlib)) \
 		$(foreach protocol,$(PROTOCOLS),--enable-protocol=$(protocol)) \
+		$(foreach parser,$(PARSERS),--enable-parser=$(parser)) \
 		$(foreach decoder,$(DECODERS),--enable-decoder=$(decoder)) \
 		$(foreach encoder,$(ENCODERS),--enable-encoder=$(encoder)) \
 		$(foreach demuxer,$(DEMUXERS),--enable-demuxer=$(demuxer)) \
