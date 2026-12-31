@@ -1627,18 +1627,15 @@ char *
 http_arg_get_remove(struct http_arg_list *list, const char *name)
 {
   static __thread char buf[128];
-  int empty;
   http_arg_t *ra;
   TAILQ_FOREACH(ra, list, link)
     if(!strcasecmp(ra->key, name)) {
       TAILQ_REMOVE(list, ra, link);
-      empty = ra->val == NULL;
-      if (!empty)
-        strlcpy(buf, ra->val, sizeof(buf));
+      strlcpy(buf, ra->val ?: "", sizeof(buf));
       free(ra->key);
       free(ra->val);
       free(ra);
-      return !empty ? buf : NULL;
+      return buf;
     }
   buf[0] = '\0';
   return buf;
