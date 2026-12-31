@@ -384,6 +384,10 @@ satip_rtp_thread(void *aux)
   int alive = 1, fatal = 0, r;
   int tcp = rtp->port == RTSP_TCP_DATA;
 
+  /* closed before the thread started */
+  if (sq == NULL)
+    return NULL;
+
   tcp_get_str_from_ip(&rtp->peer, peername, sizeof(peername));
   tvhdebug(LS_SATIPS, "RTP streaming to %s:%d open", peername,
            tcp ? ntohs(IP_PORT(rtp->peer)) : rtp->port);
