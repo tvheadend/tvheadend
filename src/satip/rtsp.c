@@ -257,13 +257,19 @@ rtsp_find_session(http_connection_t *hc, int stream)
 static void
 rtsp_session_timer_cb(void *aux)
 {
-  session_t *rs = aux;
+  session_t *rs;
 
-  tvhwarn(LS_SATIPS, "-/%s/%i: session closed (timeout)", rs->session, rs->stream);
   tvh_mutex_unlock(&global_lock);
   tvh_mutex_lock(&rtsp_lock);
-  rtsp_close_session(rs);
-  rtsp_free_session(rs);
+  /* the session may be closed or its timer armed again before the lock */
+  TAILQ_FOREACH(rs, &rtsp_sessions, link)
+    if (rs == aux)
+      break;
+  if (rs && rs->timer.mti_callback == NULL) {
+    tvhwarn(LS_SATIPS, "-/%s/%i: session closed (timeout)", rs->session, rs->stream);
+    rtsp_close_session(rs);
+    rtsp_free_session(rs);
+  }
   tvh_mutex_unlock(&rtsp_lock);
   tvh_mutex_lock(&global_lock);
 }
