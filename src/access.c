@@ -279,6 +279,8 @@ access_copy(access_t *src)
     dst->aa_profiles = htsmsg_copy(src->aa_profiles);
   if (src->aa_dvrcfgs)
     dst->aa_dvrcfgs = htsmsg_copy(src->aa_dvrcfgs);
+  if (src->aa_dvrview)
+    dst->aa_dvrview = htsmsg_copy(src->aa_dvrview);
   if (src->aa_chrange) {
     size_t l = src->aa_chrange_count * sizeof(uint64_t);
     dst->aa_chrange = malloc(l);
@@ -347,6 +349,7 @@ access_destroy(access_t *a)
   free(a->aa_auth);
   htsmsg_destroy(a->aa_profiles);
   htsmsg_destroy(a->aa_dvrcfgs);
+  htsmsg_destroy(a->aa_dvrview);
   htsmsg_destroy(a->aa_chtags);
   htsmsg_destroy(a->aa_chtags_exclude);
   free(a);
@@ -524,6 +527,18 @@ access_dump_a(access_t *a)
     tvh_strlcatf(buf, sizeof(buf), l, ", dvr=ANY");
   }
 
+  if (a->aa_dvrview) {
+    first = 1;
+    HTSMSG_FOREACH(f, a->aa_dvrview) {
+      dvr_config_t *cfg = dvr_config_find_by_uuid(htsmsg_field_get_str(f) ?: "");
+      if (cfg) {
+        tvh_strlcatf(buf, sizeof(buf), l, "%s'%s'",
+                 first ? ", dvrview=" : ",", cfg->dvr_config_name ?: "");
+        first = 0;
+      }
+    }
+  }
+
   if (a->aa_chrange) {
     for (first = 0; first < a->aa_chrange_count; first += 2)
       tvh_strlcatf(buf, sizeof(buf), l, ", [chmin=%llu, chmax=%llu]",
@@ -629,6 +644,15 @@ access_update(access_t *a, access_entry_t *ae)
             a->aa_dvrcfgs = htsmsg_create_list();
           htsmsg_add_str_exclusive(a->aa_dvrcfgs, idnode_uuid_as_str(&dvr->dvr_id, ubuf));
          }
+      }
+    }
+    /* the default profile has no name, it can be listed here as well */
+    LIST_FOREACH(ilm, &ae->ae_dvr_view_configs, ilm_in1_link) {
+      dvr_config_t *dvr = (dvr_config_t *)ilm->ilm_in2;
+      if (dvr) {
+        if (a->aa_dvrview == NULL)
+          a->aa_dvrview = htsmsg_create_list();
+        htsmsg_add_str_exclusive(a->aa_dvrview, idnode_uuid_as_str(&dvr->dvr_id, ubuf));
       }
     }
   }
@@ -879,7 +903,7 @@ access_check_profiles(htsmsg_t *m, htsmsg_t *uuids)
  * Names of the DVR profiles in a list of uuids
  */
 static void
-access_check_dvr_configs(htsmsg_t *m, htsmsg_t *uuids)
+access_check_dvr_configs(htsmsg_t *m, const char *key, htsmsg_t *uuids)
 {
   htsmsg_t *l;
   htsmsg_field_t *f;
@@ -893,7 +917,7 @@ access_check_dvr_configs(htsmsg_t *m, htsmsg_t *uuids)
     if (cfg)
       htsmsg_add_str(l, NULL, cfg->dvr_config_name ?: "");
   }
-  htsmsg_add_msg(m, "dvr_config", l);
+  htsmsg_add_msg(m, key, l);
 }
 
 /*
@@ -1005,7 +1029,8 @@ access_check(struct sockaddr_storage *src, const char *username)
   if (a->aa_uilevel >= 0)
     htsmsg_add_s32(m, "uilevel", a->aa_uilevel);
   access_check_profiles(m, a->aa_profiles);
-  access_check_dvr_configs(m, a->aa_dvrcfgs);
+  access_check_dvr_configs(m, "dvr_config", a->aa_dvrcfgs);
+  access_check_dvr_configs(m, "dvr_view_config", a->aa_dvrview);
   access_check_chrange(m, a);
   access_check_tags(m, "channel_tag", a->aa_chtags);
   access_check_tags(m, "channel_tag_exclude", a->aa_chtags_exclude);
@@ -1408,6 +1433,7 @@ access_entry_destroy(access_entry_t *ae, int delconf)
 
   idnode_list_destroy(&ae->ae_profiles, ae);
   idnode_list_destroy(&ae->ae_dvr_configs, ae);
+  idnode_list_destroy(&ae->ae_dvr_view_configs, ae);
   idnode_list_destroy(&ae->ae_chtags, ae);
 
   while((ai = TAILQ_FIRST(&ae->ae_ipmasks)) != NULL)
@@ -1440,6 +1466,7 @@ void
 access_destroy_by_dvr_config(dvr_config_t *cfg, int delconf)
 {
   idnode_list_destroy(&cfg->dvr_accesses, delconf ? cfg : NULL);
+  idnode_list_destroy(&cfg->dvr_view_accesses, delconf ? cfg : NULL);
 }
 
 /*
@@ -1612,6 +1639,37 @@ static char *
 access_entry_dvr_config_rend (void *o, const char *lang)
 {
   return idnode_list_get_csv1(&((access_entry_t *)o)->ae_dvr_configs, lang);
+}
+
+static int
+access_entry_dvr_view_config_set_cb ( idnode_t *in1, idnode_t *in2, void *origin )
+{
+  access_entry_t *ae = (access_entry_t *)in1;
+  idnode_list_mapping_t *ilm;
+  dvr_config_t *dvr = (dvr_config_t *)in2;
+  ilm = idnode_list_link(in1, &ae->ae_dvr_view_configs, in2, &dvr->dvr_view_accesses, origin, 1);
+  return ilm ? 1 : 0;
+}
+
+static int
+access_entry_dvr_view_config_set(void *o, const void *v)
+{
+  access_entry_t *ae = (access_entry_t *)o;
+  return idnode_list_set1(&ae->ae_id, &ae->ae_dvr_view_configs,
+                          &dvr_config_class, (htsmsg_t *)v,
+                          access_entry_dvr_view_config_set_cb);
+}
+
+static const void *
+access_entry_dvr_view_config_get(void *o)
+{
+  return idnode_list_get1(&((access_entry_t *)o)->ae_dvr_view_configs);
+}
+
+static char *
+access_entry_dvr_view_config_rend (void *o, const char *lang)
+{
+  return idnode_list_get_csv1(&((access_entry_t *)o)->ae_dvr_view_configs, lang);
 }
 
 static int
@@ -2135,6 +2193,21 @@ const idclass_t access_entry_class = {
       .get      = access_entry_dvr_config_get,
       .list     = dvr_entry_class_config_name_list,
       .rend     = access_entry_dvr_config_rend,
+      .opts     = PO_ADVANCED,
+    },
+    {
+      .type     = PT_STR,
+      .islist   = 1,
+      .id       = "dvr_view_config",
+      .name     = N_("Visible DVR profiles"),
+      .desc     = N_("Limit the DVR entries the user can see and "
+                     "change to the entries of these DVR profiles. "
+                     "Leave empty to show the entries of all "
+                     "profiles. Administrators are not limited."),
+      .set      = access_entry_dvr_view_config_set,
+      .get      = access_entry_dvr_view_config_get,
+      .list     = dvr_entry_class_config_name_list,
+      .rend     = access_entry_dvr_view_config_rend,
       .opts     = PO_ADVANCED,
     },
     {

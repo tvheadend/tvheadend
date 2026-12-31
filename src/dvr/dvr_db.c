@@ -178,11 +178,39 @@ int dvr_entry_is_finished(dvr_entry_t *entry, int flags)
 }
 
 /*
+ * Check the entry against the visible DVR profiles of the access entry.
+ * An empty list means no limit. With a list, the user is limited to the
+ * entries which use one of the listed profiles; an entry without a
+ * profile matches none of them. Administrators are not limited, as they
+ * already bypass these checks in the idnode API.
+ *
+ * Returns 0 when the entry is allowed.
+ */
+static int
+dvr_entry_verify_config(dvr_entry_t *de, access_t *a)
+{
+  char ubuf[UUID_HEX_SIZE];
+
+  if (a == NULL || a->aa_dvrview == NULL)
+    return 0;
+  if (!access_verify2(a, ACCESS_ADMIN))
+    return 0;
+  if (de->de_config == NULL)
+    return -1;
+  return access_verify_list(a->aa_dvrview,
+                            idnode_uuid_as_str(&de->de_config->dvr_id, ubuf));
+}
+
+/*
  *
  */
 int
 dvr_entry_verify(dvr_entry_t *de, access_t *a, int readonly)
 {
+  /* the visible DVR profiles limit both reading and writing */
+  if (dvr_entry_verify_config(de, a))
+    return -1;
+
   if (access_verify2(a, ACCESS_FAILED_RECORDER) &&
       dvr_entry_is_finished(de, DVR_FINISHED_FAILED))
     return -1;

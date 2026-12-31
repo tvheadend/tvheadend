@@ -128,6 +128,7 @@ typedef struct dvr_config {
   struct dvr_timerec_entry_list dvr_timerec_entries;
 
   idnode_list_head_t dvr_accesses;
+  idnode_list_head_t dvr_view_accesses;
 
   int dvr_autorec_dedup;
 

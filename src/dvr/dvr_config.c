@@ -196,6 +196,7 @@ dvr_config_create(const char *name, const char *uuid, htsmsg_t *conf)
   LIST_INIT(&cfg->dvr_autorec_entries);
   LIST_INIT(&cfg->dvr_timerec_entries);
   LIST_INIT(&cfg->dvr_accesses);
+  LIST_INIT(&cfg->dvr_view_accesses);
 
   if (idnode_insert(&cfg->dvr_id, uuid, &dvr_config_class, 0)) {
     if (uuid)
