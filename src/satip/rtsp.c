@@ -678,17 +678,28 @@ rtsp_start
     }
     if (mux == NULL && mn2 &&
         (rtsp_muxcnf == MUXCNF_AUTO || rtsp_muxcnf == MUXCNF_KEEP)) {
-      dvb_mux_conf_str(&rs->dmc, buf, sizeof(buf));
-      tvhwarn(LS_SATIPS, "%i/%s/%i: create mux %s",
-              rs->frontend, rs->session, rs->stream, buf);
-      mux =
-        mn2->mn_create_mux(mn2, (void *)(intptr_t)rs->nsession,
-                           MPEGTS_ONID_NONE, MPEGTS_TSID_NONE,
-                           &rs->dmc, 1);
+      /* mn_create_mux() returns a mux the network has already when one
+       * matches as it searches (a disabled one too, and with "New muxes +
+       * changed muxes" one that matches only approximately): such a mux
+       * is used as it is, the end of the session must not delete it */
+      ln = (dvb_network_t *)mn2;
+      mux = (mpegts_mux_t *)
+            dvb_network_find_mux(ln, &rs->dmc,
+                                 MPEGTS_ONID_NONE, MPEGTS_TSID_NONE, 0,
+                                 ln->mn_autodiscovery == MN_DISCOVERY_CHANGE);
+      if (mux == NULL) {
+        dvb_mux_conf_str(&rs->dmc, buf, sizeof(buf));
+        tvhwarn(LS_SATIPS, "%i/%s/%i: create mux %s",
+                rs->frontend, rs->session, rs->stream, buf);
+        mux =
+          mn2->mn_create_mux(mn2, (void *)(intptr_t)rs->nsession,
+                             MPEGTS_ONID_NONE, MPEGTS_TSID_NONE,
+                             &rs->dmc, 1);
+        created = mux != NULL;
+      }
       if (mux) {
-        created = 1;
         dmc = ((dvb_mux_t *)mux)->lm_tuning;
-        rs->perm_lock = 1;
+        rs->perm_lock = created;
       }
     }
     if (mux == NULL) {
