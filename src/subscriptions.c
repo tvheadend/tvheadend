@@ -712,6 +712,7 @@ subscription_unsubscribe(th_subscription_t *s, int flags)
   if (raw && t == raw) {
     LIST_REMOVE(s, ths_mux_link);
     service_remove_raw(raw);
+    s->ths_raw_service = NULL;
   }
 #endif
 
