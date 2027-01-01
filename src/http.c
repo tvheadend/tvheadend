@@ -32,6 +32,9 @@
 #include <sys/socket.h>
 #endif
 
+#define HTTP_MAX_ARGS    4096
+#define HTTP_MAX_HEADERS 256
+
 void *http_server;
 static int http_server_running;
 
@@ -1916,10 +1919,11 @@ void
 http_parse_args(http_arg_list_t *list, char *args)
 {
   char *k, *v;
+  int count = 0;
 
   if (args && *args == '&')
     args++;
-  while(args) {
+  while(args && count++ < HTTP_MAX_ARGS) {
     k = args;
     if((args = strchr(args, '=')) != NULL) {
       *args++ = 0;
@@ -1953,7 +1957,7 @@ http_serve_requests(http_connection_t *hc)
 {
   htsbuf_queue_t spill;
   char *argv[3], *c, *s, *cmdline = NULL, *hdrline = NULL;
-  int n, r, delim;
+  int n, r, delim, hdrs;
 
   tvh_mutex_init(&hc->hc_extra_lock, NULL);
   http_arg_init(&hc->hc_args);
@@ -2030,6 +2034,7 @@ http_serve_requests(http_connection_t *hc)
       goto error;
 
     /* parse header */
+    hdrs = 0;
     while(1) {
       if (hdrline) free(hdrline);
 
@@ -2038,6 +2043,9 @@ http_serve_requests(http_connection_t *hc)
 
       if(!*hdrline)
         break; /* header complete */
+
+      if(++hdrs > HTTP_MAX_HEADERS)
+        goto error;
 
       if((n = http_tokenize(hdrline, argv, 2, -1)) < 2) {
         if ((c = strchr(hdrline, ':')) != NULL) {
@@ -2072,6 +2080,7 @@ http_serve_requests(http_connection_t *hc)
 error:
   free(hdrline);
   free(cmdline);
+  http_arg_flush(&hc->hc_args);
   htsbuf_queue_flush(&spill);
   htsbuf_queue_flush(&hc->hc_extra);
 
