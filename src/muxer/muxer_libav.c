@@ -130,7 +130,10 @@ lav_muxer_add_stream(lav_muxer_t *lm,
   }
 
   if(ssc->ssc_gh) {
-    if (ssc->es_type == SCT_H264 || ssc->es_type == SCT_HEVC) {
+    /* Only MP4 gets length-prefixed packets (see lav_muxer_write_pkt);
+     * the other muxers need extradata to match the Annex-B payload. */
+    if (lm->m_config.m_type == MC_AVMP4 &&
+        (ssc->es_type == SCT_H264 || ssc->es_type == SCT_HEVC)) {
       sbuf_t hdr;
       sbuf_init(&hdr);
       if (ssc->es_type == SCT_H264) {
