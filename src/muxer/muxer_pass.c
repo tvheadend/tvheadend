@@ -565,8 +565,10 @@ pass_muxer_nit_cb(mpegts_psi_table_t *mt, const uint8_t *buf, int len)
   while (l > 1 && len > 1) {
     dtag = buf[0];
     dlen = buf[1];
+    if (dlen + 2 > len || dlen + 2 > l)
+      return;
     if (dtag == DVB_DESC_PRIVATE_DATA) {
-      if (sizeof(out) - 32 < ol) {
+      if (sizeof(out) - 32 < ol + dlen + 2) {
         tvherror(LS_PASS, "NIT entry too long (%i)", ol);
         return;
       }
