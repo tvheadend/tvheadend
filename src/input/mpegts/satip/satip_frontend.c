@@ -976,7 +976,8 @@ satip_frontend_decode_rtcp( satip_frontend_t *lfe, const char *name,
 {
   const satip_device_t *device = lfe->sf_device;
   signal_state_t status;
-  uint16_t l, sl;
+  uint32_t l;
+  uint16_t sl;
   char *s;
   char *argv[4];
   int n;
@@ -1103,6 +1104,8 @@ __ver12:
         }
       }
     }
+    if (l > len)
+      goto fail;
     rtcp += l;
     len -= l;
   }
@@ -2078,7 +2081,8 @@ new_tune:
     }
 
     if (ev[0].ptr == rtcp) {
-      c = recv(rtcp->fd, b, sizeof(b), MSG_DONTWAIT);
+      /* leave room for the '\0' after the status string */
+      c = recv(rtcp->fd, b, sizeof(b) - 8, MSG_DONTWAIT);
       if (c > 0) {
         lfe->sf_last_activity_tstamp = mclk();
         tvh_mutex_lock(&lfe->sf_dvr_lock);
