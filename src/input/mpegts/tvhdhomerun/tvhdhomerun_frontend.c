@@ -635,12 +635,10 @@ all:
   /* Send the specially formatted list of pid ranges to the hdhomerun device. */
   res = hdhomerun_device_set_tuner_filter(hfe->hf_hdhomerun_tuner, buffer);
   tvh_mutex_unlock(&hfe->hf_hdhomerun_device_mutex);
+  if (res < 0)
+    tvherror(LS_TVHDHOMERUN, "%s - failed to set set_tuner_filter, device %s communication error", name, hfe->hf_device->hd_info.friendlyname);
   if (res == 0)
     tvherror(LS_TVHDHOMERUN, "%s - failed to set_tuner_filter, device %s in use", name, hfe->hf_device->hd_info.friendlyname);
-  if (res < 1)
-    tvherror(LS_TVHDHOMERUN, "%s - failed to set set_tuner_filter, device %s communication error", name, hfe->hf_device->hd_info.friendlyname);
-
-  tvh_mutex_unlock(&hfe->hf_dvr_lock);
 }
 
 static ssize_t

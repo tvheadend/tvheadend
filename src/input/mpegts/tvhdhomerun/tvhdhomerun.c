@@ -224,7 +224,7 @@ const idclass_t tvhdhomerun_device_class =
       .type     = PT_INT,
       .id       = "pids_max",
       .name     = N_("Maximum PIDs"),
-      .desc     = N_("Set the maxiumum packet identifiers your HDHomeRun "
+      .desc     = N_("Set the maximum packet identifiers your HDHomeRun "
                      "server supports."),
       .opts     = PO_ADVANCED,
       .off      = offsetof(tvhdhomerun_device_t, hd_pids_max),
