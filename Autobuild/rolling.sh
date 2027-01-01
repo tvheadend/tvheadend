@@ -1,2 +1,2 @@
-DEBDIST=impish
+DEBDIST=rolling
 source Autobuild/debian.sh
