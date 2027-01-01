@@ -28,6 +28,13 @@
 #define ACCESS_SIMPLE \
 (ACCESS_WEB_INTERFACE | ACCESS_RECORDER)
 
+static void
+simple_text(htsbuf_queue_t *hq, const char *s)
+{
+  if (s)
+    htsbuf_append_and_escape_xml(hq, s);
+}
+
 static struct strtab recstatustxt[] = {
   { "Recording scheduled", DVR_SCHEDULED  },
   { "Recording",           DVR_RECORDING, },
@@ -182,8 +189,11 @@ page_simple(http_connection_t *hc,
 
   htsbuf_qprintf(hq, "<form>");
   htsbuf_qprintf(hq, "Event: <input type=\"text\" ");
-  if(s != NULL)
-    htsbuf_qprintf(hq, "value=\"%s\" ", s);
+  if(s != NULL) {
+    htsbuf_qprintf(hq, "value=\"");
+    simple_text(hq, s);
+    htsbuf_qprintf(hq, "\" ");
+  }
   
   htsbuf_qprintf(hq, "name=\"s\">");
   htsbuf_qprintf(hq, "<input type=\"submit\" value=\"Search\">");
@@ -241,10 +251,11 @@ page_simple(http_connection_t *hc,
         s = epg_broadcast_get_title(e, lang);
 	htsbuf_qprintf(hq, 
 		    "<a href=\"/eventinfo/%u\">"
-		    "%02d:%02d-%02d:%02d&nbsp;%s%s%s</a><br>",
+		    "%02d:%02d-%02d:%02d&nbsp;",
 		    e->id,
-		    a.tm_hour, a.tm_min, b.tm_hour, b.tm_min,
-        s ?: "",
+		    a.tm_hour, a.tm_min, b.tm_hour, b.tm_min);
+	simple_text(hq, s);
+	htsbuf_qprintf(hq, "%s%s</a><br>",
 		    rstatus ? "&nbsp;" : "", rstatus ?: "");
       }
     }
@@ -286,8 +297,9 @@ page_simple(http_connection_t *hc,
     htsbuf_qprintf(hq, "<a href=\"/pvrinfo/%s\">", idnode_uuid_as_str(&de->de_id, ubuf));
     
     htsbuf_qprintf(hq, 
-		"%02d:%02d-%02d:%02d&nbsp; %s",
-		a.tm_hour, a.tm_min, b.tm_hour, b.tm_min, lang_str_get(de->de_title, NULL));
+		"%02d:%02d-%02d:%02d&nbsp; ",
+		a.tm_hour, a.tm_min, b.tm_hour, b.tm_min);
+    simple_text(hq, lang_str_get(de->de_title, NULL));
 
     htsbuf_qprintf(hq, "</a>");
 
@@ -351,8 +363,11 @@ page_einfo(http_connection_t *hc, const char *remain, void *opaque)
 	      a.tm_hour, a.tm_min, b.tm_hour, b.tm_min);
 
   s = epg_broadcast_get_title(e, lang);
-  htsbuf_qprintf(hq, "<hr><b>\"%s\": \"%s\"</b><br><br>",
-	      channel_get_name(e->channel, lang), s ?: "");
+  htsbuf_qprintf(hq, "<hr><b>\"");
+  simple_text(hq, channel_get_name(e->channel, lang));
+  htsbuf_qprintf(hq, "\": \"");
+  simple_text(hq, s);
+  htsbuf_qprintf(hq, "\"</b><br><br>");
   
   dvr_status = de != NULL ? de->de_sched_state : DVR_NOSTATE;
 
@@ -386,9 +401,9 @@ page_einfo(http_connection_t *hc, const char *remain, void *opaque)
   htsbuf_qprintf(hq, "</form>");
 
   if ( (s = epg_broadcast_get_description(e, lang)) )
-    htsbuf_qprintf(hq, "%s", s);
+    simple_text(hq, s);
   else if ( (s = epg_broadcast_get_summary(e, lang)) )
-    htsbuf_qprintf(hq, "%s", s);
+    simple_text(hq, s);
   
 
   tvh_mutex_unlock(&global_lock);
@@ -453,8 +468,11 @@ page_pvrinfo(http_connection_t *hc, const char *remain, void *opaque)
 	      days[a.tm_wday], a.tm_mday, a.tm_mon + 1,
 	      a.tm_hour, a.tm_min, b.tm_hour, b.tm_min);
 
-  htsbuf_qprintf(hq, "<hr><b>\"%s\": \"%s\"</b><br><br>",
-	      DVR_CH_NAME(de), lang_str_get(de->de_title, NULL));
+  htsbuf_qprintf(hq, "<hr><b>\"");
+  simple_text(hq, DVR_CH_NAME(de));
+  htsbuf_qprintf(hq, "\": \"");
+  simple_text(hq, lang_str_get(de->de_title, NULL));
+  htsbuf_qprintf(hq, "\"</b><br><br>");
   
   if((rstatus = val2str(de->de_sched_state, recstatustxt)) != NULL)
     htsbuf_qprintf(hq, "Recording status: %s<br>", rstatus);
@@ -480,7 +498,7 @@ page_pvrinfo(http_connection_t *hc, const char *remain, void *opaque)
   }
 
   htsbuf_qprintf(hq, "</form>");
-  htsbuf_qprintf(hq, "%s", lang_str_get(de->de_desc, NULL));
+  simple_text(hq, lang_str_get(de->de_desc, NULL));
 
   tvh_mutex_unlock(&global_lock);
 
