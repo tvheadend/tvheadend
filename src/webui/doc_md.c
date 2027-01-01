@@ -307,6 +307,9 @@ page_markdown(http_connection_t *hc, const char *remain, void *opaque)
   char *components[2];
   int nc, r;
 
+  if (remain == NULL)
+    return HTTP_STATUS_BAD_REQUEST;
+
   nc = http_tokenize((char *)remain, components, 2, '/');
   if (!nc)
     return HTTP_STATUS_BAD_REQUEST;
