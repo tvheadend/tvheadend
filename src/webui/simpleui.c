@@ -207,7 +207,7 @@ page_simple(http_connection_t *hc,
     epg_query_t eq;
 
     memset(&eq, 0, sizeof(eq));
-    eq.lang = tvh_strdup(lang);
+    eq.lang = lang ? tvh_strdup(lang) : NULL;
     eq.fulltext = 1;
     eq.stitle = tvh_strdup(s);
 
