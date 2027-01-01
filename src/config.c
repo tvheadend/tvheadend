@@ -734,11 +734,12 @@ config_modify_acl( htsmsg_t *c, uint32_t id, const char *uuid, const void *aux )
     if (!htsmsg_get_u32(c, "streaming", &b))
       htsmsg_add_u32(c, "adv_streaming", b);
   if ((s = htsmsg_get_str(c, "password")) != NULL) {
-    char buf[256], result[300];
-    snprintf(buf, sizeof(buf), "TVHeadend-Hide-%s", s);
-    base64_encode(result, sizeof(result), (uint8_t *)buf, strlen(buf));
-    htsmsg_add_str(c, "password2", result);
-    htsmsg_delete_field(c, "password");
+    char *result = access_password2_encode(s);
+    if (result) {
+      htsmsg_add_str(c, "password2", result);
+      htsmsg_delete_field(c, "password");
+      free(result);
+    }
   }
 }
 

@@ -25,6 +25,8 @@
 #define ACCESS_DEFAULT_COMMENT "Default access entry"
 #define ACCESS_WIZARD_COMMENT "Wizard access entry"
 
+char *access_password2_encode(const char *password);
+
 struct profile;
 struct dvr_config;
 struct channel_tag;

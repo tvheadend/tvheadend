@@ -2403,19 +2403,74 @@ passwd_entry_class_get_title
   }
 }
 
+#define PASSWD_HIDE_PREFIX "TVHeadend-Hide-"
+
+char *
+access_password2_encode(const char *password)
+{
+  const size_t prefix_len = sizeof(PASSWD_HIDE_PREFIX) - 1;
+  const char *s = password ?: "";
+  size_t s_len = strlen(s);
+  size_t plain_len, res_len;
+  char *buf, *result;
+
+  if (s_len >= (size_t)(INT_MAX / 4) - prefix_len)
+    return NULL;
+  plain_len = prefix_len + s_len;
+  res_len = BASE64_SIZE(plain_len);
+  buf = tvh_malloc(plain_len);
+  result = tvh_malloc(res_len);
+  memcpy(buf, PASSWD_HIDE_PREFIX, prefix_len);
+  if (s_len)
+    memcpy(buf + prefix_len, s, s_len);
+  if (base64_encode(result, (int)res_len, (uint8_t *)buf, (int)plain_len) == NULL) {
+    free(result);
+    result = NULL;
+  }
+  free(buf);
+  return result;
+}
+
+static char *
+access_password2_decode(const char *s)
+{
+  const size_t prefix_len = sizeof(PASSWD_HIDE_PREFIX) - 1;
+  size_t s_len;
+  char *buf, *decoded = NULL;
+  int l;
+
+  if (!s || !s[0])
+    return NULL;
+  s_len = strlen(s);
+  if (s_len >= (size_t)INT_MAX)
+    return NULL;
+  buf = tvh_malloc(s_len + 1);
+  l = base64_decode((uint8_t *)buf, s, (int)s_len);
+  if (l >= (int)prefix_len) {
+    buf[l] = '\0';
+    if (!strncmp(buf, PASSWD_HIDE_PREFIX, prefix_len) &&
+        !memchr(buf + prefix_len, '\0', (size_t)l - prefix_len))
+      decoded = tvh_strdup(buf + prefix_len);
+  }
+  free(buf);
+  return decoded;
+}
+
 static int
 passwd_entry_class_password_set(void *o, const void *v)
 {
   passwd_entry_t *pw = (passwd_entry_t *)o;
-  char buf[256], result[300];
+  const char *s = (const char *)v ?: "";
+  char *encoded;
 
-  if (strcmp(v ?: "", pw->pw_password ?: "")) {
-    snprintf(buf, sizeof(buf), "TVHeadend-Hide-%s", (const char *)v ?: "");
-    base64_encode(result, sizeof(result), (uint8_t *)buf, strlen(buf));
+  if (strcmp(s, pw->pw_password ?: "")) {
+    encoded = access_password2_encode(s);
+    if (!encoded)
+      return 0;
     free(pw->pw_password2);
-    pw->pw_password2 = tvh_strdup(result);
+    pw->pw_password2 = encoded;
     free(pw->pw_password);
-    pw->pw_password = tvh_strdup((const char *)v ?: "");
+    pw->pw_password = tvh_strdup(s);
     return 1;
   }
   return 0;
@@ -2425,19 +2480,18 @@ static int
 passwd_entry_class_password2_set(void *o, const void *v)
 {
   passwd_entry_t *pw = (passwd_entry_t *)o;
-  char result[300];
-  int l;
+  const char *s = (const char *)v;
+  char *decoded;
 
-  if (strcmp(v ?: "", pw->pw_password2 ?: "")) {
-    if (v && ((const char *)v)[0] != '\0') {
-      l = base64_decode((uint8_t *)result, v, sizeof(result)-1);
-      if (l < 0)
-        l = 0;
-      result[l] = '\0';
+  if (strcmp(s ?: "", pw->pw_password2 ?: "")) {
+    if (s && s[0] != '\0') {
+      decoded = access_password2_decode(s);
+      if (!decoded)
+        return 0;
       free(pw->pw_password);
-      pw->pw_password = tvh_strdup(result + 15);
+      pw->pw_password = decoded;
       free(pw->pw_password2);
-      pw->pw_password2 = tvh_strdup((const char *)v);
+      pw->pw_password2 = tvh_strdup(s);
       return 1;
     }
   }
@@ -2816,15 +2870,8 @@ access_init(int createdefault, int noacl)
      * Hide-" base64 scheme used for normal user accounts); fall back to a
      * plaintext password so existing superuser files keep working. */
     s = htsmsg_get_str(m, "password2");
-    if (s && s[0]) {
-      char buf[300];
-      int l = base64_decode((uint8_t *)buf, s, sizeof(buf) - 1);
-      if (l >= 15) {
-        buf[l] = '\0';
-        if (!strncmp(buf, "TVHeadend-Hide-", 15))
-          superuser_password = strdup(buf + 15);
-      }
-    }
+    if (s && s[0])
+      superuser_password = access_password2_decode(s);
     if (superuser_password == NULL) {
       s = htsmsg_get_str(m, "password");
       superuser_password = s ? tvh_strdup(s) : NULL;
