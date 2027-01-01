@@ -34,6 +34,7 @@ typedef struct config {
   int hbbtv;
   int uilevel;
   int uilevel_nochange;
+  int gh_max_nopkt_time;
   int ui_quicktips;
   int http_auth;
   int http_auth_algo;

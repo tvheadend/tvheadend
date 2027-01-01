@@ -18,6 +18,7 @@
 
 #include <assert.h>
 #include "tvheadend.h"
+#include "config.h"
 #include "streaming.h"
 #include "globalheaders.h"
 
@@ -37,6 +38,14 @@ typedef struct globalheaders {
 /* note: there up to 2.5 sec diffs in some sources! */
 #define MAX_SCAN_TIME   5000  // in ms
 #define MAX_NOPKT_TIME  2500  // in ms
+
+static int
+gh_max_nopkt_time(void)
+{
+  if (config.gh_max_nopkt_time > 0 && config.gh_max_nopkt_time <= 60000)
+    return config.gh_max_nopkt_time;
+  return MAX_NOPKT_TIME;
+}
 
 /**
  *
@@ -237,7 +246,7 @@ headers_complete(globalheaders_t *gh)
        * - half timeout is reached without any packets seen
        * - maximal timeout is reached without metadata
        */
-      if(threshold || (qd[i] <= 0 && qd_max > (MAX_NOPKT_TIME * 90))) {
+      if(threshold || (qd[i] <= 0 && qd_max > (gh_max_nopkt_time() * 90))) {
 	ssc->ssc_disabled = 1;
         tvhdebug(LS_GLOBALHEADERS, "gh disable stream %d %s%s%s (PID %i) threshold %d qd %"PRId64" qd_max %"PRId64,
              ssc->es_index, streaming_component_type2txt(ssc->es_type),

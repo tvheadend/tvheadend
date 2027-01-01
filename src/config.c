@@ -2408,6 +2408,17 @@ const idclass_t config_class = {
       .group  = 2
     },
     {
+      .type   = PT_INT,
+      .id     = "gh_max_nopkt_time",
+      .name   = N_("Stream no-packet timeout (ms)"),
+      .desc   = N_("Maximum time in milliseconds to wait for packets on a "
+                   "stream before disabling it during stream startup (default: 2500)."),
+      .off    = offsetof(config_t, gh_max_nopkt_time),
+      .def.i  = 2500,
+      .opts   = PO_ADVANCED,
+      .group  = 8
+    },
+    {
       .type   = PT_BOOL,
       .id     = "caclient_ui",
       .name   = N_("Conditional Access (for advanced view level)"),
