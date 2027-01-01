@@ -154,6 +154,7 @@ typedef struct access_entry {
   int ae_htsp_anonymize;
 
   idnode_list_head_t ae_dvr_configs;
+  idnode_list_head_t ae_dvr_view_configs;
   int ae_change_dvr_configs;
 
   int ae_webui;
@@ -187,6 +188,7 @@ typedef struct access {
   uint32_t  aa_rights;
   htsmsg_t *aa_profiles;
   htsmsg_t *aa_dvrcfgs;
+  htsmsg_t *aa_dvrview;  /* DVR profiles with visible entries, NULL = all */
   uint64_t *aa_chrange;
   int       aa_chrange_count;
   htsmsg_t *aa_chtags_exclude;
