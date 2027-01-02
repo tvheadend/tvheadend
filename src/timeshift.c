@@ -511,6 +511,22 @@ timeshift_destroy(streaming_target_t *pad)
   memoryinfo_free(&timeshift_memoryinfo, sizeof(timeshift_t));
 }
 
+void
+timeshift_set_play_buf(streaming_target_t *pad, int64_t us)
+{
+  timeshift_t *ts = (timeshift_t *)pad;
+
+  ts->play_buf = us;
+}
+
+int
+timeshift_flushing(streaming_target_t *pad)
+{
+  timeshift_t *ts = (timeshift_t *)pad;
+
+  return ts->flushing;
+}
+
 /**
  * Create timeshift buffer
  *
@@ -545,6 +561,7 @@ streaming_target_t *timeshift_create
   ts->start_pts  = 0;
   ts->pts_rebase_pending = 0;
   ts->ref_time   = 0;
+  ts->play_buf   = TIMESHIFT_PLAY_BUF;
   ts->seek.file  = NULL;
   ts->seek.frame = NULL;
   ts->ram_segments = 0;
