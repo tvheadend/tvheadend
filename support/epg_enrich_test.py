@@ -185,7 +185,9 @@ class TvheadendInstance:
             f"XMLTV import did not complete within timeout: {self.read_log()}"
         )
 
-    def setup_xmltv_channel(self, channel_id="test.de", name="Test ARD"):
+    def setup_xmltv_channel(
+        self, channel_id="test.de", name="Test ARD", xpath_unique=None
+    ):
         code, mods = self.request_json("GET", "/api/epggrab/module/list")
         assert code == 200, mods
         xmltv_uuid = next(
@@ -194,10 +196,13 @@ class TvheadendInstance:
             if "external" in m.get("title", "").lower()
             and "xmltv" in m.get("title", "").lower()
         )
+        node = {"uuid": xmltv_uuid, "enabled": True}
+        if xpath_unique is not None:
+            node["xpath_unique"] = xpath_unique
         code, _ = self.request(
             "POST",
             "/api/idnode/save",
-            {"node": json.dumps({"uuid": xmltv_uuid, "enabled": True})},
+            {"node": json.dumps(node)},
         )
         assert code == 200
 
@@ -684,6 +689,162 @@ class EpgEnrichIntegrationTest(unittest.TestCase):
             "GET", f"/api/epg/events/load?eventId={eid}&lang=und"
         )
         self.assertEqual(load_sub["entries"][0]["subtitle"], "Empty Lang Sub")
+
+    def test_xmltv_unique_id_start_shift_and_auto_unlock(self):
+        self.tvh.start(noacl=True, default_config=True)
+        self.tvh.setup_xmltv_channel(
+            xpath_unique="/episode-num[@system=dd_progid]/text()"
+        )
+
+        now = int(time.time())
+        start_ts = now + 7200
+        stop_ts = start_ts + 3600
+
+        def push_with_uid(start, stop, title, desc, uid):
+            xml = (
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<tv><channel id="test.de">'
+                "<display-name>Test ARD</display-name></channel>"
+                f'<programme start="{_fmt_xmltv_ts(start)}" '
+                f'stop="{_fmt_xmltv_ts(stop)}" channel="test.de">'
+                f'<title lang="de">{title}</title>'
+                f'<desc lang="de">{desc}</desc>'
+                f'<episode-num system="dd_progid">{uid}</episode-num>'
+                "</programme></tv>"
+            )
+            self.tvh.send_xmltv(xml)
+
+        push_with_uid(start_ts, stop_ts, "Original UID", "Orig Desc", "EP001")
+        _, g = self.tvh.request_json(
+            "GET", "/api/epg/events/grid?metadataLocked=0&lang=ger"
+        )
+        ev = next(e for e in g["entries"] if e["start"] == start_ts)
+        eid = ev["eventId"]
+        self.assertEqual(ev.get("eventId_xmltv"), "EP001")
+
+        code, res = self.tvh.request_json(
+            "POST",
+            "/api/epg/events/enrich",
+            {
+                "lang": "de",
+                "events": json.dumps(
+                    [
+                        {
+                            "eventId": eid,
+                            "title": "Enriched UID",
+                            "image": "https://example.com/uid.jpg",
+                        }
+                    ]
+                ),
+            },
+        )
+        self.assertEqual(code, 200)
+        self.assertEqual(res, {"updated": 1, "unchanged": 0, "notFound": 0})
+
+        # Same unique ID, shifted start (+300s), same stop: start updates, lock & enrichment kept
+        shifted_start = start_ts + 300
+        push_with_uid(shifted_start, stop_ts, "Changed Raw Title", "Raw Desc", "EP001")
+        _, g_shifted = self.tvh.request_json(
+            "GET", f"/api/epg/events/load?eventId={eid}&lang=ger"
+        )
+        self.assertEqual(g_shifted["totalCount"], 1)
+        ev_shifted = g_shifted["entries"][0]
+        self.assertEqual(ev_shifted["start"], shifted_start)
+        self.assertEqual(ev_shifted["stop"], stop_ts)
+        self.assertEqual(ev_shifted["title"], "Enriched UID")
+        self.assertEqual(ev_shifted["image"], "https://example.com/uid.jpg")
+        self.assertEqual(ev_shifted.get("metadataLocked"), 1)
+
+        # Different unique ID at the same slot: auto-unlock, clear stale enrichment, apply new title
+        push_with_uid(shifted_start, stop_ts, "Replacement Show", "New Desc", "EP002")
+        _, g_rep = self.tvh.request_json(
+            "GET", "/api/epg/events/grid?lang=ger"
+        )
+        matches = [e for e in g_rep["entries"] if e["start"] == shifted_start]
+        self.assertEqual(len(matches), 1, matches)
+        ev_rep = matches[0]
+        self.assertEqual(ev_rep.get("metadataLocked", 0), 0)
+        self.assertEqual(ev_rep.get("eventId_xmltv"), "EP002")
+        self.assertEqual(ev_rep["title"], "Replacement Show")
+        self.assertNotIn("image", ev_rep)
+
+    def test_reused_channel_resolves_to_parent(self):
+        self.tvh.start(noacl=True, default_config=True)
+        parent_uuid = self.tvh.setup_xmltv_channel()
+
+        code, slave_ch = self.tvh.request_json(
+            "POST",
+            "/api/channel/create",
+            {
+                "conf": json.dumps(
+                    {
+                        "name": "Slave ARD",
+                        "enabled": True,
+                        "epg_parent": parent_uuid,
+                    }
+                )
+            },
+        )
+        self.assertEqual(code, 200, slave_ch)
+        slave_uuid = slave_ch["uuid"]
+
+        now = int(time.time())
+        start_ts = now + 7200
+        stop_ts = start_ts + 3600
+        self.tvh.push_programme(
+            "test.de", start_ts, stop_ts, "Parent Raw", "Parent Desc", lang="de"
+        )
+
+        _, g = self.tvh.request_json("GET", "/api/epg/events/grid?lang=ger")
+        parent_ev = next(
+            e
+            for e in g["entries"]
+            if e["channelUuid"] == parent_uuid and e["start"] == start_ts
+        )
+        slave_ev = next(
+            e
+            for e in g["entries"]
+            if e["channelUuid"] == slave_uuid and e["start"] == start_ts
+        )
+        self.assertNotEqual(parent_ev["eventId"], slave_ev["eventId"])
+
+        code, res = self.tvh.request_json(
+            "POST",
+            "/api/epg/events/enrich",
+            {
+                "lang": "de",
+                "events": json.dumps(
+                    [
+                        {
+                            "eventId": slave_ev["eventId"],
+                            "title": "Enriched Via Slave",
+                            "image": "https://example.com/slave.jpg",
+                        }
+                    ]
+                ),
+            },
+        )
+        self.assertEqual(code, 200)
+        self.assertEqual(res, {"updated": 1, "unchanged": 0, "notFound": 0})
+
+        def check_both():
+            _, g2 = self.tvh.request_json("GET", "/api/epg/events/grid?lang=ger")
+            for ch_uuid in (parent_uuid, slave_uuid):
+                ev = next(
+                    e
+                    for e in g2["entries"]
+                    if e["channelUuid"] == ch_uuid and e["start"] == start_ts
+                )
+                self.assertEqual(ev["title"], "Enriched Via Slave")
+                self.assertEqual(ev["image"], "https://example.com/slave.jpg")
+                self.assertEqual(ev.get("metadataLocked"), 1)
+
+        check_both()
+
+        # Verify persistence across restart (epgdb.v3 only stores parent channels)
+        self.tvh.stop()
+        self.tvh.start(noacl=True, default_config=False)
+        check_both()
 
 
 def main():

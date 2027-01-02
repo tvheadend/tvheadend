@@ -662,11 +662,12 @@ static epg_broadcast_t *_epg_channel_add_broadcast
         return NULL;
 
       /* No time change */
-      if (ret->stop == (*bcast)->stop) {
+      if (ret->start == (*bcast)->start && ret->stop == (*bcast)->stop) {
         return ret;
 
-      /* Extend in time */
+      /* Time changed */
       } else {
+        ret->start = (*bcast)->start;
         ret->stop = (*bcast)->stop;
         _epg_object_set_updated(ret);
         tvhtrace(LS_EPG, "updated event %u (%s) on %s @ %s to %s (grabber %s)",
@@ -1365,6 +1366,23 @@ int epg_broadcast_check_metadata_lock
     return 0;
   if (b->dvb_eid && b->dvb_eid != dvb_eid) {
     changed = epg_broadcast_set_metadata_locked(b, 0);
+    changed |= epg_broadcast_change_finish(b, 0, 0);
+    if (save)
+      *save |= changed;
+    return 0;
+  }
+  return 1;
+}
+
+int epg_broadcast_check_xmltv_metadata_lock
+  ( epg_broadcast_t *b, const char *xmltv_eid, int *save )
+{
+  int changed;
+  if (!b || !b->metadata_locked)
+    return 0;
+  if (b->xmltv_eid && xmltv_eid && strcmp(b->xmltv_eid, xmltv_eid) != 0) {
+    changed = epg_broadcast_set_metadata_locked(b, 0);
+    changed |= epg_broadcast_change_finish(b, 0, 0);
     if (save)
       *save |= changed;
     return 0;

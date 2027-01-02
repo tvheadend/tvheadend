@@ -13,7 +13,7 @@
  *        -Ibuild.linux -Isrc -I. \
  *        support/epg_lock_unit_test.c /tmp/tvh_main.o $OBJS \
  *        build.linux/build.o build.linux/timestamp.o \
- *        -ldvbcsa -lssl -lcrypto -lz -lpcre2-8 -luriparser \
+ *        -ldvbcsa -lssl -lcrypto -lz -lpcre2-8 -luriparser -lxml2 \
  *        -lavahi-common -lavahi-client -ldbus-1 -ldl -lpthread -lm -lrt -liconv \
  *        -o /tmp/epg_lock_unit_test
  *    /tmp/epg_lock_unit_test
@@ -116,18 +116,27 @@ enrich_broadcast_sample ( epg_broadcast_t *ebc )
   lang_str_t *title = lang_str_create2("Enriched Title", "eng");
   lang_str_t *desc = lang_str_create2("Enriched Description", "eng");
   htsmsg_t *credits = htsmsg_create_map();
+  epg_episode_num_t num;
+  epg_genre_list_t *egl = tvh_calloc(1, sizeof(*egl));
 
   htsmsg_add_str(credits, "Alice", "actor");
+  memset(&num, 0, sizeof(num));
+  num.s_num = 2;
+  num.e_num = 5;
+  epg_genre_list_add_by_eit(egl, 0x10);
   save |= epg_broadcast_set_title(ebc, title, &changes);
   save |= epg_broadcast_set_description(ebc, desc, &changes);
   save |= epg_broadcast_set_image(ebc, "https://example.com/poster.jpg", &changes);
   save |= epg_broadcast_set_credits(ebc, credits, &changes);
+  save |= epg_broadcast_set_epnum(ebc, &num, &changes);
+  save |= epg_broadcast_set_genre(ebc, egl, &changes);
   save |= epg_broadcast_set_metadata_locked(ebc, 1);
   CHECK(save);
 
   lang_str_destroy(title);
   lang_str_destroy(desc);
   htsmsg_destroy(credits);
+  epg_genre_list_destroy(egl);
   epg_updated();
 }
 
@@ -450,18 +459,125 @@ test_check_metadata_lock_helper ( epggrab_module_t *mod )
   CHECK(epg_broadcast_check_metadata_lock(ebc, 1001, &save) == 1);
   CHECK(ebc->metadata_locked == 1);
 
-  (void)epg_broadcast_set_dvb_eid(ebc, 1001, &changes);
+  CHECK(epg_broadcast_set_dvb_eid(ebc, 1001, &changes) == 1);
   CHECK(epg_broadcast_check_metadata_lock(ebc, 1001, &save) == 1);
   CHECK(ebc->metadata_locked == 1);
 
+  enrich_broadcast_sample(ebc);
+  CHECK(ebc->image != NULL);
+  CHECK(ebc->credits != NULL);
+  CHECK(ebc->title != NULL);
+  CHECK(ebc->description != NULL);
+  CHECK(ebc->epnum.s_num == 2);
+  CHECK(ebc->epnum.e_num == 5);
+  CHECK(!LIST_EMPTY(&ebc->genre));
+
+  save = 0;
   CHECK(epg_broadcast_check_metadata_lock(ebc, 2002, &save) == 0);
   CHECK(ebc->metadata_locked == 0);
   CHECK(save == 1);
+  CHECK(ebc->image == NULL);
+  CHECK(ebc->credits == NULL);
+  CHECK(ebc->title == NULL);
+  CHECK(ebc->description == NULL);
+  CHECK(ebc->epnum.s_num == 0);
+  CHECK(ebc->epnum.e_num == 0);
+  CHECK(LIST_EMPTY(&ebc->genre));
 
   clear_channel_schedule(ch);
   free(ch->ch_name);
   free(ch);
   printf("[PASS] test_check_metadata_lock_helper\n");
+}
+
+static void
+test_check_xmltv_metadata_lock_helper ( epggrab_module_t *mod )
+{
+  channel_t *ch = make_test_channel("check_xmltv_lock");
+  time_t start = ((gclk() / 60) * 60) + 3600;
+  epg_broadcast_t *ebc;
+  epg_changes_t changes = 0;
+  int save = 0;
+
+  ebc = create_broadcast(ch, mod, start, start + 1800, 0);
+
+  /* Unlocked returns 0 */
+  CHECK(epg_broadcast_check_xmltv_metadata_lock(ebc, "uid-1", &save) == 0);
+  CHECK(ebc->metadata_locked == 0);
+  CHECK(save == 0);
+
+  /* Locked with NULL xmltv_eid stays locked */
+  CHECK(epg_broadcast_set_metadata_locked(ebc, 1) == 1);
+  CHECK(epg_broadcast_check_xmltv_metadata_lock(ebc, "uid-1", &save) == 1);
+  CHECK(ebc->metadata_locked == 1);
+
+  /* Locked with matching or NULL incoming xmltv_eid stays locked */
+  CHECK(epg_broadcast_set_xmltv_eid(ebc, "uid-1", &changes) == 1);
+  CHECK(epg_broadcast_check_xmltv_metadata_lock(ebc, "uid-1", &save) == 1);
+  CHECK(epg_broadcast_check_xmltv_metadata_lock(ebc, NULL, &save) == 1);
+  CHECK(ebc->metadata_locked == 1);
+
+  /* Different incoming xmltv_eid unlocks and clears stale enrichment */
+  enrich_broadcast_sample(ebc);
+  CHECK(ebc->image != NULL);
+  CHECK(ebc->credits != NULL);
+  CHECK(ebc->title != NULL);
+  CHECK(ebc->description != NULL);
+  CHECK(ebc->epnum.s_num == 2);
+  CHECK(ebc->epnum.e_num == 5);
+  CHECK(!LIST_EMPTY(&ebc->genre));
+
+  save = 0;
+  CHECK(epg_broadcast_check_xmltv_metadata_lock(ebc, "uid-2", &save) == 0);
+  CHECK(ebc->metadata_locked == 0);
+  CHECK(save == 1);
+  CHECK(ebc->image == NULL);
+  CHECK(ebc->credits == NULL);
+  CHECK(ebc->title == NULL);
+  CHECK(ebc->description == NULL);
+  CHECK(ebc->epnum.s_num == 0);
+  CHECK(ebc->epnum.e_num == 0);
+  CHECK(LIST_EMPTY(&ebc->genre));
+
+  clear_channel_schedule(ch);
+  free(ch->ch_name);
+  free(ch);
+  printf("[PASS] test_check_xmltv_metadata_lock_helper\n");
+}
+
+static void
+test_xmltv_start_shift_marks_updated ( epggrab_module_t *mod )
+{
+  channel_t *ch = make_test_channel("xmltv_shift");
+  time_t start = ((gclk() / 60) * 60) + 3600;
+  time_t stop = start + 1800;
+  epg_broadcast_t *ebc, *found;
+  epg_changes_t changes = 0;
+  int save = 0;
+
+  ebc = epg_broadcast_find_by_xmltv_eid(ch, mod, start, stop, 1,
+                                        &save, &changes, "uid-1");
+  CHECK(ebc != NULL);
+  save = epg_broadcast_set_xmltv_eid(ebc, "uid-1", &changes);
+  (void)save;
+  CHECK(ebc->xmltv_eid && strcmp(ebc->xmltv_eid, "uid-1") == 0);
+  epg_updated();
+  CHECK(ebc->_updated == 0);
+
+  save = 0;
+  changes = 0;
+  found = epg_broadcast_find_by_xmltv_eid(ch, mod, start + 300, stop, 1,
+                                          &save, &changes, "uid-1");
+  CHECK(found == ebc);
+  CHECK(save == 1);
+  CHECK(ebc->start == start + 300);
+  CHECK(ebc->stop == stop);
+  CHECK(ebc->_updated == 1);
+
+  clear_channel_schedule(ch);
+  free(ch->ch_name);
+  free(ch);
+  printf("[PASS] test_xmltv_start_shift_marks_updated\n");
 }
 
 static void
@@ -565,6 +681,7 @@ main ( void )
   tvh_mutex_init(&tasklet_lock, NULL);
   tvh_mutex_init(&atomic_lock, NULL);
   __gdispatch_clock = time(NULL);
+  tvh_gettext_init();
   api_epg_init();
   tvh_mutex_lock(&global_lock);
 
@@ -576,9 +693,11 @@ main ( void )
   test_eit_locked_dvb_eid_change_auto_unlocks(&mod);
   test_eit_locked_zero_eid_adopts_eid(&mod);
   test_check_metadata_lock_helper((epggrab_module_t *)&mod);
+  test_check_xmltv_metadata_lock_helper((epggrab_module_t *)&mod);
+  test_xmltv_start_shift_marks_updated((epggrab_module_t *)&mod);
   test_api_epg_load_dvb_eid_and_empty_lang((epggrab_module_t *)&mod);
 
   tvh_mutex_unlock(&global_lock);
-  printf("All 9 epg_lock_unit_test cases passed.\n");
+  printf("All 11 epg_lock_unit_test cases passed.\n");
   return 0;
 }

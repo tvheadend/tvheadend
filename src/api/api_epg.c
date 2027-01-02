@@ -956,6 +956,35 @@ api_epg_enrich_str_list
   return save;
 }
 
+static epg_broadcast_t *
+api_epg_resolve_parent_broadcast ( epg_broadcast_t *ebc )
+{
+  channel_t *ch, *parent;
+  epg_broadcast_t *e;
+  int depth = 0;
+
+  if (!ebc || !ebc->channel || !ebc->channel->ch_epg_parent)
+    return ebc;
+
+  ch = ebc->channel;
+  while (ch->ch_epg_parent && depth++ < 8) {
+    parent = channel_find_by_uuid(ch->ch_epg_parent);
+    if (!parent)
+      return NULL;
+    ch = parent;
+  }
+  if (ch->ch_epg_parent)
+    return NULL;
+
+  /* Scan instead of RB_FIND because ch_epg_schedule may be ordered by
+   * xmltv_eid or start time depending on how events were inserted. */
+  RB_FOREACH(e, &ch->ch_epg_schedule, sched_link) {
+    if (e->start == ebc->start && e->stop == ebc->stop)
+      return e;
+  }
+  return NULL;
+}
+
 #define API_EPG_ENRICH_CHUNK 64
 
 static int
@@ -1023,6 +1052,8 @@ api_epg_enrich
     ev = htsmsg_field_get_map(f);
     (void)htsmsg_get_s64(ev, "eventId", &v);
     ebc = epg_broadcast_find_by_id((uint32_t)v);
+    if (ebc)
+      ebc = api_epg_resolve_parent_broadcast(ebc);
     if (!ebc) {
       not_found++;
       continue;
