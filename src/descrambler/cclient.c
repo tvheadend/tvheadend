@@ -567,6 +567,27 @@ cc_find_pending_section(cclient_t *cc, uint32_t seq, cc_service_t **_ct)
 }
 
 /**
+ * Find the pending ECM section regardless of its sequence number.
+ */
+cc_ecm_section_t *
+cc_find_pending_section_any(cclient_t *cc, cc_service_t **_ct)
+{
+  cc_service_t *ct;
+  cc_ecm_pid_t *ep;
+  cc_ecm_section_t *es;
+
+  if (_ct) *_ct = NULL;
+  LIST_FOREACH(ct, &cc->cc_services, cs_link)
+    LIST_FOREACH(ep, &ct->cs_ecm_pids, ep_link)
+      LIST_FOREACH(es, &ep->ep_sections, es_link)
+        if (es->es_pending) {
+          if (_ct) *_ct = ct;
+          return es;
+        }
+  return NULL;
+}
+
+/**
  *
  */
 static void
@@ -585,9 +606,18 @@ static void
 cc_flush_services(cclient_t *cc)
 {
   cc_service_t *ct;
+  cc_ecm_pid_t *ep;
+  cc_ecm_section_t *es;
 
-  LIST_FOREACH(ct, &cc->cc_services, cs_link)
+  LIST_FOREACH(ct, &cc->cc_services, cs_link) {
+    /* a new session: no request of the old one is answered any more */
+    LIST_FOREACH(ep, &ct->cs_ecm_pids, ep_link)
+      LIST_FOREACH(es, &ep->ep_sections, es_link) {
+        es->es_pending = 0;
+        es->es_data_len = 0;    /* sent again, not a duplicate */
+      }
     descrambler_flush_table_data(ct->td_service);
+  }
 }
 
 /**
@@ -1035,15 +1065,18 @@ found:
     es->es_caid = caid;
     es->es_provid = provid;
     es->es_capid = pid;
-    es->es_pending = 1;
-    es->es_resolved = 0;
 
+    /* a filtered section is not sent, so it must not stay pending (a
+       non-extended reply is matched to any pending section) */
     if (ct->cs_capid != 0xffff && ct->cs_capid > 0 &&
         pid > 0 && ct->cs_capid != pid) {
       tvhdebug(cc->cc_subsys, "%s: Filtering ECM (PID %d CAID %04X), using PID %d",
                cc->cc_name, pid, caid, ct->cs_capid);
       goto end;
     }
+
+    es->es_pending = 1;
+    es->es_resolved = 0;
 
     if (cc->cc_send_ecm(cc, ct, es, pcard, data, len) == 0) {
       tvhdebug(cc->cc_subsys,
