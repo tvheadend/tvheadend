@@ -672,7 +672,7 @@ tvhdhomerun_frontend_input_thread(void *aux)
   char target[64];
   int nfds;
   uint64_t last_activity, fatal_timeout;
-  uint8_t lockkey = 0, running = 0;
+  uint8_t lockkey = 0, running = 0, retune = 0;
 
   hfe->mi_display_name((mpegts_input_t*)hfe, buf, sizeof(buf));
 
@@ -697,7 +697,7 @@ new_tune:
 
   while (tvheadend_is_running()) {
     tvhpoll_event_t ev;
-    nfds = tvhpoll_wait(efd, &ev, 1, lockkey ? 55 : -1);
+    nfds = tvhpoll_wait(efd, &ev, 1, lockkey ? 55 : (retune ? 250 : -1));
 
     if (lockkey && (getfastmonoclock() - hfe->hf_last_tune > 50000)) { /* 50ms */
       tvh_mutex_lock(&hfe->hf_hdhomerun_device_mutex);
@@ -707,8 +707,11 @@ new_tune:
       lockkey = 0;
     }
 
-    if (nfds <= 0)
+    if (nfds <= 0) {
+      if (retune && getfastmonoclock() - hfe->hf_last_tune > sec2mono(1))
+        break;
       continue;
+    }
 
     if (ev.ptr == NULL) {
       uint8_t cmd;
@@ -719,7 +722,10 @@ new_tune:
         tvhdebug(LS_TVHDHOMERUN, "HDHR input thread exit");
         goto done;
       }
+      if (cmd == 'x')
+        retune = 0;
       if (cmd == 's') {
+        retune = 0;
         break;
       }
     }
@@ -806,8 +812,12 @@ new_tune:
     goto new_tune;
   }
 
+  /* the PIDs may have been updated before the tuner was ready */
+  tvhdhomerun_frontend_pid_changed(hfe, buf);
+
   lockkey = 1;
   running = 1;
+  retune = 0;
   last_activity = mclk();
   fatal_timeout = sec2mono(5 + MINMAX(hfe->hf_grace_period, 0, 60));
 
@@ -818,6 +828,7 @@ new_tune:
 
     if (last_activity + fatal_timeout < mclk()) {
       tvhwarn(LS_TVHDHOMERUN, "%s - no data received, restarting tune", buf);
+      retune = 1;
       goto new_tune;
     }
 
