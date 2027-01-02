@@ -132,9 +132,8 @@ const remove = useBulkAction({
 /* Move-Up / Move-Down wiring. Helpers are pure (`idnodeMove.ts`);
  * the position-sort fix prevents adjacent-rows swap cascades — see
  * comment in `idnodeMove.ts` for the bug scenario. Boundary-disable
- * is accurate when the grid is in natural (server) order; ESFilter
- * doesn't expose a sortable column besides `index` (hidden), so the
- * user typically never sorts — keeping the natural order intact. */
+ * is accurate when the grid is in natural (server) order, so no
+ * column is sortable and the grid has no default sort. */
 const { moveInflight, moveSelected, canMove } = useIdnodeMove(gridRef)
 
 function buildActions(selection: BaseRow[], clearSelection: () => void): ActionDef[] {
@@ -178,7 +177,6 @@ function buildActions(selection: BaseRow[], clearSelection: () => void): ActionD
     notification-class="esfilter"
     :columns="columns"
     :store-key="storeKey"
-    :default-sort="{ key: 'index', dir: 'ASC' }"
     :virtual-scroller-options="{ itemSize: 36, lazy: false }"
     :count-label="countLabel"
     lock-level="expert"

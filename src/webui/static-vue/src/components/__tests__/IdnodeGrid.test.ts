@@ -1854,6 +1854,26 @@ describe('IdnodeGrid', () => {
       expect(mockStore.setSort).not.toHaveBeenCalled()
     })
 
+    it('clientSideFilter:true → rows keep their order when no column is sortable', () => {
+      localStorage.setItem(
+        'tvh-grid:test-key',
+        JSON.stringify({ sort: { field: 'title', dir: 'ASC' } }),
+      )
+      mockStore = makeStore({
+        entries: [
+          { uuid: 'a', title: 'Zebra', size: 2 },
+          { uuid: 'b', title: 'Alpha', size: 1 },
+        ],
+        isEmpty: false,
+      })
+      const columns = cols.map((c) => ({ ...c, sortable: false }))
+      const wrapper = mountGrid({}, { clientSideFilter: true, columns })
+      const titles = wrapper.findAll('td[data-field="title"]').map((td) => td.text())
+      expect(titles).toEqual(['Zebra', 'Alpha'])
+      /* The sort saved earlier is gone for good. */
+      expect(localStorage.getItem('tvh-grid:test-key')).toBe('{}')
+    })
+
     it('clientSideFilter:true → page event does NOT call store.setPage', async () => {
       mockStore = makeStore({
         entries: [{ uuid: 'a', title: 'Alpha', size: 1 }],
