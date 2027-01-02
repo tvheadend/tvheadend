@@ -150,7 +150,7 @@ tvhdhomerun_device_class_override_notify( void * obj, const char *lang )
   tvhdhomerun_device_t *hd = obj;
   tvhdhomerun_frontend_t *hfe;
   dvb_fe_type_t type = dvb_str2type(hd->hd_override_type);
-  struct hdhomerun_discover_device_t discover_info;
+  uint32_t device_id;
   unsigned int tuner;
   htsmsg_t *conf;
 
@@ -168,13 +168,12 @@ tvhdhomerun_device_class_override_notify( void * obj, const char *lang )
     if (hfe->hf_type == type)
       break;
 
-    discover_info.device_id = hdhomerun_device_get_device_id(hfe->hf_hdhomerun_tuner);
-    discover_info.ip_addr =  hdhomerun_device_get_device_ip(hfe->hf_hdhomerun_tuner);
+    device_id = hdhomerun_device_get_device_id(hfe->hf_hdhomerun_tuner);
     tuner = hfe->hf_tunerNumber;
 
     tvhdhomerun_frontend_delete(hfe);
 
-    tvhdhomerun_frontend_create(hd, &discover_info, conf, type, tuner);
+    tvhdhomerun_frontend_create(hd, device_id, conf, type, tuner);
   }
 }
 
@@ -201,6 +200,33 @@ const idclass_t tvhdhomerun_device_class =
       .name     = N_("Active"),
       .opts     = PO_RDONLY | PO_NOSAVE | PO_NOUI,
       .get      = tvhdhomerun_device_class_active_get,
+    },
+    {
+      .type     = PT_STR,
+      .id       = "fe_override",
+      .name     = N_("Network type"),
+      .opts     = PO_SORTKEY,
+      .set      = tvhdhomerun_device_class_override_set,
+      .notify   = tvhdhomerun_device_class_override_notify,
+      .list     = tvhdhomerun_device_class_override_enum,
+      .off      = offsetof(tvhdhomerun_device_t, hd_type),
+    },
+    {
+      .type     = PT_BOOL,
+      .id       = "fullmux_ok",
+      .name     = N_("Full mux RX mode supported"),
+      .desc     = N_("Enable or disable full mux mode."),
+      .opts     = PO_ADVANCED,
+      .off      = offsetof(tvhdhomerun_device_t, hd_fullmux_ok),
+    },
+    {
+      .type     = PT_INT,
+      .id       = "pids_max",
+      .name     = N_("Maximum PIDs"),
+      .desc     = N_("Set the maximum packet identifiers your HDHomeRun "
+                     "server supports."),
+      .opts     = PO_ADVANCED,
+      .off      = offsetof(tvhdhomerun_device_t, hd_pids_max),
     },
     {
       .type     = PT_STR,
@@ -236,16 +262,6 @@ const idclass_t tvhdhomerun_device_class =
       .name     = N_("Device model"),
       .opts     = PO_RDONLY | PO_NOSAVE,
       .off      = offsetof(tvhdhomerun_device_t, hd_info.deviceModel),
-    },
-    {
-      .type     = PT_STR,
-      .id       = "fe_override",
-      .name     = N_("Network type"),
-      .opts     = PO_ADVANCED,
-      .set      = tvhdhomerun_device_class_override_set,
-      .notify   = tvhdhomerun_device_class_override_notify,
-      .list     = tvhdhomerun_device_class_override_enum,
-      .off      = offsetof(tvhdhomerun_device_t, hd_type),
     },
     {}
   }
@@ -299,9 +315,7 @@ tvhdhomerun_device_find( uint32_t device_id )
 }
 
 
-#define MAX_HDHOMERUN_DEVICES 8
-
-static void tvhdhomerun_device_create(struct hdhomerun_discover_device_t *dInfo) {
+static void tvhdhomerun_device_create(uint32_t device_id, int tuner_count, const struct sockaddr_storage *ip_addr) {
 
   tvhdhomerun_device_t *hd = tvh_calloc(1, sizeof(tvhdhomerun_device_t));
   htsmsg_t *conf = NULL, *feconf = NULL;
@@ -310,9 +324,9 @@ static void tvhdhomerun_device_create(struct hdhomerun_discover_device_t *dInfo)
   struct hdhomerun_device_t *hdhomerun_tuner;
   dvb_fe_type_t type = DVB_TYPE_C;
 
-  tvhdhomerun_device_calc_uuid(uhex, dInfo->device_id);
+  tvhdhomerun_device_calc_uuid(uhex, device_id);
 
-  hdhomerun_tuner = hdhomerun_device_create(dInfo->device_id, dInfo->ip_addr, 0, NULL);
+  hdhomerun_tuner = hdhomerun_device_create_ex(device_id, (const struct sockaddr *)ip_addr, 0, NULL);
   {
     const char *deviceModel =  hdhomerun_device_get_model_str(hdhomerun_tuner);
     if(deviceModel != NULL) {
@@ -352,9 +366,7 @@ static void tvhdhomerun_device_create(struct hdhomerun_discover_device_t *dInfo)
 
   /* some sane defaults */
   hd->hd_fullmux_ok  = 1;
-  hd->hd_pids_len    = 127;
-  hd->hd_pids_max    = 32;
-  hd->hd_pids_deladd = 1;
+  hd->hd_pids_max    = 128;
 
   if (!tvh_hardware_create0((tvh_hardware_t*)hd, &tvhdhomerun_device_class,
                             uhex, conf))
@@ -367,11 +379,9 @@ static void tvhdhomerun_device_create(struct hdhomerun_discover_device_t *dInfo)
     free(hd->hd_info.uuid);
 
   char fName[128];
-  snprintf(fName, 128, "HDHomeRun(%08X)",dInfo->device_id);
+  snprintf(fName, 128, "HDHomeRun(%08X)",device_id);
 
-  memset(&hd->hd_info.ip_address, 0, sizeof(hd->hd_info.ip_address));
-  hd->hd_info.ip_address.ss_family = AF_INET;
-  ((struct sockaddr_in *)&hd->hd_info.ip_address)->sin_addr.s_addr = htonl(dInfo->ip_addr);
+  hd->hd_info.ip_address = *ip_addr;
   hd->hd_info.uuid = tvh_strdup(uhex);
   hd->hd_info.friendlyname = tvh_strdup(fName);
 
@@ -379,11 +389,11 @@ static void tvhdhomerun_device_create(struct hdhomerun_discover_device_t *dInfo)
     feconf = htsmsg_get_map(conf, "frontends");
   save = !conf || !feconf;
 
-  for (j = 0; j < dInfo->tuner_count; ++j) {
-      if (tvhdhomerun_frontend_create(hd, dInfo, feconf, type, j)) {
-        tvhinfo(LS_TVHDHOMERUN, "Created frontend %08X tuner %d", dInfo->device_id, j);
+  for (j = 0; j < tuner_count; ++j) {
+      if (tvhdhomerun_frontend_create(hd, device_id, feconf, type, j)) {
+        tvhinfo(LS_TVHDHOMERUN, "Created frontend %08X tuner %d", device_id, j);
       } else {
-        tvherror(LS_TVHDHOMERUN, "Unable to create frontend-device. ( %08x-%d )", dInfo->device_id,j);
+        tvherror(LS_TVHDHOMERUN, "Unable to create frontend-device. ( %08x-%d )", device_id,j);
       }
   }
 
@@ -394,69 +404,72 @@ static void tvhdhomerun_device_create(struct hdhomerun_discover_device_t *dInfo)
   htsmsg_destroy(conf);
 }
 
-static uint32_t
-tvhdhomerun_ip( void )
+static int
+tvhdhomerun_ip( struct sockaddr_storage *ip )
 {
   if (*config.hdhomerun_ip == 0) return 0;
 
-  uint32_t ip = 0;
-  if (inet_pton(AF_INET, config.hdhomerun_ip, &ip))
-    ip = ntohl(ip);
-  else
-    tvherror(LS_TVHDHOMERUN, "Could not parse IP address %s", config.hdhomerun_ip);
+  if (hdhomerun_sock_ip_str_to_sockaddr(config.hdhomerun_ip, ip))
+    return 1;
 
-  return ip;
+  tvherror(LS_TVHDHOMERUN, "Could not parse IP address %s", config.hdhomerun_ip);
+  return 0;
+}
+
+static void
+tvhdhomerun_device_discovered( struct hdhomerun_discover2_device_t *dev )
+{
+  uint32_t device_id = hdhomerun_discover2_device_get_device_id(dev);
+  int tuner_count = hdhomerun_discover2_device_get_tuner_count(dev);
+  struct sockaddr_storage ip_addr;
+  char existing_ip[64], detected_ip[64];
+  tvhdhomerun_device_t *existing;
+
+  hdhomerun_discover2_device_if_get_ip_addr(hdhomerun_discover2_iter_device_if_first(dev), &ip_addr);
+
+  tvh_mutex_lock(&global_lock);
+  existing = tvhdhomerun_device_find(device_id);
+  if ( tvheadend_is_running() ) {
+    if ( !existing ) {
+      tvhinfo(LS_TVHDHOMERUN,"Found HDHomerun device %08x with %d tuners",
+              device_id, tuner_count);
+      tvhdhomerun_device_create(device_id, tuner_count, &ip_addr);
+    } else {
+      tcp_get_str_from_ip(&existing->hd_info.ip_address, existing_ip, sizeof(existing_ip));
+      tcp_get_str_from_ip(&ip_addr, detected_ip, sizeof(detected_ip));
+      if ( strcmp(existing_ip, detected_ip) ) {
+        tvhinfo(LS_TVHDHOMERUN,"HDHomerun device %08x switched IPs from %s to %s, updating",
+               device_id, existing_ip, detected_ip);
+        tvhdhomerun_device_destroy(existing);
+        tvhdhomerun_device_create(device_id, tuner_count, &ip_addr);
+      }
+    }
+  }
+  tvh_mutex_unlock(&global_lock);
 }
 
 static void *
 tvhdhomerun_device_discovery_thread( void *aux )
 {
-  struct hdhomerun_discover_device_t result_list[MAX_HDHOMERUN_DEVICES];
-  int numDevices, brk;
+  const uint32_t device_types[] = { HDHOMERUN_DEVICE_TYPE_TUNER };
+  struct hdhomerun_discover_t *ds;
+  struct hdhomerun_discover2_device_t *dev;
+  struct sockaddr_storage ip;
+  int found, brk;
 
   while (tvheadend_is_running()) {
 
-    numDevices =
-      hdhomerun_discover_find_devices_custom(tvhdhomerun_ip(),
-                                             HDHOMERUN_DEVICE_TYPE_TUNER,
-                                             HDHOMERUN_DEVICE_ID_WILDCARD,
-                                             result_list,
-                                             MAX_HDHOMERUN_DEVICES);
-
-    if (numDevices > 0) {
-      while (numDevices > 0 ) {
-        numDevices--;
-        struct hdhomerun_discover_device_t* cDev = &result_list[numDevices];
-        if ( cDev->device_type == HDHOMERUN_DEVICE_TYPE_TUNER ) {
-          tvh_mutex_lock(&global_lock);
-          tvhdhomerun_device_t *existing = tvhdhomerun_device_find(cDev->device_id);
-          if ( tvheadend_is_running() ) {
-            if ( !existing ) {
-              tvhinfo(LS_TVHDHOMERUN,"Found HDHomerun device %08x with %d tuners",
-                      cDev->device_id, cDev->tuner_count);
-              tvhdhomerun_device_create(cDev);
-            } else if ( ((struct sockaddr_in *)&existing->hd_info.ip_address)->sin_addr.s_addr !=
-                     htonl(cDev->ip_addr) ) {
-              struct sockaddr_storage detected_dev_addr;
-              memset(&detected_dev_addr, 0, sizeof(detected_dev_addr));
-              detected_dev_addr.ss_family = AF_INET;
-              ((struct sockaddr_in *)&detected_dev_addr)->sin_addr.s_addr = htonl(cDev->ip_addr);
-
-              char existing_ip[64];
-              tcp_get_str_from_ip(&existing->hd_info.ip_address, existing_ip, sizeof(existing_ip));
-
-              char detected_ip[64];
-              tcp_get_str_from_ip(&detected_dev_addr, detected_ip, sizeof(detected_ip));
-
-              tvhinfo(LS_TVHDHOMERUN,"HDHomerun device %08x switched IPs from %s to %s, updating",
-                     cDev->device_id, existing_ip, detected_ip);
-              tvhdhomerun_device_destroy(existing);
-              tvhdhomerun_device_create(cDev);
-            }
-          }
-          tvh_mutex_unlock(&global_lock);
-        }
-      }
+    ds = hdhomerun_discover_create(NULL);
+    if (ds) {
+      if (tvhdhomerun_ip(&ip))
+        found = hdhomerun_discover2_find_devices_targeted(ds, (struct sockaddr *)&ip, device_types, 1);
+      else
+        found = hdhomerun_discover2_find_devices_broadcast(ds, HDHOMERUN_DISCOVER_FLAGS_IPV4_GENERAL, device_types, 1);
+      if (found > 0)
+        for (dev = hdhomerun_discover2_iter_device_first(ds); dev;
+             dev = hdhomerun_discover2_iter_device_next(dev))
+          tvhdhomerun_device_discovered(dev);
+      hdhomerun_discover_destroy(ds);
     }
 
     tvh_mutex_lock(&tvhdhomerun_discovery_lock);
