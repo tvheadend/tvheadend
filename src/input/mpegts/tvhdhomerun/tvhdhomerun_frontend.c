@@ -177,16 +177,12 @@ tvhdhomerun_frontend_monitor_cb( void *aux )
                  hfe, sec2mono(1));
 }
 
-static uint32_t get_local_ip(struct hdhomerun_device_t *tuner)
+static int get_local_ip(struct hdhomerun_device_t *tuner, struct sockaddr_storage *local_ip)
 {
-  uint32_t local_ip;
-  if (*config.local_ip == 0)
-    return hdhomerun_device_get_local_machine_addr(tuner);
+  if (*config.local_ip && hdhomerun_sock_ip_str_to_sockaddr(config.local_ip, local_ip))
+    return 1;
 
-  if (inet_pton(AF_INET, config.local_ip, &local_ip) == 1)
-    return ntohl(local_ip);
-
-  return hdhomerun_device_get_local_machine_addr(tuner);
+  return hdhomerun_device_get_local_machine_addr_ex(tuner, local_ip);
 }
 
 static int tvhdhomerun_frontend_lockkey_request(tvhdhomerun_frontend_t *hfe, const char *name)
@@ -234,16 +230,19 @@ static int tvhdhomerun_frontend_lockkey_request(tvhdhomerun_frontend_t *hfe, con
 		return -1;
 	}
 
-	unsigned int a[4];
-	unsigned int target_port;
-	if (sscanf(target + 6, "%u.%u.%u.%u:%u", &a[0], &a[1], &a[2], &a[3], &target_port) != 5) {
+  char target_host[64], local_host[64];
+  unsigned int target_port;
+  struct sockaddr_storage target_ip, local_ip;
+  if ((sscanf(target + 6, "[%63[^]]]:%u", target_host, &target_port) != 2 &&
+       sscanf(target + 6, "%63[0-9.]:%u", target_host, &target_port) != 2) ||
+      !hdhomerun_sock_ip_str_to_sockaddr(target_host, &target_ip)) {
     tvherror(LS_TVHDHOMERUN, "%s - lockkey_request: device %s in use, unexpected target set (%s)", name, hfe->hf_device->hd_info.friendlyname, target);
 		return -1;
 	}
 
-	uint32_t target_ip = (uint32_t)((a[0] << 24) | (a[1] << 16) | (a[2] << 8) | (a[3] << 0));
-	uint32_t local_ip = get_local_ip(hfe->hf_hdhomerun_tuner);
-	if (target_ip != local_ip) {
+  if (!get_local_ip(hfe->hf_hdhomerun_tuner, &local_ip) ||
+      strcmp(tcp_get_url_host_from_ip(&target_ip, target_host, sizeof(target_host)),
+             tcp_get_url_host_from_ip(&local_ip, local_host, sizeof(local_host)))) {
     tvherror(LS_TVHDHOMERUN, "%s - lockkey_request: device %s in use by %s", name, hfe->hf_device->hd_info.friendlyname, target);
 		return -1;
 	}
@@ -251,12 +250,14 @@ static int tvhdhomerun_frontend_lockkey_request(tvhdhomerun_frontend_t *hfe, con
   /*
    * Test local port.
    */
-  struct hdhomerun_sock_t *test_sock = hdhomerun_sock_create_udp();
+  struct hdhomerun_sock_t *test_sock = hdhomerun_sock_create_udp_ex(target_ip.ss_family);
   if (!test_sock) {
     tvherror(LS_TVHDHOMERUN, "%s - lockkey_request: device %s in use, failed to create test socket", name, hfe->hf_device->hd_info.friendlyname);
     return -1;
   }
-  bool inuse = !hdhomerun_sock_bind(test_sock, INADDR_ANY, (uint16_t)target_port, false);
+  struct sockaddr_storage test_addr = { .ss_family = target_ip.ss_family };
+  hdhomerun_sock_sockaddr_set_port((struct sockaddr *)&test_addr, target_port);
+  bool inuse = !hdhomerun_sock_bind_ex(test_sock, (struct sockaddr *)&test_addr, false);
   hdhomerun_sock_destroy(test_sock);
   if (inuse) {
     tvherror(LS_TVHDHOMERUN, "%s - lockkey_request: device %s in use by local machine", name, hfe->hf_device->hd_info.friendlyname);
@@ -685,7 +686,7 @@ tvhdhomerun_frontend_input_thread(void *aux)
   udp_connection_t *udp = NULL;
   udp_multirecv_t um;
   char buf[256];
-  char target[64];
+  char target[80], local_host[64];
   int nfds;
   uint64_t last_activity, fatal_timeout;
   uint8_t lockkey = 0, running = 0, retune = 0;
@@ -768,19 +769,18 @@ new_tune:
     lockkey = 1;
   }
 
-  uint32_t local_ip;
+  struct sockaddr_storage local_ip;
   int port;
 
-  local_ip = get_local_ip(hfe->hf_hdhomerun_tuner);
-
-  if (local_ip == 0) {
+  if (!get_local_ip(hfe->hf_hdhomerun_tuner, &local_ip)) {
     tvherror(LS_TVHDHOMERUN, "%s - could not determine local machine IP address", buf);
     goto new_tune;
   }
 
   port = (config.local_port == 0) ? 0 : (config.local_port + hfe->hf_tunerNumber);
 
-  udp = udp_bind(LS_TVHDHOMERUN, "hdhomerun", NULL, port, NULL,
+  udp = udp_bind(LS_TVHDHOMERUN, "hdhomerun",
+                 local_ip.ss_family == AF_INET6 ? "::" : "0.0.0.0", port, NULL,
                  NULL, BUFFER_SIZE, 0, 0);
   
   if (udp == NULL || udp == UDP_FATAL_ERROR) {
@@ -804,12 +804,8 @@ new_tune:
     port = ntohs(sin.sin_port);
   }
 
-  snprintf(target, sizeof(target), "udp://%u.%u.%u.%u:%u",
-    (unsigned int)(local_ip >> 24) & 0xFF,
-    (unsigned int)(local_ip >> 16) & 0xFF,
-    (unsigned int)(local_ip >>  8) & 0xFF,
-    (unsigned int)(local_ip >>  0) & 0xFF,
-    port);
+  snprintf(target, sizeof(target), "udp://%s:%d",
+           tcp_get_url_host_from_ip(&local_ip, local_host, sizeof(local_host)), port);
 
   tvh_mutex_lock(&hfe->hf_hdhomerun_device_mutex);
   int r = hdhomerun_device_set_tuner_target(hfe->hf_hdhomerun_tuner, target);
@@ -1118,7 +1114,7 @@ tvhdhomerun_frontend_delete ( tvhdhomerun_frontend_t *hfe )
 }
 
 tvhdhomerun_frontend_t *
-tvhdhomerun_frontend_create(tvhdhomerun_device_t *hd, struct hdhomerun_discover_device_t *discover_info, htsmsg_t *conf, dvb_fe_type_t type, unsigned int frontend_number )
+tvhdhomerun_frontend_create(tvhdhomerun_device_t *hd, uint32_t device_id, htsmsg_t *conf, dvb_fe_type_t type, unsigned int frontend_number )
 {
   const idclass_t *idc;
   const char *uuid = NULL;
@@ -1154,7 +1150,7 @@ tvhdhomerun_frontend_create(tvhdhomerun_device_t *hd, struct hdhomerun_discover_
   hfe->hf_device   = hd;
   hfe->hf_type     = type;
 
-  hfe->hf_hdhomerun_tuner = hdhomerun_device_create(discover_info->device_id, discover_info->ip_addr, frontend_number, hdhomerun_debug_obj);
+  hfe->hf_hdhomerun_tuner = hdhomerun_device_create_ex(device_id, (struct sockaddr *)&hd->hd_info.ip_address, frontend_number, hdhomerun_debug_obj);
 
   hfe->hf_tunerNumber = frontend_number;
 
