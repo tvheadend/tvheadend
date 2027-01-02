@@ -37,6 +37,8 @@
 #include "url.h"
 #include "http.h"
 #include "satip/server.h"
+#include "upnp.h"
+#include "htsp_server.h"
 #include "channels.h"
 #include "input/mpegts/scanfile.h"
 
@@ -2035,7 +2037,13 @@ config_boot
   config.cookie_expires = 7;
   config.ticket_expires = 5 * 60;
   config.dscp = -1;
+  config.webrtc_whip_max_publishers = 16;
+  config.webrtc_bwe_mode = 2;
+  config.webrtc_max_sessions = 32;
+  config.webrtc_max_sessions_per_user = 8;
+  config.webrtc_turn_ttl = 3600;
   config.descrambler_buffer = 9000;
+  config.tsfix_correct_discontinuities = 1;
   config.epg_compress = 1;
   config.epg_cut_window = 5*60;
   config.epg_update_window = 24*3600;
@@ -2195,8 +2203,16 @@ void config_done ( void )
   free(config.picon_path);
   free(config.cors_origin);
   free(config.date_mask);
+  free(config.upnp_interfaces);
   free(config.hdhomerun_ip);
   free(config.local_ip);
+  free(config.htsp_tls_cert);
+  free(config.htsp_tls_key);
+  free(config.webrtc_stun_servers);
+  free(config.webrtc_turn_server);
+  free(config.webrtc_turn_user);
+  free(config.webrtc_turn_pass);
+  free(config.webrtc_turn_secret);
   file_unlock(config_lock, config_lock_fd);
 }
 
@@ -2215,6 +2231,34 @@ config_class_save(idnode_t *self, char *filename, size_t fsize)
   if (filename)
     snprintf(filename, fsize, "config");
   return c;
+}
+
+/* the TURN credentials are kept in the 160 byte fields of whep_ice_server_t */
+static int
+config_class_turn_cred_set ( char **dst, const char *what, const char *v )
+{
+  if (strlen(v) > 159) {
+    tvherror(LS_CONFIG, "WebRTC: TURN %s longer than 159 characters, not changed", what);
+    return 0;
+  }
+  if (strcmp(v, *dst ?: "")) {
+    free(*dst);
+    *dst = tvh_strdup(v);
+    return 1;
+  }
+  return 0;
+}
+
+static int
+config_class_turn_user_set ( void *o, const void *v )
+{
+  return config_class_turn_cred_set(&config.webrtc_turn_user, "user name", v);
+}
+
+static int
+config_class_turn_pass_set ( void *o, const void *v )
+{
+  return config_class_turn_cred_set(&config.webrtc_turn_pass, "password", v);
 }
 
 static int
@@ -2251,6 +2295,28 @@ wrong:
   return 0;
 }
 
+static void
+config_class_changed ( idnode_t *self )
+{
+  /* load the certificate for STARTTLS */
+  htsp_tls_reconfigure();
+}
+
+static const void *
+config_class_htsp_tls_fingerprint_get ( void *o )
+{
+  htsp_tls_fingerprint(prop_sbuf, PROP_SBUF_LEN);
+  prop_sbuf_ptr = prop_sbuf;
+  return &prop_sbuf_ptr;
+}
+
+static const void *
+config_class_htsp_tls_status_get ( void *o )
+{
+  prop_ptr = htsp_tls_status();
+  return &prop_ptr;
+}
+
 static const void *
 config_class_language_get ( void *o )
 {
@@ -2279,6 +2345,31 @@ config_class_language_list ( void *o, const char *lang )
   htsmsg_add_str(m, "uri",   "language/list");
   return m;
 }
+
+#if ENABLE_UPNP
+static int
+config_class_upnp_interfaces_set ( void *o, const void *v )
+{
+  const char *s = v ?: "";
+
+  if (strcmp(s, config.upnp_interfaces ?: "") == 0)
+    return 0;
+  free(config.upnp_interfaces);
+  config.upnp_interfaces = tvh_strdup(s);
+  upnp_ifaces_changed();
+  return 1;
+}
+
+static const void *
+config_class_upnp_active_get ( void *o )
+{
+  char *s = upnp_ifaces_active();
+
+  snprintf(prop_sbuf, PROP_SBUF_LEN, "%s", s);
+  free(s);
+  return &prop_sbuf_ptr;
+}
+#endif
 
 static const void *
 config_class_info_area_get ( void *o )
@@ -2392,6 +2483,17 @@ config_class_http_auth_list ( void *o, const char *lang )
 }
 
 static htsmsg_t *
+config_class_webrtc_bwe_mode_list ( void *o, const char *lang )
+{
+  static const struct strtab tab[] = {
+    { N_("Off"),                                       0 },
+    { N_("Transcode only (follow the estimate when transcoding)"), 1 },
+    { N_("Full (also switch passthrough to transcoding)"),         2 },
+  };
+  return strtab2htsmsg(tab, 1, lang);
+}
+
+static htsmsg_t *
 config_class_http_auth_algo_list ( void *o, const char *lang )
 {
   static const struct strtab tab[] = {
@@ -2474,6 +2576,7 @@ const idclass_t config_class = {
   .ic_perm_def   = ACCESS_ADMIN,
   .ic_doc        = tvh_doc_config_class,
   .ic_save       = config_class_save,
+  .ic_changed    = config_class_changed,
   .ic_groups     = (const property_group_t[]) {
       {
          .name   = N_("Server Settings"),
@@ -2506,6 +2609,10 @@ const idclass_t config_class = {
       {
          .name   = N_("Miscellaneous Settings"),
          .number = 8,
+      },
+      {
+         .name   = N_("Encryption Settings"),
+         .number = 9,
       },
       {}
   },
@@ -2947,6 +3054,36 @@ const idclass_t config_class = {
       .opts   = PO_EXPERT,
       .group  = 6,
     },
+#endif
+#if ENABLE_UPNP
+    {
+      .type   = PT_STR,
+      .id     = "upnp_interfaces",
+      .name   = N_("SSDP/UPnP interfaces"),
+      .desc   = N_("Comma-separated names of the network interfaces used "
+                   "for SSDP/UPnP discovery (SAT>IP server, ...), for "
+                   "example 'eth0,eth1'. Leave empty to use the interface "
+                   "of the default route. Changes are applied within a "
+                   "second without a restart. The --upnp_iface command "
+                   "line option overrides this setting (restart required "
+                   "to change it)."),
+      .off    = offsetof(config_t, upnp_interfaces),
+      .set    = config_class_upnp_interfaces_set,
+      .opts   = PO_ADVANCED,
+      .group  = 6,
+    },
+    {
+      .type   = PT_STR,
+      .id     = "upnp_interfaces_active",
+      .name   = N_("SSDP/UPnP interfaces in use"),
+      .desc   = N_("The interfaces (and IPv4 addresses) SSDP is currently "
+                   "using."),
+      .get    = config_class_upnp_active_get,
+      .opts   = PO_RDONLY | PO_NOSAVE | PO_ADVANCED,
+      .group  = 6,
+    },
+#endif
+#if ENABLE_HDHOMERUN_SERVER
     {
       .type   = PT_STR,
       .id     = "hdhomerun_server_model_name",
@@ -2999,6 +3136,91 @@ const idclass_t config_class = {
       .group  = 7,
     },
     {
+      .type   = PT_U16,
+      .id     = "https_port",
+      .name   = N_("HTTPS port"),
+      .desc   = N_("TCP port for the web interface, API and streaming "
+                   "over TLS, using the certificate below. 0 disables "
+                   "HTTPS. A change takes effect after a restart. The "
+                   "--https_port command line option overrides it."),
+      .off    = offsetof(config_t, https_port),
+      .opts   = PO_EXPERT,
+      .group  = 9,
+    },
+    {
+      .type   = PT_BOOL,
+      .id     = "htsp_tls_enabled",
+      .name   = N_("Enable encryption (STARTTLS)"),
+      .desc   = N_("Allow HTSP clients to switch the connection to TLS "
+                   "with the startTLS request. Clients without TLS "
+                   "support keep working unencrypted, unless "
+                   "encryption is required."),
+      .off    = offsetof(config_t, htsp_tls_enabled),
+      .group  = 9,
+    },
+    {
+      .type   = PT_BOOL,
+      .id     = "htsp_tls_required",
+      .name   = N_("Require encryption"),
+      .desc   = N_("Accept no credentials and no requests (except "
+                   "hello) before the client has started TLS. Clients "
+                   "without TLS support can no longer log in. Only "
+                   "effective with encryption enabled; applies to new "
+                   "connections."),
+      .off    = offsetof(config_t, htsp_tls_required),
+      .group  = 9,
+    },
+    {
+      .type   = PT_STR,
+      .id     = "htsp_tls_status",
+      .name   = N_("Status"),
+      .desc   = N_("State of the HTSP encryption. When the certificate "
+                   "cannot be loaded, the reason is in the log."),
+      .get    = config_class_htsp_tls_status_get,
+      .opts   = PO_RDONLY | PO_NOSAVE | PO_LOCALE,
+      .group  = 9,
+    },
+    {
+      .type   = PT_STR,
+      .id     = "htsp_tls_fingerprint",
+      .name   = N_("Certificate fingerprint (SHA-256)"),
+      .desc   = N_("Fingerprint of the certificate used for HTSP "
+                   "encryption and HTTPS. Compare it with the fingerprint a client "
+                   "shows on the first connection. Empty while the "
+                   "encryption is disabled."),
+      .get    = config_class_htsp_tls_fingerprint_get,
+      /* multiline: the 95 characters do not fit a one-line field */
+      .opts   = PO_RDONLY | PO_NOSAVE | PO_MULTILINE,
+      .group  = 9,
+    },
+    {
+      .type   = PT_STR,
+      .id     = "htsp_tls_cert",
+      .name   = N_("Certificate file"),
+      .desc   = N_("Path to the PEM certificate (with the intermediate "
+                   "certificates, if any) for HTSP encryption and "
+                   "HTTPS. "
+                   "Leave empty to use a self-signed certificate that "
+                   "Tvheadend generates in the configuration directory. "
+                   "A changed file is loaded for the next connection, "
+                   "so a renewed certificate does not need a restart."),
+      .off    = offsetof(config_t, htsp_tls_cert),
+      .opts   = PO_EXPERT,
+      .group  = 9,
+    },
+    {
+      .type   = PT_STR,
+      .id     = "htsp_tls_key",
+      .name   = N_("Private key file"),
+      .desc   = N_("Path to the PEM private key of the certificate. Leave "
+                   "empty when the key is stored in the certificate "
+                   "file. The file must be readable by the Tvheadend "
+                   "user only."),
+      .off    = offsetof(config_t, htsp_tls_key),
+      .opts   = PO_EXPERT,
+      .group  = 9,
+    },
+    {
       .type   = PT_STR,
       .id     = "http_user_agent",
       .name   = N_("HTTP User Agent"),
@@ -3035,6 +3257,141 @@ const idclass_t config_class = {
       .group  = 8,
     },
     {
+      .type   = PT_STR,
+      .id     = "webrtc_stun_servers",
+      .name   = N_("WebRTC: STUN servers"),
+      .desc   = N_("STUN servers for WebRTC/WHEP, one URL per line: "
+                   "'stun:host[:port]'. They are used by the server and sent "
+                   "to the clients in 'Link: <...>; rel=\"ice-server\"' headers "
+                   "of the WHEP responses (draft-ietf-wish-whep)."),
+      .off    = offsetof(config_t, webrtc_stun_servers),
+      .opts   = PO_MULTILINE,
+      .group  = 5
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_turn_server",
+      .name   = N_("WebRTC: TURN servers"),
+      .desc   = N_("TURN server URLs, one per line, e.g. "
+                   "'turn:host:3478?transport=udp' or 'turns:host:5349'. All "
+                   "servers share the user name and password below (or the "
+                   "credentials generated from the shared secret). All are "
+                   "sent to the clients in the 'Link' headers of the WHEP "
+                   "responses; the server itself uses only the UDP ones "
+                   "(TCP and TLS servers such as 'turns:' are for the "
+                   "clients only). The credentials go to the clients too: a "
+                   "static password is visible to every user who may stream; "
+                   "prefer the shared secret."),
+      .off    = offsetof(config_t, webrtc_turn_server),
+      .opts   = PO_MULTILINE,
+      .group  = 5
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_turn_user",
+      .name   = N_("WebRTC: TURN user name"),
+      .desc   = N_("User name of the TURN server (not used with a shared secret)."),
+      .set    = config_class_turn_user_set,
+      .off    = offsetof(config_t, webrtc_turn_user),
+      .group  = 5
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_turn_pass",
+      .name   = N_("WebRTC: TURN password"),
+      .desc   = N_("Password of the TURN server (not used with a shared secret, "
+                   "at most 159 characters)."),
+      .set    = config_class_turn_pass_set,
+      .off    = offsetof(config_t, webrtc_turn_pass),
+      .opts   = PO_PASSWORD,
+      .group  = 5
+    },
+    {
+      .type   = PT_STR,
+      .id     = "webrtc_turn_secret",
+      .name   = N_("WebRTC: TURN shared secret"),
+      .desc   = N_("Shared secret of a TURN server with time limited credentials "
+                   "(draft-uberti-behave-turn-rest, coturn use-auth-secret). When "
+                   "set, every TURN server of the list gets a generated user name "
+                   "'<expiry time>:<user>' and credential base64(HMAC-SHA1(secret, "
+                   "user name)) for each session; the TURN user name and "
+                   "password are not used then."),
+      .off    = offsetof(config_t, webrtc_turn_secret),
+      .opts   = PO_PASSWORD,
+      .group  = 5
+    },
+    {
+      .type   = PT_U32,
+      .id     = "webrtc_turn_ttl",
+      .name   = N_("WebRTC: TURN credential lifetime (s)"),
+      .desc   = N_("Lifetime of the generated TURN credentials in seconds."),
+      .off    = offsetof(config_t, webrtc_turn_ttl),
+      .def.u32 = 3600,
+      .group  = 5
+    },
+    {
+      .type   = PT_INT,
+      .id     = "webrtc_bwe_mode",
+      .name   = N_("WebRTC: bandwidth adaptation"),
+      .desc   = N_("Adapt WebRTC/WHEP sessions to the bandwidth the client can "
+                   "receive (Google congestion control: transport-wide "
+                   "congestion control feedback, REMB as fallback). 'Transcode "
+                   "only' lets the bitrate of transcoded video follow the "
+                   "estimate. 'Full' also switches a passed through video to a "
+                   "transcode profile (H.264 clients) when the estimate stays "
+                   "below the stream bitrate x 1.1 for 3 s, and back when it "
+                   "exceeds the stream bitrate x 1.5 for 10 s. The audio is "
+                   "converted to Opus 64 kbit/s below 300 kbit/s. 'Off' "
+                   "disables all of it."),
+      .list   = config_class_webrtc_bwe_mode_list,
+      .off    = offsetof(config_t, webrtc_bwe_mode),
+      .opts   = PO_EXPERT,
+      .def.i  = 2,
+      .group  = 5
+    },
+    {
+      .type   = PT_U32,
+      .intextra = INTEXTRA_RANGE(0, 1000, 1),
+      .id     = "webrtc_max_sessions",
+      .name   = N_("WebRTC: maximum WHEP sessions"),
+      .desc   = N_("Maximum number of simultaneous WebRTC/WHEP viewing "
+                   "sessions of all users (each one holds a subscription, "
+                   "possibly a transcoder, and a peer connection). Further "
+                   "requests get '503 Service Unavailable' with a Retry-After "
+                   "header. 0 = unlimited."),
+      .off    = offsetof(config_t, webrtc_max_sessions),
+      .opts   = PO_EXPERT,
+      .def.u32 = 32,
+      .group  = 5
+    },
+    {
+      .type   = PT_U32,
+      .intextra = INTEXTRA_RANGE(0, 1000, 1),
+      .id     = "webrtc_max_sessions_per_user",
+      .name   = N_("WebRTC: maximum WHEP sessions per user"),
+      .desc   = N_("Maximum number of simultaneous WebRTC/WHEP viewing "
+                   "sessions of one user (anonymous access counts as one "
+                   "user). 0 = unlimited."),
+      .off    = offsetof(config_t, webrtc_max_sessions_per_user),
+      .opts   = PO_EXPERT,
+      .def.u32 = 8,
+      .group  = 5
+    },
+    {
+      .type   = PT_U32,
+      .intextra = INTEXTRA_RANGE(0, 1000, 1),
+      .id     = "webrtc_whip_max_publishers",
+      .name   = N_("WebRTC: maximum WHIP publishers"),
+      .desc   = N_("Maximum number of simultaneous WHIP publishers (sessions "
+                   "being negotiated or live, one per stream name). Further "
+                   "requests get '503 Service Unavailable' with a Retry-After "
+                   "header. 0 = unlimited."),
+      .off    = offsetof(config_t, webrtc_whip_max_publishers),
+      .opts   = PO_EXPERT,
+      .def.u32 = 16,
+      .group  = 5
+    },
+    {
       .type   = PT_U32,
       .id     = "descrambler_buffer",
       .name   = N_("Descrambler buffer (TS packets)"),
@@ -3052,6 +3409,21 @@ const idclass_t config_class = {
                    "(before frame start is signalled in the stream). "
                    "It may cause issues with some clients / players."),
       .off    = offsetof(config_t, parser_backlog),
+      .opts   = PO_EXPERT,
+      .group  = 8,
+    },
+    {
+      .type   = PT_BOOL,
+      .id     = "tsfix_correct_discontinuities",
+      .name   = N_("Correct timestamp discontinuities"),
+      .desc   = N_("Remove jumps of the DTS/PTS/PCR clock of a service "
+                   "(splice points, ad breaks: a step back of more than "
+                   "1 s or a step forward of more than 2 s beyond the "
+                   "elapsed time) so that the timeline of the clients "
+                   "continues smoothly. Switch it off to pass the "
+                   "timestamps of the source on unchanged."),
+      .off    = offsetof(config_t, tsfix_correct_discontinuities),
+      .def.i  = 1,
       .opts   = PO_EXPERT,
       .group  = 8,
     },

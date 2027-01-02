@@ -102,11 +102,14 @@ typedef struct timeshift {
   int                         packet_mode;///< Packet mode (otherwise MPEG-TS data mode)
   int                         dobuf;      ///< Buffer packets (store)
   int64_t                     last_wr_time;///< Last write time in us (PTS conversion)
+  int64_t                     pts_dts_delay;///< Largest video PTS - DTS seen (90 kHz)
   int64_t                     start_pts;  ///< PTS offset after source reconfiguration
   uint8_t                     pts_rebase_pending; ///< Check next packet for PTS reset
   int64_t                     ref_time;   ///< Start time in us (monoclock)
   int64_t                     buf_time;   ///< Last buffered time in us (PTS conversion)
   int                         backlog_max;///< Maximum component index in backlog
+  int64_t                     play_buf;   ///< us of data delivered ahead of the playing time
+  uint8_t                     flushing;   ///< The buffer is being flushed to live
 
   enum {
     TS_EXIT,

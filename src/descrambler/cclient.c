@@ -567,6 +567,27 @@ cc_find_pending_section(cclient_t *cc, uint32_t seq, cc_service_t **_ct)
 }
 
 /**
+ * Find the pending ECM section regardless of its sequence number.
+ */
+cc_ecm_section_t *
+cc_find_pending_section_any(cclient_t *cc, cc_service_t **_ct)
+{
+  cc_service_t *ct;
+  cc_ecm_pid_t *ep;
+  cc_ecm_section_t *es;
+
+  if (_ct) *_ct = NULL;
+  LIST_FOREACH(ct, &cc->cc_services, cs_link)
+    LIST_FOREACH(ep, &ct->cs_ecm_pids, ep_link)
+      LIST_FOREACH(es, &ep->ep_sections, es_link)
+        if (es->es_pending) {
+          if (_ct) *_ct = ct;
+          return es;
+        }
+  return NULL;
+}
+
+/**
  *
  */
 static void
@@ -585,9 +606,18 @@ static void
 cc_flush_services(cclient_t *cc)
 {
   cc_service_t *ct;
+  cc_ecm_pid_t *ep;
+  cc_ecm_section_t *es;
 
-  LIST_FOREACH(ct, &cc->cc_services, cs_link)
+  LIST_FOREACH(ct, &cc->cc_services, cs_link) {
+    /* a new session: no request of the old one is answered any more */
+    LIST_FOREACH(ep, &ct->cs_ecm_pids, ep_link)
+      LIST_FOREACH(es, &ep->ep_sections, es_link) {
+        es->es_pending = 0;
+        es->es_data_len = 0;    /* sent again, not a duplicate */
+      }
     descrambler_flush_table_data(ct->td_service);
+  }
 }
 
 /**
@@ -846,6 +876,23 @@ cc_emm_set_allowed(cclient_t *cc, int emm_allowed)
   cc->cc_forward_emm = !!emm_allowed;
 }
 
+/* EMM allowed for this card? CA-systems in the list (by high byte) need a serial or an SA;
+ * all other CA-systems are always allowed. Applies to all EMM types. */
+static int
+cc_emm_card_allowed(cc_card_data_t *pcard)
+{
+  int i;
+  uint8_t hi = pcard->cs_ra.caid >> 8;
+  if (!(hi == 0x0D || hi == 0x05 || hi == 0x01 || hi == 0x0B || hi == 0x06 || hi == 0x09 || hi == 0x18))
+    return 1;
+  if (!cc_check_empty(pcard->cs_ra.ua, 8))
+    return 1;
+  for (i = 0; i < pcard->cs_ra.providers_count; i++)
+    if (!cc_check_empty(pcard->cs_ra.providers[i].sa, 8))
+      return 1;
+  return 0;
+}
+
 /**
  *
  */
@@ -855,9 +902,15 @@ cc_emm_send(void *aux, const uint8_t *radata, int ralen, void *mux)
   cc_card_data_t *pcard = aux;
   cclient_t *cc = pcard->cs_client;
 
+  if (!cc_emm_card_allowed(pcard)) {
+    tvhdebug(cc->cc_subsys, "%s: EMM drop: card %08X caid %04X has no serial and no SA", cc->cc_name, pcard->cs_id, pcard->cs_ra.caid);
+    return;
+  }
+
   tvhtrace(cc->cc_subsys, "%s: sending EMM for %04x mux %p",
            cc->cc_name, pcard->cs_ra.caid, mux);
   tvhlog_hexdump(cc->cc_subsys, radata, ralen);
+  tvhdebug(cc->cc_subsys, "%s: EMM out caid %04X len %d type %02X card %08X serial %02X%02X%02X%02X%02X%02X%02X%02X", cc->cc_name, pcard->cs_ra.caid, ralen, radata[0], pcard->cs_id, pcard->cs_ra.ua[0], pcard->cs_ra.ua[1], pcard->cs_ra.ua[2], pcard->cs_ra.ua[3], pcard->cs_ra.ua[4], pcard->cs_ra.ua[5], pcard->cs_ra.ua[6], pcard->cs_ra.ua[7]);
   cc->cc_send_emm(cc, NULL, pcard, 0, radata, ralen);
 }
 
@@ -880,6 +933,8 @@ cc_emm(void *opaque, int pid, const uint8_t *data, int len, int emm)
   cc = pcard->cs_client;
   tvh_mutex_lock(&cc->cc_mutex);
   mux = pcard->cs_mux;
+  if (!(pcard->cs_running && cc->cc_forward_emm && cc->cc_write_running))
+    tvhtrace(cc->cc_subsys, "EMM skip: card %08X running %d forward %d write %d", pcard->cs_id, pcard->cs_running, cc->cc_forward_emm, cc->cc_write_running);
   if (pcard->cs_running && cc->cc_forward_emm && cc->cc_write_running) {
     if (cc->cc_emmex) {
       if (cc->cc_emm_mux && cc->cc_emm_mux != mux) {
@@ -905,7 +960,7 @@ cc_table_input(void *opaque, int pid, const uint8_t *data, int len, int emm)
   elementary_stream_t *st;
   mpegts_service_t *t = (mpegts_service_t*)ct->td_service;
   cclient_t *cc = ct->cs_client;
-  int section, ecm;
+  int section, ecm, was_pending;
   cc_ecm_pid_t *ep;
   cc_ecm_section_t *es;
   char chaninfo[40];
@@ -1035,15 +1090,21 @@ found:
     es->es_caid = caid;
     es->es_provid = provid;
     es->es_capid = pid;
-    es->es_pending = 1;
-    es->es_resolved = 0;
 
+    /* a filtered section is not sent, so it must not stay pending (a
+       non-extended reply is matched to any pending section) */
     if (ct->cs_capid != 0xffff && ct->cs_capid > 0 &&
         pid > 0 && ct->cs_capid != pid) {
       tvhdebug(cc->cc_subsys, "%s: Filtering ECM (PID %d CAID %04X), using PID %d",
                cc->cc_name, pid, caid, ct->cs_capid);
       goto end;
     }
+
+    /* a section with a request in flight stays pending if this ECM is only
+       queued (busy): the reply to the request in flight must still match it */
+    was_pending = es->es_pending;
+    es->es_pending = 1;
+    es->es_resolved = 0;
 
     if (cc->cc_send_ecm(cc, ct, es, pcard, data, len) == 0) {
       tvhdebug(cc->cc_subsys,
@@ -1052,7 +1113,8 @@ found:
                ep->ep_last_section, t->s_dvb_svcname, es->es_seq);
       es->es_time = getfastmonoclock();
     } else {
-      es->es_pending = 0;
+      if (!was_pending)
+        es->es_pending = 0;
     }
   } else {
     if (cc->cc_forward_emm && data[0] >= 0x82 && data[0] <= 0x92) {
@@ -1086,6 +1148,7 @@ cc_service_destroy0(cclient_t *cc, th_descrambler_t *td)
 
   cc_service_ecm_pid_free(ct);
 
+  caclient_descrambler_unlink(td);
   LIST_REMOVE(td, td_service_link);
 
   LIST_REMOVE(ct, cs_link);
@@ -1239,6 +1302,12 @@ end:
 /**
  *
  */
+const char *
+cc_server(caclient_t *cac)
+{
+  return ((cclient_t *)cac)->cc_hostname;
+}
+
 void
 cc_free(caclient_t *cac)
 {
@@ -1398,6 +1467,22 @@ const idclass_t caclient_cc_class =
       .off      = offsetof(cclient_t, cc_hostname),
       .def.s    = "localhost",
       .opts     = PO_TRIM,
+      .group    = 2,
+    },
+    {
+      .type     = PT_INT,
+      .id       = "server_max_services",
+      .name     = N_("Server parallel services limit"),
+      .desc     = N_("Maximum number of different services all clients "
+                     "connected to the same server (same hostname, any "
+                     "port) descramble at the same time. When the limit "
+                     "is reached, further services are left to the next "
+                     "enabled clients in the list. If several clients of "
+                     "a server set a limit, the smallest one applies. "
+                     "0 = unlimited."),
+      .off      = offsetof(cclient_t, cac_server_max_services),
+      .opts     = PO_ADVANCED,
+      .def.i    = 0,
       .group    = 2,
     },
     {

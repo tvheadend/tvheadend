@@ -41,6 +41,9 @@
 #include "tcp.h"
 #include "access.h"
 #include "http.h"
+#if ENABLE_WEBRTC
+#include "webrtc/webrtc.h"
+#endif
 #include "upnp.h"
 #include "webui/webui.h"
 #include "epggrab.h"
@@ -148,6 +151,7 @@ static cmdline_opt_t* cmdline_opt_find
 int              tvheadend_running; /* do not use directly: tvheadend_is_running() */
 int              tvheadend_mainloop;
 int              tvheadend_webui_port;
+int              tvheadend_https_port = -1;
 int              tvheadend_webui_debug;
 int              tvheadend_htsp_port;
 int              tvheadend_htsp_port_extra;
@@ -876,6 +880,10 @@ main(int argc, char **argv)
              *opt_satip_bindaddr = NULL;
   static char *__opt_satip_xml[10];
   str_list_t  opt_satip_xml    = { .max = 10, .num = 0, .str = __opt_satip_xml };
+#if ENABLE_UPNP
+  static char *__opt_upnp_iface[8];
+  str_list_t  opt_upnp_iface   = { .max = 8, .num = 0, .str = __opt_upnp_iface };
+#endif
 #if ENABLE_TSFILE || ENABLE_TSDEBUG
   static char *__opt_tsfile[10];
   str_list_t  opt_tsfile       = { .max = 10, .num = 0, .str = __opt_tsfile };
@@ -926,6 +934,12 @@ main(int argc, char **argv)
     {   0, NULL,         N_("Server connectivity"),    OPT_BOOL, NULL         },
     { '6', "ipv6",       N_("Listen on IPv6"),         OPT_BOOL, &opt_ipv6    },
     { 'b', "bindaddr",   N_("Specify bind address"),   OPT_STR,  &opt_bindaddr},
+#if ENABLE_UPNP
+    {   0, "upnp_iface", N_("Network interface for UPnP/SSDP discovery\n"
+                            "(repeat or comma-separate for several,\n"
+                            "default: interface of the default route)"),
+      OPT_STR_LIST, &opt_upnp_iface },
+#endif
     {   0, "http_port",  N_("Specify alternative http port"),
       OPT_INT, &tvheadend_webui_port },
     {   0, "http_root",  N_("Specify alternative http webroot"),
@@ -934,6 +948,8 @@ main(int argc, char **argv)
       OPT_INT, &tvheadend_htsp_port },
     {   0, "htsp_port2", N_("Specify extra htsp port"),
       OPT_INT, &tvheadend_htsp_port_extra },
+    {   0, "https_port", N_("Specify https (HTTP over TLS) port"),
+      OPT_INT, &tvheadend_https_port },
     {   0, "useragent",  N_("Specify User-Agent header for the http client"),
       OPT_STR, &opt_user_agent },
     {   0, "xspf",       N_("Use XSPF playlist instead of M3U"),
@@ -1339,7 +1355,10 @@ main(int argc, char **argv)
   tvhftrace(LS_MAIN, tcp_server_init);
   tvhftrace(LS_MAIN, webui_init, opt_xspf);
 #if ENABLE_UPNP
-  tvhftrace(LS_MAIN, upnp_server_init, opt_bindaddr);
+  tvhftrace(LS_MAIN, upnp_server_init, opt_bindaddr, &opt_upnp_iface);
+#endif
+#if ENABLE_WEBRTC
+  tvhftrace(LS_MAIN, webrtc_init);
 #endif
   tvhftrace(LS_MAIN, service_mapper_init);
   tvhftrace(LS_MAIN, epggrab_init);
@@ -1400,6 +1419,9 @@ main(int argc, char **argv)
 #endif
 #if ENABLE_UPNP
   tvhftrace(LS_MAIN, upnp_server_done);
+#endif
+#if ENABLE_WEBRTC
+  tvhftrace(LS_MAIN, webrtc_done);
 #endif
   tvhftrace(LS_MAIN, satip_server_done);
   tvhftrace(LS_MAIN, htsp_done);

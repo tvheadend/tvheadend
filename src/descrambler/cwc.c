@@ -799,6 +799,7 @@ caclient_t *cwc_create(void)
   tvh_mutex_init(&cwc->cc_mutex, NULL);
   tvh_cond_init(&cwc->cc_cond, 1);
   cwc->cac_free         = cwc_free;
+  cwc->cac_server       = cc_server;
   cwc->cac_start        = cc_service_start;
   cwc->cac_conf_changed = cwc_conf_changed;
   cwc->cac_caid_update  = cc_caid_update;

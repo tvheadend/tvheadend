@@ -25,6 +25,10 @@
 #include "config.h"
 #include "htsmsg_json.h"
 #include "compat.h"
+#if ENABLE_WEBRTC
+#include "webrtc/whep.h"
+#include "webrtc/whip.h"
+#endif
 
 #include "openssl/opensslv.h"
 
@@ -36,6 +40,7 @@
 #define HTTP_MAX_HEADERS 256
 
 void *http_server;
+static void *https_server;
 static int http_server_running;
 
 static tvh_mutex_t http_paths_mutex = TVH_THREAD_MUTEX_INITIALIZER;
@@ -46,6 +51,8 @@ static struct strtab HTTP_cmdtab[] = {
   { "GET",           HTTP_CMD_GET },
   { "HEAD",          HTTP_CMD_HEAD },
   { "POST",          HTTP_CMD_POST },
+  { "DELETE",        HTTP_CMD_DELETE },
+  { "PATCH",         HTTP_CMD_PATCH },
   { "DESCRIBE",      RTSP_CMD_DESCRIBE },
   { "OPTIONS",       RTSP_CMD_OPTIONS },
   { "SETUP",         RTSP_CMD_SETUP },
@@ -161,7 +168,7 @@ http_resolve(http_connection_t *hc, http_path_t *_hp,
 
   case '/':
     if(v[1] == '?') {
-      *argsp = v + 1;
+      *argsp = v + 2;
       break;
     }
 
@@ -197,6 +204,7 @@ http_rc2str(int code)
   switch(code) {
   case HTTP_STATUS_PSWITCH:         /* 101 */ return "Switching Protocols";
   case HTTP_STATUS_OK:              /* 200 */ return "OK";
+  case HTTP_STATUS_CREATED:         /* 201 */ return "Created";
   case HTTP_STATUS_PARTIAL_CONTENT: /* 206 */ return "Partial Content";
   case HTTP_STATUS_FOUND:           /* 302 */ return "Found";
   case HTTP_STATUS_BAD_REQUEST:     /* 400 */ return "Bad Request";
@@ -208,6 +216,7 @@ http_rc2str(int code)
   case HTTP_STATUS_BANDWIDTH:       /* 453 */ return "Not Enough Bandwidth";
   case HTTP_STATUS_BAD_SESSION:     /* 454 */ return "Session Not Found";
   case HTTP_STATUS_INTERNAL:        /* 500 */ return "Internal Server Error";
+  case HTTP_STATUS_SERVICE:         /* 503 */ return "Service Unavailable";
   case HTTP_STATUS_HTTP_VERSION:    /* 505 */ return "HTTP/RTSP Version Not Supported";
 default:
     return "Unknown Code";
@@ -381,9 +390,10 @@ http_send_header(http_connection_t *hc, int rc, const char *content,
     htsbuf_qprintf(&hdrs, "Server: %s\r\n", config_get_http_server_name());
     if (config.cors_origin && config.cors_origin[0]) {
       htsbuf_qprintf(&hdrs, "Access-Control-Allow-Origin: %s\r\n%s%s%s", config.cors_origin,
-                            "Access-Control-Allow-Methods: POST, GET, OPTIONS\r\n",
+                            "Access-Control-Allow-Methods: POST, GET, OPTIONS, DELETE, PATCH\r\n",
                             "Access-Control-Allow-Headers: x-requested-with,authorization,content-type\r\n",
-                            "Access-Control-Allow-Credentials: true\r\n");
+                            "Access-Control-Allow-Credentials: true\r\n"
+                            "Access-Control-Expose-Headers: Location\r\n");
     }
   }
   
@@ -436,8 +446,10 @@ http_send_header(http_connection_t *hc, int rc, const char *content,
     } else {
       htsbuf_qprintf(&hdrs, "WWW-Authenticate: Basic realm=\"%s\"\r\n", realm);
     }
+  __noauth:
+    if (hc->hc_bearer_challenge)
+      htsbuf_qprintf(&hdrs, "WWW-Authenticate: Bearer realm=\"%s\"\r\n", realm);
   }
-__noauth:
 
   if (hc->hc_version != RTSP_VERSION_1_0)
     htsbuf_qprintf(&hdrs, "Connection: %s\r\n",
@@ -884,9 +896,9 @@ http_extra_flush(http_connection_t *hc)
     if (hd == NULL)
       goto unlock;
     do {
-      r = send(hc->hc_fd, hd->hd_data + hd->hd_data_off,
-               hd->hd_data_size - hd->hd_data_off,
-               MSG_DONTWAIT | (TAILQ_NEXT(hd, hd_link) ? MSG_MORE : 0));
+      r = tcp_send_nb(hc->hc_fd, hd->hd_data + hd->hd_data_off,
+                      hd->hd_data_size - hd->hd_data_off,
+                      TAILQ_NEXT(hd, hd_link) != NULL);
       serr = errno;
     } while (r < 0 && serr == EINTR);
     if (r > 0 && r + hd->hd_data_off >= hd->hd_data_size) {
@@ -987,7 +999,8 @@ http_get_hostpath(http_connection_t *hc, char *buf, size_t buflen)
   proto = http_arg_get(&hc->hc_args, "X-Forwarded-Proto");
 
   snprintf(buf, buflen, "%s://%s%s",
-           proto ?: "http", host ?: "localhost", tvheadend_webroot ?: "");
+           proto ?: (tcp_is_tls(hc->hc_fd) ? "https" : "http"),
+           host ?: "localhost", tvheadend_webroot ?: "");
 
   return buf;
 }
@@ -1180,6 +1193,19 @@ http_access_verify(http_connection_t *hc, int mask)
   if (hc->hc_access && !access_verify2(hc->hc_access, mask))
     return 0;
 
+  /* Authorization: Bearer <persistent auth code>; never fall back to other
+   * methods when a token was presented but is not valid */
+  if (hc->hc_bearer) {
+    access_destroy(hc->hc_access);
+    hc->hc_access = access_get_by_bearer(hc->hc_peer, hc->hc_bearer);
+    if (hc->hc_access == NULL)
+      return -1;
+    hc->hc_auth_type = HC_AUTH_PERM;
+    tvhinfo(hc->hc_subsys, "%s: using bearer token for %s",
+            hc->hc_peer_ipstr, hc->hc_url);
+    return access_verify2(hc->hc_access, mask);
+  }
+
   access_destroy(hc->hc_access);
   if (http_verify_prepare(hc, &v)) {
     hc->hc_access = NULL;
@@ -1259,6 +1285,9 @@ http_exec(http_connection_t *hc, http_path_t *hp, char *remain)
 {
   int err;
 
+  if (hp->hp_flags & HTTP_PATH_BEARER)
+    hc->hc_bearer_challenge = 1;
+
   /* this is a special case when client probably requires authentication */
   if ((hp->hp_accessmask & ACCESS_NO_EMPTY_ARGS) != 0 && TAILQ_EMPTY(&hc->hc_req_args)) {
     err = http_noaccess_code(hc);
@@ -1322,6 +1351,19 @@ dump_request(http_connection_t *hc)
 static int
 http_cmd_options(http_connection_t *hc)
 {
+#if ENABLE_WEBRTC
+  {
+    const char *u = hc->hc_url;
+    size_t wl = tvheadend_webroot ? strlen(tvheadend_webroot) : 0;
+
+    if (u && wl && strncmp(u, tvheadend_webroot, wl) == 0)
+      u += wl;
+    if (u && strncmp(u, "/whep/", 6) == 0)
+      return whep_http_options(hc);
+    if (u && strncmp(u, "/whip/", 6) == 0)
+      return whip_http_options(hc);
+  }
+#endif
   http_send_begin(hc);
   http_send_header(hc, HTTP_STATUS_OK, NULL, INT64_MIN,
 		   NULL, NULL, -1, 0, NULL, NULL);
@@ -1370,6 +1412,8 @@ http_cmd_post(http_connection_t *hc, htsbuf_queue_t *spill)
 
   /* Set keep-alive status */
   v = http_arg_get(&hc->hc_args, "Content-Length");
+  if(v == NULL && (hc->hc_cmd == HTTP_CMD_DELETE || hc->hc_cmd == HTTP_CMD_PATCH))
+    v = (char *)"0";
   if(v == NULL) {
     /* No content length in POST, make us disconnect */
     return -1;
@@ -1412,6 +1456,8 @@ http_cmd_post(http_connection_t *hc, htsbuf_queue_t *spill)
     http_error(hc, HTTP_STATUS_NOT_FOUND);
     return 0;
   }
+  if(args != NULL && (hp.hp_flags & HTTP_PATH_QUERY_ARGS))
+    http_parse_args(&hc->hc_req_args, args);
   return http_exec(hc, &hp, remain);
 }
 
@@ -1434,6 +1480,8 @@ http_process_request(http_connection_t *hc, htsbuf_queue_t *spill)
     hc->hc_no_output = 1;
     return http_cmd_get(hc);
   case HTTP_CMD_POST:
+  case HTTP_CMD_DELETE:
+  case HTTP_CMD_PATCH:
     return http_cmd_post(hc, spill);
   }
 }
@@ -1471,6 +1519,8 @@ process_request(http_connection_t *hc, htsbuf_queue_t *spill)
   hc->hc_username = NULL;
   hc->hc_password = NULL;
   hc->hc_authhdr  = NULL;
+  hc->hc_bearer   = NULL;
+  hc->hc_bearer_challenge = 0;
   hc->hc_session  = NULL;
   hc->hc_nonce_stale = 0;
 
@@ -1528,6 +1578,8 @@ process_request(http_connection_t *hc, htsbuf_queue_t *spill)
           http_error(hc, HTTP_STATUS_UNAUTHORIZED);
           return -1;
         }
+      } else if (strcasecmp(argv[0], "bearer") == 0) {
+        hc->hc_bearer = tvh_strdupa(argv[1]);
       } else if (strcasecmp(argv[0], "digest") == 0) {
         if (config.http_auth == HTTP_AUTH_DIGEST ||
             config.http_auth == HTTP_AUTH_PLAIN_DIGEST) {
@@ -2116,7 +2168,7 @@ http_serve(int fd, void **opaque, struct sockaddr_storage *peer,
 
   http_serve_requests(&hc);
 
-  close(fd);
+  tcp_close(fd);
 
   // Note: leave global_lock held for parent
   tvh_mutex_lock(&global_lock);
@@ -2145,9 +2197,22 @@ http_server_init(const char *bindaddr)
     .stop   = NULL,
     .cancel = http_cancel
   };
+  static tcp_server_ops_t tls_ops = {
+    .tls    = 1,
+    .start  = http_serve,
+    .stop   = NULL,
+    .cancel = http_cancel
+  };
+  int tls_port = tvheadend_https_port >= 0 ? tvheadend_https_port :
+                                             config.https_port;
+
   RB_INIT(&http_nonces);
   if (tvheadend_webui_port > 0) {
     http_server = tcp_server_create(LS_HTTP, "HTTP", bindaddr, tvheadend_webui_port, &ops, NULL);
+    atomic_set(&http_server_running, 1);
+  }
+  if (tls_port > 0) {
+    https_server = tcp_server_create(LS_HTTP, "HTTPS", bindaddr, tls_port, &tls_ops, NULL);
     atomic_set(&http_server_running, 1);
   }
 }
@@ -2156,6 +2221,7 @@ void
 http_server_register(void)
 {
   tcp_server_register(http_server);
+  tcp_server_register(https_server);
 }
 
 void
@@ -2169,6 +2235,9 @@ http_server_done(void)
   if (http_server)
     tcp_server_delete(http_server);
   http_server = NULL;
+  if (https_server)
+    tcp_server_delete(https_server);
+  https_server = NULL;
   tvh_mutex_lock(&http_paths_mutex);
   while ((hp = LIST_FIRST(&http_paths)) != NULL) {
     LIST_REMOVE(hp, hp_link);

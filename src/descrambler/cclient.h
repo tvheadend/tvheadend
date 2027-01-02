@@ -208,10 +208,14 @@ void cc_ecm_reply
 cc_ecm_section_t *cc_find_pending_section
   (cclient_t *cc, uint32_t seq, cc_service_t **ct);
 
+cc_ecm_section_t *cc_find_pending_section_any
+  (cclient_t *cc, cc_service_t **ct);
+
 void cc_write_message(cclient_t *cc, cc_message_t *msg, int enq);
 int cc_read(cclient_t *cc, void *buf, size_t len, int timeout);
 
 void cc_service_start(caclient_t *cac, service_t *t);
 void cc_free(caclient_t *cac);
+const char *cc_server(caclient_t *cac);
 void cc_caid_update(caclient_t *cac, mpegts_mux_t *mux, uint16_t caid, uint32_t provid, uint16_t pid, int valid);
 void cc_conf_changed(caclient_t *cac);

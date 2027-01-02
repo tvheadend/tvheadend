@@ -19,6 +19,7 @@
 #include "tvheadend.h"
 #include "streaming.h"
 #include "tsfix.h"
+#include "config.h"
 
 #define REF_OK       0
 #define REF_ERROR    1
@@ -49,6 +50,12 @@ typedef struct tfstream {
   int64_t tfs_dts_epoch;
 
   int64_t tfs_last_dts_in;
+  int64_t tfs_disc_last;      /* last corrected input DTS (not reset by error packets) */
+  int64_t tfs_last_in_time;   /* mclk() of the last packet with a DTS */
+  int64_t tfs_disc_in;        /* last corrected input DTS while dropping the overlap */
+  int64_t tfs_disc_adj;       /* timeline correction added to the input timestamps */
+  int64_t tfs_last_step;      /* last regular DTS step */
+  int tfs_disc_skip;          /* dropping the overlap after joining a correction */
 
   int tfs_seen;
 
@@ -73,6 +80,9 @@ typedef struct tsfix {
   int64_t tf_start_time;
   int64_t dts_offset;
   int dts_offset_apply;
+
+  int64_t tf_disc_adj;        /* timeline correction of the latest discontinuity */
+  int64_t tf_disc_time;       /* mclk() of the latest discontinuity, 0 = none */
 
   struct th_pktref_queue tf_ptsq;
   struct th_pktref_queue tf_backlog;
@@ -221,6 +231,12 @@ tsfix_add_stream(tsfix_t *tf, int index, streaming_component_type_t type)
   tfs->tfs_local_ref = PTS_UNSET;
   tfs->tfs_last_dts_norm = PTS_UNSET;
   tfs->tfs_last_dts_in = PTS_UNSET;
+  tfs->tfs_last_in_time = 0;
+  tfs->tfs_disc_last = PTS_UNSET;
+  tfs->tfs_disc_in = PTS_UNSET;
+  tfs->tfs_disc_adj = 0;
+  tfs->tfs_last_step = 0;
+  tfs->tfs_disc_skip = 0;
   tfs->tfs_dts_epoch = 0;
   tfs->tfs_seen = 0;
 
@@ -253,6 +269,8 @@ tsfix_start(tsfix_t *tf, streaming_start_t *ss)
   TAILQ_INIT(&tf->tf_backlog);
 
   tf->tf_tsref = PTS_UNSET;
+  tf->tf_disc_adj = 0;
+  tf->tf_disc_time = 0;
   tf->tf_last_dts_norm = tf->dts_offset_apply ? tf->dts_offset : 0;
   tf->tf_hasvideo = hasvideo;
   tf->tf_wait_for_video = vwait;
@@ -625,6 +643,114 @@ compute_pts(tsfix_t *tf, tfstream_t *tfs, th_pkt_t *pkt)
 
 
 /**
+ * Timeline discontinuities (splice points, e.g. at ad breaks): the
+ * broadcaster may jump the DTS/PTS/PCR clock of all streams of a service
+ * by an arbitrary amount, each stream at its own arrival time.
+ *
+ * A jump is detected per audio/video stream on the DTS step: backward by
+ * more than one second, or forward by more than two seconds beyond the
+ * elapsed time. The first stream that jumps removes the step from its
+ * timestamps and publishes the correction; the other streams adopt the
+ * same correction when they jump, which keeps their A/V relation.
+ */
+#define TSFIX_DISC_BACK     90000        /* 1 s */
+#define TSFIX_DISC_FWD      (2 * 90000)  /* 2 s */
+#define TSFIX_DISC_JOIN     (3 * 90000)  /* accepted gap, when joining */
+#define TSFIX_DISC_WINDOW   10000000     /* 10 s (us) */
+
+static int64_t
+tsfix_adj(int64_t ts, int64_t adj)
+{
+  return ts == PTS_UNSET ? PTS_UNSET : ((ts & PTS_MASK) + adj) & PTS_MASK;
+}
+
+/* A stream whose DTS lands back next to another audio/video stream has
+ * returned to the common timeline, it did not make a splice. */
+static int
+tsfix_disc_resync(tsfix_t *tf, tfstream_t *tfs, int64_t in)
+{
+  tfstream_t *tfs2;
+
+  if (tfs->tfs_own_clock)
+    return 0;
+  LIST_FOREACH(tfs2, &tf->tf_streams, tfs_link)
+    if (tfs2 != tfs && (tfs2->tfs_video || tfs2->tfs_audio) &&
+        tfs2->tfs_last_dts_in != PTS_UNSET &&
+        llabs(tsfix_ts_fold(in - tfs2->tfs_last_dts_in)) <= TSFIX_DISC_FWD)
+      return 1;
+  return 0;
+}
+
+static int
+tsfix_discontinuity(tsfix_t *tf, tfstream_t *tfs, th_pkt_t *pkt)
+{
+  int64_t now = mclk(), step, alt, elapsed;
+
+  if (!config.tsfix_correct_discontinuities)
+    return 0;
+  /* an errored packet's DTS is not trusted (tsfix_normalize drops it) */
+  if (pkt->pkt_dts == PTS_UNSET || pkt->pkt_err)
+    goto apply;
+
+  if (tfs->tfs_disc_last != PTS_UNSET && (tfs->tfs_video || tfs->tfs_audio)) {
+    int64_t in = tsfix_adj(pkt->pkt_dts, tfs->tfs_disc_adj);
+
+    step = tsfix_ts_fold(in - (tfs->tfs_disc_skip ? tfs->tfs_disc_in :
+                                                    tfs->tfs_disc_last));
+    elapsed = (now - tfs->tfs_last_in_time) * 9 / 100; /* us -> 90 kHz */
+    if (step < -TSFIX_DISC_BACK ||
+        (step > TSFIX_DISC_FWD && step - elapsed > TSFIX_DISC_FWD)) {
+      alt = tsfix_ts_fold(tsfix_adj(pkt->pkt_dts, tf->tf_disc_adj) -
+                          tfs->tfs_disc_last);
+      if (tf->tf_disc_time && now - tf->tf_disc_time < TSFIX_DISC_WINDOW &&
+          tfs->tfs_disc_adj != tf->tf_disc_adj &&
+          alt > -TSFIX_DISC_JOIN && alt - elapsed < TSFIX_DISC_JOIN) {
+        /* keep the shared correction, drop the overlap (video up to the next I frame) */
+        tfs->tfs_disc_adj = tf->tf_disc_adj;
+        tfs->tfs_disc_skip = alt < 0;
+        tvhwarn(LS_TSFIX, "%s: timestamp discontinuity (joined), step %"PRId64" ms",
+                streaming_component_type2txt(tfs->tfs_type), step / 90);
+      } else if (!tsfix_disc_resync(tf, tfs, in)) {
+        int64_t exp = tfs->tfs_video ? (pkt->pkt_duration >> pkt->v.pkt_field)
+                                     : pkt->pkt_duration;
+        if (exp < 0 || exp > 90000)
+          exp = 0;
+        if (exp == 0 && tfs->tfs_last_step > 0)
+          exp = tfs->tfs_last_step;
+        tfs->tfs_disc_adj = (tfs->tfs_disc_adj - (step - exp)) & PTS_MASK;
+        tf->tf_disc_adj = tfs->tfs_disc_adj;
+        tf->tf_disc_time = now;
+        tvhwarn(LS_TSFIX, "%s: timestamp discontinuity, step %"PRId64" ms removed",
+                streaming_component_type2txt(tfs->tfs_type), step / 90);
+      }
+    } else if (step > 0 && step <= TSFIX_DISC_FWD) {
+      tfs->tfs_last_step = step;
+    }
+  }
+  tfs->tfs_last_in_time = now;
+
+apply:
+  if (tfs->tfs_disc_skip && pkt->pkt_dts != PTS_UNSET) {
+    tfs->tfs_disc_in = tsfix_adj(pkt->pkt_dts, tfs->tfs_disc_adj);
+    if (tsfix_ts_fold(tfs->tfs_disc_in - tfs->tfs_disc_last) < 0 ||
+        (tfs->tfs_video && pkt->v.pkt_frametype != PKT_I_FRAME))
+      return 1;
+    tfs->tfs_disc_skip = 0;
+  }
+  /* subtitles, teletext, ... follow the correction of the main streams */
+  if (!tfs->tfs_video && !tfs->tfs_audio)
+    tfs->tfs_disc_adj = tf->tf_disc_adj;
+  if (tfs->tfs_disc_adj) {
+    pkt->pkt_dts = tsfix_adj(pkt->pkt_dts, tfs->tfs_disc_adj);
+    pkt->pkt_pts = tsfix_adj(pkt->pkt_pts, tfs->tfs_disc_adj);
+    pkt->pkt_pcr = tsfix_adj(pkt->pkt_pcr, tfs->tfs_disc_adj);
+  }
+  if (pkt->pkt_dts != PTS_UNSET && !pkt->pkt_err)
+    tfs->tfs_disc_last = pkt->pkt_dts;
+  return 0;
+}
+
+/**
  *
  */
 static void
@@ -641,6 +767,11 @@ tsfix_input_packet(tsfix_t *tf, streaming_message_t *sm)
 
   if (tfs == NULL || mclk() < tf->tf_start_time) {
     tsfix_packet_drop(tfs, pkt, "start time");
+    return;
+  }
+
+  if (tsfix_discontinuity(tf, tfs, pkt)) {
+    tsfix_packet_drop(tfs, pkt, "discontinuity overlap");
     return;
   }
 

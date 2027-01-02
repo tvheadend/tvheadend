@@ -62,9 +62,20 @@ typedef struct config {
   char *cors_origin;
   uint32_t cookie_expires;
   int dscp;
+  uint32_t webrtc_whip_max_publishers;    /* WHIP; 0 = unlimited */
+  int webrtc_bwe_mode;
+  uint32_t webrtc_max_sessions;           /* WHEP, all users; 0 = unlimited */
+  uint32_t webrtc_max_sessions_per_user;  /* WHEP; 0 = unlimited */
+  char *webrtc_stun_servers;
+  char *webrtc_turn_server;
+  char *webrtc_turn_user;
+  char *webrtc_turn_pass;
+  char *webrtc_turn_secret;
+  uint32_t webrtc_turn_ttl;
   uint32_t descrambler_buffer;
   int caclient_ui;
   int parser_backlog;
+  int tsfix_correct_discontinuities;
   int auto_clear_input_counters;
   int epg_compress;
   uint32_t epg_cut_window;
@@ -81,7 +92,13 @@ typedef struct config {
   int rtsp_udp_max_port;
   uint32_t hdhomerun_server_tuner_count;
   char *hdhomerun_server_model_name;
+  char *upnp_interfaces;
   int hdhomerun_server_enable;
+  uint16_t https_port;
+  int htsp_tls_enabled;
+  int htsp_tls_required;
+  char *htsp_tls_cert;
+  char *htsp_tls_key;
 #if ENABLE_VAAPI
   int enable_vainfo;
   #endif

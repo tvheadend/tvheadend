@@ -76,6 +76,16 @@ struct tvh_transcoder {
     tvh_st_t *output;
     TVHCodecProfile *profiles[AVMEDIA_TYPE_NB];
     char *src_codecs[AVMEDIA_TYPE_NB];
+    int force_keyframe;     /* atomic: next encoded video frame is an IDR */
+    int video_kbps;         /* atomic: video bitrate override (kbit/s, 0 = the profile's), see transcoder_set_rc() */
+    int video_qp;           /* atomic: constant QP (CQP devices) */
+    int video_h;            /* atomic: video height override */
+    int rc_auto;            /* atomic: the encoders take the rate control of transcoder_set_rc() */
+    int roi_base_qp;        /* atomic: QP of the open VAAPI CQP encoder when it follows video_qp by ROI, else 0 */
+    int audio_kbps;         /* atomic: audio bitrate override */
+    int audio_reencode;     /* atomic: audio is re-encoded whatever the source codec list says */
+    int (*audio_select)(void *opaque, const streaming_start_t *ss);  /* es_index of the audio stream to take */
+    void *audio_select_opaque;
 };
 
 int
@@ -127,6 +137,7 @@ typedef int (*tvh_context_encode_meth)(TVHContext *, AVFrame *);
 typedef int (*tvh_context_ship_meth)(TVHContext *, AVPacket *);
 typedef int (*tvh_context_wrap_meth)(TVHContext *, AVPacket *, th_pkt_t *);
 typedef void (*tvh_context_close_meth)(TVHContext *);
+typedef int (*tvh_context_reconf_meth)(TVHContext *, AVFrame *);
 
 struct tvh_context_type {
     enum AVMediaType media_type;
@@ -136,6 +147,7 @@ struct tvh_context_type {
     tvh_context_ship_meth ship;
     tvh_context_wrap_meth wrap;
     tvh_context_close_meth close;
+    tvh_context_reconf_meth reconf;
     SLIST_ENTRY(tvh_context_type) link;
 };
 

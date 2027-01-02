@@ -160,6 +160,7 @@ typedef struct access_entry {
 
   int ae_webui;
   int ae_admin;
+  int ae_whip_publish;
 
   uint64_t ae_chmin;
   uint64_t ae_chmax;
@@ -219,6 +220,7 @@ typedef struct access_ticket {
 
   mtimer_t at_timer;
   char *at_resource;
+  int at_prefix;           /* resource is a path prefix (e.g. "/whep/") */
   access_t *at_access;
 } access_ticket_t;
 
@@ -235,6 +237,7 @@ typedef struct access_ticket {
 #define ACCESS_FAILED_RECORDER    (1<<9)
 #define ACCESS_HTSP_ANONYMIZE     (1<<10)
 #define ACCESS_ADMIN              (1<<11)
+#define ACCESS_WHIP_PUBLISH       (1<<12)
 #define ACCESS_NO_EMPTY_ARGS      (1<<29)
 #define ACCESS_OR                 (1<<30)
 
@@ -243,7 +246,7 @@ typedef struct access_ticket {
    ACCESS_HTSP_STREAMING | ACCESS_WEB_INTERFACE | \
    ACCESS_RECORDER | ACCESS_HTSP_RECORDER | \
    ACCESS_ALL_RECORDER | ACCESS_ALL_RW_RECORDER | \
-   ACCESS_FAILED_RECORDER | ACCESS_ADMIN)
+   ACCESS_FAILED_RECORDER | ACCESS_ADMIN | ACCESS_WHIP_PUBLISH)
 
 #define ACCESS_INTERNAL \
   (ACCESS_NO_EMPTY_ARGS)
@@ -252,6 +255,12 @@ typedef struct access_ticket {
  * Create a new ticket for the requested resource and generate a id for it
  */
 const char* access_ticket_create(const char *resource, access_t *a);
+
+/**
+ * The same, the ticket is valid for all paths which start with the
+ * resource when prefix is set
+ */
+const char* access_ticket_create2(const char *resource, access_t *a, int prefix);
 
 /**
  * Verifies that a given ticket id matches a resource
@@ -331,6 +340,9 @@ access_get_by_addr(struct sockaddr_storage *src);
  */
 access_t *
 access_get_by_auth(struct sockaddr_storage *src, const char *id);
+
+access_t *
+access_get_by_bearer(struct sockaddr_storage *src, const char *id);
 
 /**
  *

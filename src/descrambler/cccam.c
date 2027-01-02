@@ -28,6 +28,7 @@
  */
 #define CCCAM_KEEPALIVE_INTERVAL  0
 #define CCCAM_NETMSGSIZE          1024
+#define CCCAM_REQUEST_TIMEOUT     5
 
 
 typedef enum {
@@ -105,6 +106,34 @@ typedef struct cccam {
   uint8_t cccam_cansid;
 
   uint8_t cccam_busy;
+  uint8_t cccam_busy_ecm;       /* the outstanding request is an ECM (not an EMM) */
+  uint32_t cccam_busy_card;     /* card id of the outstanding ECM */
+  uint8_t cccam_drain;          /* discard the reply of an ECM whose service is gone */
+  uint8_t cccam_hold;           /* busy kept after the last service stopped */
+  int64_t cccam_hold_since;
+  int64_t cccam_busy_since;
+  int ack_rx_count;             /* EMM ACKs received on this connection (log only) */
+
+  /* ECM requests that found the busy slot taken (like oscam's ecmtask list) */
+  int ecmq_n;
+  struct {
+    cc_service_t *ct;
+    cc_ecm_section_t *es;
+    uint32_t card_id;
+    int64_t queued_at;
+    uint8_t len;
+    uint8_t data[256];
+  } ecmq[16];
+
+  /* EMM requests that found the busy slot taken: sent in order once it is free */
+  int emmq_n;
+  struct {
+    uint16_t caid;
+    uint32_t provid;
+    uint32_t card_id;
+    uint8_t len;
+    uint8_t data[256];
+  } emmq[32];
 
   struct cccam_crypt_block sendblock;
   struct cccam_crypt_block recvblock;
@@ -137,22 +166,76 @@ static inline const char *cccam_get_build_str(cccam_t *cccam)
 /**
  *
  */
-static inline int cccam_set_busy(cccam_t *cccam)
+#define CCCAM_DRAIN_TIMEOUT sec2mono(5)
+
+static inline int cccam_set_busy(cccam_t *cccam, int ecm)
 {
   if (cccam->cccam_extended)
     return 0;
-  if (cccam->cccam_busy)
+  if (cccam->cccam_busy) {
+    tvhdebug(cccam->cc_subsys, "%s: busy age %lld ms at %s request, holder %s",
+            cccam->cc_name,
+            (long long)((mclk() - cccam->cccam_busy_since) / 1000),
+            ecm ? "ECM" : "EMM", cccam->cccam_busy_ecm ? "ECM" : "EMM");
+    /* the reply to the request of a stopped service never came: a late one
+     * could still match a new request, so start a new session instead */
+    if (cccam->cccam_hold && !cccam->cc_reconfigure &&
+        mclk() - cccam->cccam_hold_since >= CCCAM_DRAIN_TIMEOUT) {
+      tvhwarn(cccam->cc_subsys, "%s: no reply to a stopped service's request, reconnecting",
+              cccam->cc_name);
+      cccam->cc_reconfigure = 1;
+      if (cccam->cc_fd >= 0)
+        shutdown(cccam->cc_fd, SHUT_RDWR);
+    }
     return 1;
+  }
   cccam->cccam_busy = 1;
+  cccam->cccam_busy_ecm = ecm;
+  cccam->cccam_busy_since = mclk();
   return 0;
 }
 
 /**
  *
  */
+static void cccam_queue_flush(cccam_t *cccam);
+
 static inline void cccam_unset_busy(cccam_t *cccam)
 {
   cccam->cccam_busy = 0;
+  cccam->cccam_hold = 0;
+  cccam_queue_flush(cccam);
+}
+
+/**
+ * The server did not answer the outstanding request within
+ * CCCAM_REQUEST_TIMEOUT seconds.  A late reply carries no sequence
+ * number in the non-extended mode, so it could not be told apart from
+ * the reply to a new request (and an unmatched reply would leave the
+ * receive cipher out of step): reconnect instead.  The busy flag stays
+ * set until the new session starts; the ECMs are sent again then.
+ */
+static void
+cccam_busy_timeout(cccam_t *cccam)
+{
+  cc_service_t *ct;
+  cc_ecm_pid_t *ep;
+  cc_ecm_section_t *es;
+
+  if (cccam->cc_reconfigure ||
+      cccam->cccam_busy_since + sec2mono(CCCAM_REQUEST_TIMEOUT) > mclk())
+    return;
+  tvhwarn(cccam->cc_subsys, "%s: no reply within %d s, reconnecting",
+          cccam->cc_name, CCCAM_REQUEST_TIMEOUT);
+  LIST_FOREACH(ct, &cccam->cc_services, cs_link)
+    LIST_FOREACH(ep, &ct->cs_ecm_pids, ep_link)
+      LIST_FOREACH(es, &ep->ep_sections, es_link) {
+        es->es_pending = 0;
+        es->es_data_len = 0;    /* not a duplicate after the reconnect */
+      }
+  cccam->cc_reconfigure = 1;
+  if (cccam->cc_fd >= 0)
+    shutdown(cccam->cc_fd, SHUT_RDWR);
 }
 
 /**
@@ -367,7 +450,7 @@ cccam_handle_keys(cccam_t *cccam, cc_service_t *ct, cc_ecm_section_t *es,
 {
   uint8_t *dcw_even, *dcw_odd, _dcw[16];
 
-  if (buf[1] == MSG_ECM_REQUEST) {
+  if (buf[1] == MSG_ECM_REQUEST && len >= 20) {
     if (!cccam->cccam_extended) {
       cccam_decrypt_cw(cccam->cccam_nodeid, es->es_card_id, buf + 4);
       memcpy(_dcw, buf + 4, 16);
@@ -383,6 +466,39 @@ cccam_handle_keys(cccam_t *cccam, cc_service_t *ct, cc_ecm_section_t *es,
   }
 
   cc_ecm_reply(ct, es, DESCRAMBLER_CSA_CBC, dcw_even, dcw_odd, seq);
+}
+
+/**
+ * The request held after the last service stopped is answered: the ECMs
+ * refused meanwhile are not sent again on their own (unchanged sections
+ * are filtered), so ask for them once more.
+ */
+static void
+cccam_rerequest(cccam_t *cccam)
+{
+  cc_service_t *ct;
+  cc_ecm_pid_t *ep;
+  cc_ecm_section_t *es;
+
+  LIST_FOREACH(ct, &cccam->cc_services, cs_link) {
+    LIST_FOREACH(ep, &ct->cs_ecm_pids, ep_link)
+      LIST_FOREACH(es, &ep->ep_sections, es_link)
+        es->es_data_len = 0;
+    descrambler_flush_table_data(ct->td_service);
+  }
+}
+
+/**
+ * A non-extended ECM reply which resolves no section: the receive cipher
+ * still has to advance over the control words (see cccam_handle_keys).
+ */
+static void
+cccam_skip_reply(cccam_t *cccam, uint8_t *buf, int len)
+{
+  if (buf[1] == MSG_ECM_REQUEST && len >= 20) {
+    cccam_decrypt_cw(cccam->cccam_nodeid, cccam->cccam_busy_card, buf + 4);
+    cccam_decrypt(&cccam->recvblock, buf + 4, len - 4);
+  }
 }
 
 /**
@@ -448,7 +564,17 @@ cccam_running_reply(cccam_t *cccam, uint8_t *buf, int len)
       break;
     case MSG_EMM_REQUEST:   /* emm ack */
       tvhtrace(cccam->cc_subsys, "%s: EMM message ACK received", cccam->cc_name);
-      cccam_unset_busy(cccam);
+      {
+        tvhdebug(cccam->cc_subsys, "%s: EMM ACK rx #%d busy=%d hold=%d drain=%d",
+                cccam->cc_name, ++cccam->ack_rx_count, cccam->cccam_busy,
+                cccam->cccam_hold, cccam->cccam_drain);
+      }
+      if (cccam->cccam_hold) {
+        cccam_unset_busy(cccam);
+        cccam_rerequest(cccam);
+      } else {
+        cccam_unset_busy(cccam);
+      }
       break;
     case MSG_SLEEPSEND:
       tvhtrace(cccam->cc_subsys, "%s: Sleep send received", cccam->cc_name);
@@ -469,8 +595,34 @@ cccam_running_reply(cccam_t *cccam, uint8_t *buf, int len)
     //case MSG_CMD_05:      /* ? */
     case MSG_ECM_REQUEST: { /* request reply */
 req:
-      seq = cccam->cccam_extended ? buf[0] : 1;
-      es = cc_find_pending_section((cclient_t *)cccam, seq, &ct);
+      if (cccam->cccam_extended) {
+        /* the server echoes the request sequence number */
+        seq = buf[0];
+        es = cc_find_pending_section((cclient_t *)cccam, seq, &ct);
+      } else {
+        /* replies carry no sequence number, but only one request can be
+         * outstanding at a time (busy flag), so match the pending section */
+        seq = 0;
+        if (cccam->cccam_drain) {
+          /* the reply of the request outstanding when the last service
+           * stopped: it must not resolve a section of a later service */
+          cccam->cccam_drain = 0;
+          tvhtrace(cccam->cc_subsys, "%s: discarding the reply of a stopped service",
+                   cccam->cc_name);
+          cccam_skip_reply(cccam, buf, len);
+          cccam_unset_busy(cccam);
+          cccam_rerequest(cccam);
+          return 0;
+        }
+        es = cc_find_pending_section_any((cclient_t *)cccam, &ct);
+        if (es)
+          seq = es->es_seq;
+        else {
+          tvhtrace(cccam->cc_subsys,
+                   "%s: no pending ECM section for reply", cccam->cc_name);
+          cccam_skip_reply(cccam, buf, len);
+        }
+      }
       if (es)
         cccam_handle_keys(cccam, ct, es, buf, len, seq);
       cccam_unset_busy(cccam);
@@ -724,6 +876,13 @@ cccam_init_session(void *cc)
 
   cccam->cccam_oscam = 0;
   cccam->cccam_extended = 0;
+  cccam->cccam_busy = 0;
+  cccam->cccam_busy_ecm = 0;
+  cccam->ecmq_n = 0;
+  cccam->emmq_n = 0;
+  cccam->cccam_drain = 0;
+  cccam->cccam_hold = 0;
+  cccam->cccam_busy_since = 0;
   cccam->cccam_sendsleep = 0;
   cccam->cccam_cansid = 0;
 
@@ -755,33 +914,49 @@ cccam_init_session(void *cc)
 /**
  *
  */
+/**
+ * Is (ct, es) still a live service section? Queued ECMs are checked before they go out.
+ */
 static int
-cccam_send_ecm(void *cc, cc_service_t *ct, cc_ecm_section_t *es,
-               cc_card_data_t *pcard, const uint8_t *msg, int len)
+cccam_ecm_valid(cccam_t *cccam, cc_service_t *ct, cc_ecm_section_t *es)
+{
+  cc_service_t *s;
+  cc_ecm_pid_t *ep;
+  cc_ecm_section_t *e;
+
+  LIST_FOREACH(s, &cccam->cc_services, cs_link) {
+    if (s != ct)
+      continue;
+    LIST_FOREACH(ep, &ct->cs_ecm_pids, ep_link)
+      LIST_FOREACH(e, &ep->ep_sections, es_link)
+        if (e == es)
+          return 1;
+    return 0;
+  }
+  return 0;
+}
+
+#define CCCAM_ECMQ_TTL sec2mono(CCCAM_REQUEST_TIMEOUT)
+
+/**
+ * Transmit one ECM request now (the busy slot is already ours).
+ */
+static int
+cccam_ecm_xmit(cccam_t *cccam, cc_service_t *ct, cc_ecm_section_t *es,
+               uint32_t card_id_in, const uint8_t *msg, int len)
 {
   mpegts_service_t *t = (mpegts_service_t *)ct->td_service;
-  cccam_t *cccam = cc;
   uint8_t *buf;
   uint16_t caid, sid;
   uint32_t provid, card_id;
   int seq;
 
-  if (len > 255) {
-    tvherror(cccam->cc_subsys, "%s: ECM too big (%d bytes)", cccam->cc_name, len);
-    return -1;
-  }
-
-  if (cccam_set_busy(cccam)) {
-    tvhinfo(cccam->cc_subsys, "%s: Ignore ECM request %02X (server is busy)",
-            cccam->cc_name, msg[0]);
-    return -1;
-  }
-
   seq = atomic_add(&cccam->cc_seq, 1);
   caid = es->es_caid;
   provid = es->es_provid;
-  card_id = pcard->cs_id;
+  card_id = card_id_in;
   es->es_card_id = card_id;
+  cccam->cccam_busy_card = card_id;
   sid = service_id16(t);
   es->es_seq = seq & 0xff;
 
@@ -805,34 +980,73 @@ cccam_send_ecm(void *cc, cc_service_t *ct, cc_ecm_section_t *es,
 }
 
 /**
+ * Queue an ECM while the busy slot is taken. A newer ECM for the same
+ * section replaces the waiting one. Returns 0 if the queue is full.
+ */
+static int
+cccam_ecmq_add(cccam_t *cccam, cc_service_t *ct, cc_ecm_section_t *es,
+               uint32_t card_id, const uint8_t *msg, int len)
+{
+  int n;
+
+  for (n = 0; n < cccam->ecmq_n; n++)
+    if (cccam->ecmq[n].es == es)
+      break;
+  if (n == cccam->ecmq_n) {
+    if (cccam->ecmq_n >= (int)(sizeof(cccam->ecmq) / sizeof(cccam->ecmq[0])))
+      return 0;
+    cccam->ecmq_n++;
+  }
+  cccam->ecmq[n].ct = ct;
+  cccam->ecmq[n].es = es;
+  cccam->ecmq[n].card_id = card_id;
+  cccam->ecmq[n].queued_at = mclk();
+  cccam->ecmq[n].len = len;
+  memcpy(cccam->ecmq[n].data, msg, len);
+  return 1;
+}
+
+/**
+ *
+ */
+static int
+cccam_send_ecm(void *cc, cc_service_t *ct, cc_ecm_section_t *es,
+               cc_card_data_t *pcard, const uint8_t *msg, int len)
+{
+  cccam_t *cccam = cc;
+
+  if (len > 255) {
+    tvherror(cccam->cc_subsys, "%s: ECM too big (%d bytes)", cccam->cc_name, len);
+    return -1;
+  }
+
+  if (cccam_set_busy(cccam, 1)) {
+    /* the slot is taken: keep the ECM like oscam's ecmtask list does
+     * (not pending yet, so a reply cannot be matched to it) */
+    if (cccam_ecmq_add(cccam, ct, es, pcard->cs_id, msg, len))
+      tvhinfo(cccam->cc_subsys, "%s: ECM %02X queued (%d waiting, server busy)",
+              cccam->cc_name, msg[0], cccam->ecmq_n);
+    else
+      tvhinfo(cccam->cc_subsys, "%s: Ignore ECM request %02X (queue full)",
+              cccam->cc_name, msg[0]);
+    cccam_busy_timeout(cccam);
+    return -1;
+  }
+
+  return cccam_ecm_xmit(cccam, ct, es, pcard->cs_id, msg, len);
+}
+
+/**
  *
  */
 static void
-cccam_send_emm(void *cc, cc_service_t *ct, cc_card_data_t *pcard,
-               uint32_t provid, const uint8_t *msg, int len)
+cccam_emm_xmit(cccam_t *cccam, uint16_t caid, uint32_t provid,
+               uint32_t card_id, const uint8_t *msg, int len)
 {
-  cccam_t *cccam = cc;
   uint8_t *buf;
-  uint16_t caid;
-  uint32_t card_id;
   int seq;
 
-  if (len > 255) {
-    tvherror(cccam->cc_subsys, "%s: EMM too big (%d bytes)",
-             cccam->cc_name, len);
-    return;
-  }
-
-  if (cccam_set_busy(cccam)) {
-    tvhinfo(cccam->cc_subsys, "%s: Ignore EMM request %02X (server is busy)",
-            cccam->cc_name, msg[0]);
-    return;
-  }
-
   seq = atomic_add(&cccam->cc_seq, 1);
-  caid = pcard->cs_ra.caid;
-  card_id = pcard->cs_id;
-
   buf = alloca(len + 12);
   buf[ 0] = caid >> 8;
   buf[ 1] = caid & 0xff;
@@ -848,9 +1062,97 @@ cccam_send_emm(void *cc, cc_service_t *ct, cc_card_data_t *pcard,
   buf[11] = len;
   memcpy(buf + 12, msg, len);
 
-  cccam_set_busy(cccam);
-
   cccam_send_msg(cccam, MSG_EMM_REQUEST, buf, 12 + len, 1, seq, card_id);
+}
+
+/**
+ * Send the oldest queued EMM once the busy slot is free.
+ * Called whenever the slot is released.
+ */
+static void
+cccam_emm_flush(cccam_t *cccam)
+{
+  if (cccam->emmq_n == 0 || cccam->cccam_busy)
+    return;
+  cccam_set_busy(cccam, 0);
+  cccam_emm_xmit(cccam, cccam->emmq[0].caid, cccam->emmq[0].provid,
+                 cccam->emmq[0].card_id, cccam->emmq[0].data,
+                 cccam->emmq[0].len);
+  cccam->emmq_n--;
+  memmove(&cccam->emmq[0], &cccam->emmq[1],
+          cccam->emmq_n * sizeof(cccam->emmq[0]));
+}
+
+/**
+ * Release order: a queued ECM goes out before any queued EMM.
+ */
+static void
+cccam_queue_flush(cccam_t *cccam)
+{
+  int64_t now = mclk();
+
+  if (cccam->cccam_busy)
+    return;
+  while (cccam->ecmq_n > 0) {
+    cc_service_t *ct = cccam->ecmq[0].ct;
+    cc_ecm_section_t *es = cccam->ecmq[0].es;
+    uint32_t card_id = cccam->ecmq[0].card_id;
+    uint8_t len = cccam->ecmq[0].len;
+    int64_t queued_at = cccam->ecmq[0].queued_at;
+    uint8_t data[256];
+    int ok;
+
+    memcpy(data, cccam->ecmq[0].data, len);
+    cccam->ecmq_n--;
+    memmove(&cccam->ecmq[0], &cccam->ecmq[1], cccam->ecmq_n * sizeof(cccam->ecmq[0]));
+    ok = cccam_ecm_valid(cccam, ct, es) && now - queued_at <= CCCAM_ECMQ_TTL;
+    if (!ok)
+      continue;
+    cccam_set_busy(cccam, 1);
+    es->es_pending = 1;
+    es->es_resolved = 0;
+    es->es_time = getfastmonoclock();
+    cccam_ecm_xmit(cccam, ct, es, card_id, data, len);
+    return;
+  }
+  cccam_emm_flush(cccam);
+}
+
+/**
+ *
+ */
+static void
+cccam_send_emm(void *cc, cc_service_t *ct, cc_card_data_t *pcard,
+               uint32_t provid, const uint8_t *msg, int len)
+{
+  cccam_t *cccam = cc;
+
+  if (len > 255) {
+    tvherror(cccam->cc_subsys, "%s: EMM too big (%d bytes)",
+             cccam->cc_name, len);
+    return;
+  }
+
+  if (cccam_set_busy(cccam, 0)) {
+    /* the slot is taken by an ECM or an EMM: keep this EMM for later */
+    if (cccam->emmq_n < (int)(sizeof(cccam->emmq) / sizeof(cccam->emmq[0]))) {
+      int n = cccam->emmq_n++;
+      cccam->emmq[n].caid = pcard->cs_ra.caid;
+      cccam->emmq[n].provid = provid;
+      cccam->emmq[n].card_id = pcard->cs_id;
+      cccam->emmq[n].len = len;
+      memcpy(cccam->emmq[n].data, msg, len);
+      tvhdebug(cccam->cc_subsys, "%s: EMM %02X queued (%d waiting, server busy)",
+              cccam->cc_name, msg[0], cccam->emmq_n);
+    } else {
+      tvhtrace(cccam->cc_subsys, "%s: Ignore EMM request %02X (queue full)",
+              cccam->cc_name, msg[0]);
+    }
+    cccam_busy_timeout(cccam);
+    return;
+  }
+
+  cccam_emm_xmit(cccam, pcard->cs_ra.caid, provid, pcard->cs_id, msg, len);
 }
 
 /**
@@ -885,7 +1187,18 @@ cccam_read(void *cc, sbuf_t *rbuf)
 static void
 cccam_no_services(void *cc)
 {
-  cccam_unset_busy((cccam_t *)cc);
+  cccam_t *cccam = cc;
+
+  /* a non-extended request is still outstanding: requests stay serialised
+   * until its reply arrives; an ECM reply carries no sequence number, so it
+   * is drained instead of being matched to the next service */
+  if (cccam->cccam_busy && !cccam->cccam_extended) {
+    cccam->cccam_drain = cccam->cccam_busy_ecm;
+    cccam->cccam_hold = 1;
+    cccam->cccam_hold_since = mclk();
+    return;
+  }
+  cccam_unset_busy(cccam);
 }
 
 /**
@@ -945,6 +1258,16 @@ caclient_cccam_nodeid_set(void *o, const void *v)
   node_id = be64toh(*((uint64_t*) key));
   if (!node_id)
     uuid_random(key, 8);
+
+  /*
+   * The control words of non-extended replies are obfuscated with the
+   * client node id shifted right by 4 bits per byte.  Some servers do
+   * that shift on a signed 64-bit value, which sign-extends into byte 15
+   * (shift by 60) when the most significant bit of the node id is set.
+   * The last byte of every odd control word is then off by 0xF0.
+   * Keep that bit clear, so signed and unsigned servers agree.
+   */
+  key[0] &= 0x7f;
 
   if ((i = memcmp(cccam->cccam_nodeid, key, ARRAY_SIZE(key))) != 0)
     memcpy(cccam->cccam_nodeid, key, ARRAY_SIZE(key));
@@ -1057,6 +1380,7 @@ caclient_t *cccam_create(void)
   tvh_mutex_init(&cccam->cc_mutex, NULL);
   tvh_cond_init(&cccam->cc_cond, 1);
   cccam->cac_free         = cc_free;
+  cccam->cac_server       = cc_server;
   cccam->cac_start        = cc_service_start;
   cccam->cac_conf_changed = cccam_conf_changed;
   cccam->cac_caid_update  = cc_caid_update;

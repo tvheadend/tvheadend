@@ -29,6 +29,8 @@
  * Will not print output with detected codec/profiles
  * 
  */
+#include "vaapi_rc.h"
+
 #define VAINFO_DONT_SHOW_LOGS   0
 
 /**
@@ -102,6 +104,12 @@
  */
 int vainfo_init(int show_log);
 
+/* 1: the H.264 encoder is only available in low power mode */
+int vainfo_h264_low_power_only(void);
+
+/* 1: the H.265 encoder is only available in low power mode */
+int vainfo_hevc_low_power_only(void);
+
 
 /**
  * VAINFO Encoder availablity.
@@ -127,6 +135,9 @@ int vainfo_encoder_isavailable(int codec);
  * 
  */
 int vainfo_encoder_maxBfreames(int codec);
+
+/* rate control choice of the device (see vaapi_rc.h), logged once; 0: no VAAPI encoder entrypoint */
+int vainfo_rc_choice(int hevc, struct vaapi_rc_choice *out);
 
 
 /**

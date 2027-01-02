@@ -383,6 +383,7 @@ dvbcam_service_destroy(th_descrambler_t *td)
 #endif
 
   LIST_REMOVE(as, dvbcam_link);
+  caclient_descrambler_unlink(td);
   LIST_REMOVE(td, td_service_link);
   TAILQ_REMOVE(&dvbcam_active_services, as, global_link);
   TAILQ_FOREACH(ac, &dvbcam_active_cams, global_link) {
