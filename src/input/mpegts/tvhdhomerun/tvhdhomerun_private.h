@@ -63,7 +63,7 @@ struct tvhdhomerun_device
   /*
     Flags...
   */
-  uint8_t                    hd_fullmux_ok;
+  int                        hd_fullmux_ok;
   int                        hd_pids_max;
 
   dvb_fe_type_t              hd_type;
