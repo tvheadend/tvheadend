@@ -683,14 +683,15 @@ profile_input(void *opaque, streaming_message_t *sm)
     if (sm->sm_type == SMT_STOP) {
       prch->prch_stop = 1;
       /* elect new master */
-      prsh->prsh_master = NULL;
       LIST_FOREACH(prch2, &prsh->prsh_chains, prch_sharer_link)
         if (!prch2->prch_stop) {
           prsh->prsh_master = prch2;
-          break;
+          goto direct;
         }
-      if (prsh->prsh_master)
-        goto direct;
+      /* the encoders flush their delayed packets to the master */
+      streaming_target_deliver(prch->prch_share, sm);
+      prsh->prsh_master = NULL;
+      return;
     }
     streaming_target_deliver(prch->prch_share, sm);
     return;
@@ -821,9 +822,6 @@ profile_sharer_input(void *opaque, streaming_message_t *sm)
       }
       if (run)
         profile_sharer_deliver(run, streaming_msg_clone(sm));
-      run = prch;
-      continue;
-    } else if (sm->sm_type == SMT_STOP) {
       run = prch;
       continue;
     }
