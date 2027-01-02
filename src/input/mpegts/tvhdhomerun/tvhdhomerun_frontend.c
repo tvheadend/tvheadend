@@ -742,7 +742,6 @@ new_tune:
       if (cmd == 'x')
         retune = 0;
       if (cmd == 's') {
-        retune = 0;
         break;
       }
     }
@@ -758,6 +757,7 @@ new_tune:
   hfe->hf_running = tr != NULL;
   tvh_mutex_unlock(&hfe->hf_dvr_lock);
 
+  retune = tr != NULL;
   if (!tr)
     goto new_tune;
 
@@ -830,7 +830,6 @@ new_tune:
 
   lockkey = 1;
   running = 1;
-  retune = 0;
   last_activity = mclk();
   fatal_timeout = sec2mono(5 + MINMAX(hfe->hf_grace_period, 0, 60));
 
@@ -841,7 +840,6 @@ new_tune:
 
     if (last_activity + fatal_timeout < mclk()) {
       tvhwarn(LS_TVHDHOMERUN, "%s - no data received, restarting tune", buf);
-      retune = 1;
       goto new_tune;
     }
 
@@ -857,6 +855,7 @@ new_tune:
         goto done;
       } else if (cmd == 'x') {
         running = 0;
+        retune = 0;
         break;
       } else if (cmd == 's') {
         goto new_tune;
