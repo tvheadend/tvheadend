@@ -1086,6 +1086,7 @@ cc_service_destroy0(cclient_t *cc, th_descrambler_t *td)
 
   cc_service_ecm_pid_free(ct);
 
+  caclient_descrambler_unlink(td);
   LIST_REMOVE(td, td_service_link);
 
   LIST_REMOVE(ct, cs_link);
@@ -1239,6 +1240,12 @@ end:
 /**
  *
  */
+const char *
+cc_server(caclient_t *cac)
+{
+  return ((cclient_t *)cac)->cc_hostname;
+}
+
 void
 cc_free(caclient_t *cac)
 {
@@ -1398,6 +1405,22 @@ const idclass_t caclient_cc_class =
       .off      = offsetof(cclient_t, cc_hostname),
       .def.s    = "localhost",
       .opts     = PO_TRIM,
+      .group    = 2,
+    },
+    {
+      .type     = PT_INT,
+      .id       = "server_max_services",
+      .name     = N_("Server parallel services limit"),
+      .desc     = N_("Maximum number of different services all clients "
+                     "connected to the same server (same hostname, any "
+                     "port) descramble at the same time. When the limit "
+                     "is reached, further services are left to the next "
+                     "enabled clients in the list. If several clients of "
+                     "a server set a limit, the smallest one applies. "
+                     "0 = unlimited."),
+      .off      = offsetof(cclient_t, cac_server_max_services),
+      .opts     = PO_ADVANCED,
+      .def.i    = 0,
       .group    = 2,
     },
     {
