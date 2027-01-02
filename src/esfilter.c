@@ -180,7 +180,8 @@ esfilter_create
   } else {
     TAILQ_INSERT_TAIL(&esfilters[esf->esf_class], esf, esf_link);
   }
-  if (!conf)
+  /* esfilter_init() numbers the loaded filters when it has them all */
+  if (!uuid)
     esfilter_reindex(esf->esf_class);
   if (save)
     idnode_changed(&esf->esf_id);
