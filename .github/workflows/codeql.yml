@@ -41,6 +41,14 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
+    # The C code is scanned without building it, but needs the generated build.h
+    - name: Configure
+      if: matrix.language == 'c-cpp'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends gettext pkg-config libavahi-client-dev libavcodec-dev libavfilter-dev libavformat-dev libavutil-dev libdbus-1-dev libdvbcsa-dev libhdhomerun-dev libpcre2-dev libssl-dev libswresample-dev libswscale-dev liburiparser-dev libva-dev zlib1g-dev
+        ./configure --disable-dvbscan --disable-ffmpeg_static --enable-libav --disable-hdhomerun_static --enable-hdhomerun_client --enable-vaapi
+
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v4
       with:
