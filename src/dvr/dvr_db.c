@@ -2055,7 +2055,10 @@ dvr_entry_create_by_autorec(int enabled, epg_broadcast_t *e, dvr_autorec_entry_t
   htsmsg_t *conf;
   int record = dae->dae_record;
 
-  if (record == DVR_AUTOREC_RECORD_DVR_PROFILE && dae->dae_config)
+  if (!dae->dae_config)
+    return;
+
+  if (record == DVR_AUTOREC_RECORD_DVR_PROFILE)
     record = dae->dae_config->dvr_autorec_dedup;
 
   /* Coalesce the same broadcast, but do not suppress or replace distinct
@@ -2068,7 +2071,7 @@ dvr_entry_create_by_autorec(int enabled, epg_broadcast_t *e, dvr_autorec_entry_t
         /* See if our new broadcast is better than our existing schedule,
          * but only if user want this overhead.
          */
-        if (!dae->dae_config || !dae->dae_config->dvr_profile)
+        if (!dae->dae_config->dvr_profile)
           return;
 
         if (!dae->dae_config->dvr_complex_scheduling)
