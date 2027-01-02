@@ -21,7 +21,7 @@
 
 #include "tvheadend.h"
 
-streaming_target_t *globalheaders_create(streaming_target_t *output);
+streaming_target_t *globalheaders_create(streaming_target_t *output, int transcode);
 
 void globalheaders_destroy(streaming_target_t *gh);
 
