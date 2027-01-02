@@ -175,6 +175,15 @@ CFLAGS  += -I$(BUILDDIR)/hdhomerun
 LDFLAGS += $(BUILDDIR)/hdhomerun/libhdhomerun/libhdhomerun.a
 endif
 
+ifeq ($(CONFIG_LIBDATACHANNEL_STATIC),yes)
+CFLAGS  += -DRTC_STATIC -I$(BUILDDIR)/libdatachannel/install/include
+LDFLAGS += $(BUILDDIR)/libdatachannel/install/lib/libdatachannel.a
+LDFLAGS += $(BUILDDIR)/libdatachannel/install/lib/libjuice.a
+LDFLAGS += $(BUILDDIR)/libdatachannel/install/lib/libusrsctp.a
+LDFLAGS += $(BUILDDIR)/libdatachannel/install/lib/libsrtp2.a
+LDFLAGS += -lstdc++ -lpthread
+endif
+
 vpath %.c $(ROOTDIR)
 vpath %.h $(ROOTDIR)
 
@@ -449,6 +458,24 @@ SRCS-SATIP-CLIENT = \
 SRCS-${CONFIG_SATIP_CLIENT} += $(SRCS-SATIP-CLIENT)
 I18N-C += $(SRCS-SATIP-CLIENT)
 
+# WEBRTC
+SRCS-WEBRTC = \
+	src/webrtc/h264_idr.c \
+	src/webrtc/webrtc.c \
+	src/webrtc/whep.c \
+	src/webrtc/whep_bwe.c \
+	src/webrtc/whep_ice.c \
+	src/webrtc/whep_player.c \
+	src/webrtc/whep_rec.c \
+	src/webrtc/whep_rtpfmt.c \
+	src/webrtc/whip.c \
+	src/webrtc/whip_sdp.c
+ifeq ($(CONFIG_IPTV),yes)
+SRCS-WEBRTC += src/input/mpegts/iptv/iptv_whip.c
+endif
+SRCS-${CONFIG_WEBRTC} += $(SRCS-WEBRTC)
+I18N-C += $(SRCS-WEBRTC)
+
 # HDHOMERUN
 SRCS-HDHOMERUN = \
 	src/input/mpegts/tvhdhomerun/tvhdhomerun.c \
@@ -702,6 +729,10 @@ ifeq ($(CONFIG_HDHOMERUN_STATIC),yes)
 ALL-yes   += ${BUILDDIR}/libhdhomerun_stamp
 endif
 
+ifeq ($(CONFIG_LIBDATACHANNEL_STATIC),yes)
+ALL-yes   += ${BUILDDIR}/liblibdatachannel_stamp
+endif
+
 SRCS += build.c timestamp.c
 
 #
@@ -905,6 +936,23 @@ else
 	$(MAKE) -f Makefile.ffmpeg build
 endif
 
+# Static libdatachannel library
+
+${BUILDDIR}/liblibdatachannel_stamp: Makefile.libdatachannel support/patches/libdatachannel-rtp-extension.patch support/patches/libdatachannel-rtp-seq.patch \
+				      support/patches/libdatachannel-pacing.patch
+ifeq ($(CONFIG_PCLOUD_CACHE),yes)
+	$(MAKE) -f Makefile.libdatachannel libcacheget
+	$(MAKE) -f Makefile.libdatachannel build
+	$(MAKE) -f Makefile.libdatachannel libcacheput
+else
+	$(MAKE) -f Makefile.libdatachannel build
+endif
+	@touch $@
+
+ifeq ($(CONFIG_LIBDATACHANNEL_STATIC),yes)
+${SRCS-WEBRTC}: ${BUILDDIR}/liblibdatachannel_stamp
+endif
+
 # Static HDHOMERUN library
 
 ifeq ($(CONFIG_HDHOMERUN_STATIC),yes)
@@ -974,3 +1022,10 @@ perf-graph:
 .PHONY: perf-report
 perf-report:
 	perf report --stdio -g none -i $(PERF_DATA)
+
+# unit test of the WHIP offer filter (AddressSanitizer)
+.PHONY: whip-sdp-test
+whip-sdp-test:
+	$(CC) -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -I src \
+	  -o $(BUILDDIR)/whip_sdp_test support/test/whip_sdp_test.c src/webrtc/whip_sdp.c
+	$(BUILDDIR)/whip_sdp_test

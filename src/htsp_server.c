@@ -2615,8 +2615,24 @@ htsp_method_getTicket(htsp_connection_t *htsp, htsmsg_t *in)
   const char *ticket = NULL;
   channel_t *ch;
   dvr_entry_t *de;
+  uint32_t whep = 0;
 
-  if(!htsmsg_get_u32(in, "channelId", &id)) {
+  htsmsg_get_u32(in, "whep", &whep);
+  if (whep) {
+    /* WebRTC (WHEP) ticket: valid for POST /whep/session, POST
+     * /whep/channel/<x> and DELETE /whep/session/<id>; the optional channel
+     * is only checked for access */
+    if (!htsmsg_get_u32(in, "channelId", &id)) {
+      if (!(ch = channel_find_by_id(id)))
+        return htsp_error(htsp, N_("Channel not found"));
+      if (!htsp_user_access_channel(htsp, ch))
+        return htsp_error(htsp, N_("User does not have access"));
+    }
+    if (!(htsp->htsp_granted_access->aa_rights & ACCESS_STREAMING))
+      return htsp_error(htsp, N_("User does not have access"));
+    strlcpy(path, "/whep/", sizeof(path));
+    ticket = access_ticket_create2(path, htsp->htsp_granted_access, 1);
+  } else if(!htsmsg_get_u32(in, "channelId", &id)) {
     if (!(ch = channel_find_by_id(id)))
       return htsp_error(htsp, N_("Channel not found"));
     if (!htsp_user_access_channel(htsp, ch))

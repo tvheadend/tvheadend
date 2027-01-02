@@ -62,6 +62,17 @@ typedef struct config {
   char *cors_origin;
   uint32_t cookie_expires;
   int dscp;
+  uint32_t webrtc_whip_max_publishers;    /* WHIP; 0 = unlimited */
+  int webrtc_bwe_mode;
+  uint32_t webrtc_max_sessions;           /* WHEP, all users; 0 = unlimited */
+  uint32_t webrtc_max_sessions_per_user;  /* WHEP; 0 = unlimited */
+  uint32_t webrtc_pacing_kbps;            /* WHEP send pacing; 0 = off */
+  char *webrtc_stun_servers;
+  char *webrtc_turn_server;
+  char *webrtc_turn_user;
+  char *webrtc_turn_pass;
+  char *webrtc_turn_secret;
+  uint32_t webrtc_turn_ttl;
   uint32_t descrambler_buffer;
   int caclient_ui;
   int parser_backlog;

@@ -433,6 +433,39 @@ tvh_video_context_encode(TVHContext *self, AVFrame *avframe)
                         avframe->pts, self->pts);
         return AVERROR(EAGAIN);
     }
+    /* the picture type of the decoded frame must not leak into the encoder
+     * (it is taken as a request for a frame type, like ffmpeg(1) does it) */
+    avframe->pict_type = AV_PICTURE_TYPE_NONE;
+    if (self->stream && self->stream->transcoder &&
+        __atomic_exchange_n(&self->stream->transcoder->force_keyframe, 0,
+                            __ATOMIC_RELAXED)) {
+        /* keyframe on demand (e.g. WebRTC PLI): the encoder emits an IDR */
+        avframe->pict_type = AV_PICTURE_TYPE_I;
+    }
+
+    if (self->stream && self->stream->transcoder && self->oavctx->codec &&
+        strstr(self->oavctx->codec->name, "vaapi")) {
+        /* constant QP encoder: the QP follows the request by a full frame ROI QP offset, no new encoder */
+        TVHTranscoder *tc = self->stream->transcoder;
+        int base = __atomic_load_n(&tc->roi_base_qp, __ATOMIC_RELAXED);
+        int qp = __atomic_load_n(&tc->video_qp, __ATOMIC_RELAXED);
+
+        if (base > 0 && qp > 0 && qp != base) {
+            AVFrameSideData *sd = av_frame_new_side_data(avframe, AV_FRAME_DATA_REGIONS_OF_INTEREST,
+                                                         sizeof(AVRegionOfInterest));
+
+            if (sd) {
+                AVRegionOfInterest *r = (AVRegionOfInterest *)sd->data;
+
+                memset(r, 0, sizeof(*r));
+                r->self_size = sizeof(*r);
+                r->right = (self->oavctx->width + 15) & ~15;
+                r->bottom = (self->oavctx->height + 15) & ~15;
+                r->qoffset = av_make_q(MINMAX(qp - base, -51, 51), 51);
+            }
+        }
+    }
+
     self->pts = avframe->pts;
 #if LIBAVUTIL_VERSION_MAJOR > 58 || (LIBAVUTIL_VERSION_MAJOR == 58 && LIBAVUTIL_VERSION_MINOR > 2)
     if (avframe->flags & AV_FRAME_FLAG_INTERLACED) {

@@ -23,6 +23,16 @@
 
 streaming_target_t *globalheaders_create(streaming_target_t *output);
 
+void globalheaders_set_early(streaming_target_t *gh, int early);
+
+/* early mode: the preferred video type (default SCT_H264) */
+void globalheaders_set_early_video(streaming_target_t *gh, int type);
+
+/* early mode: the owner picks the audio stream (es_index, -1: the first) */
+void globalheaders_set_early_audio_select(streaming_target_t *gh,
+                                         int (*cb)(void *opaque, const streaming_start_t *ss),
+                                         void *opaque);
+
 void globalheaders_destroy(streaming_target_t *gh);
 
 

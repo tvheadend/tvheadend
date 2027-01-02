@@ -235,6 +235,7 @@ void iptv_rtsp_init    ( void );
 void iptv_pipe_init    ( void );
 void iptv_file_init    ( void );
 void iptv_libav_init   ( void );
+void iptv_whip_init   ( void );
 
 ssize_t iptv_rtp_read(iptv_mux_t *im, void (*pkt_cb)(iptv_mux_t *im, uint8_t *buf, int len));
 
