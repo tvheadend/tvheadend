@@ -32,10 +32,10 @@ endif
 # Upstream Packages
 # ###########################################################################
 
-LIBHDHR         = libhdhomerun_20261107
+LIBHDHR         = libhdhomerun_20261224
 LIBHDHR_TB      = $(LIBHDHR).tgz
 LIBHDHR_URL     = https://download.silicondust.com/hdhomerun/$(LIBHDHR_TB)
-LIBHDHR_SHA1    = e66270f27f3ccd3cb4902754395f2de727807368
+LIBHDHR_SHA1    = 0b30a808e0b86d797096d2fe6a5d2bf99d438351
 
 # ###########################################################################
 # Library Config
