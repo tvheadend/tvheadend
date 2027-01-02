@@ -1,7 +1,7 @@
 name: "Bug Report"
 description: "File a new bug report"
 title: "[BUG]: "
-labels: ["NEW"]
+type: Bug
 body:
   - type: dropdown
     id: version
@@ -18,7 +18,7 @@ body:
     attributes:
       label: Build Number
       description: "As shown on the 'about' page"
-      placeholder: 4.x.yyyy~githash
+      placeholder: 4.3-2927~g443f15ba0
     validations:
       required: true
   - type: dropdown
@@ -89,9 +89,9 @@ body:
       label: Category
       description: "What is the main category for your issue?"
       options:
+        - Not sure
         - API
         - Configuration
-        - Crashes
         - Demultiplexing
         - Descrambling
         - DVB
@@ -101,7 +101,6 @@ body:
         - HTSP
         - IPTV
         - Muxes
-        - Not-a-bug
         - Packaging
         - Parsers
         - PVR/DVR
@@ -115,6 +114,13 @@ body:
       multiple: false
     validations:
       required: true
+  - type: checkboxes
+    id: crash
+    attributes:
+      label: Crash
+      description: "Tick this if Tvheadend crashes or restarts by itself. Put the CRASH lines from its log, or a gdb backtrace, in the Logfile below."
+      options:
+        - label: Tvheadend crashes
   - type: textarea
     id: description
     attributes:
