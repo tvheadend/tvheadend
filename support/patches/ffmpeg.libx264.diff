@@ -1,7 +1,6 @@
-diff -urN ../ffmpeg-5.1.2.orig/libavcodec/libx264.c ./libavcodec/libx264.c
---- ../ffmpeg-5.1.2.orig/libavcodec/libx264.c	2023-04-03 00:53:26.000000000 +0200
-+++ ./libavcodec/libx264.c	2023-04-03 07:46:36.641867975 +0200
-@@ -1100,7 +1100,7 @@
+--- ../ffmpeg-9.1.orig/libavcodec/libx264.c
++++ ./libavcodec/libx264.c
+@@ -1534,7 +1534,7 @@
  static const AVOption options[] = {
      { "preset",        "Set the encoding preset (cf. x264 --fullhelp)",   OFFSET(preset),        AV_OPT_TYPE_STRING, { .str = "medium" }, 0, 0, VE},
      { "tune",          "Tune the encoding params (cf. x264 --fullhelp)",  OFFSET(tune),          AV_OPT_TYPE_STRING, { 0 }, 0, 0, VE},

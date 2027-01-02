@@ -287,7 +287,24 @@ tvh_audio_context_open_filters(TVHContext *self, AVDictionary **opts)
         return -1;
     }
 
-#if LIBAVCODEC_VERSION_MAJOR > 59
+#if LIBAVFILTER_VERSION_INT >= AV_VERSION_INT(10, 6, 100)
+    char ch_layout[64], sample_rate[16];
+    const char *sample_fmt = av_get_sample_fmt_name(self->oavctx->sample_fmt);
+    av_channel_layout_describe(&self->oavctx->ch_layout, ch_layout, sizeof(ch_layout));
+    snprintf(sample_rate, sizeof(sample_rate), "%d", self->oavctx->sample_rate);
+
+    int ret = tvh_context_open_filters(self,
+        "abuffer", source_args,                           // source
+        filters,                                          // filters
+        "abuffersink",                                    // sink
+        "channel_layouts", AV_OPT_SET_STRING,             // sink option: channel_layout
+        0, ch_layout,
+        "sample_formats", AV_OPT_SET_STRING,              // sink option: sample_fmt
+        0, sample_fmt ? sample_fmt : "",
+        "samplerates", AV_OPT_SET_STRING,                 // sink option: sample_rate
+        0, sample_rate,
+        NULL);                                            // _IMPORTANT!_
+#elif LIBAVCODEC_VERSION_MAJOR > 59
     char ch_layout[64];
     av_channel_layout_describe(&self->oavctx->ch_layout, ch_layout, sizeof(ch_layout));
     

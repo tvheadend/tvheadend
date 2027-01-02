@@ -321,7 +321,17 @@ tvh_video_context_open_filters(TVHContext *self)
         return -1;
     }
 
-#if LIBAVCODEC_VERSION_MAJOR > 59
+#if LIBAVFILTER_VERSION_INT >= AV_VERSION_INT(10, 6, 100)
+    const char *pix_fmt = av_get_pix_fmt_name(self->oavctx->pix_fmt);
+
+    int ret = tvh_context_open_filters(self,
+        "buffer", source_args,                                  // source
+        strlen(filters) ? filters : "null",                     // filters
+        "buffersink",                                           // sink
+        "pixel_formats", AV_OPT_SET_STRING,                     // sink option: pix_fmt
+        0, pix_fmt ? pix_fmt : "",
+        NULL);                                                  // _IMPORTANT!_
+#elif LIBAVCODEC_VERSION_MAJOR > 59
     int ret = tvh_context_open_filters(self,
         "buffer", source_args,                                  // source
         strlen(filters) ? filters : "null",                     // filters
