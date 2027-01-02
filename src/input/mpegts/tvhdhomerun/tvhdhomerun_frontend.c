@@ -149,8 +149,8 @@ tvhdhomerun_frontend_monitor_cb( void *aux )
     mmi->tii_stats.snr = tuner_status.signal_to_noise_quality * 655.35;
     mmi->tii_stats.signal = tuner_status.signal_strength * 655.35;
   } else {
-    mmi->tii_stats.snr = SIGNAL_NONE;
-    mmi->tii_stats.signal = SIGNAL_NONE;
+    mmi->tii_stats.snr = 0;
+    mmi->tii_stats.signal = 0;
   }
 
   sigstat.status_text  = signal2str(hfe->hf_status);
