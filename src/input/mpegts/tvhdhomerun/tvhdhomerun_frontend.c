@@ -784,6 +784,7 @@ new_tune:
   
   if (udp == NULL || udp == UDP_FATAL_ERROR) {
     tvherror(LS_TVHDHOMERUN, "%s - udp_bind failed", buf);
+    udp = NULL;
     goto new_tune;
   }
 
