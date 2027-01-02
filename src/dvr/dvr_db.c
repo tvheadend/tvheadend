@@ -275,11 +275,13 @@ dvr_entry_assign_broadcast(dvr_entry_t *de, epg_broadcast_t *bcast)
       de->de_bcast->ops->putref((epg_object_t*)de->de_bcast);
       notify_delayed(id, "epg", "dvr_delete");
       de->de_bcast = NULL;
-      de->de_dvb_eid = 0;
+      if (bcast || de->de_sched_state != DVR_SCHEDULED)
+        de->de_dvb_eid = 0;
     }
     if (bcast) {
       bcast->ops->getref((epg_object_t*)bcast);
       de->de_bcast = bcast;
+      de->de_dvb_eid = bcast->dvb_eid;
       LIST_INSERT_HEAD(&bcast->dvr_entries, de, de_bcast_link);
       snprintf(id, sizeof(id), "%u", bcast->id);
       dvr_entry_trace(de, "assign broadcast %s", id);
@@ -938,21 +940,6 @@ recording:
 
 
 /**
- * Get episode name
- */
-static char *
-dvr_entry_get_episode(epg_broadcast_t *bcast, char *buf, int len)
-{
-  if (!bcast)
-    return NULL;
-  if (epg_broadcast_epnumber_format(bcast,
-                                    buf, len, NULL,
-                                    _("Season %d"), ".", _("Episode %d"), "/%d"))
-    return buf;
-  return NULL;
-}
-
-/**
  * Find dvr entry using 'fuzzy' search
  */
 static int
@@ -968,6 +955,10 @@ dvr_entry_fuzzy_match(dvr_entry_t *de, epg_broadcast_t *e, uint16_t eid, int64_t
   if (labs((long)(t2 - t1)) > (t1 / 5))
     return 0;
 
+  /* Outside of window */
+  if ((int64_t)llabs(e->start - de->de_start) > time_window)
+    return 0;
+
   /* Matching ID */
   if (de->de_dvb_eid && eid && de->de_dvb_eid == eid)
     return 1;
@@ -976,10 +967,6 @@ dvr_entry_fuzzy_match(dvr_entry_t *de, epg_broadcast_t *e, uint16_t eid, int64_t
   if (!(title1 = epg_broadcast_get_title(e, NULL)))
     return 0;
   if (!(title2 = lang_str_get(de->de_title, NULL)))
-    return 0;
-
-  /* Outside of window */
-  if ((int64_t)llabs(e->start - de->de_start) > time_window)
     return 0;
 
   /* Title match (or contains?) */
@@ -1195,7 +1182,8 @@ dvr_entry_t *
 dvr_entry_create_from_htsmsg(htsmsg_t *conf, epg_broadcast_t *e)
 {
   dvr_entry_t *de;
-  char tbuf[64], *s;
+  char tbuf[64];
+  htsmsg_t *epm;
   struct tm tm;
   time_t t;
   char ubuf[UUID_HEX_SIZE];
@@ -1222,8 +1210,8 @@ dvr_entry_create_from_htsmsg(htsmsg_t *conf, epg_broadcast_t *e)
     }
     if (!summary_used && e->summary)
       lang_str_serialize(e->summary, conf, "summary");
-    if ((s = dvr_entry_get_episode(e, tbuf, sizeof(tbuf))) != NULL)
-      htsmsg_add_str(conf, "episode", s);
+    if ((epm = epg_episode_epnum_serialize(&e->epnum)) != NULL)
+      htsmsg_add_msg(conf, "episode", epm);
     if (e->copyright_year)
       htsmsg_add_u32(conf, "copyright_year", e->copyright_year);
     if (e->episodelink)
@@ -2886,6 +2874,8 @@ void dvr_event_running(epg_broadcast_t *e, epg_running_t running)
            channel_get_name(e->channel, channel_blank_name),
            running);
   LIST_FOREACH(de, &e->channel->ch_dvrs, de_channel_link) {
+    if (de->de_bcast == NULL)
+      continue;
     if (running == EPG_RUNNING_NOW && de->de_dvb_eid == e->dvb_eid) {
       if (de->de_running_pause) {
         tvhdebug(LS_DVR, "dvr entry %s event %s on %s - EPG unpause",
@@ -3251,6 +3241,9 @@ dvr_entry_start_recording(dvr_entry_t *de, int clone)
     dvr_entry_missed_time(de, SM_CODE_SVC_NOT_ENABLED);
     return;
   }
+
+  if (de->de_bcast == NULL)
+    de->de_dvb_eid = 0;
 
   dvr_entry_set_state(de, DVR_RECORDING, DVR_RS_PENDING, SM_CODE_OK);
 
