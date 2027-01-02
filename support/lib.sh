@@ -181,7 +181,7 @@ function upload
   N="${PCLOUD_BASEDIR}/staticlib/${CODENAME}/${ARCH}/${LIB_NAME}-${LIB_HASH}.tgz"
 
   # Check if already on pcloud
-  if ${ROOTDIR}/support/pcloud.py publink_download "${PCLOUD_HASHDIR}" "${N}" /dev/null 2>/dev/null || python3 ${ROOTDIR}/support/pcloud.py publink_download "${PCLOUD_HASHDIR}" "${N}" /dev/null 2>/dev/null; then
+  if ${ROOTDIR}/support/pcloud.py publink_exists "${PCLOUD_HASHDIR}" "${N}" 2>/dev/null || python3 ${ROOTDIR}/support/pcloud.py publink_exists "${PCLOUD_HASHDIR}" "${N}" 2>/dev/null; then
     echo "ALREADY ON PCLOUD ${N}"
     return 0
   fi
