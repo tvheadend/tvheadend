@@ -16,6 +16,7 @@
  */
 
 import type { TooltipMode } from './epgViewOptions'
+import { formatEpisode } from './epgEpisode'
 import { flattenKodiText } from './kodiText'
 import { serverUrl } from '@/utils/base'
 import { formatChannelNumber } from '@/utils/channelNumberSort'
@@ -38,6 +39,13 @@ export interface GridEvent {
   subtitle?: string
   summary?: string
   description?: string
+  episodeOnscreen?: string
+  seasonNumber?: number
+  seasonCount?: number
+  episodeNumber?: number
+  episodeCount?: number
+  partNumber?: number
+  partCount?: number
 }
 
 export interface GridChannel {
@@ -243,6 +251,18 @@ function appendDetailLines(
   }
 }
 
+function tooltipEpisode(ev: GridEvent, fmt: (s: string | undefined) => string | undefined): string {
+  return formatEpisode({
+    seasonNumber: ev.seasonNumber,
+    seasonCount: ev.seasonCount,
+    episodeNumber: ev.episodeNumber,
+    episodeCount: ev.episodeCount,
+    partNumber: ev.partNumber,
+    partCount: ev.partCount,
+    fallback: fmt(ev.episodeOnscreen),
+  })
+}
+
 export function buildTooltip(opts: {
   ev: GridEvent
   quicktips: boolean
@@ -274,13 +294,15 @@ export function buildTooltip(opts: {
   const title = fmt(ev.title?.trim())
   const extra = fmt(extraText(ev))
   const desc = fmt(ev.description?.trim())
-  if (!title && !extra && !desc) return null
+  const episode = tooltipEpisode(ev, fmt)
+  if (!title && !extra && !desc && !episode) return null
   const parts: string[] = []
   const range = fmtTimeRange(ev.start, ev.stop)
-  /* First line: time range + title joined by an em dash. Either may
-   * be empty (no start/stop ⇒ no range; missing title ⇒ no title);
-   * `filter(Boolean).join(' — ')` collapses to whichever is set. */
-  const firstLine = [range, title].filter(Boolean).join(' — ')
+  /* First line: time range + title joined by an em dash, with the
+   * formatted episode appended in parentheses after a space when present. */
+  const baseFirstLine = [range, title].filter(Boolean).join(' — ')
+  const episodeTag = episode ? `(${episode})` : ''
+  const firstLine = [baseFirstLine, episodeTag].filter(Boolean).join(' ')
   if (firstLine) parts.push(firstLine)
   if (!compact) appendDetailLines(parts, extra, desc)
   return {

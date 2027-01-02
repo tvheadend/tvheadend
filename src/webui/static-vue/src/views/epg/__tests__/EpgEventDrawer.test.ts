@@ -187,3 +187,51 @@ describe('EpgEventDrawer Record confirmation', () => {
     }
   )
 })
+
+function classificationGroup(wrapper: ReturnType<typeof mountDrawer>) {
+  return wrapper
+    .findAll('.epg-event-drawer__group')
+    .find((g) => g.find('.epg-event-drawer__group-title').text() === 'Classification')
+}
+
+describe('EpgEventDrawer Classification episode', () => {
+  it('shows formatted episode as the first row in Classification', () => {
+    const w = mountDrawer(
+      future({
+        seasonNumber: 2,
+        episodeNumber: 7,
+        episodeCount: 12,
+        partNumber: 1,
+        partCount: 2,
+        copyright_year: 2025,
+      }),
+    )
+    const group = classificationGroup(w)
+    expect(group).toBeDefined()
+    const rows = group!.findAll('.ifld')
+    expect(rows[0].find('.ifld__label').text()).toBe('Episode')
+    expect(rows[0].find('.ifld__value').text()).toBe('S02E07/12 P1/2')
+  })
+
+  it('shows Classification when only episode metadata is present', () => {
+    const w = mountDrawer(future({ seasonNumber: 3, episodeNumber: 4 }))
+    const group = classificationGroup(w)
+    expect(group).toBeDefined()
+    const rows = group!.findAll('.ifld')
+    expect(rows).toHaveLength(1)
+    expect(rows[0].find('.ifld__label').text()).toBe('Episode')
+    expect(rows[0].find('.ifld__value').text()).toBe('S03E04')
+  })
+
+  it('falls back to episodeOnscreen when numeric fields are absent', () => {
+    const w = mountDrawer(future({ episodeOnscreen: 's05.e09' }))
+    const group = classificationGroup(w)
+    expect(group).toBeDefined()
+    expect(group!.find('.ifld__value').text()).toBe('s05.e09')
+  })
+
+  it('hides Classification when no episode or classification metadata exists', () => {
+    const w = mountDrawer(future())
+    expect(classificationGroup(w)).toBeUndefined()
+  })
+})

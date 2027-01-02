@@ -96,6 +96,7 @@ import { iconUrl } from './epgGridShared'
 import { fmtDate, fmtDateOnly } from '@/utils/formatTime'
 import { classifyRating, type RatingDisplay } from './epgClassification'
 import { categoriseCredits, type CreditsDisplay } from './epgCredits'
+import { formatEpisode } from './epgEpisode'
 import { useConfirmDialog } from '@/composables/useConfirmDialog'
 import { useToastNotify } from '@/composables/useToastNotify'
 import type { ActionDef } from '@/types/action'
@@ -120,9 +121,15 @@ export interface EpgEventDetail {
   stop?: number
   /* Server-formatted episode string (e.g. `S14E01`, or a localised
    * "Episode 5 / Season 2"). Built in `src/api/api_epg.c:178/181`
-   * from `epg_episode_number_format()` — already a display-ready
-   * string, so callers render it as-is without further formatting. */
+   * from `epg_episode_number_format()` — used as fallback when the
+   * structured numeric fields below are absent. */
   episodeOnscreen?: string
+  seasonNumber?: number
+  seasonCount?: number
+  episodeNumber?: number
+  episodeCount?: number
+  partNumber?: number
+  partCount?: number
   genre?: number[]
   hd?: boolean
   widescreen?: boolean
@@ -767,10 +774,25 @@ const firstAiredLabel = computed<string | null>(() => {
   return fmtDateOnly(ts)
 })
 
+const episodeLabel = computed<string>(() => {
+  const ev = props.event
+  if (!ev) return ''
+  return formatEpisode({
+    seasonNumber: ev.seasonNumber,
+    seasonCount: ev.seasonCount,
+    episodeNumber: ev.episodeNumber,
+    episodeCount: ev.episodeCount,
+    partNumber: ev.partNumber,
+    partCount: ev.partCount,
+    fallback: ev.episodeOnscreen,
+  })
+})
+
 const hasClassification = computed<boolean>(() => {
   const ev = props.event
   if (!ev) return false
   return Boolean(
+    episodeLabel.value ||
     ev.ratingLabel ||
     ev.ratingLabelIcon ||
     ev.ageRating ||
@@ -1031,6 +1053,10 @@ const flags = computed(() => {
       <details v-if="hasClassification" class="epg-event-drawer__group" open>
         <summary class="epg-event-drawer__group-title">{{ t('Classification') }}</summary>
         <div class="epg-event-drawer__group-body">
+          <div v-if="episodeLabel" class="ifld">
+            <span class="ifld__label">{{ t('Episode') }}</span>
+            <span class="ifld__value">{{ episodeLabel }}</span>
+          </div>
           <!-- Parental rating row(s) — see the `classification`
                computed in script-setup for the smart-dedup
                truth table that drives which of these render. -->

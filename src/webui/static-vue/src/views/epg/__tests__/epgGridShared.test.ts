@@ -3,6 +3,7 @@
 
 import { describe, expect, it } from 'vitest'
 import {
+  buildTooltip,
   channelNumber,
   computeVisibleIndexRange,
   eventAriaLabel,
@@ -170,5 +171,76 @@ describe('eventAriaLabel', () => {
     ['Kodi markup goes with label formatting on', { ev: { title: '[B]News[/B]' }, extra: '[I]late[/I]', labelFormatting: true }, 'News, late'],
   ])('%s', (_label, opts, expected) => {
     expect(eventAriaLabel({ labelFormatting: false, ...opts })).toBe(expected)
+  })
+})
+
+describe('buildTooltip', () => {
+  const start = 1_800_000_000
+  const stop = start + 3600
+  const hhmm = (t: number) =>
+    new Date(t * 1000).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })
+  const range = `${hhmm(start)} – ${hhmm(stop)}`
+  const baseOpts = {
+    quicktips: true,
+    mode: 'always' as const,
+    extraText: () => undefined,
+    cssClass: 'epg-tip',
+    labelFormatting: false,
+  }
+
+  it('appends formatted episode at the end of the first line separated by a space', () => {
+    const tip = buildTooltip({
+      ...baseOpts,
+      ev: { title: 'Drama', start, stop, seasonNumber: 2, episodeNumber: 7 },
+    })
+    expect(tip?.value).toBe(`${range} — Drama (S02E07)`)
+  })
+
+  it('includes episode in compact mode', () => {
+    const tip = buildTooltip({
+      ...baseOpts,
+      compact: true,
+      ev: {
+        title: 'Drama',
+        start,
+        stop,
+        seasonNumber: 2,
+        episodeNumber: 7,
+        episodeCount: 12,
+        description: 'Hidden in compact mode',
+      },
+    })
+    expect(tip?.value).toBe(`${range} — Drama (S02E07/12)`)
+  })
+
+  it('falls back to episodeOnscreen and respects labelFormatting', () => {
+    const raw = buildTooltip({
+      ...baseOpts,
+      ev: { title: 'Drama', start, stop, episodeOnscreen: '[B]s02.e07[/B]' },
+    })
+    expect(raw?.value).toBe(`${range} — Drama ([B]s02.e07[/B])`)
+
+    const formatted = buildTooltip({
+      ...baseOpts,
+      labelFormatting: true,
+      ev: { title: 'Drama', start, stop, episodeOnscreen: '[B]s02.e07[/B]' },
+    })
+    expect(formatted?.value).toBe(`${range} — Drama (s02.e07)`)
+  })
+
+  it('keeps the first line unchanged when no episode metadata is present', () => {
+    const tip = buildTooltip({
+      ...baseOpts,
+      ev: { title: 'News', start, stop, description: 'Evening bulletin' },
+    })
+    expect(tip?.value).toBe(`${range} — News\n\nEvening bulletin`)
+  })
+
+  it('shows a tooltip when only episode metadata is present', () => {
+    const tip = buildTooltip({
+      ...baseOpts,
+      ev: { start, stop, seasonNumber: 1, episodeNumber: 3 },
+    })
+    expect(tip?.value).toBe(`${range} (S01E03)`)
   })
 })

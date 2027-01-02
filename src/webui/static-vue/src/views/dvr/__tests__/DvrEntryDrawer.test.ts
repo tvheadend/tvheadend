@@ -72,6 +72,8 @@ const UPCOMING: Params = {
   disp_summary: 'A stranger arrives.',
   disp_description: 'The northern lights bring visitors.',
   episode_disp: 'Season 2.Episode 7',
+  season_number: 2,
+  episode_number: 7,
   channelname: 'Demo SD',
   channel_icon: 'imagecache/1',
   start_real: 1796495370,
@@ -204,7 +206,16 @@ describe('DvrEntryDrawer — an upcoming entry', () => {
     ])
     const f = fields(wrapper)
     expect(f['Status']).toBe('Scheduled for recording')
-    expect(f['Episode']).toBe('Season 2.Episode 7')
+    expect(f['Episode']).toBe('S02E07')
+    const recGroup = wrapper
+      .findAll('.dvr-entry-drawer__group')
+      .find((g) => g.find('.dvr-entry-drawer__group-title').text() === 'Recording')
+    const classGroup = wrapper
+      .findAll('.dvr-entry-drawer__group')
+      .find((g) => g.find('.dvr-entry-drawer__group-title').text() === 'Classification')
+    expect(recGroup?.findAll('.ifld__label').map((l) => l.text())).not.toContain('Episode')
+    expect(classGroup?.findAll('.ifld__label')[0].text()).toBe('Episode')
+    expect(classGroup?.findAll('.ifld__value')[0].text()).toBe('S02E07')
     expect(f['Summary']).toBe('A stranger arrives.')
     expect(f['Duration']).toBe('45m')
     expect(f['Comment']).toBe('Auto recording: Every episode on Demo SD')
@@ -315,6 +326,23 @@ describe('DvrEntryDrawer — what is shown when', () => {
     expect(fields(wrapper)['Status']).toBe('Scheduled for recording')
   })
 
+  it('falls back to episode_disp in Classification when numeric fields are zero', async () => {
+    serve({
+      u1: {
+        ...UPCOMING,
+        season_number: 0,
+        episode_number: 0,
+        episode_disp: 'Special Episode',
+      },
+    })
+    const wrapper = await mountDrawer()
+    const classGroup = wrapper
+      .findAll('.dvr-entry-drawer__group')
+      .find((g) => g.find('.dvr-entry-drawer__group-title').text() === 'Classification')
+    expect(classGroup?.findAll('.ifld__label')[0].text()).toBe('Episode')
+    expect(classGroup?.findAll('.ifld__value')[0].text()).toBe('Special Episode')
+  })
+
   it('shows only the Recording group for an entry with nothing else', async () => {
     serve({ u1: { disp_title: 'Bare', sched_status: 'completedError', status: 'Time missed' } })
     const wrapper = await mountDrawer()
@@ -330,7 +358,8 @@ describe('DvrEntryDrawer — a finished entry', () => {
   it('shows the file size', async () => {
     const wrapper = await mountDrawer()
     expect(fields(wrapper)['File size']).toBe('18 MB')
-    expect(groups(wrapper)).toEqual(['Recording', 'Description'])
+    expect(groups(wrapper)).toEqual(['Recording', 'Description', 'Classification'])
+    expect(fields(wrapper)['Episode']).toBe('S01E01')
   })
 
   it('keeps the file name from the Basic level', async () => {

@@ -89,6 +89,13 @@ export interface MagazineEvent {
   subtitle?: string
   summary?: string
   description?: string
+  episodeOnscreen?: string
+  seasonNumber?: number
+  seasonCount?: number
+  episodeNumber?: number
+  episodeCount?: number
+  partNumber?: number
+  partCount?: number
 }
 
 interface Props {
