@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:02+0000\n"
+"POT-Creation-Date: 2027-01-02 17:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -301,7 +301,7 @@ msgid "Admin"
 msgstr ""
 
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:212
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:852
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:855
 #: src/webui/static-vue/src/components/LevelMenu.vue:52
 #: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:179
 msgid "Advanced"
@@ -312,7 +312,7 @@ msgid "Advanced (special bits)"
 msgstr ""
 
 #: src/webui/static-vue/src/components/IdnodeConfigForm.vue:559
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:972
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:975
 msgid "Advanced Settings"
 msgstr ""
 
@@ -389,7 +389,7 @@ msgstr ""
 msgid "Append to Description"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1865
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1885
 msgid "Apply"
 msgstr ""
 
@@ -397,7 +397,7 @@ msgstr ""
 msgid "Apply configuration (run-time only)"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1781
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1801
 msgid "Apply {0} to all selected entries"
 msgstr ""
 
@@ -513,14 +513,14 @@ msgid "Base"
 msgstr ""
 
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:211
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:851
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:854
 #: src/webui/static-vue/src/components/LevelMenu.vue:51
 #: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:178
 msgid "Basic"
 msgstr ""
 
 #: src/webui/static-vue/src/components/IdnodeConfigForm.vue:557
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:971
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:974
 msgid "Basic Settings"
 msgstr ""
 
@@ -561,7 +561,7 @@ msgstr ""
 msgid "Built-in profiles cannot be deleted"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1532
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1535
 msgid "Bulk save failed"
 msgstr ""
 
@@ -585,7 +585,7 @@ msgstr ""
 
 #: src/webui/static-vue/src/commands/autorecSource.ts:217
 #: src/webui/static-vue/src/commands/recordingSource.ts:196
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1841
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1861
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2004
 #: src/webui/static-vue/src/components/IdnodePickClassDialog.vue:190
 #: src/webui/static-vue/src/components/IdnodePickEntityDialog.vue:172
@@ -1031,7 +1031,7 @@ msgstr ""
 msgid "Copyright"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1472
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1475
 msgid "Could not create"
 msgstr ""
 
@@ -1367,8 +1367,8 @@ msgstr ""
 msgid "Disabled: {0}"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1560
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1578
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1564
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1582
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2003
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2807
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2961
@@ -1386,8 +1386,8 @@ msgstr ""
 msgid "Discard pending changes and exit edit mode"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1558
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1576
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1562
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1580
 msgid "Discard unsaved changes?"
 msgstr ""
 
@@ -1646,7 +1646,7 @@ msgid "EPG Timeline"
 msgstr ""
 
 #: src/webui/static-vue/src/commands/autorecSource.ts:138
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:464
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:467
 #: src/webui/static-vue/src/views/configuration/DvbServicesView.vue:483
 #: src/webui/static-vue/src/views/configuration/EpgGrabberChannelsView.vue:189
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:256
@@ -1763,7 +1763,7 @@ msgstr ""
 msgid "Edit the selected services"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:462
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:465
 #: src/webui/static-vue/src/views/configuration/EsfilterGridView.vue:204
 msgid "Edit {0}"
 msgstr ""
@@ -1772,7 +1772,7 @@ msgstr ""
 msgid "Edit {0} filter"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1680
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1700
 msgid "Editing {0} entry."
 msgid_plural "Editing {0} entries."
 msgstr[0] ""
@@ -1835,7 +1835,7 @@ msgstr ""
 msgid "Entries that apply, in order"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1090
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1093
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:411
 msgid "Entry not found"
 msgstr ""
@@ -1906,14 +1906,14 @@ msgid "Expand to multi-line editor"
 msgstr ""
 
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:213
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:853
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:856
 #: src/webui/static-vue/src/components/LevelMenu.vue:53
 #: src/webui/static-vue/src/views/configuration/ConfigUsersAccessEntriesView.vue:180
 msgid "Expert"
 msgstr ""
 
 #: src/webui/static-vue/src/components/IdnodeConfigForm.vue:561
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:973
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:976
 msgid "Expert Settings"
 msgstr ""
 
@@ -2017,8 +2017,8 @@ msgid "Failed to load:"
 msgstr ""
 
 #: src/webui/static-vue/src/components/IdnodeConfigForm.vue:436
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1108
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1253
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1111
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1256
 #: src/webui/static-vue/src/stores/serviceMapper.ts:142
 #: src/webui/static-vue/src/views/dvr/DvrEntryDrawer.vue:409
 msgid "Failed to load: {0}"
@@ -2303,6 +2303,8 @@ msgstr ""
 #: src/webui/static-vue/src/components/HelpPanelInner.vue:146
 #: src/webui/static-vue/src/components/IdnodeConfigForm.vue:1099
 #: src/webui/static-vue/src/components/IdnodeConfigForm.vue:1102
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1655
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1660
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3110
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3113
 #: src/webui/static-vue/src/components/StatusGrid.vue:345
@@ -2494,8 +2496,8 @@ msgstr ""
 msgid "Jump to today and current time"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1561
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1579
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1565
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1583
 #: src/webui/static-vue/src/views/configuration/ChannelManageDrawer.vue:242
 msgid "Keep editing"
 msgstr ""
@@ -2603,7 +2605,7 @@ msgstr ""
 
 #: src/webui/static-vue/src/components/DataGrid.vue:1800
 #: src/webui/static-vue/src/components/HelpPanelInner.vue:246
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1651
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1671
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:3338
 #: src/webui/static-vue/src/components/ServiceMapperDialog.vue:165
 #: src/webui/static-vue/src/views/AboutView.vue:207
@@ -3649,7 +3651,7 @@ msgstr ""
 msgid "Read — list directory contents / read file bytes"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:976
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:979
 msgid "Read-only Info"
 msgstr ""
 
@@ -4005,7 +4007,7 @@ msgid "Sat"
 msgstr ""
 
 #: src/webui/static-vue/src/components/IdnodeConfigForm.vue:1063
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1899
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1919
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2791
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2945
 msgid "Save"
@@ -4027,7 +4029,7 @@ msgid_plural "Save changes to {0} rows and exit edit mode"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1401
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1404
 msgid "Save failed"
 msgstr ""
 
@@ -4048,7 +4050,7 @@ msgid "Save pending changes and exit edit mode"
 msgstr ""
 
 #: src/webui/static-vue/src/components/IdnodeConfigForm.vue:1063
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1899
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1919
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2791
 #: src/webui/static-vue/src/components/IdnodeGrid.vue:2945
 msgid "Saving…"
@@ -4885,7 +4887,7 @@ msgstr ""
 msgid "Thu"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1681
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1701
 msgid "Tick fields on the left to apply changes to all selected rows."
 msgstr ""
 
@@ -5171,7 +5173,7 @@ msgid "View DVR entry"
 msgstr ""
 
 #: src/webui/static-vue/src/components/GridSettingsMenu.vue:688
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1642
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1647
 #: src/webui/static-vue/src/components/LevelMenu.vue:85
 #: src/webui/static-vue/src/components/LevelMenu.vue:88
 #: src/webui/static-vue/src/components/LevelMenu.vue:97
@@ -5317,7 +5319,7 @@ msgstr ""
 
 #: src/webui/static-vue/src/components/IdnodeConfigForm.vue:1180
 #: src/webui/static-vue/src/components/IdnodeConfigForm.vue:1212
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:1799
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:1819
 msgid "editor support not implemented for this field type"
 msgstr ""
 
@@ -5418,7 +5420,7 @@ msgstr ""
 msgid "tags"
 msgstr ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:468
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:471
 msgid "{0} ({1} entry)"
 msgid_plural "{0} ({1} entries)"
 msgstr[0] ""
@@ -5438,7 +5440,7 @@ msgid_plural "{0} active subscriptions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/webui/static-vue/src/components/IdnodeEditor.vue:737
+#: src/webui/static-vue/src/components/IdnodeEditor.vue:740
 msgid "{0} char"
 msgid_plural "{0} chars"
 msgstr[0] ""
