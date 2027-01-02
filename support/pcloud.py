@@ -205,14 +205,10 @@ def do_upload(*args):
     if r.get('result'):
         error(10, 'Unable to upload %s to %s (%s: %s)', args[1], path, r['result'], r['error'])
 
-def do_publink_download(*args):
-    if len(args) < 3: error(1, 'download [root-hash] [full path] [output path]')
-    session = requests.Session()
-    path = pcloud_normpath(args[1])
-    
-    resp = session.get(PCLOUD_ENDPOINT + 'showpublink?code=%s' % args[0], timeout=30, verify=PCLOUD_CA_CERTS)
+def publink_find(session, code, path):
+    resp = session.get(PCLOUD_ENDPOINT + 'showpublink?code=%s' % code, timeout=30, verify=PCLOUD_CA_CERTS)
     if resp.status_code != 200:
-        error(10, 'Unable to retrieve publink %s', args[0])
+        error(10, 'Unable to retrieve publink %s', code)
         
     j = resp.json()
     if j.get('result') != 0 or 'metadata' not in j:
@@ -246,7 +242,18 @@ def do_publink_download(*args):
             
     if not fctx:
         error(10, 'Filename "%s" not found', path)
-        
+    return fctx
+
+def do_publink_exists(*args):
+    if len(args) < 2: error(1, 'publink_exists [root-hash] [full path]')
+    publink_find(requests.Session(), args[0], pcloud_normpath(args[1]))
+
+def do_publink_download(*args):
+    if len(args) < 3: error(1, 'download [root-hash] [full path] [output path]')
+    session = requests.Session()
+    path = pcloud_normpath(args[1])
+    fctx = publink_find(session, args[0], path)
+
     resp = session.get(PCLOUD_ENDPOINT + 'getpublinkdownload?fileid=%s&code=%s' % (fctx['fileid'], args[0]), timeout=30, verify=PCLOUD_CA_CERTS)
     if resp.status_code != 200:
         error(10, 'Unable to get file json for "%s"!' % path)
