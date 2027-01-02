@@ -248,6 +248,21 @@ static int tvhdhomerun_frontend_lockkey_request(tvhdhomerun_frontend_t *hfe, con
 		return -1;
 	}
 
+  /*
+   * Test local port.
+   */
+  struct hdhomerun_sock_t *test_sock = hdhomerun_sock_create_udp();
+  if (!test_sock) {
+    tvherror(LS_TVHDHOMERUN, "%s - lockkey_request: device %s in use, failed to create test socket", name, hfe->hf_device->hd_info.friendlyname);
+    return -1;
+  }
+  bool inuse = !hdhomerun_sock_bind(test_sock, INADDR_ANY, (uint16_t)target_port, false);
+  hdhomerun_sock_destroy(test_sock);
+  if (inuse) {
+    tvherror(LS_TVHDHOMERUN, "%s - lockkey_request: device %s in use by local machine", name, hfe->hf_device->hd_info.friendlyname);
+    return -1;
+  }
+
 	/*
    * Dead local target, force clear lock.
    */
