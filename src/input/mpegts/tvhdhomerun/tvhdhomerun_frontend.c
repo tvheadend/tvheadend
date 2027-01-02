@@ -440,7 +440,6 @@ tvhdhomerun_frontend_start_mux
 
   tvh_mutex_lock(&hfe->hf_dvr_lock);
   hfe->hf_req     = tr;
-  hfe->hf_running = 1;
   hfe->hf_tables  = 0;
   tvh_mutex_unlock(&hfe->hf_dvr_lock);
   tvh_mutex_lock(&mmi->tii_stats_mutex);
@@ -740,6 +739,7 @@ new_tune:
   tvhdhomerun_frontend_request_cleanup(hfe, tr);
   tr = hfe->hf_req;
   hfe->hf_req_thread = tr;
+  hfe->hf_running = tr != NULL;
   tvh_mutex_unlock(&hfe->hf_dvr_lock);
 
   if (!tr || !tr->hf_mmi)
