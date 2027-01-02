@@ -73,6 +73,7 @@ struct tvhdhomerun_device
 
 struct tvhdhomerun_tune_req {
   mpegts_mux_instance_t      *hf_mmi;
+  char                       hf_channel[64];
 
   mpegts_apids_t             hf_pids;
 };

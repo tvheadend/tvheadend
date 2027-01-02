@@ -365,27 +365,21 @@ tvhdhomerun_build_channel_buf(const dvb_mux_conf_t *dmc, char *channel_buf, size
   }
 }
 
-static int tvhdhomerun_frontend_tune(tvhdhomerun_frontend_t *hfe, mpegts_mux_instance_t *mmi)
+static int tvhdhomerun_frontend_tune(tvhdhomerun_frontend_t *hfe, const char *channel)
 {
-  dvb_mux_t *lm = (dvb_mux_t*)mmi->mmi_mux;
-  dvb_mux_conf_t *dmc = &lm->lm_tuning;
-  char channel_buf[64];
   char buf[256];
   int res;
 
   hfe->mi_display_name((mpegts_input_t*)hfe, buf, sizeof(buf));
 
-  /* resolve the modulation type */
-  tvhdhomerun_build_channel_buf(dmc, channel_buf, sizeof(channel_buf));
-
-  tvhdebug(LS_TVHDHOMERUN, "%s - tuning to %s", buf, channel_buf);
+  tvhdebug(LS_TVHDHOMERUN, "%s - tuning to %s", buf, channel);
 
   tvh_mutex_lock(&hfe->hf_hdhomerun_device_mutex);
   
   if (hfe->hf_type == DVB_TYPE_CABLECARD)
-    res = hdhomerun_device_set_tuner_vchannel(hfe->hf_hdhomerun_tuner, channel_buf);
+    res = hdhomerun_device_set_tuner_vchannel(hfe->hf_hdhomerun_tuner, channel);
   else
-    res = hdhomerun_device_set_tuner_channel(hfe->hf_hdhomerun_tuner, channel_buf);
+    res = hdhomerun_device_set_tuner_channel(hfe->hf_hdhomerun_tuner, channel);
 
   if(res < 0) {
     tvh_mutex_unlock(&hfe->hf_hdhomerun_device_mutex);
@@ -435,6 +429,7 @@ tvhdhomerun_frontend_start_mux
 
   tr = calloc(1, sizeof(*tr));
   tr->hf_mmi = mmi;
+  tvhdhomerun_build_channel_buf(&lm->lm_tuning, tr->hf_channel, sizeof(tr->hf_channel));
 
   mpegts_pid_init(&tr->hf_pids);
 
@@ -669,7 +664,6 @@ tvhdhomerun_frontend_input_thread(void *aux)
 {
   tvhdhomerun_frontend_t *hfe = aux;
   tvhdhomerun_tune_req_t *tr = NULL;
-  mpegts_mux_instance_t *mmi = NULL;
   sbuf_t sb;
   tvhpoll_t *efd;
   udp_connection_t *udp = NULL;
@@ -700,7 +694,6 @@ new_tune:
   udp_multirecv_init(&um, UDP_PKTS, UDP_PKT_SIZE);
   sbuf_init(&sb);
   running = 0;
-  mmi = NULL;
 
   while (tvheadend_is_running()) {
     tvhpoll_event_t ev;
@@ -742,10 +735,8 @@ new_tune:
   hfe->hf_running = tr != NULL;
   tvh_mutex_unlock(&hfe->hf_dvr_lock);
 
-  if (!tr || !tr->hf_mmi)
+  if (!tr)
     goto new_tune;
-
-  mmi = tr->hf_mmi;
 
   int res = tvhdhomerun_frontend_lockkey_request(hfe, buf);
   if(res < 1) {
@@ -811,7 +802,7 @@ new_tune:
 
   tvhpoll_add1(efd, udp->fd, TVHPOLL_IN, hfe);
   
-  if (tvhdhomerun_frontend_tune(hfe, mmi)) {
+  if (tvhdhomerun_frontend_tune(hfe, tr->hf_channel)) {
     goto new_tune;
   }
 
@@ -867,8 +858,8 @@ new_tune:
       last_activity = mclk();
 
       tvh_mutex_lock(&hfe->hf_dvr_lock);
-      if (hfe->hf_req_thread == tr && tr->hf_mmi == mmi)
-        mpegts_input_recv_packets(mmi, &sb, 0, NULL);
+      if (hfe->hf_req == hfe->hf_req_thread)
+        mpegts_input_recv_packets(tr->hf_mmi, &sb, 0, NULL);
       else {
         tvh_mutex_unlock(&hfe->hf_dvr_lock);
         goto new_tune;
