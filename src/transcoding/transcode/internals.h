@@ -127,6 +127,7 @@ typedef int (*tvh_context_encode_meth)(TVHContext *, AVFrame *);
 typedef int (*tvh_context_ship_meth)(TVHContext *, AVPacket *);
 typedef int (*tvh_context_wrap_meth)(TVHContext *, AVPacket *, th_pkt_t *);
 typedef void (*tvh_context_close_meth)(TVHContext *);
+typedef int (*tvh_context_reconf_meth)(TVHContext *, AVFrame *);
 
 struct tvh_context_type {
     enum AVMediaType media_type;
@@ -136,6 +137,7 @@ struct tvh_context_type {
     tvh_context_ship_meth ship;
     tvh_context_wrap_meth wrap;
     tvh_context_close_meth close;
+    tvh_context_reconf_meth reconf;
     SLIST_ENTRY(tvh_context_type) link;
 };
 
