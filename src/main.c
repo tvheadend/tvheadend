@@ -147,6 +147,7 @@ static cmdline_opt_t* cmdline_opt_find
 int              tvheadend_running; /* do not use directly: tvheadend_is_running() */
 int              tvheadend_mainloop;
 int              tvheadend_webui_port;
+int              tvheadend_https_port = -1;
 int              tvheadend_webui_debug;
 int              tvheadend_htsp_port;
 int              tvheadend_htsp_port_extra;
@@ -933,6 +934,8 @@ main(int argc, char **argv)
       OPT_INT, &tvheadend_htsp_port },
     {   0, "htsp_port2", N_("Specify extra htsp port"),
       OPT_INT, &tvheadend_htsp_port_extra },
+    {   0, "https_port", N_("Specify https (HTTP over TLS) port"),
+      OPT_INT, &tvheadend_https_port },
     {   0, "useragent",  N_("Specify User-Agent header for the http client"),
       OPT_STR, &opt_user_agent },
     {   0, "xspf",       N_("Use XSPF playlist instead of M3U"),
