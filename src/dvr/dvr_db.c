@@ -2874,7 +2874,7 @@ void dvr_event_running(epg_broadcast_t *e, epg_running_t running)
            channel_get_name(e->channel, channel_blank_name),
            running);
   LIST_FOREACH(de, &e->channel->ch_dvrs, de_channel_link) {
-    if (de->de_bcast == NULL)
+    if (de->de_bcast == NULL && de->de_sched_state == DVR_SCHEDULED)
       continue;
     if (running == EPG_RUNNING_NOW && de->de_dvb_eid == e->dvb_eid) {
       if (de->de_running_pause) {

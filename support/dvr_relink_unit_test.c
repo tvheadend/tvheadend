@@ -303,6 +303,47 @@ test_epnum_text_preserved_and_fuzzy_relinks ( epggrab_module_t *mod, dvr_config_
   printf("[PASS] test_epnum_text_preserved_and_fuzzy_relinks\n");
 }
 
+/*
+ * An active recording that loses its broadcast must still mark stop when
+ * another event starts running, so the stop timer does not re-arm forever.
+ */
+static void
+test_active_recording_unlinked_still_marks_stop ( epggrab_module_t *mod, dvr_config_t *cfg )
+{
+  const time_t base = gclk() + 3600;
+  channel_t *ch = make_test_channel("ZDF HD 5");
+  epg_broadcast_t *e_old, *e_other;
+  dvr_entry_t *de;
+
+  e_old = create_broadcast(ch, mod, base, base + 5400, 42177,
+                           "Active Show", 0, NULL);
+  de = create_entry_from_bcast(e_old, cfg);
+  CHECK(de != NULL);
+
+  dvr_entry_start_recording(de, 1);
+  CHECK(de->de_sched_state == DVR_RECORDING);
+
+  dvr_event_running(e_old, EPG_RUNNING_NOW);
+  CHECK(de->de_running_start > 0);
+  CHECK(de->de_running_stop == 0);
+
+  dvr_event_removed(e_old);
+  CHECK(de->de_bcast == NULL);
+  CHECK(de->de_dvb_eid == 0);
+
+  /* Advance past the 5-second running-state debounce. */
+  __gdispatch_clock += 10;
+
+  e_other = create_broadcast(ch, mod, base + 6000, base + 11400, 42178,
+                             "Next Show", 0, NULL);
+  dvr_event_running(e_other, EPG_RUNNING_NOW);
+  CHECK(de->de_running_stop >= de->de_running_start);
+
+  destroy_test_entry(de);
+  destroy_test_channel(ch);
+  printf("[PASS] test_active_recording_unlinked_still_marks_stop\n");
+}
+
 int
 main ( void )
 {
@@ -353,12 +394,13 @@ main ( void )
   test_reused_eid_outside_window_ignored(&mod, cfg);
   test_unlinked_entry_running_safety(&mod, cfg);
   test_epnum_text_preserved_and_fuzzy_relinks(&mod, cfg);
+  test_active_recording_unlinked_still_marks_stop(&mod, cfg);
 
   tvh_mutex_unlock(&global_lock);
   if (test_failures) {
     fprintf(stderr, "%d dvr_relink_unit_test case(s) failed.\n", test_failures);
     return 1;
   }
-  printf("All 4 dvr_relink_unit_test cases passed.\n");
+  printf("All 5 dvr_relink_unit_test cases passed.\n");
   return 0;
 }
