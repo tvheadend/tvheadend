@@ -500,6 +500,7 @@ tvhdhomerun_frontend_update_pids ( mpegts_input_t *mi, mpegts_mux_t *mm )
   tvh_mutex_lock(&hfe->hf_dvr_lock);
   if ((tr = hfe->hf_req) != NULL) {
     mpegts_pid_done(&tr->hf_pids);
+    tr->hf_pids.all = 0;
     RB_FOREACH(mp, &mm->mm_pids, mp_link) {
       if (mp->mp_pid == MPEGTS_FULLMUX_PID) {
         if (hfe->hf_device->hd_fullmux_ok) {
