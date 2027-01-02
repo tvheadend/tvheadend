@@ -89,7 +89,25 @@ define DOWNLOAD
 	@mkdir -p $(LIB_ROOT)/build
 	@if test -z "$${TVHEADEND_FILE_CACHE}"; then \
 		printf "WGET            $(1)\n"; \
-		wget --no-verbose --no-check-certificate -O $(2) $(1); \
+		retry=0; delay=2; \
+		until LC_ALL=C wget --no-verbose --no-check-certificate --tries=1 --timeout=60 -O $(2) $(1) 2> $(2).log; do \
+			err=$$?; \
+			cat $(2).log >&2; \
+			case $${err} in \
+				4|5) ;; \
+				8) ! grep -Eq 'ERROR (response )?4' $(2).log || \
+				   grep -Eq 'ERROR (response )?(408|429)' $(2).log || exit 1 ;; \
+				*) exit 1 ;; \
+			esac; \
+			retry=$$((retry + 1)); \
+			test $${retry} -le 10 || exit 1; \
+			printf "RETRY           $(1) ($${retry}/10 in $${delay}s)\n"; \
+			sleep $${delay}; \
+			delay=$$((delay * 2)); \
+			test $${delay} -le 120 || delay=120; \
+		done; \
+		cat $(2).log >&2; \
+		rm -f $(2).log; \
 	else \
 		file=$$(basename $(2)); \
 		cp "$$TVHEADEND_FILE_CACHE/$${file}" $(2); \
