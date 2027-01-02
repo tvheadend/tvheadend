@@ -233,6 +233,12 @@ _psip_eit_callback_channel
              eventid, start, stop, ebc);
     if (!ebc) goto next;
 
+    if (epg_broadcast_check_metadata_lock(ebc, eventid, &save2)) {
+      save2 |= epg_broadcast_set_dvb_eid(ebc, eventid, &changes2);
+      save |= save2;
+      goto next;
+    }
+
     save2 |= epg_broadcast_set_dvb_eid(ebc, eventid, &changes2);
     if(etmlocation == 0)
       save2 |= epg_broadcast_set_description(ebc, NULL, NULL);
@@ -403,7 +409,8 @@ _psip_ett_callback
       changes = 0;
       ebc = epg_broadcast_find_by_eid(ch, eventid);
       if (ebc && ebc->grabber == mod) {
-        save |= epg_broadcast_set_description(ebc, description, &changes);
+        if (!ebc->metadata_locked)
+          save |= epg_broadcast_set_description(ebc, description, &changes);
         tvhtrace(LS_PSIP, "0x%04x: ETT tableid 0x%04X [%s], eventid 0x%04X (%d) ['%s'], ver %d",
                  mt->mt_pid, tsid, svc->s_dvb_svcname, eventid, eventid,
                  lang_str_get(ebc->title, "eng"), ver);

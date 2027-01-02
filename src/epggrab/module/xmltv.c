@@ -961,6 +961,9 @@ static int _xmltv_parse_programme_tags
   {
     save |= epg_broadcast_set_xmltv_eid(ebc, temp_unique, &changes);
   }
+
+  if (ebc->metadata_locked)
+    return save;
   
   /* Description/summary (wait for episode first) */
   _xmltv_parse_lang_str(&desc, tags, "desc");
