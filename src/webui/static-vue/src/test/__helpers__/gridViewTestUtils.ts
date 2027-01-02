@@ -21,7 +21,7 @@
  * they see goes to `captured`, the toasts and API calls to spies.
  */
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { defineComponent, h, nextTick, type Component } from 'vue'
+import { defineComponent, h, nextTick, shallowReactive, type Component } from 'vue'
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import type { ActionDef } from '@/types/action'
@@ -46,12 +46,19 @@ export const captured = {
 /* The clearSelection the toolbar slot gets, to see the view call it. */
 export const clearSelection = vi.fn()
 
+/* The store the grid exposes: its current rows and the refetch. */
+export const gridStore = shallowReactive({
+  entries: [] as Array<Record<string, unknown>>,
+  fetch: vi.fn(),
+})
+
 function gridStub(withToolbar: boolean) {
   return {
     default: defineComponent({
       name: 'IdnodeGrid',
       inheritAttrs: false,
-      setup(_, { attrs, slots }) {
+      setup(_, { attrs, slots, expose }) {
+        expose({ store: gridStore })
         captured.gridProps = attrs as Record<string, unknown>
         const toolbar = () =>
           slots.toolbarActions?.({ selection: captured.selection, clearSelection })
@@ -178,6 +185,8 @@ export function resetEachTest(): void {
     setActivePinia(createPinia())
     captured.gridProps = null
     captured.selection = []
+    gridStore.entries = []
+    gridStore.fetch.mockReset()
     captured.actions = []
     captured.editor = { uuid: null, uuids: null }
     captured.mapper = {}
