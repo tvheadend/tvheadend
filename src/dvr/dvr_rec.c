@@ -1660,8 +1660,11 @@ dvr_thread_rec_start(dvr_entry_t **_de, streaming_start_t *ss,
   int ret = 0;
 
   if (*started) {
-    if (muxer_reconfigure(prch->prch_muxer, ss) >= 0)
+    if (muxer_reconfigure(prch->prch_muxer, ss) >= 0) {
+      /* The timestamps start again with the new streams */
+      *dts_offset = PTS_UNSET;
       return 1;
+    }
     tvhwarn(LS_DVR, "Unable to reconfigure \"%s\"",
             dvr_get_filename(de) ?: lang_str_get(de->de_title, NULL));
 
