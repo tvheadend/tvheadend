@@ -961,10 +961,19 @@ api_epg_resolve_parent_broadcast ( epg_broadcast_t *ebc )
 {
   channel_t *ch, *parent;
   epg_broadcast_t *e;
-  int depth = 0;
+  int depth = 0, in_sched = 0;
 
   if (!ebc || !ebc->channel || !ebc->channel->ch_epg_parent)
     return ebc;
+
+  RB_FOREACH(e, &ebc->channel->ch_epg_schedule, sched_link) {
+    if (e == ebc) {
+      in_sched = 1;
+      break;
+    }
+  }
+  if (!in_sched)
+    return NULL;
 
   ch = ebc->channel;
   while (ch->ch_epg_parent && depth++ < 8) {
