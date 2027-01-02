@@ -956,6 +956,12 @@ static int _xmltv_parse_programme_tags
   if (save && (changes & EPG_CHANGED_CREATE))
     stats->broadcasts.created++;
 
+  if (epg_broadcast_check_xmltv_metadata_lock(ebc, temp_unique, &save)) {
+    if (temp_unique)
+      save |= epg_broadcast_set_xmltv_eid(ebc, temp_unique, &changes);
+    return save;
+  }
+
   /* Save the unique ID string */
   if(temp_unique)
   {

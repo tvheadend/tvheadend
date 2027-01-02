@@ -299,6 +299,7 @@ struct epg_broadcast
   ratinglabel_t              *rating_label;    ///< Age certificate label (eg: 'PG')
   uint8_t                    is_new;           ///< New series / file premiere
   uint8_t                    is_repeat;        ///< Repeat screening
+  uint8_t                    metadata_locked;  ///< External metadata locked against grabber overwrite
   uint8_t                    running;          ///< EPG running flag
   uint8_t                    update_running;   ///< new EPG running flag
   time_t                     running_updated;  ///< last time the stream reported the running flag
@@ -390,6 +391,13 @@ int epg_broadcast_set_is_new
 int epg_broadcast_set_is_repeat
   ( epg_broadcast_t *b, uint8_t r, epg_changes_t *changed )
   __attribute__((warn_unused_result));
+int epg_broadcast_set_metadata_locked
+  ( epg_broadcast_t *b, uint8_t locked )
+  __attribute__((warn_unused_result));
+int epg_broadcast_check_metadata_lock
+  ( epg_broadcast_t *b, uint16_t dvb_eid, int *save );
+int epg_broadcast_check_xmltv_metadata_lock
+  ( epg_broadcast_t *b, const char *xmltv_eid, int *save );
 int epg_broadcast_set_title
   ( epg_broadcast_t *b, const lang_str_t *str, epg_changes_t *changed )
   __attribute__((warn_unused_result));
@@ -425,6 +433,10 @@ int epg_broadcast_set_eppart
   __attribute__((warn_unused_result));
 int epg_broadcast_set_epnum
   ( epg_broadcast_t *b, epg_episode_num_t *num, epg_changes_t *changed )
+  __attribute__((warn_unused_result));
+int epg_broadcast_set_epnum_mask
+  ( epg_broadcast_t *b, const epg_episode_num_t *num, epg_changes_t mask,
+    epg_changes_t *changed )
   __attribute__((warn_unused_result));
 int epg_broadcast_set_genre
   ( epg_broadcast_t *b, epg_genre_list_t *g, epg_changes_t *changed )
@@ -543,6 +555,12 @@ typedef struct epg_filter_num {
   epg_comp_t comp;
 } epg_filter_num_t;
 
+typedef enum {
+  EPG_MLOCK_ANY = 0,
+  EPG_MLOCK_UNLOCKED = 1,
+  EPG_MLOCK_LOCKED = 2,
+} epg_mlock_filter_t;
+
 typedef struct epg_query {
   /* Configuration */
   char             *lang;
@@ -566,6 +584,7 @@ typedef struct epg_query {
   int               fulltext;
   int               mergetext;
   int               new_only;
+  epg_mlock_filter_t metadata_locked;
   char             *channel;
   char             *channel_tag;
   uint32_t          genre_count;

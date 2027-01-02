@@ -498,6 +498,7 @@ opentv_parse_event_section_one
       tvhdebug(LS_OPENTV, "find by time start %"PRItime_t " stop "
                "%"PRItime_t " ch %"PRId64" eid %d = %p",
                ev.start, ev.stop, ch->ch_number, ev.eid, ebc);
+      (void)epg_broadcast_check_metadata_lock(ebc, ev.eid, &save);
       save |= epg_broadcast_set_dvb_eid(ebc, ev.eid, &changes);
     } else {
       ebc = epg_broadcast_find_by_eid(ch, ev.eid);
@@ -511,6 +512,8 @@ opentv_parse_event_section_one
       merge = 1;
     }
     if (ebc) {
+      if (ebc->metadata_locked)
+        goto done;
       save |= opentv_do_event(mod, ebc, &ev, ch, lang, &changes);
       if (!merge) {
         entry = opentv_find_entry(mod->sta, ev.eid, cid);
